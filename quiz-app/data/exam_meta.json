@@ -1,0 +1,40 @@
+{
+ "blueprint": [
+  {
+   "key": "platform_setup",
+   "label": "Platform Setup & Governance",
+   "weight": 13
+  },
+  {
+   "key": "consent",
+   "label": "Consent",
+   "weight": 13
+  },
+  {
+   "key": "data_modeling",
+   "label": "Data Modeling, Identity Resolution & Segmentation",
+   "weight": 25
+  },
+  {
+   "key": "campaign_design",
+   "label": "Campaign Design, Flow Orchestration & Content",
+   "weight": 30
+  },
+  {
+   "key": "agentforce_ai",
+   "label": "Agentforce & AI Innovation",
+   "weight": 11
+  },
+  {
+   "key": "analytics",
+   "label": "Analytics & Performance Insights",
+   "weight": 8
+  }
+ ],
+ "examInfo": {
+  "totalQuestions": 60,
+  "unscoredQuestions": 5,
+  "durationMinutes": 105,
+  "passingScorePct": 72
+ }
+}

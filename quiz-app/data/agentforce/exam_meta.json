@@ -1,0 +1,40 @@
+{
+ "blueprint": [
+  {
+   "key": "ai_agents",
+   "label": "AI Agents",
+   "weight": 35
+  },
+  {
+   "key": "prompt_engineering",
+   "label": "Prompt Engineering",
+   "weight": 20
+  },
+  {
+   "key": "data_360",
+   "label": "Data 360 Fundamentals",
+   "weight": 20
+  },
+  {
+   "key": "testing_deployment",
+   "label": "Testing, Deployment, and Maintenance",
+   "weight": 10
+  },
+  {
+   "key": "governance_observability",
+   "label": "Governance and Observability",
+   "weight": 10
+  },
+  {
+   "key": "multi_agent",
+   "label": "Multi-Agent Orchestration",
+   "weight": 5
+  }
+ ],
+ "examInfo": {
+  "totalQuestions": 60,
+  "unscoredQuestions": 5,
+  "durationMinutes": 105,
+  "passingScorePct": 72
+ }
+}

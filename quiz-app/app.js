@@ -1,8 +1,29 @@
 (function () {
   "use strict";
 
-  var DECKS = window.DECKS || {};
-  var EXAM_META = window.EXAM_META || { blueprint: [], examInfo: {} };
+  // ---- Exams: data.js defines window.EXAMS = { examKey: { title, label, decks, meta } } ----
+  var EXAMS = window.EXAMS || {
+    "default": { title: "Exam Prep", label: "Exam Prep", decks: window.DECKS || {}, meta: window.EXAM_META },
+  };
+  var EXAM_STORAGE_KEY = "mcquiz_exam_v1";
+  var currentExam = null;
+  var DECKS = {};
+  var EXAM_META = { blueprint: [], examInfo: {} };
+
+  function setExam(examKey) {
+    if (!EXAMS[examKey]) examKey = Object.keys(EXAMS)[0];
+    currentExam = examKey;
+    DECKS = EXAMS[examKey].decks || {};
+    EXAM_META = EXAMS[examKey].meta || { blueprint: [], examInfo: {} };
+    try { localStorage.setItem(EXAM_STORAGE_KEY, examKey); } catch (e) { /* ignore */ }
+  }
+
+  (function initExam() {
+    var saved = null;
+    try { saved = localStorage.getItem(EXAM_STORAGE_KEY); } catch (e) { /* ignore */ }
+    setExam(saved);
+  })();
+
   var root = document.getElementById("app");
   var timerInterval = null;
   var WRONG_STORAGE_KEY = "mcquiz_wrong_v1";
@@ -134,6 +155,7 @@
   // ---- Save / resume an in-progress quiz run, so it survives closing the browser ----
   function saveInProgress() {
     var snapshot = {
+      examKey: currentExam,
       deckKey: state.selectedDeck,
       mode: state.mode,
       isWrongReview: state.isWrongReview,
@@ -166,6 +188,7 @@
 
   function resumeInProgress() {
     var snap = loadInProgress();
+    if (snap && snap.examKey && EXAMS[snap.examKey]) setExam(snap.examKey);
     if (!snap || !DECKS[snap.deckKey]) { clearInProgress(); render(); return; }
     state.selectedDeck = snap.deckKey;
     state.mode = snap.mode || "practice";
@@ -325,6 +348,9 @@
       .replace(/>/g, "&gt;");
     escaped = escaped.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     escaped = escaped.replace(/`([^`]+)`/g, "<code>$1</code>");
+    // [text](https://url) -> link opening in a new tab (only http/https URLs)
+    escaped = escaped.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s"]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
     return escaped;
   }
 
@@ -341,7 +367,7 @@
     root.innerHTML = "";
     root.appendChild(
       el("header", { class: "top" }, [
-        el("h1", {}, ["MC-Con-201 · Local Exam Prep"]),
+        el("h1", {}, [(EXAMS[currentExam].title || currentExam) + " · Local Exam Prep"]),
         el("div", { class: "sub" }, [
           state.screen === "home" ? "Choose a question set to begin" : ""
         ]),
@@ -452,14 +478,56 @@
     return wrap;
   }
 
+  function renderExamSwitcher() {
+    var keys = Object.keys(EXAMS);
+    if (keys.length < 2) return null;
+    var card = el("div", { class: "card" });
+    card.appendChild(el("h2", { class: "section-title" }, ["Exam"]));
+    var tabs = el("div", { class: "exam-tabs" });
+    keys.forEach(function (key) {
+      var exam = EXAMS[key];
+      var count = Object.keys(exam.decks || {}).length;
+      tabs.appendChild(
+        el(
+          "button",
+          {
+            class: "exam-tab" + (key === currentExam ? " active" : ""),
+            onclick: function () {
+              if (key === currentExam) return;
+              setExam(key);
+              state.selectedDeck = null;
+              render();
+            },
+          },
+          [exam.label || key, el("span", { class: "exam-tab-sub" }, [count + " sets"])]
+        )
+      );
+    });
+    card.appendChild(tabs);
+    return card;
+  }
+
+  function savedProgressDeck(snap) {
+    if (!snap) return null;
+    var exam = EXAMS[snap.examKey || currentExam];
+    return exam && exam.decks ? exam.decks[snap.deckKey] || null : null;
+  }
+
   function renderHome() {
+    var switcher = renderExamSwitcher();
+    if (switcher) root.appendChild(switcher);
+
     var savedProgress = loadInProgress();
-    if (savedProgress && DECKS[savedProgress.deckKey]) {
-      var savedDeck = DECKS[savedProgress.deckKey];
+    if (savedProgress && savedProgressDeck(savedProgress)) {
+      var savedDeck = savedProgressDeck(savedProgress);
+      var savedExam = EXAMS[savedProgress.examKey || currentExam];
       var savedTotal = savedProgress.questions ? savedProgress.questions.length : 0;
       var resumeCard = el("div", { class: "card resume-card" }, [
         el("h2", { class: "section-title" }, ["Quiz In Progress"]),
-        el("div", { class: "name" }, [savedDeck.label + (savedProgress.isWrongReview ? " · Wrong-Answer Review" : "")]),
+        el("div", { class: "name" }, [
+          (savedExam && savedExam.label ? savedExam.label + " · " : "") +
+            savedDeck.label + (savedProgress.isWrongReview ? " · Wrong-Answer Review" : ""),
+        ]),
         el("div", { class: "count" }, [
           "Question " + ((savedProgress.current || 0) + 1) + " / " + savedTotal +
             " · " + (savedProgress.mode === "exam" ? "Exam" : "Practice") +
@@ -491,7 +559,8 @@
             checked: state.selectedDeck === key ? "checked" : null,
             onclick: function () {
               state.selectedDeck = key;
-              state.numQuestions = Math.min(state.numQuestions, deck.questions.length) || deck.questions.length;
+              // each set is a full exam, so default to all of its questions (still editable in Settings)
+              state.numQuestions = deck.questions.length;
               render();
             },
           }),

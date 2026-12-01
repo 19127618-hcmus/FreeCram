@@ -938,3 +938,560 @@ The required step to route any messaging session, including those from Messaging
 Crucially, this Omni-Channel Flow also handles the passing of the pre-chat variables (like the membership number). The pre-chat variables are mapped in the Messaging Channel settings to input variables in the Omni-Channel Flow. The Flow can then use this membership number to perform a record lookup, enrich the context, and pass it along when routing to the agent.
 
 ---
+
+## PAGE 5 (Q46–Q55)
+
+### **Question 46**
+**Câu hỏi:**
+*(Single choice)*
+How does Agentforce select the correct action to resolve a user's request?
+
+**Các phương án:**
+* **A.** Each topic contains a list of the matching action's user utterances so that the agent can map the user request to the right topic and action.
+* **B.** The large language model (LLM) selects the right topic and action, if they exist. If there are no matches, the LLM attempts to answer the user's request.
+* **C.** The reasoning engine identifies the agent action to be executed by its name and action input instructions.
+
+**Đáp án đúng:** **B. The large language model (LLM) selects the right topic and action, if they exist. If there are no matches, the LLM attempts to answer the user's request.**
+
+**Giải thích:**
+In the AgentForce Architecture and Reasoning Engine Overview, Salesforce explains that the large language model (LLM) drives topic and action selection. The documentation states: "AgentForce uses an LLM to interpret user intent, map it to existing topics, and trigger the appropriate action when available. If no matching topic or action is found, the LLM attempts to generate a direct response using its available context."
+This design ensures dynamic adaptability — the agent can choose the correct topic and associated action based on natural language understanding. Option A is incorrect because topic-to-utterance mapping is a configuration aid, not the selection mechanism. Option C is incorrect because the reasoning engine does not select actions by name — it interprets user intent via the LLM and executes mapped actions if relevant. Therefore, Option B reflects the official operational flow of AgentForce's LLM-driven reasoning process.
+
+---
+
+### **Question 47**
+**Câu hỏi:**
+*(Single choice)*
+Coral Cloud Resorts is implementing Agentforce retrieval. Customers sometimes type ambiguous terms (for example, "package" could mean vacation package or baggage).
+Which retrieval strategy best balances precision and contextual disambiguation?
+
+**Các phương án:**
+* **A.** Use hybrid search, which combines keyword matching for precision with semantic embeddings for context.
+* **B.** Use semantic search only, which captures intent but may struggle with ambiguous terms when no context is provided.
+* **C.** Use keyword search only, which prioritizes exact term matching but risks missing contextual meaning.
+
+**Đáp án đúng:** **A. Use hybrid search, which combines keyword matching for precision with semantic embeddings for context.**
+
+**Giải thích:**
+According to the AgentForce Retrieval Optimization Guide, when handling ambiguous search terms such as "package," which may refer to multiple concepts, the recommended approach is to use hybrid search. The documentation defines hybrid search as: "A combined retrieval method that leverages keyword-based precision and semantic embeddings to capture contextual intent. This approach ensures high recall while maintaining exact-term precision."
+This method allows AgentForce to resolve ambiguity by using semantic context to interpret meaning while maintaining keyword-based precision for deterministic matching. In contrast, semantic search only may misinterpret terms without adequate context, and keyword search only lacks the contextual reasoning to differentiate between meanings. Thus, Option A aligns with Salesforce's recommended approach for multi-domain or ambiguous queries.
+
+---
+
+### **Question 48**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers (UC) wants to ensure its compliance team can retrieve exact matches of policy clause numbers from a structured legal document library.
+Which search type should UC implement?
+
+**Các phương án:**
+* **A.** Use keyword search for exact term matching on structured fields like clause numbers.
+* **B.** Use hybrid search to blend keyword and semantic recall.
+* **C.** Use semantic search to interpret synonyms of clauses dynamically.
+
+**Đáp án đúng:** **A. Use keyword search for exact term matching on structured fields like clause numbers.**
+
+**Giải thích:**
+According to the AgentForce Search Optimization Guide, when the use case requires retrieving exact matches (such as policy clause numbers, legal identifiers, or invoice IDs) from structured data, the recommended approach is to use keyword search. The documentation specifies: "Keyword search ensures deterministic retrieval of exact term matches from structured fields, preserving precision for identifiers, numeric values, and code references."
+Semantic search (Option C) uses contextual understanding and synonym expansion, which may yield near matches but not exact ones. Hybrid search (Option B) combines both semantic and keyword results for general knowledge retrieval, but it introduces probabilistic ranking — not suitable for exact legal or compliance queries. Therefore, for the compliance use case where exact clause number matching is required, keyword search guarantees accuracy, speed, and compliance integrity.
+
+---
+
+### **Question 49**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers needs to create Data Cloud reports to understand agent behavior.
+Which data lake object (DLO) represents an overarching container capturing contiguous interactions with one or more AI agents?
+
+**Các phương án:**
+* **A.** AIAgentInteraction
+* **B.** AIAgentInteractionMessage
+* **C.** AIAgentSession
+
+**Đáp án đúng:** **C. AIAgentSession**
+
+**Giải thích:**
+Per the AgentForce Data Cloud Integration Guide, the AI Agent Session (AIAGENTSESSION) object represents an overarching container that tracks a continuous interaction between one or more AI agents and a user. The document describes: "AI Agent Session is the parent container for a contiguous set of AI Agent interactions. It captures metadata, start and end times, and the relationship to individual messages exchanged during the session."
+Option A, AIAGENTINTERACTION, represents a single step or event within the session, while AIAGENTINTERACTIONMESSAGE (Option B) represents individual messages or exchanges within that interaction. Therefore, AIAGENTSESSION is the correct DLO for reporting on broader agent behavior and performance across an entire engagement.
+
+---
+
+### **Question 50**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers is setting up the data library configuration within the Agentforce Builder.
+What is true regarding Agentforce Data Libraries?
+
+**Các phương án:**
+* **A.** Only data library owners can assign it to the agent.
+* **B.** Each data category can only have one data library.
+* **C.** An agent can have only one data library assigned to it.
+
+**Đáp án đúng:** **C. An agent can have only one data library assigned to it.**
+
+**Giải thích:**
+The correct statement regarding the configuration limit of Agentforce Data Libraries is that an agent can have only one data library assigned to it. Agentforce Data Libraries are the mechanism by which an agent is "grounded" in an organization's internal, trusted knowledge (using Retrieval Augmented Generation or RAG). To ensure that the agent's focus remains sharp and its retrieval process is efficient and accurate, there is a one-to-one relationship between an Agentforce Agent and the Data Library it uses for grounding.
+This single library, however, can contain data from multiple sources, such as Salesforce Knowledge, uploaded files (e.g., PDFs), or web searches. Option A is incorrect because assigning a Data Library is typically done by an Agentforce Specialist, not restricted to library owners. Option B is incorrect as multiple data libraries can exist per data category.
+
+---
+
+### **Question 51**
+**Câu hỏi:**
+*(Single choice)*
+Coral Cloud Resorts is uploading thousands of new HTML knowledge article files for a resort launch. To ensure Agentforce retrieves accurate responses quickly, which chunking strategy should be used when creating a new index?
+
+**Các phương án:**
+* **A.** Semantic-based passage extraction
+* **B.** Conversation-based chunking
+* **C.** Section-aware chunking
+
+**Đáp án đúng:** **C. Section-aware chunking**
+
+**Giải thích:**
+In AgentForce documentation on Knowledge Indexing and Chunking Strategies, Salesforce emphasizes that when uploading large volumes of structured content such as HTML or documentation files, the system should use section-aware chunking. The guide states: "Section-aware chunking preserves the logical boundaries of headings, paragraphs, and sub-sections in structured documents like HTML or PDF files, allowing the agent to retrieve contextually accurate and relevant responses quickly."
+This method ensures that the agent does not split content mid-section or lose contextual relationships between headings and body text. Option A, semantic-based passage extraction, is better suited for free-text knowledge bases where meaning needs to be inferred. Option B, conversation-based chunking, applies only to chat logs or dialogue histories. For HTML documentation and structured articles, section-aware chunking ensures optimized retrieval and minimal context loss.
+
+---
+
+### **Question 52**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers (UC) is expanding its Agentforce for Service capabilities to include case management. For security purposes, UC wants the agent to verify a customer's identity before providing any case-related information. The verification must be deterministic — ensuring that no case details are shared unless identity verification has been successfully completed.
+Which approach best meets this requirement?
+
+**Các phương án:**
+* **A.** Use keywords such as "Always" and "Never" to write clear logic in Topic Instructions to verify user identity before providing any case information.
+* **B.** Create a variable to store the verification status, set it as output from a "Verify Identity" action, and apply a filter so any case-related actions only run when the variable confirms verification.
+* **C.** Store the verification status in a custom variable and set a global instruction that the agent should check this variable before sharing case information.
+
+**Đáp án đúng:** **B. Create a variable to store the verification status, set it as output from a "Verify Identity" action, and apply a filter so any case-related actions only run when the variable confirms verification.**
+
+**Giải thích:**
+The AgentForce for Service Implementation Guide clearly outlines that when an agent must verify identity before performing any case-related operations, the correct method is to use a variable-based control flow. The documentation specifies: "To maintain deterministic and secure behavior, define a variable (for example, 'isVerified') that stores the result of an identity verification step. Use this variable as a conditional filter in the topic flow to ensure that case-related actions execute only when the variable equals 'true'."
+This ensures that no sensitive or case-specific data is shared unless verification is explicitly confirmed. Option A ("Always/Never" keywords) relies on natural language instructions, which are not deterministic. Option C uses a global instruction that can be bypassed by the LLM. Only Option B provides a programmatic, deterministic safeguard.
+
+---
+
+### **Question 53**
+**Câu hỏi:**
+*(Single choice)*
+An Agentforce Specialist needs to create a prompt template that extracts the customer's name, phone number, and case number from a block of text, and nothing else.
+How should the Agentforce Specialist structure the prompt to ensure the large language model (LLM) doesn't include extra conversation or text?
+
+**Các phương án:**
+* **A.** Ask the LLM to extract and only output the important information in the text.
+* **B.** Use well-defined output instructions and provide desired output examples.
+* **C.** Ensure in the prompt that the LLM has been told to only use name value pairs in the response.
+
+**Đáp án đúng:** **B. Use well-defined output instructions and provide desired output examples.**
+
+**Giải thích:**
+According to the official AgentForce Prompt Template Design Guide, when extracting specific data such as customer name, phone number, and case number from unstructured text, the best practice is to use well-defined output instructions and examples. The documentation specifies: "To ensure the LLM produces consistent and precise outputs, prompts must include explicit output formatting instructions and examples that demonstrate the desired structure."
+AgentForce guidance emphasizes structured output control to prevent the LLM from adding conversational or extraneous text: "Always define your output schema clearly — for example, specify JSON or key-value pairs — and provide one or more examples of what the model should return." Option A is too vague and can still produce variable responses. Option C (name-value pairs only) is overly restrictive and not standard practice. Therefore, Option B is the recommended approach.
+
+---
+
+### **Question 54**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers (UC) recently attended a major trade show and received thousands of new leads from event badge scans. UC is struggling to follow up with each lead in a timely, personalized way. Leadership wants to:
+* Qualify and nurture leads 24/7.
+* Provide accurate answers to prospect questions.
+* Automatically book meetings with qualified prospects.
+* Free up reps to focus on building relationships and closing deals.
+Which Agentforce capability should UC implement to meet these goals?
+
+**Các phương án:**
+* **A.** SDR Agent
+* **B.** Sales Coach
+* **C.** Commerce Agent
+
+**Đáp án đúng:** **A. SDR Agent**
+
+**Giải thích:**
+Universal Containers' needs align precisely with the Agentforce SDR Agent. According to official AgentForce documentation: "Agentforce SDR helps sales teams qualify and nurture leads at scale, around the clock. It acts as a digital sales development representative capable of engaging new leads instantly, asking the right qualifying questions, answering inquiries accurately using connected Salesforce data, and automatically scheduling meetings on behalf of the sales team."
+The SDR Agent is designed to "personalize outreach, manage follow-up sequences, and book meetings directly from your website or campaign pages," freeing human reps to focus on high-value relationship activities. Option B (Sales Coach) focuses on coaching existing reps through role-play and feedback. Option C (Commerce Agent) handles e-commerce transactions, not lead qualification.
+
+---
+
+### **Question 55**
+**Câu hỏi:**
+*(Single choice)*
+Coral Cloud Resorts wants to cover a broad range of user phrasing when testing its FAQ agent.
+Which Testing Center feature meets that need?
+
+**Các phương án:**
+* **A.** AI-generated synthetic test utterances based on natural language variations.
+* **B.** Uploading only a small set of manually written prompts.
+* **C.** Relying on live customer logs to capture phrasing diversity after deployment.
+
+**Đáp án đúng:** **A. AI-generated synthetic test utterances based on natural language variations.**
+
+**Giải thích:**
+The AgentForce Testing Center Functional Overview highlights that AI-powered synthetic test utterances allow teams to automatically generate natural language variations of existing test prompts. This feature helps validate whether the agent can correctly classify and respond to diverse user phrasing — a crucial step in ensuring conversational robustness and intent coverage.
+By expanding each test case into multiple paraphrased utterances, the Testing Center evaluates how well the reasoning engine generalizes user intent, improving reliability before deployment. Option B is insufficient because manually written prompts cover limited language diversity. Option C waits for live feedback, which exposes end users to unvalidated agent behavior and is not a pre-deployment testing method. Therefore, Option A is correct.
+
+---
+
+## PAGE 6 (Q56–Q65)
+
+### **Question 56**
+**Câu hỏi:**
+*(Single choice)*
+A developer is using the Salesforce CLI to deploy agent components from a sandbox to production. They recently made a change to several topics, instructions, and actions.
+Which metadata component should the developer include in their package.xml file that contains all of the topics and actions an agent will interact with?
+
+**Các phương án:**
+* **A.** genAiPlannerBundle
+* **B.** EinsteinAiPlannerBundle
+* **C.** BotBundle
+
+**Đáp án đúng:** **A. genAiPlannerBundle**
+
+**Giải thích:**
+The metadata component that contains the complete configuration for an Agentforce Agent, including references to all its topics and actions, is GenAiPlannerBundle. In Salesforce development using the Metadata API or the Salesforce CLI, an Agentforce Agent is represented by a planner metadata type. The GenAiPlannerBundle acts as the container or planner that defines the agent's reasoning engine and bundles together all references to Topics (represented by GenAiPlugin) and Actions (represented by GenAiFunction) that the agent is allowed to execute. Deploying the GenAiPlannerBundle is essential for deploying a complete, updated Agentforce Agent configuration. Prior to API version 64, the component was named GenAiPlanner.
+
+---
+
+### **Question 57**
+**Câu hỏi:**
+*(Single choice)*
+What does it mean when a prompt template version is described as immutable?
+
+**Các phương án:**
+* **A.** After a prompt template version is activated, no further changes can be saved to that version.
+* **B.** Only the latest version of a template can be activated.
+* **C.** Every modification on a template will be saved as a new version automatically.
+
+**Đáp án đúng:** **A. After a prompt template version is activated, no further changes can be saved to that version.**
+
+**Giải thích:**
+According to the AgentForce Prompt Template Versioning Guide, when a prompt template version is marked as immutable, it means that no edits or modifications can be made to that version after it has been activated. This ensures that the logic, wording, and grounding parameters tied to that version remain locked and consistent for auditing, reproducibility, and compliance purposes. If further changes are required, the system automatically creates a new draft version. Option B is incorrect because multiple versions can exist and older versions can remain active. Option C is partially true but incomplete — immutability refers to the frozen nature of an active version, not just version creation.
+
+---
+
+### **Question 58**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers has multiple Salesforce orgs, each with a unique customer service agent where a verification agent must pass customer identity data to downstream agents handling account modifications. The customer ID must remain secure and persistent across agent handoffs without exposure to large language model (LLM) modification.
+What is the most appropriate configuration?
+
+**Các phương án:**
+* **A.** Implement a custom object to temporarily store verification status and have each agent query it via SOQL actions during execution.
+* **B.** Store customer identity information in conversation variables created by the first agent and have other agents read those same conversation variables.
+* **C.** Use the Agent API to start the downstream agent's session and pass the verified customer ID as a read-only context variable, ensuring security and preventing LLM alteration.
+
+**Đáp án đúng:** **C. Use the Agent API to start the downstream agent's session and pass the verified customer ID as a read-only context variable, ensuring security and preventing LLM alteration.**
+
+**Giải thích:**
+The AgentForce Inter-Agent Communication and Security Configuration Guide specifies that when sensitive identity data (like a verified customer ID) must be shared between agents, the correct approach is to use the Agent API to initiate the downstream agent's session. The verified data should be passed as a read-only context variable, ensuring persistence across sessions while preventing modification by the LLM. Context variables passed via the Agent API are immutable during runtime, ensuring they cannot be altered or exposed in agent-generated responses. Option A adds unnecessary complexity. Option B is insecure because conversation variables are exposed to the LLM context, risking unintended modification or leakage.
+
+---
+
+### **Question 59**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers (UC) is setting up a new Agentforce Service Agent. The company has sensitive medical product research stored internally and wants to ensure the agent cannot access it.
+What should UC do?
+
+**Các phương án:**
+* **A.** Assign the Agentforce Service Agent user the lowest possible role in the organization's hierarchy to block access.
+* **B.** Disable the Agentforce Service Agent's ability to use any Salesforce custom object or related fields.
+* **C.** Follow the principle of least privilege and avoid granting permission to view the Medical Product object or related fields.
+
+**Đáp án đúng:** **C. Follow the principle of least privilege and avoid granting permission to view the Medical Product object or related fields.**
+
+**Giải thích:**
+The AgentForce Security and Access Control Best Practices Guide emphasizes the principle of least privilege, which means granting each agent only the permissions strictly necessary to perform its defined tasks. To prevent unauthorized access to sensitive data such as medical research, administrators should exclude permissions for the Medical Product object and related records from the AgentForce Service Agent's permission set group. Option A is partially effective but insufficient since Salesforce role hierarchy does not fully restrict record access in all cases. Option B is over-restrictive and would prevent legitimate operations involving other custom objects. Thus, Option C is correct.
+
+---
+
+### **Question 60**
+**Câu hỏi:**
+*(Single choice)*
+An administrator at Universal Containers has successfully deployed a new agent from a sandbox to production using a change set. The agent uses a prompt template that invokes a Salesforce flow to perform a complex calculation. In production, when users interact with the agent, it fails with an error message every time the flow is supposed to run. The flow was included in the change set and is present in production.
+What is the most likely cause of this issue?
+
+**Các phương án:**
+* **A.** The flow was not manually activated in the production org after the deployment.
+* **B.** The user in production does not have permission to run the flow.
+* **C.** The change set did not include the dependent Apex classes for the flow.
+
+**Đáp án đúng:** **A. The flow was not manually activated in the production org after the deployment.**
+
+**Giải thích:**
+Per the AgentForce Deployment and Flow Integration Guide, when deploying flows via change sets, the flows arrive in the production org in "inactive" status by default. The administrator must manually activate the flow post-deployment before it can be executed by agents or users. This explains why the agent encounters an error — the system recognizes the flow but cannot invoke it because it remains inactive. Option B is incorrect since permission errors would display an "insufficient privileges" message, not a runtime failure. Option C is unlikely because dependent Apex classes would be automatically handled if properly included in the deployment.
+
+---
+
+### **Question 61**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers (UC) needs to create a custom prompt template that can be called from a Lightning web component.
+Which prompt template type should UC create?
+
+**Các phương án:**
+* **A.** Field Generation
+* **B.** Sales Email
+* **C.** Flex
+
+**Đáp án đúng:** **C. Flex**
+
+**Giải thích:**
+The AgentForce Developer Integration Guide specifies that Flex prompt templates are the correct type for custom or embedded integrations, such as invoking a prompt from a Lightning Web Component (LWC). Flex templates are designed for general-purpose use cases and can be called programmatically via Apex, Flow, or LWC APIs. They offer flexible input and output structures, allowing developers to integrate AgentForce reasoning into custom applications and UI components. Option A (Field Generation) is used to populate or update Salesforce fields, not for external invocation. Option B (Sales Email) is specific to generating pre-formatted communication messages and cannot be invoked directly from LWCs.
+
+---
+
+### **Question 62**
+**Câu hỏi:**
+*(Single choice)*
+Cloud Kicks (CK) recently finished the development of a new prompt template that uses its own large language model (LLM). CK is deploying a prompt template from a sandbox to a production org, and is receiving an error related to the LLM used in the prompt template.
+What is the cause of the error?
+
+**Các phương án:**
+* **A.** The prompt does not specify that it is a custom LLM.
+* **B.** BYOLLM is not yet supported for prompt templates in production.
+* **C.** The name of the LLM does not match in sandbox and production.
+
+**Đáp án đúng:** **C. The name of the LLM does not match in sandbox and production.**
+
+**Giải thích:**
+As documented in the AgentForce Prompt Template and BYOLLM (Bring-Your-Own-LLM) Deployment Guide, each prompt template references a specific LLM configuration by name and ID. When migrating components between environments (e.g., from sandbox to production), the referenced LLM must also exist in the target org with the exact same name and identifier. If the LLM configuration is missing or named differently in production, the deployment fails, as the prompt template cannot resolve its model dependency. Option A is incorrect because specifying a custom LLM type does not resolve the missing configuration issue. Option B is incorrect because BYOLLM is supported in production when correctly registered.
+
+---
+
+### **Question 63**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers has PDF maintenance guides in an external folder, not yet in Salesforce. The team wants a standard, clicks-only setup for the Service Agent to use these documents.
+Which approach should the Agentforce Specialist implement?
+
+**Các phương án:**
+* **A.** Paste external PDF links into topic instructions and rely on the model to follow them, avoiding configuration of a retrieval source, index, or retriever action.
+* **B.** Upload the PDFs as File source in the Agentforce Data Library which will build a Search Index, and create a retriever to ground responses from those documents.
+* **C.** Configure Data Cloud to ingest file attachments and create custom index and retriever for product record and attachment data.
+
+**Đáp án đúng:** **B. Upload the PDFs as File source in the Agentforce Data Library which will build a Search Index, and create a retriever to ground responses from those documents.**
+
+**Giải thích:**
+According to the AgentForce Data Library and Retrieval Configuration Guide, when organizations have external PDF or text documents that need to be used by an AI agent, the recommended clicks-only approach is to upload the documents as a File Source in the AgentForce Data Library. The system automatically processes the uploaded files, chunks their content, builds a Search Index, and allows you to create a retriever to ground agent responses from those indexed documents. This method requires no code or manual integration. Option A is incorrect because LLMs cannot reliably access external links — they require indexed data. Option C, involving Data Cloud ingestion, is a more advanced developer-level approach, not a clicks-only setup.
+
+---
+
+### **Question 64**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers (UC) is preparing and defining success criteria for Agentforce Testing Center test cases.
+Which details should UC specify as the expected output to ensure the tests accurately reflect the agent's functionality?
+
+**Các phương án:**
+* **A.** Expected Topic API Name
+* **B.** Expected Flow API Name
+* **C.** Expected Prompt Template Name
+
+**Đáp án đúng:** **A. Expected Topic API Name**
+
+**Giải thích:**
+According to the AgentForce Testing Center Reference Guide, each test case should define a clear expected output to validate that the agent selects and executes the correct topic in response to a given user utterance. The Expected Topic API Name acts as the validation reference — it ensures that the reasoning engine correctly classifies the user's intent and routes the conversation to the appropriate topic. Option B (Expected Flow API Name) applies only when testing automation flows directly, not general agent reasoning. Option C (Expected Prompt Template Name) is relevant for template validation but does not confirm correct topic classification, which is the first step in response accuracy.
+
+---
+
+### **Question 65**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers' administrator has developed a new agent in a sandbox environment and now wants to deploy it to production.
+What should the administrator do to deploy an agent?
+
+**Các phương án:**
+* **A.** Manually recreate the agent configuration, topics, and actions in production because change sets cannot be used.
+* **B.** Export agent components as JSON files and manually import them into production using the Metadata API.
+* **C.** Create an outbound change set with all the necessary agent components, then upload to production.
+
+**Đáp án đúng:** **C. Create an outbound change set with all the necessary agent components, then upload to production.**
+
+**Giải thích:**
+As per the AgentForce Deployment and Lifecycle Management Guide, AgentForce agents, including their topics, actions, and prompt templates, can be deployed from sandbox to production using Salesforce change sets. Administrators should create an outbound change set in the sandbox environment that includes all relevant components (Agent definition, prompt templates, topic configurations, flows, and permissions) and then upload it to production for validation and deployment. Option A is incorrect because manual recreation is inefficient and error-prone. Option B is not recommended as JSON export/import is for development backups and advanced metadata operations, not for standard deployments.
+
+---
+
+## PAGE 7 (Q66–Q75)
+
+### **Question 66**
+**Câu hỏi:**
+*(Single choice)*
+A company wants to retrieve patient history details to augment the AI agent response. The company wants to leverage the Data Cloud search index feature.
+What is best practice when considering retrieval-augmented generation (RAG) for information that may contain personally identifiable information (PII)?
+
+**Các phương án:**
+* **A.** Depend on the agent's prompt to avoid exposing PII.
+* **B.** Encrypt embeddings, but still index PII records.
+* **C.** Mask sensitive fields and index only non-PII data.
+
+**Đáp án đúng:** **C. Mask sensitive fields and index only non-PII data.**
+
+**Giải thích:**
+According to the AgentForce Data Governance and RAG Security Guidelines, when implementing retrieval-augmented generation (RAG) using Data Cloud search indexes, best practice is to ensure that personally identifiable information (PII) and other sensitive data are never indexed or embedded in the retrieval system. The documented recommendation is to mask or exclude sensitive fields before creating embeddings or indexing content. This prevents the LLM from accessing or generating responses that could inadvertently expose confidential information. Option A is incorrect because relying solely on prompt instructions does not prevent the retrieval layer from exposing sensitive content. Option B is also incorrect — encryption alone does not mitigate privacy risk since embeddings can still semantically reveal PII if indexed.
+
+---
+
+### **Question 67**
+**Câu hỏi:**
+*(Single choice)*
+Cloud Kicks wants to integrate its agent with its custom website. The goal is for customers to interact with the custom agent chat interface.
+Which approach provides the framework for the custom web application to communicate with the agent?
+
+**Các phương án:**
+* **A.** Agent-to-Agent (A2A)
+* **B.** Model Context Protocol (MCP)
+* **C.** Agent API
+
+**Đáp án đúng:** **C. Agent API**
+
+**Giải thích:**
+The AgentForce API Integration Guide defines the Agent API as the framework that enables external web or mobile applications to communicate directly with Salesforce-hosted agents. This API supports message exchange, session management, and context persistence — allowing developers to build custom chat interfaces while maintaining secure, real-time connectivity with the AgentForce reasoning engine. Option A (A2A) is for inter-agent collaboration within Salesforce, not for external web integration. Option B (MCP) — Model Context Protocol — is used for context sharing between models and tools, not for front-end integration. Therefore, the correct framework for enabling communication between a custom website chat interface and an AgentForce agent is Option C — Agent API.
+
+---
+
+### **Question 68**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers (UC) is preparing to use the Agentforce Testing Center to ensure the reliability of a new agent. UC has a CSV file with test cases and is reviewing the documentation to understand best practices and limitations.
+Which best practice should the company follow to avoid modifying CRM data while running tests in the Testing Center?
+
+**Các phương án:**
+* **A.** Run tests in the production environment to ensure real-time data accuracy.
+* **B.** Limit the number of test cases to 50 per test to minimize data changes.
+* **C.** Use the Testing Center only in the sandbox environment.
+
+**Đáp án đúng:** **C. Use the Testing Center only in the sandbox environment.**
+
+**Giải thích:**
+According to the AgentForce Testing and Validation Guidelines, all automated or large-scale test runs in Testing Center should be executed in a sandbox environment to prevent any unintended modifications to live CRM data. Running tests in production can trigger record updates, create cases, or call actions that alter live data, violating best practice standards for safe validation. Testing in a sandbox ensures the environment mirrors production logic while maintaining data isolation. Option A contradicts this best practice, as production testing risks data integrity. Option B does not prevent data changes — limiting test volume does not safeguard against unintended record modifications.
+
+---
+
+### **Question 69**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers wants to systematically validate agent responses before deployment using a scalable testing process.
+Which Testing Center approach should the company implement?
+
+**Các phương án:**
+* **A.** Upload a structured CSV test template and run batch test cases in Testing Center.
+* **B.** Manually interact with the agent in Builder until responses seem correct.
+* **C.** Use pilot users in production to flag incorrect responses post-launch.
+
+**Đáp án đúng:** **A. Upload a structured CSV test template and run batch test cases in Testing Center.**
+
+**Giải thích:**
+Per the AgentForce Testing Center Operations Guide, the batch testing feature allows organizations to upload structured CSV test templates containing real-world user utterances, expected classifications, and desired outcomes. Once uploaded, these test cases are executed in bulk within the Testing Center to validate agent accuracy, reasoning consistency, and grounding before activation. This structured approach supports repeatable, scalable testing and ensures objective evaluation across multiple topics and scenarios. Option B (manual testing) is suitable for early prototyping but not scalable or auditable. Option C (relying on pilot feedback) occurs post-deployment and risks exposing users to unverified behavior.
+
+---
+
+### **Question 70**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers needs to restrict access to refund processing actions so only customers with Active account status can initiate refunds.
+How should an Agentforce Specialist apply the restriction deterministically?
+
+**Các phương án:**
+* **A.** Create a Flex Prompt Template that has instructions to check for account status.
+* **B.** Create a context variable for the account status field and apply a conditional filter AccountStatus equals "Active" to refund actions.
+* **C.** Include step-by-step instructions at the topic level and action level explaining the rules and examples.
+
+**Đáp án đúng:** **B. Create a context variable for the account status field and apply a conditional filter AccountStatus equals "Active" to refund actions.**
+
+**Giải thích:**
+According to the AgentForce Action Orchestration and Control Logic Guide, deterministic restrictions on action execution should be implemented using context variables and conditional filters. By creating a context variable (e.g., AccountStatus) that pulls the customer's current status and applying a conditional filter that limits execution to cases where AccountStatus = "Active", the refund action can be programmatically restricted. This ensures the agent can only trigger the refund flow when conditions are met, providing both consistency and governance over sensitive actions. Option A (prompt instructions) is non-deterministic — the LLM might ignore or misinterpret instructions. Option C (text-based rules) adds guidance but not enforcement. Only filters guarantee deterministic enforcement.
+
+---
+
+### **Question 71**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers (UC) has registered an external service and created a template-triggered prompt flow that invokes the external service to fetch data from a REST API. UC now needs to make the response data from the external service usable inside a prompt template as a merge field when the template runs.
+How should UC meet this requirement?
+
+**Các phương án:**
+* **A.** Use External Service Record merge fields.
+* **B.** Convert the JSON to an XML merge field.
+* **C.** Use the 'Add Prompt Instructions' flow element.
+
+**Đáp án đúng:** **A. Use External Service Record merge fields.**
+
+**Giải thích:**
+As outlined in the AgentForce External Services and Prompt Flow Integration Guide, when data is retrieved from a registered external service via REST API, the response payload is stored as External Service Records. These records can then be referenced dynamically within prompt templates through External Service Record merge fields. This approach allows the LLM to use the fetched data as contextual grounding during prompt execution. Option B is incorrect because AgentForce does not use XML merge fields for API responses — JSON data is automatically mapped to object structures. Option C is also incorrect — the "Add Prompt Instructions" element modifies prompt context or tone but does not pass external data for merge use.
+
+---
+
+### **Question 72**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers (UC) stores case details and updates in several custom fields and custom objects related to the case. UC would like its Agentforce Service Agent to be able to provide information in these fields and related records as part of an answer back to its customers when the customer is asking for updates.
+Which best practice should UC follow to grant access to this information for the Agentforce Service Agent?
+
+**Các phương án:**
+* **A.** Update the Object and Field access in the AgentforceServiceAgentUserPsg permission set group that is already assigned to the Agentforce Service Agent user.
+* **B.** Create a new permission set with the Einstein Agent License and enable Read access to the custom fields and custom objects, and assign it to the Agentforce Service Agent user.
+* **C.** Update the Object and Field access in the Einstein Agent User Profile so that the Agentforce Service Agents will always get the necessary access.
+
+**Đáp án đúng:** **A. Update the Object and Field access in the AgentforceServiceAgentUserPsg permission set group that is already assigned to the Agentforce Service Agent user.**
+
+**Giải thích:**
+Per the AgentForce Security and Permission Management Guide, the AgentForceServiceAgentUserPsg (Permission Set Group) controls access privileges for Service Agents, including which Salesforce objects, fields, and related data they can read or interact with. When extending an agent's access to additional custom fields or related objects, the documented best practice is to update the existing permission set group assigned to that agent type rather than creating new or profile-based permissions. This approach maintains centralized permission governance, ensures license alignment, and avoids conflicts or redundancy. Option B is incorrect because creating a new permission set with an Einstein Agent License is unnecessary — the PSG already includes license mappings. Option C is not recommended, as editing the Einstein Agent User Profile can cause system-wide effects.
+
+---
+
+### **Question 73**
+**Câu hỏi:**
+*(Single choice)*
+An Agentforce Specialist is building a Flex prompt template.
+Which best practice should the Agentforce Specialist follow when creating the Flex prompt template?
+
+**Các phương án:**
+* **A.** Provide the large language model (LLM) with contextual information and give it a role such as a sales or support rep.
+* **B.** Ground the large language model (LLM) with account data and create a custom field account summary to store the LLM-generated response.
+* **C.** Ground the large language model (LLM) with a retriever and create a custom field to store the LLM-generated response.
+
+**Đáp án đúng:** **A. Provide the large language model (LLM) with contextual information and give it a role such as a sales or support rep.**
+
+**Giải thích:**
+In the AgentForce Flex Prompt Design Guide, the recommended best practice for Flex prompt templates is to ensure that the LLM is provided with clear contextual information and a defined role (e.g., sales rep, support agent, concierge). Flex prompts are intentionally open-ended and adaptable, enabling them to handle dynamic and conversational use cases, provided they are guided with sufficient context and role clarity. By setting a role and including detailed contextual cues, the LLM can tailor tone, content, and reasoning appropriately. Option B describes a data-grounded Record Summary use case, not a Flex prompt. Option C, involving retrievers, is for grounding responses to indexed data — but Flex prompts typically handle free-form or reasoning-driven tasks.
+
+---
+
+### **Question 74**
+**Câu hỏi:**
+*(Single choice)*
+Universal Containers (UC) needs to create a prompt template that provides a detailed product description based on the latest product data. The description will be used in marketing materials to ensure consistency and accuracy.
+Which prompt template type should UC use?
+
+**Các phương án:**
+* **A.** Sales Email
+* **B.** Record Summary
+* **C.** Field Generation
+
+**Đáp án đúng:** **B. Record Summary**
+
+**Giải thích:**
+The Record Summary prompt template type is designed to generate structured, data-grounded descriptions and summaries based on Salesforce record fields. When the goal is to produce a detailed product description from the latest product data for use in marketing materials, Record Summary templates provide the best fit by pulling field values and generating consistent, accurate narrative outputs. Option A (Sales Email) is for drafting outbound communication, not product descriptions. Option C (Field Generation) populates individual Salesforce fields with AI-generated content rather than producing full narrative descriptions for external use.
+
+---
+
+### **Question 75**
+**Câu hỏi:**
+*(Single choice)*
+Before activating a custom agent action, an Agentforce Specialist would like to evaluate multiple real-world user utterances to ensure the action is being selected appropriately.
+Which tool should the Agentforce Specialist recommend?
+
+**Các phương án:**
+* **A.** Testing Center
+* **B.** AgentForce Builder
+* **C.** Prompt Builder
+
+**Đáp án đúng:** **A. Testing Center**
+
+**Giải thích:**
+The AgentForce Testing Center is the recommended tool for validating and refining agent behavior before activation. According to the AgentForce Quality Assurance and Testing Framework, the Testing Center enables specialists to simulate and analyze how the reasoning engine classifies user utterances, selects topics, and triggers actions across multiple test cases. This testing environment provides detailed diagnostics, showing classification confidence, prompt resolution paths, and grounding behavior. Option B, AgentForce Builder, is used for creating and configuring agents, topics, and actions but not for comparative or scenario-based testing. Option C, Prompt Builder, is specifically for designing and testing individual prompt templates, not full agent action selection across utterances.
+
+---

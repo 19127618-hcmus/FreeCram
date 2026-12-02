@@ -176,7 +176,14 @@
   function loadInProgress() {
     try {
       var raw = localStorage.getItem(INPROGRESS_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : null;
+      var snap = raw ? JSON.parse(raw) : null;
+      // Saves made before multi-exam support have no examKey: find the exam that owns the deck.
+      if (snap && (!snap.examKey || !EXAMS[snap.examKey])) {
+        snap.examKey = Object.keys(EXAMS).filter(function (k) {
+          return EXAMS[k].decks && EXAMS[k].decks[snap.deckKey];
+        })[0] || null;
+      }
+      return snap;
     } catch (e) {
       return null;
     }
@@ -364,6 +371,8 @@
   }
 
   function render() {
+    // Auto-save on every change while a quiz is running, so closing the tab never loses progress.
+    if (state.screen === "quiz") saveInProgress();
     root.innerHTML = "";
     root.appendChild(
       el("header", { class: "top" }, [
@@ -1113,6 +1122,13 @@
         selectOption(idx, opt.letter);
       }
     }
+  });
+
+  // Keep the elapsed time current when the tab is hidden or closed.
+  function saveIfInQuiz() { if (state.screen === "quiz") saveInProgress(); }
+  window.addEventListener("pagehide", saveIfInQuiz);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") saveIfInQuiz();
   });
 
   render();

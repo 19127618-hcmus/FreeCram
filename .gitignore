@@ -2,3 +2,7 @@
 **/.DS_Store
 Azure_Token.postman_collection.json
 get_token.py
+
+# Local secrets
+.env
+.env.*

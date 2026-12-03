@@ -43,6 +43,7 @@ html, body {
 
 header.top {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   margin-bottom: 24px;
@@ -678,3 +679,31 @@ footer.hint {
   text-underline-offset: 2px;
 }
 .explanation a:hover { color: #7aa8ff; }
+
+/* ---- Cloud sync account bar ---- */
+.account-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  flex-basis: 100%;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+.account-bar input {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  width: 180px;
+}
+.account-bar input:focus { outline: none; border-color: var(--accent); }
+.account-user { color: var(--text); font-weight: 600; }
+.sync-status.ok { color: var(--good); }
+.sync-status.error { color: var(--bad); }
+.sync-status.offline { color: var(--warn); }

@@ -31,6 +31,12 @@
   var HISTORY_STORAGE_KEY = "mcquiz_history_v1";
   var HISTORY_MAX_RECORDS = 500;
   var TOPIC_STATS_STORAGE_KEY = "mcquiz_topicstats_v1";
+  // Cloud sync (see cloud.js / supabase/schema.sql)
+  var USER_STORAGE_KEY = "mcquiz_user_v1"; // username signed in on this browser
+  var LINKED_STORAGE_KEY = "mcquiz_linked_user_v1"; // username this browser's data was merged into
+  var STATE_TS_STORAGE_KEY = "mcquiz_state_ts_v1"; // epoch ms of the last local change to the synced state
+  var PENDING_STORAGE_KEY = "mcquiz_pending_attempts_v1"; // history ids not yet uploaded
+  var CLEARED_STORAGE_KEY = "mcquiz_cleared_v1"; // "examKey:deckKey" -> history cleared up to this time
 
   var state = {
     screen: "home",
@@ -65,6 +71,7 @@
     } catch (e) {
       // ignore write errors (e.g. private browsing storage limits)
     }
+    touchState();
   }
 
   function markWrong(deckKey, qid) {
@@ -124,6 +131,7 @@
     } catch (e) {
       // ignore write errors
     }
+    touchState();
   }
 
   function recordTopicStats() {
@@ -166,8 +174,14 @@
       elapsedMs: currentElapsedMs(),
       savedAt: Date.now(),
     };
+    writeInProgress(snapshot);
+    touchState(3000); // called on every answer: batch uploads
+  }
+
+  function writeInProgress(snapshot) {
     try {
-      localStorage.setItem(INPROGRESS_STORAGE_KEY, JSON.stringify(snapshot));
+      if (snapshot) localStorage.setItem(INPROGRESS_STORAGE_KEY, JSON.stringify(snapshot));
+      else localStorage.removeItem(INPROGRESS_STORAGE_KEY);
     } catch (e) {
       // ignore write errors
     }
@@ -179,9 +193,7 @@
       var snap = raw ? JSON.parse(raw) : null;
       // Saves made before multi-exam support have no examKey: find the exam that owns the deck.
       if (snap && (!snap.examKey || !EXAMS[snap.examKey])) {
-        snap.examKey = Object.keys(EXAMS).filter(function (k) {
-          return EXAMS[k].decks && EXAMS[k].decks[snap.deckKey];
-        })[0] || null;
+        snap.examKey = examOwningDeck(snap.deckKey);
       }
       return snap;
     } catch (e) {
@@ -190,7 +202,10 @@
   }
 
   function clearInProgress() {
-    try { localStorage.removeItem(INPROGRESS_STORAGE_KEY); } catch (e) { /* ignore */ }
+    var had = false;
+    try { had = localStorage.getItem(INPROGRESS_STORAGE_KEY) !== null; } catch (e) { /* ignore */ }
+    writeInProgress(null);
+    if (had) touchState();
   }
 
   function resumeInProgress() {
@@ -217,13 +232,36 @@
   }
 
   // ---- Score history, so progress over time can be tracked per deck ----
+  function examOwningDeck(deckKey) {
+    return Object.keys(EXAMS).filter(function (k) {
+      return EXAMS[k].decks && EXAMS[k].decks[deckKey];
+    })[0] || null;
+  }
+
+  function newId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      var r = (Math.random() * 16) | 0;
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+
   function loadHistory() {
+    var list;
     try {
       var raw = localStorage.getItem(HISTORY_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
+      list = raw ? JSON.parse(raw) : [];
     } catch (e) {
       return [];
     }
+    // Records saved before cloud sync have no id / examKey: give them one, once.
+    var migrated = false;
+    list.forEach(function (r) {
+      if (!r.id) { r.id = newId(); migrated = true; }
+      if (!r.examKey) { r.examKey = examOwningDeck(r.deckKey) || currentExam; migrated = true; }
+    });
+    if (migrated) saveHistory(list);
+    return list;
   }
 
   function saveHistory(list) {
@@ -244,7 +282,10 @@
       if (state.answers[idx] === q.answer) correct++;
     });
     var list = loadHistory();
+    var id = newId();
     list.push({
+      id: id,
+      examKey: currentExam,
       deckKey: state.selectedDeck,
       mode: state.mode,
       isWrongReview: state.isWrongReview,
@@ -253,23 +294,358 @@
       pct: Math.round((correct / total) * 100),
       elapsedMs: currentElapsedMs(),
       finishedAt: Date.now(),
+      answers: state.questions.map(function (q, idx) {
+        var chosen = state.answers[idx] || null;
+        return { q: q.id, s: q.examSection || null, a: chosen, c: chosen === q.answer };
+      }),
     });
     saveHistory(list);
+    addPending([id]);
+    scheduleSync(200);
   }
 
   function historyForDeck(deckKey) {
-    return loadHistory().filter(function (r) { return r.deckKey === deckKey; });
+    return loadHistory().filter(function (r) { return r.deckKey === deckKey && r.examKey === currentExam; });
   }
 
   function clearHistoryForDeck(deckKey) {
-    var list = loadHistory().filter(function (r) { return r.deckKey !== deckKey; });
+    var now = Date.now();
+    var list = loadHistory().filter(function (r) { return !(r.deckKey === deckKey && r.examKey === currentExam); });
     saveHistory(list);
+    var cleared = loadJson(CLEARED_STORAGE_KEY, {});
+    cleared[currentExam + ":" + deckKey] = now;
+    saveJson(CLEARED_STORAGE_KEY, cleared);
+    touchState();
+    var user = currentUser();
+    if (user && window.CloudApi && CloudApi.enabled) {
+      // Best effort: the "cleared" marker in the synced state hides them everywhere anyway.
+      CloudApi.deleteAttempts(user, currentExam, deckKey, now).catch(function () { /* ignore */ });
+    }
   }
 
   function formatDate(ts) {
     var d = new Date(ts);
     function pad(n) { return n < 10 ? "0" + n : "" + n; }
     return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
+  // ==== Cloud sync (Supabase, username-only) ====
+  // History records are merged by id (never lost). The rest (wrong-answer bank, topic stats,
+  // in-progress quiz, "cleared" markers) is one document per user: the most recent change wins.
+  function loadJson(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function saveJson(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignore */ }
+  }
+
+  var applyingRemote = false; // true while writing data that came from the cloud
+  var syncTimer = null;
+  var syncRunning = null; // promise of the sync in flight
+  var syncQueued = false;
+  var syncStatus = { kind: "idle", at: null, message: "" };
+
+  function cloudEnabled() { return !!(window.CloudApi && window.CloudApi.enabled); }
+
+  function currentUser() {
+    if (!cloudEnabled()) return null;
+    try { return localStorage.getItem(USER_STORAGE_KEY) || null; } catch (e) { return null; }
+  }
+
+  function normalizeUsername(name) { return String(name || "").trim().toLowerCase(); }
+  function validUsername(u) { return /^[a-z0-9._-]{3,32}$/.test(u); }
+
+  function stateTs() {
+    try { return Number(localStorage.getItem(STATE_TS_STORAGE_KEY)) || 0; } catch (e) { return 0; }
+  }
+
+  function setStateTs(ts) {
+    try { localStorage.setItem(STATE_TS_STORAGE_KEY, String(ts)); } catch (e) { /* ignore */ }
+  }
+
+  // Call after any local change to the synced state document.
+  function touchState(delay) {
+    if (applyingRemote) return;
+    setStateTs(Math.max(Date.now(), stateTs() + 1));
+    scheduleSync(delay === undefined ? 1500 : delay);
+  }
+
+  function scheduleSync(delay) {
+    if (!currentUser()) return;
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () { syncTimer = null; syncNow(); }, delay || 0);
+  }
+
+  function addPending(ids) {
+    var pending = loadJson(PENDING_STORAGE_KEY, []);
+    ids.forEach(function (id) { if (pending.indexOf(id) < 0) pending.push(id); });
+    saveJson(PENDING_STORAGE_KEY, pending);
+  }
+
+  function filterCleared(list, cleared) {
+    return list.filter(function (r) {
+      var at = cleared[r.examKey + ":" + r.deckKey];
+      return !(at && r.finishedAt <= at);
+    });
+  }
+
+  // The in-progress quiz holds full question text; the cloud copy keeps only ids + option order.
+  function compactSnapshot(snap) {
+    if (!snap || !snap.questions) return null;
+    var c = {};
+    Object.keys(snap).forEach(function (k) { c[k] = snap[k]; });
+    c.questions = snap.questions.map(function (q) {
+      return { id: q.id, o: (q.options || []).map(function (o) { return o.letter; }) };
+    });
+    c.compact = true;
+    return c;
+  }
+
+  function expandSnapshot(snap) {
+    if (!snap || !snap.questions) return null;
+    if (!snap.compact) return snap;
+    var examKey = snap.examKey && EXAMS[snap.examKey] ? snap.examKey : examOwningDeck(snap.deckKey);
+    var deck = examKey && EXAMS[examKey].decks ? EXAMS[examKey].decks[snap.deckKey] : null;
+    if (!deck) return null;
+    var byId = {};
+    deck.questions.forEach(function (q) { byId[q.id] = q; });
+    var questions = [];
+    for (var i = 0; i < snap.questions.length; i++) {
+      var cq = snap.questions[i];
+      var q = byId[cq.id];
+      if (!q) return null; // the question set changed since: drop the saved run
+      var byLetter = {};
+      q.options.forEach(function (o) { byLetter[o.letter] = o; });
+      var options = (cq.o || []).map(function (l) { return byLetter[l]; }).filter(Boolean);
+      if (options.length !== q.options.length) options = q.options.slice();
+      questions.push(quizQuestion(q, options));
+    }
+    var full = {};
+    Object.keys(snap).forEach(function (k) { full[k] = snap[k]; });
+    delete full.compact;
+    full.examKey = examKey;
+    full.questions = questions;
+    return full;
+  }
+
+  function localSyncedState() {
+    return {
+      wrong: loadWrongStore(),
+      topicStats: loadTopicStats(),
+      inProgress: compactSnapshot(loadInProgress()),
+      cleared: loadJson(CLEARED_STORAGE_KEY, {}),
+    };
+  }
+
+  function applySyncedState(remote) {
+    remote = remote || {};
+    applyingRemote = true;
+    try {
+      saveWrongStore(remote.wrong || {});
+      saveTopicStats(remote.topicStats || {});
+      writeInProgress(expandSnapshot(remote.inProgress));
+      saveJson(CLEARED_STORAGE_KEY, remote.cleared || {});
+      saveHistory(filterCleared(loadHistory(), remote.cleared || {}));
+    } finally {
+      applyingRemote = false;
+    }
+  }
+
+  // First sign-in on a browser: combine what it has locally with what the account already has.
+  function mergeStates(a, b) {
+    b = b || {};
+    var wrong = {};
+    [a.wrong, b.wrong].forEach(function (w) {
+      Object.keys(w || {}).forEach(function (d) {
+        wrong[d] = wrong[d] || {};
+        Object.keys(w[d] || {}).forEach(function (qid) { wrong[d][qid] = true; });
+      });
+    });
+    var topicStats = {};
+    [a.topicStats, b.topicStats].forEach(function (t) {
+      Object.keys(t || {}).forEach(function (d) {
+        topicStats[d] = topicStats[d] || {};
+        Object.keys(t[d] || {}).forEach(function (sec) {
+          var acc = topicStats[d][sec] = topicStats[d][sec] || { correct: 0, total: 0 };
+          acc.correct += t[d][sec].correct || 0;
+          acc.total += t[d][sec].total || 0;
+        });
+      });
+    });
+    var cleared = {};
+    [a.cleared, b.cleared].forEach(function (c) {
+      Object.keys(c || {}).forEach(function (k) { cleared[k] = Math.max(cleared[k] || 0, c[k]); });
+    });
+    var ipA = a.inProgress, ipB = b.inProgress;
+    var inProgress = !ipA ? ipB || null : !ipB ? ipA : ((ipB.savedAt || 0) > (ipA.savedAt || 0) ? ipB : ipA);
+    return { wrong: wrong, topicStats: topicStats, inProgress: inProgress, cleared: cleared };
+  }
+
+  function mergeRemoteAttempts(remoteList, cleared) {
+    var list = loadHistory();
+    var have = {};
+    list.forEach(function (r) { have[r.id] = true; });
+    var added = false;
+    remoteList.forEach(function (r) {
+      if (!have[r.id]) { list.push(r); have[r.id] = true; added = true; }
+    });
+    if (!added) return false;
+    list = filterCleared(list, cleared);
+    list.sort(function (x, y) { return x.finishedAt - y.finishedAt; });
+    saveHistory(list);
+    return true;
+  }
+
+  function pushPending(user) {
+    var ids = loadJson(PENDING_STORAGE_KEY, []);
+    if (ids.length === 0) return Promise.resolve();
+    var idSet = {};
+    ids.forEach(function (id) { idSet[id] = true; });
+    var records = loadHistory().filter(function (r) { return idSet[r.id]; });
+    var upload = records.length ? CloudApi.pushAttempts(user, records) : Promise.resolve();
+    return upload.then(function () {
+      saveJson(PENDING_STORAGE_KEY, loadJson(PENDING_STORAGE_KEY, []).filter(function (id) { return !idSet[id]; }));
+    });
+  }
+
+  function syncNow() {
+    var user = currentUser();
+    if (!user) return Promise.resolve();
+    if (syncRunning) { syncQueued = true; return syncRunning; }
+    var changed = false;
+    setSyncStatus("syncing");
+    syncRunning = pushPending(user)
+      .then(function () { return CloudApi.getUserData(user); })
+      .then(function (remote) {
+        if (currentUser() !== user) return; // signed out meanwhile
+        var remoteTs = Number(remote.updated_at) || 0;
+        var remoteAttempts = remote.attempts || [];
+
+        if (localStorage.getItem(LINKED_STORAGE_KEY) !== user) {
+          var remoteIds = {};
+          remoteAttempts.forEach(function (r) { remoteIds[r.id] = true; });
+          var merged = mergeStates(localSyncedState(), remote.state);
+          applySyncedState(merged);
+          mergeRemoteAttempts(remoteAttempts, merged.cleared);
+          saveJson(PENDING_STORAGE_KEY, loadHistory()
+            .filter(function (r) { return !remoteIds[r.id]; })
+            .map(function (r) { return r.id; }));
+          localStorage.setItem(LINKED_STORAGE_KEY, user);
+          var ts = Math.max(Date.now(), remoteTs + 1);
+          setStateTs(ts);
+          changed = true;
+          return pushPending(user).then(function () {
+            return CloudApi.putState(user, localSyncedState(), ts);
+          });
+        }
+
+        var remoteNewer = remoteTs > stateTs();
+        var cleared = remoteNewer && remote.state ? remote.state.cleared || {} : loadJson(CLEARED_STORAGE_KEY, {});
+        if (mergeRemoteAttempts(remoteAttempts, cleared)) changed = true;
+        var localTs = stateTs();
+        if (remoteTs > localTs) {
+          if (state.screen === "quiz") return; // never swap data under a running quiz
+          applySyncedState(remote.state);
+          setStateTs(remoteTs);
+          changed = true;
+        } else if (localTs > remoteTs) {
+          return CloudApi.putState(user, localSyncedState(), localTs).then(function (res) {
+            var storedTs = Number(res && res.updated_at) || 0;
+            if (storedTs > localTs && state.screen !== "quiz") { // another device saved something newer
+              applySyncedState(res.state);
+              setStateTs(storedTs);
+              changed = true;
+            }
+          });
+        }
+      })
+      .then(function () {
+        setSyncStatus("ok");
+        if (changed && state.screen !== "quiz") render();
+      }, function (err) {
+        setSyncStatus(navigator.onLine === false ? "offline" : "error", err && err.message);
+      })
+      .then(function () {
+        syncRunning = null;
+        if (syncQueued) { syncQueued = false; syncNow(); }
+      });
+    return syncRunning;
+  }
+
+  function setSyncStatus(kind, message) {
+    syncStatus = { kind: kind, at: kind === "ok" ? Date.now() : syncStatus.at, message: message || "" };
+    var node = document.getElementById("sync-status");
+    if (node) {
+      node.textContent = syncStatusText();
+      node.className = "sync-status " + kind;
+    }
+  }
+
+  function syncStatusText() {
+    if (syncStatus.kind === "syncing") return "Syncing…";
+    if (syncStatus.kind === "offline") return "Offline · will sync later";
+    if (syncStatus.kind === "error") return "Sync failed" + (syncStatus.message ? ": " + syncStatus.message : "");
+    if (syncStatus.kind === "ok") return "Synced " + formatDate(syncStatus.at);
+    return "";
+  }
+
+  function signIn(name) {
+    var user = normalizeUsername(name);
+    if (!validUsername(user)) {
+      alert("Username must be 3-32 characters: letters, numbers, dot, dash or underscore.");
+      return;
+    }
+    try { localStorage.setItem(USER_STORAGE_KEY, user); } catch (e) { /* ignore */ }
+    render();
+    syncNow();
+  }
+
+  function signOut() {
+    if (!currentUser()) return;
+    syncNow().then(function () {
+      var unsynced = syncStatus.kind !== "ok" || loadJson(PENDING_STORAGE_KEY, []).length > 0;
+      if (unsynced && !confirm("Could not sync the latest changes. Sign out anyway? They will be lost from this browser.")) return;
+      // The data lives in the cloud now: clear this browser so another username starts clean.
+      [HISTORY_STORAGE_KEY, WRONG_STORAGE_KEY, TOPIC_STATS_STORAGE_KEY, INPROGRESS_STORAGE_KEY,
+        CLEARED_STORAGE_KEY, PENDING_STORAGE_KEY, STATE_TS_STORAGE_KEY, LINKED_STORAGE_KEY, USER_STORAGE_KEY]
+        .forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } });
+      syncStatus = { kind: "idle", at: null, message: "" };
+      state.screen = "home";
+      render();
+    });
+  }
+
+  function renderAccountBar() {
+    if (!cloudEnabled()) return null;
+    var user = currentUser();
+    if (!user) {
+      var input = el("input", {
+        type: "text",
+        placeholder: "username",
+        maxlength: "32",
+        autocomplete: "username",
+        autocapitalize: "off",
+        spellcheck: "false",
+        onkeydown: function (e) { if (e.key === "Enter") signIn(input.value); },
+      });
+      return el("div", { class: "account-bar" }, [
+        el("span", { class: "account-hint" }, ["Sign in to save your history to the cloud:"]),
+        input,
+        el("button", { class: "secondary", onclick: function () { signIn(input.value); } }, ["Sign in"]),
+      ]);
+    }
+    return el("div", { class: "account-bar" }, [
+      el("span", { class: "account-user" }, ["👤 " + user]),
+      el("span", { class: "sync-status " + syncStatus.kind, id: "sync-status" }, [syncStatusText()]),
+      el("button", { class: "ghost", onclick: function () { syncNow(); } }, ["Sync now"]),
+      el("button", { class: "ghost", onclick: signOut }, ["Sign out"]),
+    ]);
   }
 
   function formatTime(ms) {
@@ -380,6 +756,7 @@
         el("div", { class: "sub" }, [
           state.screen === "home" ? "Choose a question set to begin" : ""
         ]),
+        state.screen !== "quiz" ? renderAccountBar() : null,
       ])
     );
     if (state.screen === "home") renderHome();
@@ -741,20 +1118,22 @@
     buildQuizFromPool(pool);
   }
 
+  function quizQuestion(q, options) {
+    return {
+      id: q.id,
+      section: q.section,
+      examSection: q.examSection,
+      question: q.question,
+      explanation: q.explanation,
+      answer: q.answer,
+      answerText: q.answerText,
+      options: options,
+    };
+  }
+
   function buildQuizFromPool(pool) {
     state.questions = pool.map(function (q) {
-      var options = q.options.slice();
-      if (state.shuffleOptions) options = shuffle(options);
-      return {
-        id: q.id,
-        section: q.section,
-        examSection: q.examSection,
-        question: q.question,
-        explanation: q.explanation,
-        answer: q.answer,
-        answerText: q.answerText,
-        options: options,
-      };
+      return quizQuestion(q, state.shuffleOptions ? shuffle(q.options) : q.options.slice());
     });
     state.current = 0;
     state.answers = {};
@@ -1129,7 +1508,10 @@
   window.addEventListener("pagehide", saveIfInQuiz);
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") saveIfInQuiz();
+    else scheduleSync(0); // back to the tab: pick up what other devices did
   });
+  window.addEventListener("online", function () { scheduleSync(0); });
 
   render();
+  if (currentUser()) syncNow();
 })();

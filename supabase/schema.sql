@@ -1,0 +1,142 @@
+-- FreeCram cloud sync schema.
+-- Run this once in the Supabase dashboard: SQL Editor -> New query -> paste -> Run.
+-- It is safe to run again (everything is "create if not exists" / "create or replace").
+--
+-- Login is username-only (no password). To keep that reasonably safe, the tables are NOT
+-- readable through the public API at all: the browser can only call the fc_* functions
+-- below, and each one only touches the rows of the username it is given. Anyone who knows
+-- (or guesses) a username can read and change that user's study history, so pick a
+-- username that is not trivial to guess.
+
+create table if not exists public.attempts (
+  id              uuid primary key,          -- generated in the browser, so retries never duplicate
+  username        text    not null,
+  exam_key        text    not null,
+  deck_key        text    not null,
+  mode            text    not null default 'practice',
+  is_wrong_review boolean not null default false,
+  correct         int     not null,
+  total           int     not null,
+  pct             int     not null,
+  elapsed_ms      bigint  not null default 0,
+  finished_at     bigint  not null,          -- epoch milliseconds, same as the browser
+  answers         jsonb,                     -- [{q: questionId, s: examSection, a: chosen, c: isCorrect}]
+  created_at      timestamptz not null default now()
+);
+create index if not exists attempts_username_finished_idx on public.attempts (username, finished_at);
+
+-- Wrong-answer bank, per-topic stats, the in-progress quiz and "clear history" markers,
+-- stored as one JSON document per user. updated_at is the browser's epoch ms of the last change.
+create table if not exists public.user_state (
+  username   text   primary key,
+  state      jsonb  not null default '{}'::jsonb,
+  updated_at bigint not null default 0
+);
+
+alter table public.attempts   enable row level security;
+alter table public.user_state enable row level security;
+-- No RLS policies on purpose: anon / authenticated get nothing on the tables directly.
+revoke all on public.attempts, public.user_state from anon, authenticated;
+
+-- Normalise + validate a username: lower case, 3-32 chars of a-z 0-9 . _ -
+create or replace function public.fc_user(p_username text)
+returns text
+language plpgsql immutable
+as $$
+declare u text := lower(trim(coalesce(p_username, '')));
+begin
+  if u !~ '^[a-z0-9._-]{3,32}$' then
+    raise exception 'invalid username' using errcode = '22023';
+  end if;
+  return u;
+end $$;
+
+-- Everything the app needs on load: the state document and a summary of every attempt.
+create or replace function public.fc_get_user_data(p_username text)
+returns jsonb
+language plpgsql security definer set search_path = public
+as $$
+declare u text := fc_user(p_username);
+begin
+  return jsonb_build_object(
+    'state',      (select s.state from user_state s where s.username = u),
+    'updated_at', coalesce((select s.updated_at from user_state s where s.username = u), 0),
+    'attempts',   coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'id', a.id, 'examKey', a.exam_key, 'deckKey', a.deck_key, 'mode', a.mode,
+               'isWrongReview', a.is_wrong_review, 'correct', a.correct, 'total', a.total,
+               'pct', a.pct, 'elapsedMs', a.elapsed_ms, 'finishedAt', a.finished_at)
+             order by a.finished_at)
+      from attempts a where a.username = u), '[]'::jsonb)
+  );
+end $$;
+
+-- Upload finished attempts. Attempts already stored (same id) are left untouched.
+create or replace function public.fc_push_attempts(p_username text, p_attempts jsonb)
+returns int
+language plpgsql security definer set search_path = public
+as $$
+declare
+  u text := fc_user(p_username);
+  n int;
+begin
+  if jsonb_typeof(p_attempts) <> 'array' or jsonb_array_length(p_attempts) > 1000 then
+    raise exception 'expected an array of at most 1000 attempts' using errcode = '22023';
+  end if;
+  insert into attempts (id, username, exam_key, deck_key, mode, is_wrong_review,
+                        correct, total, pct, elapsed_ms, finished_at, answers)
+  select (a->>'id')::uuid, u, a->>'examKey', a->>'deckKey', coalesce(a->>'mode', 'practice'),
+         coalesce((a->>'isWrongReview')::boolean, false),
+         (a->>'correct')::int, (a->>'total')::int, (a->>'pct')::int,
+         coalesce((a->>'elapsedMs')::bigint, 0), (a->>'finishedAt')::bigint,
+         case when jsonb_typeof(a->'answers') = 'array' then a->'answers' end
+  from jsonb_array_elements(p_attempts) a
+  on conflict (id) do nothing;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+
+-- Save the state document, but only if it is newer than the stored one.
+-- Returns whatever is stored afterwards, so the caller can tell if it lost the race.
+create or replace function public.fc_put_state(p_username text, p_state jsonb, p_updated_at bigint)
+returns jsonb
+language plpgsql security definer set search_path = public
+as $$
+declare u text := fc_user(p_username);
+begin
+  if pg_column_size(p_state) > 2000000 then
+    raise exception 'state too large' using errcode = '22023';
+  end if;
+  insert into user_state (username, state, updated_at)
+  values (u, coalesce(p_state, '{}'::jsonb), p_updated_at)
+  on conflict (username) do update
+    set state = excluded.state, updated_at = excluded.updated_at
+    where user_state.updated_at < excluded.updated_at;
+  return (select jsonb_build_object('state', s.state, 'updated_at', s.updated_at)
+          from user_state s where s.username = u);
+end $$;
+
+-- "Clear history" for one question set: delete its attempts finished up to p_before.
+create or replace function public.fc_delete_attempts(p_username text, p_exam_key text,
+                                                     p_deck_key text, p_before bigint)
+returns int
+language plpgsql security definer set search_path = public
+as $$
+declare
+  u text := fc_user(p_username);
+  n int;
+begin
+  delete from attempts
+  where username = u and exam_key = p_exam_key and deck_key = p_deck_key and finished_at <= p_before;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+
+revoke all on function public.fc_get_user_data(text)                  from public;
+revoke all on function public.fc_push_attempts(text, jsonb)           from public;
+revoke all on function public.fc_put_state(text, jsonb, bigint)       from public;
+revoke all on function public.fc_delete_attempts(text, text, text, bigint) from public;
+grant execute on function public.fc_get_user_data(text)                  to anon, authenticated;
+grant execute on function public.fc_push_attempts(text, jsonb)           to anon, authenticated;
+grant execute on function public.fc_put_state(text, jsonb, bigint)       to anon, authenticated;
+grant execute on function public.fc_delete_attempts(text, text, text, bigint) to anon, authenticated;

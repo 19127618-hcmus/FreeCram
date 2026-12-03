@@ -877,7 +877,13 @@
     root.innerHTML = "";
     root.appendChild(
       el("header", { class: "top" }, [
-        el("h1", {}, [(EXAMS[currentExam].title || currentExam) + " · Local Exam Prep"]),
+        el("div", { class: "brand-row" }, [
+          el("img", { class: "brand-logo", src: "icons/icon.svg", alt: "", width: "40", height: "40" }),
+          el("div", { class: "brand-text" }, [
+            el("div", { class: "brand-name", html: 'Free<span>Cram</span>' }),
+            el("h1", {}, [(EXAMS[currentExam].title || currentExam) + " · Local Exam Prep"]),
+          ]),
+        ]),
         el("div", { class: "sub" }, [
           state.screen === "home" ? "Choose a question set to begin" : ""
         ]),

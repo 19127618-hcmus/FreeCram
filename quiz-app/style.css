@@ -44,7 +44,7 @@ html, body {
 header.top {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   margin-bottom: 24px;
 }
@@ -52,6 +52,34 @@ header.top {
 header.top h1 {
   font-size: 1.3rem;
   margin: 0;
+}
+
+header.top .brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+header.top .brand-logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(79, 140, 255, 0.3));
+}
+
+header.top .brand-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+header.top .brand-name span {
+  background: linear-gradient(90deg, var(--accent), var(--good));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 header.top .sub {
@@ -62,6 +90,7 @@ header.top .sub {
 @media (max-width: 480px) {
   header.top { margin-bottom: 16px; flex-wrap: wrap; row-gap: 4px; }
   header.top h1 { font-size: 1.1rem; }
+  header.top .brand-logo { width: 34px; height: 34px; }
   header.top .sub { font-size: 0.78rem; }
 }
 

@@ -6,6 +6,10 @@ Each exam lives in quiz-app/data/<exam-key>/ with:
   - exam_meta.json  { blueprint: [...], examInfo: {...} }
 
 Run after editing any JSON:  python3 scripts/build_quiz_data.py
+                              python3 scripts/seed_questions.py
+
+The app reads questions from Supabase (loaded by seed_questions.py); data.js is only the
+fallback used when the database can't be reached.
 """
 import json
 from pathlib import Path

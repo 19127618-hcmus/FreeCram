@@ -828,3 +828,9 @@ footer.hint {
 .sec-chip.good { color: var(--good); }
 .sec-chip.warn { color: var(--warn); }
 .sec-chip.bad { color: var(--bad); }
+
+.boot-msg {
+  margin: 48px 0;
+  text-align: center;
+  opacity: 0.7;
+}

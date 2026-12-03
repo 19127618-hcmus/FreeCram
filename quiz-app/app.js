@@ -46,8 +46,8 @@
     screen: "home",
     selectedDeck: null,
     numQuestions: 20,
-    shuffleQuestions: true,
-    shuffleOptions: true,
+    shuffleQuestions: false,
+    shuffleOptions: false,
     hideExplanation: false, // practice mode: when true, only show correct/incorrect, not the explanation text
     mode: "practice", // practice | exam
     questions: [],

@@ -147,3 +147,77 @@ grant execute on function public.fc_get_user_data(text)                  to anon
 grant execute on function public.fc_push_attempts(text, jsonb)           to anon, authenticated;
 grant execute on function public.fc_put_state(text, jsonb, bigint)       to anon, authenticated;
 grant execute on function public.fc_delete_attempts(text, text, text, bigint) to anon, authenticated;
+
+-- ---------------------------------------------------------------------------------------
+-- Question bank. Filled from quiz-app/data/<exam>/*.json by scripts/seed_questions.py.
+-- Same rule as above: no direct table access; the app reads everything through fc_get_exams().
+-- ---------------------------------------------------------------------------------------
+create table if not exists public.exams (
+  exam_key   text    primary key,
+  title      text    not null,
+  label      text    not null,
+  meta       jsonb   not null default '{}'::jsonb,  -- { blueprint: [...], examInfo: {...} }
+  sort_order int     not null default 0,
+  is_visible boolean not null default true          -- hidden exams stay in the DB but not in the app
+);
+
+create table if not exists public.decks (
+  exam_key   text not null references public.exams (exam_key) on delete cascade,
+  deck_key   text not null,
+  label      text not null,
+  sort_order int  not null default 0,
+  primary key (exam_key, deck_key)
+);
+
+create table if not exists public.questions (
+  exam_key     text  not null,
+  deck_key     text  not null,
+  question_id  int   not null,                 -- the question's "id" in decks.json
+  position     int   not null,                 -- order inside the deck
+  section      text,
+  exam_section text,
+  question     text  not null,
+  options      jsonb not null,                 -- [{letter, text}]
+  answer       text  not null,
+  answer_text  text,
+  explanation  text,
+  primary key (exam_key, deck_key, question_id),
+  foreign key (exam_key, deck_key) references public.decks (exam_key, deck_key) on delete cascade
+);
+
+alter table public.exams     enable row level security;
+alter table public.decks     enable row level security;
+alter table public.questions enable row level security;
+revoke all on public.exams, public.decks, public.questions from anon, authenticated;
+
+-- json (not jsonb) so exams and decks keep their sort_order.
+-- All visible exams in the same shape quiz-app/data.js used:
+-- { examKey: { title, label, meta, decks: { deckKey: { label, questions: [...] } } } }
+drop function if exists public.fc_get_exams();
+create or replace function public.fc_get_exams()
+returns json
+language sql stable security definer set search_path = public as $$
+  select coalesce(json_object_agg(e.exam_key, json_build_object(
+           'title', e.title,
+           'label', e.label,
+           'meta',  e.meta,
+           'decks', coalesce((
+             select json_object_agg(d.deck_key, json_build_object(
+                      'label', d.label,
+                      'questions', coalesce((
+                        select jsonb_agg(jsonb_build_object(
+                                 'id', q.question_id, 'section', q.section, 'examSection', q.exam_section,
+                                 'question', q.question, 'options', q.options, 'answer', q.answer,
+                                 'answerText', q.answer_text, 'explanation', q.explanation)
+                               order by q.position)
+                        from public.questions q
+                        where q.exam_key = d.exam_key and q.deck_key = d.deck_key), '[]'::jsonb))
+                    order by d.sort_order)
+             from public.decks d where d.exam_key = e.exam_key), '{}'::json))
+         order by e.sort_order), '{}'::json)
+  from public.exams e
+  where e.is_visible;
+$$;
+
+revoke all on function public.fc_get_exams() from public;
+grant execute on function public.fc_get_exams() to anon, authenticated;

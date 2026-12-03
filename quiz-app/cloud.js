@@ -29,6 +29,10 @@
 
   window.CloudApi = {
     enabled: enabled,
+    // { examKey: { title, label, meta, decks: { deckKey: { label, questions } } } }
+    getExams: function () {
+      return rpc("fc_get_exams", {});
+    },
     getUserData: function (username) {
       return rpc("fc_get_user_data", { p_username: username });
     },

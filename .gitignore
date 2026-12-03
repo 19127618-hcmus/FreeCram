@@ -6,3 +6,4 @@ get_token.py
 # Local secrets
 .env
 .env.*
+.claude/settings.local.json

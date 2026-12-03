@@ -24,6 +24,8 @@ create table if not exists public.attempts (
   created_at      timestamptz not null default now()
 );
 create index if not exists attempts_username_finished_idx on public.attempts (username, finished_at);
+-- v2: score per exam section for each attempt: {"ai_agents": {"correct": 8, "total": 10}, ...}
+alter table public.attempts add column if not exists sections jsonb;
 
 -- Wrong-answer bank, per-topic stats, the in-progress quiz and "clear history" markers,
 -- stored as one JSON document per user. updated_at is the browser's epoch ms of the last change.
@@ -65,13 +67,14 @@ begin
       select jsonb_agg(jsonb_build_object(
                'id', a.id, 'examKey', a.exam_key, 'deckKey', a.deck_key, 'mode', a.mode,
                'isWrongReview', a.is_wrong_review, 'correct', a.correct, 'total', a.total,
-               'pct', a.pct, 'elapsedMs', a.elapsed_ms, 'finishedAt', a.finished_at)
+               'pct', a.pct, 'elapsedMs', a.elapsed_ms, 'finishedAt', a.finished_at,
+               'sections', a.sections)
              order by a.finished_at)
       from attempts a where a.username = u), '[]'::jsonb)
   );
 end $$;
 
--- Upload finished attempts. Attempts already stored (same id) are left untouched.
+-- Upload finished attempts. Attempts already stored (same id) are left as they are.
 create or replace function public.fc_push_attempts(p_username text, p_attempts jsonb)
 returns int
 language plpgsql security definer set search_path = public
@@ -84,14 +87,18 @@ begin
     raise exception 'expected an array of at most 1000 attempts' using errcode = '22023';
   end if;
   insert into attempts (id, username, exam_key, deck_key, mode, is_wrong_review,
-                        correct, total, pct, elapsed_ms, finished_at, answers)
+                        correct, total, pct, elapsed_ms, finished_at, answers, sections)
   select (a->>'id')::uuid, u, a->>'examKey', a->>'deckKey', coalesce(a->>'mode', 'practice'),
          coalesce((a->>'isWrongReview')::boolean, false),
          (a->>'correct')::int, (a->>'total')::int, (a->>'pct')::int,
          coalesce((a->>'elapsedMs')::bigint, 0), (a->>'finishedAt')::bigint,
-         case when jsonb_typeof(a->'answers') = 'array' then a->'answers' end
+         case when jsonb_typeof(a->'answers') = 'array' then a->'answers' end,
+         case when jsonb_typeof(a->'sections') = 'object' then a->'sections' end
   from jsonb_array_elements(p_attempts) a
-  on conflict (id) do nothing;
+  on conflict (id) do update
+    -- an attempt uploaded before v2 can get its per-section scores filled in later
+    set sections = coalesce(attempts.sections, excluded.sections)
+    where attempts.username = excluded.username;
   get diagnostics n = row_count;
   return n;
 end $$;

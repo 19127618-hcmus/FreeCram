@@ -27,9 +27,13 @@
   var root = document.getElementById("app");
   var timerInterval = null;
   var WRONG_STORAGE_KEY = "mcquiz_wrong_v1";
-  var INPROGRESS_STORAGE_KEY = "mcquiz_inprogress_v1";
+  var INPROGRESS_STORAGE_KEY = "mcquiz_inprogress_v1"; // old single save, migrated into the v2 map
+  var SAVES_STORAGE_KEY = "mcquiz_inprogress_v2"; // slotKey -> unfinished quiz snapshot
+  var SAVE_MAX_AGE_MS = 30 * 24 * 3600 * 1000; // unfinished quizzes are dropped after 30 days
+  var SAVE_EMPTY_MAX_AGE_MS = 24 * 3600 * 1000; // ...or after 1 day if no question was answered
+  var SAVE_MAX_COUNT = 20; // keep at most this many unfinished quizzes (newest first)
   var HISTORY_STORAGE_KEY = "mcquiz_history_v1";
-  var HISTORY_MAX_RECORDS = 500;
+  var HISTORY_KEEP_ANSWERS = 30; // once synced, only the newest attempts keep per-question answers locally
   var TOPIC_STATS_STORAGE_KEY = "mcquiz_topicstats_v1";
   // Cloud sync (see cloud.js / supabase/schema.sql)
   var USER_STORAGE_KEY = "mcquiz_user_v1"; // username signed in on this browser
@@ -53,6 +57,8 @@
     startTime: null, // Date.now() when the current quiz run started
     finishedMs: null, // elapsed ms captured when the quiz was submitted
     isWrongReview: false, // true when this run was started from the "Wrong-Answer Review" bank
+    runKind: "", // "" (normal) | "review" (wrong-answer bank) | "retry" (retry wrong answers of a result)
+    slotKey: null, // where this run's unfinished state is saved: examKey:deckKey[:runKind]
   };
 
   // ---- Persistent "wrong answers" bank, grouped by deck, stored in localStorage ----
@@ -160,11 +166,80 @@
     saveTopicStats(store);
   }
 
-  // ---- Save / resume an in-progress quiz run, so it survives closing the browser ----
+  // ---- Unfinished quizzes: one save per question set (and run kind), so switching sets keeps both ----
+  function slotKeyFor(examKey, deckKey, runKind) {
+    return examKey + ":" + deckKey + (runKind ? ":" + runKind : "");
+  }
+
+  function answeredCount(snap) {
+    return Object.keys((snap && snap.answers) || {}).length;
+  }
+
+  // Drop saves that are too old, empty and stale, for sets that no longer exist, or over the cap.
+  function cleanupSaves(map, now) {
+    var keep = {};
+    Object.keys(map).forEach(function (slot) {
+      var snap = map[slot];
+      if (!snap || !snap.questions || !snap.questions.length) return;
+      var exam = EXAMS[snap.examKey];
+      if (!exam || !exam.decks || !exam.decks[snap.deckKey]) return;
+      var age = now - (snap.savedAt || 0);
+      if (age > SAVE_MAX_AGE_MS) return;
+      if (answeredCount(snap) === 0 && age > SAVE_EMPTY_MAX_AGE_MS) return;
+      keep[slot] = snap;
+    });
+    var slots = Object.keys(keep).sort(function (a, b) { return (keep[b].savedAt || 0) - (keep[a].savedAt || 0); });
+    slots.slice(SAVE_MAX_COUNT).forEach(function (slot) { delete keep[slot]; });
+    return keep;
+  }
+
+  function loadSaves() {
+    var map = loadJson(SAVES_STORAGE_KEY, {});
+    // Migrate the old single save (v1) into the map.
+    var old = loadJson(INPROGRESS_STORAGE_KEY, null);
+    if (old) {
+      if (!old.examKey || !EXAMS[old.examKey]) old.examKey = examOwningDeck(old.deckKey);
+      if (old.examKey) {
+        old.runKind = old.isWrongReview ? "review" : "";
+        var slot = slotKeyFor(old.examKey, old.deckKey, old.runKind);
+        if (!map[slot] || (map[slot].savedAt || 0) < (old.savedAt || 0)) map[slot] = old;
+        saveJson(SAVES_STORAGE_KEY, map);
+      }
+      try { localStorage.removeItem(INPROGRESS_STORAGE_KEY); } catch (e) { /* ignore */ }
+    }
+    Object.keys(map).forEach(function (slot) { map[slot].slotKey = slot; });
+    return map;
+  }
+
+  function writeSaves(map) {
+    saveJson(SAVES_STORAGE_KEY, map);
+  }
+
+  // Runs at start-up and after cloud data arrives.
+  function runSavesCleanup() {
+    var map = loadSaves();
+    var cleaned = cleanupSaves(map, Date.now());
+    if (Object.keys(cleaned).length !== Object.keys(map).length) {
+      writeSaves(cleaned);
+      touchState();
+    }
+  }
+
+  function savesList() {
+    var map = loadSaves();
+    return Object.keys(map)
+      .map(function (slot) { return map[slot]; })
+      .sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); });
+  }
+
   function saveInProgress() {
-    var snapshot = {
+    if (!state.slotKey) return;
+    var map = loadSaves();
+    map[state.slotKey] = {
+      slotKey: state.slotKey,
       examKey: currentExam,
       deckKey: state.selectedDeck,
+      runKind: state.runKind,
       mode: state.mode,
       isWrongReview: state.isWrongReview,
       questions: state.questions,
@@ -174,47 +249,37 @@
       elapsedMs: currentElapsedMs(),
       savedAt: Date.now(),
     };
-    writeInProgress(snapshot);
+    writeSaves(map);
     touchState(3000); // called on every answer: batch uploads
   }
 
-  function writeInProgress(snapshot) {
-    try {
-      if (snapshot) localStorage.setItem(INPROGRESS_STORAGE_KEY, JSON.stringify(snapshot));
-      else localStorage.removeItem(INPROGRESS_STORAGE_KEY);
-    } catch (e) {
-      // ignore write errors
-    }
+  function loadInProgress(slot) {
+    return loadSaves()[slot] || null;
   }
 
-  function loadInProgress() {
-    try {
-      var raw = localStorage.getItem(INPROGRESS_STORAGE_KEY);
-      var snap = raw ? JSON.parse(raw) : null;
-      // Saves made before multi-exam support have no examKey: find the exam that owns the deck.
-      if (snap && (!snap.examKey || !EXAMS[snap.examKey])) {
-        snap.examKey = examOwningDeck(snap.deckKey);
-      }
-      return snap;
-    } catch (e) {
-      return null;
-    }
+  function clearInProgress(slot) {
+    var map = loadSaves();
+    if (!slot || !map[slot]) return;
+    delete map[slot];
+    writeSaves(map);
+    touchState();
   }
 
-  function clearInProgress() {
-    var had = false;
-    try { had = localStorage.getItem(INPROGRESS_STORAGE_KEY) !== null; } catch (e) { /* ignore */ }
-    writeInProgress(null);
-    if (had) touchState();
+  function clearAllSaves() {
+    if (Object.keys(loadSaves()).length === 0) return;
+    writeSaves({});
+    touchState();
   }
 
-  function resumeInProgress() {
-    var snap = loadInProgress();
+  function resumeInProgress(slot) {
+    var snap = loadInProgress(slot);
     if (snap && snap.examKey && EXAMS[snap.examKey]) setExam(snap.examKey);
-    if (!snap || !DECKS[snap.deckKey]) { clearInProgress(); render(); return; }
+    if (!snap || !DECKS[snap.deckKey]) { clearInProgress(slot); render(); return; }
     state.selectedDeck = snap.deckKey;
     state.mode = snap.mode || "practice";
     state.isWrongReview = !!snap.isWrongReview;
+    state.runKind = snap.runKind || (snap.isWrongReview ? "review" : "");
+    state.slotKey = slot;
     state.questions = snap.questions;
     state.current = snap.current || 0;
     state.answers = snap.answers || {};
@@ -265,8 +330,15 @@
   }
 
   function saveHistory(list) {
+    // Every attempt is kept. Once an attempt is in the cloud, its per-question answers are only
+    // kept locally for the newest few, so the browser's storage does not fill up.
+    if (currentUser()) {
+      var pending = loadJson(PENDING_STORAGE_KEY, []);
+      for (var i = 0; i < list.length - HISTORY_KEEP_ANSWERS; i++) {
+        if (list[i].answers && pending.indexOf(list[i].id) < 0) delete list[i].answers;
+      }
+    }
     try {
-      if (list.length > HISTORY_MAX_RECORDS) list = list.slice(list.length - HISTORY_MAX_RECORDS);
       localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(list));
     } catch (e) {
       // ignore write errors
@@ -298,10 +370,27 @@
         var chosen = state.answers[idx] || null;
         return { q: q.id, s: q.examSection || null, a: chosen, c: chosen === q.answer };
       }),
+      sections: sectionScores(state.questions, state.answers),
     });
     saveHistory(list);
     addPending([id]);
     scheduleSync(200);
+  }
+
+  // {sectionKey: {correct, total}} for one run; questions without a section go under "_other".
+  function sectionScores(questions, answers) {
+    var out = {};
+    questions.forEach(function (q, idx) {
+      var key = q.examSection || "_other";
+      if (!out[key]) out[key] = { correct: 0, total: 0 };
+      out[key].total++;
+      if (answers[idx] === q.answer) out[key].correct++;
+    });
+    return out;
+  }
+
+  function historyForExam(examKey) {
+    return loadHistory().filter(function (r) { return r.examKey === examKey; });
   }
 
   function historyForDeck(deckKey) {
@@ -434,11 +523,43 @@
     return full;
   }
 
+  function compactSaves(map) {
+    var out = {};
+    Object.keys(map).forEach(function (slot) {
+      var c = compactSnapshot(map[slot]);
+      if (c) out[slot] = c;
+    });
+    return out;
+  }
+
+  function expandSaves(map) {
+    var out = {};
+    Object.keys(map || {}).forEach(function (slot) {
+      var full = expandSnapshot(map[slot]);
+      if (full) { full.slotKey = slot; out[slot] = full; }
+    });
+    return out;
+  }
+
+  // Saves from a state document; documents written before v2 hold a single "inProgress".
+  function remoteSaves(doc) {
+    doc = doc || {};
+    if (doc.saves) return doc.saves;
+    var old = doc.inProgress;
+    if (!old || !old.questions) return {};
+    var examKey = old.examKey && EXAMS[old.examKey] ? old.examKey : examOwningDeck(old.deckKey);
+    if (!examKey) return {};
+    var slot = slotKeyFor(examKey, old.deckKey, old.isWrongReview ? "review" : "");
+    var out = {};
+    out[slot] = old;
+    return out;
+  }
+
   function localSyncedState() {
     return {
       wrong: loadWrongStore(),
       topicStats: loadTopicStats(),
-      inProgress: compactSnapshot(loadInProgress()),
+      saves: compactSaves(loadSaves()),
       cleared: loadJson(CLEARED_STORAGE_KEY, {}),
     };
   }
@@ -449,7 +570,7 @@
     try {
       saveWrongStore(remote.wrong || {});
       saveTopicStats(remote.topicStats || {});
-      writeInProgress(expandSnapshot(remote.inProgress));
+      writeSaves(cleanupSaves(expandSaves(remoteSaves(remote)), Date.now()));
       saveJson(CLEARED_STORAGE_KEY, remote.cleared || {});
       saveHistory(filterCleared(loadHistory(), remote.cleared || {}));
     } finally {
@@ -482,9 +603,13 @@
     [a.cleared, b.cleared].forEach(function (c) {
       Object.keys(c || {}).forEach(function (k) { cleared[k] = Math.max(cleared[k] || 0, c[k]); });
     });
-    var ipA = a.inProgress, ipB = b.inProgress;
-    var inProgress = !ipA ? ipB || null : !ipB ? ipA : ((ipB.savedAt || 0) > (ipA.savedAt || 0) ? ipB : ipA);
-    return { wrong: wrong, topicStats: topicStats, inProgress: inProgress, cleared: cleared };
+    var saves = {};
+    [a.saves, remoteSaves(b)].forEach(function (m) {
+      Object.keys(m || {}).forEach(function (slot) {
+        if (!saves[slot] || (m[slot].savedAt || 0) > (saves[slot].savedAt || 0)) saves[slot] = m[slot];
+      });
+    });
+    return { wrong: wrong, topicStats: topicStats, saves: saves, cleared: cleared };
   }
 
   function mergeRemoteAttempts(remoteList, cleared) {
@@ -612,7 +737,7 @@
       var unsynced = syncStatus.kind !== "ok" || loadJson(PENDING_STORAGE_KEY, []).length > 0;
       if (unsynced && !confirm("Could not sync the latest changes. Sign out anyway? They will be lost from this browser.")) return;
       // The data lives in the cloud now: clear this browser so another username starts clean.
-      [HISTORY_STORAGE_KEY, WRONG_STORAGE_KEY, TOPIC_STATS_STORAGE_KEY, INPROGRESS_STORAGE_KEY,
+      [HISTORY_STORAGE_KEY, WRONG_STORAGE_KEY, TOPIC_STATS_STORAGE_KEY, INPROGRESS_STORAGE_KEY, SAVES_STORAGE_KEY,
         CLEARED_STORAGE_KEY, PENDING_STORAGE_KEY, STATE_TS_STORAGE_KEY, LINKED_STORAGE_KEY, USER_STORAGE_KEY]
         .forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } });
       syncStatus = { kind: "idle", at: null, message: "" };
@@ -757,9 +882,11 @@
           state.screen === "home" ? "Choose a question set to begin" : ""
         ]),
         state.screen !== "quiz" ? renderAccountBar() : null,
+        state.screen === "home" || state.screen === "overview" ? renderNavTabs() : null,
       ])
     );
     if (state.screen === "home") renderHome();
+    else if (state.screen === "overview") renderOverview();
     else if (state.screen === "quiz") renderQuiz();
     else if (state.screen === "results") renderResults();
   }
@@ -864,6 +991,230 @@
     return wrap;
   }
 
+  function renderNavTabs() {
+    var tabs = [
+      { key: "home", label: "Practice" },
+      { key: "overview", label: "📊 Overview" },
+    ];
+    return el("nav", { class: "nav-tabs" }, tabs.map(function (t) {
+      return el("button", {
+        class: "nav-tab" + (state.screen === t.key ? " active" : ""),
+        onclick: function () { state.screen = t.key; render(); window.scrollTo(0, 0); },
+      }, [t.label]);
+    }));
+  }
+
+  function pctOf(st) { return st && st.total > 0 ? Math.round((st.correct / st.total) * 100) : null; }
+  function scoreClass(pct) { return pct === null ? "empty" : pct >= 80 ? "good" : pct >= 60 ? "warn" : "bad"; }
+
+  function addScores(into, from) {
+    Object.keys(from || {}).forEach(function (k) {
+      if (!into[k]) into[k] = { correct: 0, total: 0 };
+      into[k].correct += from[k].correct || 0;
+      into[k].total += from[k].total || 0;
+    });
+    return into;
+  }
+
+  // Overview of everything done for the current exam: totals, strengths/weaknesses, trend, per set.
+  function renderOverview() {
+    var records = historyForExam(currentExam); // oldest -> newest
+    var blueprint = EXAM_META.blueprint || [];
+    var info = EXAM_META.examInfo || {};
+    var passPct = info.passingScorePct || null;
+
+    if (records.length === 0) {
+      root.appendChild(el("div", { class: "card" }, [
+        el("h2", { class: "section-title" }, ["Overview"]),
+        el("p", { class: "count" }, ["No finished attempts yet for this exam. Finish a quiz and your results show up here."]),
+      ]));
+      return;
+    }
+
+    // All-time per section: cumulative topic stats (they include attempts from before per-attempt sections).
+    var allTime = {};
+    deckKeys().forEach(function (key) { addScores(allTime, topicStatsForDeck(key)); });
+    // Recent per section: the last 10 attempts that recorded section scores.
+    var withSections = records.filter(function (r) { return r.sections; });
+    var recentRuns = withSections.slice(-10);
+    var recent = {};
+    recentRuns.forEach(function (r) { addScores(recent, r.sections); });
+
+    var totalQuestions = 0, totalCorrect = 0, totalMs = 0;
+    records.forEach(function (r) { totalQuestions += r.total; totalCorrect += r.correct; totalMs += r.elapsedMs || 0; });
+    var last10 = records.slice(-10);
+    var avgLast10 = Math.round(last10.reduce(function (a, r) { return a + r.pct; }, 0) / last10.length);
+    var best = Math.max.apply(null, records.map(function (r) { return r.pct; }));
+
+    // Readiness: all-time section accuracy weighted by the real exam's section weights.
+    var weighted = 0, covered = 0;
+    blueprint.forEach(function (sec) {
+      var p = pctOf(allTime[sec.key]);
+      if (p !== null) { weighted += p * sec.weight; covered += sec.weight; }
+    });
+    var readiness = covered > 0 ? Math.round(weighted / covered) : null;
+
+    // KPIs
+    function kpi(label, value, sub, cls) {
+      return el("div", { class: "kpi" }, [
+        el("div", { class: "kpi-label" }, [label]),
+        el("div", { class: "kpi-value " + (cls || "") }, [value]),
+        sub ? el("div", { class: "kpi-sub" }, [sub]) : null,
+      ]);
+    }
+    var kpiCard = el("div", { class: "card" }, [
+      el("h2", { class: "section-title" }, ["Overview"]),
+      el("div", { class: "kpi-grid" }, [
+        kpi("Readiness (weighted)", readiness === null ? "–" : readiness + "%",
+          passPct ? "pass mark " + passPct + "%" : null,
+          readiness === null ? "" : passPct && readiness >= passPct ? "good" : "bad"),
+        kpi("Average, last " + last10.length, avgLast10 + "%", "best " + best + "%", scoreClass(avgLast10)),
+        kpi("Finished attempts", String(records.length), (Object.keys(EXAMS).length > 1 ? "this exam" : null)),
+        kpi("Questions answered", String(totalQuestions),
+          Math.round((totalCorrect / Math.max(1, totalQuestions)) * 100) + "% correct overall"),
+        kpi("Study time", formatTime(totalMs), null),
+      ]),
+    ]);
+    root.appendChild(kpiCard);
+
+    // Strengths & weaknesses
+    var rows = blueprint.map(function (sec) {
+      var all = pctOf(allTime[sec.key]);
+      var rec = pctOf(recent[sec.key]);
+      return {
+        sec: sec, all: all, rec: rec,
+        allSt: allTime[sec.key], recSt: recent[sec.key],
+        // how many exam points this section is costing you: weight x share answered wrong
+        priority: all === null ? sec.weight : sec.weight * (100 - all) / 100,
+      };
+    });
+    var scored = rows.filter(function (r) { return r.all !== null; });
+    var strongest = scored.slice().sort(function (a, b) { return b.all - a.all; })[0];
+    var weakest = scored.slice().sort(function (a, b) { return a.all - b.all; })[0];
+
+    var secCard = el("div", { class: "card" });
+    secCard.appendChild(el("h2", { class: "section-title" }, ["Strengths & Weaknesses by Section"]));
+    var chart = el("div", { class: "chart" });
+    rows.forEach(function (r) {
+      var trend = null;
+      if (r.rec !== null && r.all !== null && r.rec !== r.all) {
+        var up = r.rec > r.all;
+        trend = el("span", { class: "trend " + (up ? "up" : "down") },
+          [(up ? "▲ " : "▼ ") + "last 10: " + r.rec + "%"]);
+      }
+      var tag = null;
+      if (scored.length > 1 && r === strongest) tag = el("span", { class: "tag-mini good" }, ["Strongest"]);
+      if (scored.length > 1 && r === weakest) tag = el("span", { class: "tag-mini bad" }, ["Weakest"]);
+      chart.appendChild(
+        el("div", { class: "chart-row" }, [
+          el("div", { class: "chart-label" }, [
+            r.sec.label, tag,
+            el("span", { class: "chart-weight" }, [r.sec.weight + "% of exam"]),
+          ]),
+          el("div", { class: "chart-bar-track" }, [
+            el("div", { class: "chart-bar " + scoreClass(r.all), style: "width:" + (r.all || 0) + "%" }),
+            passPct ? el("div", { class: "chart-pass-mark", style: "left:" + passPct + "%", title: "Pass mark " + passPct + "%" }) : null,
+          ]),
+          el("div", { class: "chart-value" }, [
+            r.all === null ? "No data yet" : r.all + "% (" + r.allSt.correct + "/" + r.allSt.total + ")",
+            trend,
+          ]),
+        ])
+      );
+    });
+    secCard.appendChild(chart);
+
+    var focus = rows
+      .filter(function (r) { return r.all === null || r.all < 80; })
+      .sort(function (a, b) { return b.priority - a.priority; })
+      .slice(0, 2);
+    if (focus.length) {
+      secCard.appendChild(el("div", { class: "weighted-score" }, [
+        "Focus next on: ",
+        el("strong", {}, [focus.map(function (r) { return r.sec.label; }).join(" and ")]),
+        " (biggest share of exam points still being lost).",
+      ]));
+    }
+    secCard.appendChild(el("div", { class: "chart-hint" }, [
+      "Bars: all attempts for this exam. ▲/▼ compares your last 10 attempts with the all-time score. " +
+        "The line marks the pass score.",
+    ]));
+    root.appendChild(secCard);
+
+    // Score trend
+    var trendCard = el("div", { class: "card" });
+    trendCard.appendChild(el("h2", { class: "section-title" }, ["Score Trend (last " + Math.min(30, records.length) + " attempts)"]));
+    var spark = el("div", { class: "sparkline tall" });
+    records.slice(-30).forEach(function (r) {
+      var deck = DECKS[r.deckKey];
+      spark.appendChild(el("div", {
+        class: "spark-bar " + scoreClass(r.pct),
+        style: "height:" + Math.max(6, r.pct) + "%",
+        title: formatDate(r.finishedAt) + " · " + (deck ? deck.label : r.deckKey) + " · " + r.pct + "% (" + r.correct + "/" + r.total + ")",
+      }));
+    });
+    trendCard.appendChild(spark);
+    root.appendChild(trendCard);
+
+    // Per question set
+    var setCard = el("div", { class: "card" });
+    setCard.appendChild(el("h2", { class: "section-title" }, ["By Question Set"]));
+    var table = el("table", { class: "summary-table" });
+    table.appendChild(el("thead", {}, [el("tr", {}, ["Set", "Attempts", "Best", "Latest", "Average", "To review", "Last taken"]
+      .map(function (h) { return el("th", {}, [h]); }))]));
+    var tbody = el("tbody");
+    deckKeys().forEach(function (key) {
+      var recs = records.filter(function (r) { return r.deckKey === key; });
+      var unfinished = loadInProgress(slotKeyFor(currentExam, key, ""));
+      if (recs.length === 0 && !unfinished) return;
+      var cells;
+      if (recs.length) {
+        var latest = recs[recs.length - 1];
+        var avg = Math.round(recs.reduce(function (a, r) { return a + r.pct; }, 0) / recs.length);
+        var bestPct = Math.max.apply(null, recs.map(function (r) { return r.pct; }));
+        cells = [String(recs.length),
+          el("span", { class: "pct " + scoreClass(bestPct) }, [bestPct + "%"]),
+          el("span", { class: "pct " + scoreClass(latest.pct) }, [latest.pct + "%"]),
+          avg + "%", String(wrongCountForDeck(key) || "–"), formatDate(latest.finishedAt)];
+      } else {
+        cells = ["0", "–", "–", "–", String(wrongCountForDeck(key) || "–"), "–"];
+      }
+      tbody.appendChild(el("tr", {}, [
+        el("td", {}, [DECKS[key].label, unfinished ? el("span", { class: "tag-mini warn" }, ["unfinished"]) : null]),
+      ].concat(cells.map(function (c) { return el("td", {}, [c]); }))));
+    });
+    table.appendChild(tbody);
+    setCard.appendChild(el("div", { class: "table-wrap" }, [table]));
+    root.appendChild(setCard);
+
+    // Recent attempts with their own section breakdown
+    var recentCard = el("div", { class: "card" });
+    recentCard.appendChild(el("h2", { class: "section-title" }, ["Recent Attempts"]));
+    var list = el("div", { class: "attempt-list" });
+    records.slice(-15).reverse().forEach(function (r) {
+      var deck = DECKS[r.deckKey];
+      var secs = blueprint.filter(function (sec) { return r.sections && r.sections[sec.key]; }).map(function (sec) {
+        var p = pctOf(r.sections[sec.key]);
+        return el("span", { class: "sec-chip " + scoreClass(p), title: sec.label + ": " + r.sections[sec.key].correct + "/" + r.sections[sec.key].total }, [
+          sec.label + " " + p + "%",
+        ]);
+      });
+      list.appendChild(el("div", { class: "attempt-row" }, [
+        el("div", { class: "attempt-head" }, [
+          el("span", { class: "pct " + scoreClass(r.pct) }, [r.pct + "%"]),
+          el("span", { class: "name" }, [(deck ? deck.label : r.deckKey) + runKindLabel(r.isWrongReview ? "review" : "")]),
+          el("span", { class: "count" }, [
+            r.correct + "/" + r.total + " · " + (r.mode === "exam" ? "Exam" : "Practice") + " · " +
+              formatTime(r.elapsedMs || 0) + " · " + formatDate(r.finishedAt),
+          ]),
+        ]),
+        secs.length ? el("div", { class: "sec-chips" }, secs) : null,
+      ]));
+    });
+    recentCard.appendChild(list);
+    root.appendChild(recentCard);
+  }
+
   function renderExamSwitcher() {
     var keys = Object.keys(EXAMS);
     if (keys.length < 2) return null;
@@ -899,33 +1250,70 @@
     return exam && exam.decks ? exam.decks[snap.deckKey] || null : null;
   }
 
+  function runKindLabel(kind) {
+    return kind === "review" ? " · Wrong-Answer Review" : kind === "retry" ? " · Retry wrong answers" : "";
+  }
+
+  function renderSavesCard() {
+    var saves = savesList().filter(function (snap) { return savedProgressDeck(snap); });
+    if (saves.length === 0) return null;
+    var card = el("div", { class: "card resume-card" });
+    card.appendChild(
+      el("div", { class: "card-head" }, [
+        el("h2", { class: "section-title" }, ["Unfinished Quizzes (" + saves.length + ")"]),
+        saves.length > 1
+          ? el("button", {
+              class: "ghost",
+              onclick: function () {
+                if (confirm("Discard all " + saves.length + " unfinished quizzes?")) { clearAllSaves(); render(); }
+              },
+            }, ["Discard all"])
+          : null,
+      ])
+    );
+    var list = el("div", { class: "save-list" });
+    saves.forEach(function (snap) {
+      var deck = savedProgressDeck(snap);
+      var exam = EXAMS[snap.examKey];
+      var total = snap.questions.length;
+      var answered = answeredCount(snap);
+      list.appendChild(
+        el("div", { class: "save-row" }, [
+          el("div", { class: "meta" }, [
+            el("div", { class: "name" }, [
+              (Object.keys(EXAMS).length > 1 && exam.label ? exam.label + " · " : "") +
+                deck.label + runKindLabel(snap.runKind || (snap.isWrongReview ? "review" : "")),
+            ]),
+            el("div", { class: "count" }, [
+              answered + "/" + total + " answered · at question " + ((snap.current || 0) + 1) +
+                " · " + (snap.mode === "exam" ? "Exam" : "Practice") +
+                " · " + formatTime(snap.elapsedMs || 0) + " spent · saved " + formatDate(snap.savedAt),
+            ]),
+            el("div", { class: "save-progress" }, [
+              el("div", { style: "width:" + Math.round((answered / Math.max(1, total)) * 100) + "%" }),
+            ]),
+          ]),
+          el("button", { class: "secondary", onclick: function () { resumeInProgress(snap.slotKey); } }, ["Resume"]),
+          el("button", { class: "ghost", onclick: function () { clearInProgress(snap.slotKey); render(); } }, ["Discard"]),
+        ])
+      );
+    });
+    card.appendChild(list);
+    card.appendChild(
+      el("div", { class: "chart-hint" }, [
+        "Every question set keeps its own unfinished attempt. Saves are removed automatically after 30 days " +
+          "(after 1 day if nothing was answered), and only the newest " + SAVE_MAX_COUNT + " are kept.",
+      ])
+    );
+    return card;
+  }
+
   function renderHome() {
     var switcher = renderExamSwitcher();
     if (switcher) root.appendChild(switcher);
 
-    var savedProgress = loadInProgress();
-    if (savedProgress && savedProgressDeck(savedProgress)) {
-      var savedDeck = savedProgressDeck(savedProgress);
-      var savedExam = EXAMS[savedProgress.examKey || currentExam];
-      var savedTotal = savedProgress.questions ? savedProgress.questions.length : 0;
-      var resumeCard = el("div", { class: "card resume-card" }, [
-        el("h2", { class: "section-title" }, ["Quiz In Progress"]),
-        el("div", { class: "name" }, [
-          (savedExam && savedExam.label ? savedExam.label + " · " : "") +
-            savedDeck.label + (savedProgress.isWrongReview ? " · Wrong-Answer Review" : ""),
-        ]),
-        el("div", { class: "count" }, [
-          "Question " + ((savedProgress.current || 0) + 1) + " / " + savedTotal +
-            " · " + (savedProgress.mode === "exam" ? "Exam" : "Practice") +
-            " · Time spent " + formatTime(savedProgress.elapsedMs || 0),
-        ]),
-        el("div", { class: "row" }, [
-          el("button", { class: "primary", style: "width:auto;margin-top:0;", onclick: resumeInProgress }, ["Resume quiz"]),
-          el("button", { class: "secondary", onclick: function () { clearInProgress(); render(); } }, ["Discard this attempt"]),
-        ]),
-      ]);
-      root.appendChild(resumeCard);
-    }
+    var savesCard = renderSavesCard();
+    if (savesCard) root.appendChild(savesCard);
 
     var card = el("div", { class: "card" });
     card.appendChild(el("h2", { class: "section-title" }, ["Question Sets"]));
@@ -954,6 +1342,10 @@
             el("div", { class: "name" }, [deck.label]),
             el("div", { class: "count" }, [
               deck.questions.length + " questions" +
+                (function () {
+                  var snap = loadInProgress(slotKeyFor(currentExam, key, ""));
+                  return snap ? " · unfinished " + answeredCount(snap) + "/" + snap.questions.length : "";
+                })() +
                 (wrongCountForDeck(key) > 0 ? " · " + wrongCountForDeck(key) + " to review" : ""),
             ]),
           ]),
@@ -1095,13 +1487,17 @@
 
   function startQuiz() {
     if (!state.selectedDeck) return;
+    var existing = loadInProgress(slotKeyFor(currentExam, state.selectedDeck, ""));
+    if (existing && answeredCount(existing) > 0 &&
+        !confirm("This set has an unfinished attempt (" + answeredCount(existing) + "/" + existing.questions.length +
+          " answered). Start a new attempt and discard it?")) return;
     var deck = DECKS[state.selectedDeck];
     var pool = deck.questions.slice();
     if (state.shuffleQuestions) pool = shuffle(pool);
     var n = Math.max(1, Math.min(state.numQuestions || pool.length, pool.length));
     pool = pool.slice(0, n);
     state.isWrongReview = false;
-    buildQuizFromPool(pool);
+    buildQuizFromPool(pool, "");
   }
 
   function startWrongReview(deckKey) {
@@ -1115,7 +1511,7 @@
     if (state.shuffleQuestions) pool = shuffle(pool);
     state.selectedDeck = deckKey;
     state.isWrongReview = true;
-    buildQuizFromPool(pool);
+    buildQuizFromPool(pool, "review");
   }
 
   function quizQuestion(q, options) {
@@ -1131,7 +1527,9 @@
     };
   }
 
-  function buildQuizFromPool(pool) {
+  function buildQuizFromPool(pool, runKind) {
+    state.runKind = runKind || "";
+    state.slotKey = slotKeyFor(currentExam, state.selectedDeck, state.runKind);
     state.questions = pool.map(function (q) {
       return quizQuestion(q, state.shuffleOptions ? shuffle(q.options) : q.options.slice());
     });
@@ -1276,7 +1674,7 @@
     recordQuizResults();
     recordHistory();
     recordTopicStats();
-    clearInProgress();
+    clearInProgress(state.slotKey);
     state.screen = "results";
     render();
   }
@@ -1390,6 +1788,7 @@
 
     var actions = el("div", { class: "row" }, [
       el("button", { class: "secondary", onclick: goHome }, ["← Choose another set"]),
+      el("button", { class: "secondary", onclick: function () { state.screen = "overview"; render(); window.scrollTo(0, 0); } }, ["📊 Overview"]),
       el("button", { class: "secondary", onclick: function () { startQuiz(); } }, ["Retake this set"]),
       el(
         "button",
@@ -1473,6 +1872,8 @@
       return state.answers[idx] !== q.answer;
     });
     if (wrong.length === 0) { goHome(); return; }
+    state.runKind = "retry";
+    state.slotKey = slotKeyFor(currentExam, state.selectedDeck, "retry");
     state.questions = wrong;
     state.current = 0;
     state.answers = {};
@@ -1512,6 +1913,7 @@
   });
   window.addEventListener("online", function () { scheduleSync(0); });
 
+  runSavesCleanup();
   render();
   if (currentUser()) syncNow();
 })();

@@ -880,7 +880,7 @@
         el("div", { class: "brand-row" }, [
           el("img", { class: "brand-logo", src: "icons/icon.svg", alt: "", width: "40", height: "40" }),
           el("div", { class: "brand-text" }, [
-            el("div", { class: "brand-name", html: 'Free<span>Cram</span>' }),
+            el("div", { class: "brand-name", html: 'Pass<span>Force</span>' }),
             el("h1", {}, [(EXAMS[currentExam].title || currentExam) + " · Local Exam Prep"]),
           ]),
         ]),

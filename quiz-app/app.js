@@ -35,6 +35,9 @@
   var HISTORY_STORAGE_KEY = "mcquiz_history_v1";
   var HISTORY_KEEP_ANSWERS = 30; // once synced, only the newest attempts keep per-question answers locally
   var TOPIC_STATS_STORAGE_KEY = "mcquiz_topicstats_v1";
+  var QSTATS_STORAGE_KEY = "mcquiz_qstats_v1"; // "examKey:deckKey" -> qid -> per-question answer stats
+  var QSTATS_INIT_STORAGE_KEY = "mcquiz_qstats_init_v1"; // set once the stats were rebuilt from old history
+  var QSTATS_HISTORY_LEN = 10; // how many past results each question remembers
   // Cloud sync (see cloud.js / supabase/schema.sql)
   var USER_STORAGE_KEY = "mcquiz_user_v1"; // username signed in on this browser
   var LINKED_STORAGE_KEY = "mcquiz_linked_user_v1"; // username this browser's data was merged into
@@ -57,8 +60,9 @@
     startTime: null, // Date.now() when the current quiz run started
     finishedMs: null, // elapsed ms captured when the quiz was submitted
     isWrongReview: false, // true when this run was started from the "Wrong-Answer Review" bank
-    runKind: "", // "" (normal) | "review" (wrong-answer bank) | "retry" (retry wrong answers of a result)
+    runKind: "", // "" (normal) | "review" (wrong-answer bank) | "retry" (retry wrong answers of a result) | "weak" (every question ever missed)
     slotKey: null, // where this run's unfinished state is saved: examKey:deckKey[:runKind]
+    heatSel: null, // heatmap: { deck, qid } of the question whose details are open
   };
 
   // ---- Persistent "wrong answers" bank, grouped by deck, stored in localStorage ----
@@ -164,6 +168,82 @@
     var store = loadTopicStats();
     delete store[deckKey];
     saveTopicStats(store);
+  }
+
+  // ---- Per-question answer stats, across ALL attempts ever made (drives the heatmap) ----
+  // { "examKey:deckKey": { qid: { n: times answered, w: times wrong, h: "1001" (last results, newest
+  //   last, 1 = correct), a: last answer ("" = blank), t: when it was last answered (epoch ms) } } }
+  function qstatsKey(examKey, deckKey) { return examKey + ":" + deckKey; }
+
+  function loadQStats() { return loadJson(QSTATS_STORAGE_KEY, {}); }
+
+  function saveQStats(store) {
+    saveJson(QSTATS_STORAGE_KEY, store);
+    touchState();
+  }
+
+  function addQResult(store, key, qid, chosen, isCorrect, ts) {
+    if (!store[key]) store[key] = {};
+    var st = store[key][qid] || { n: 0, w: 0, h: "", a: "", t: 0 };
+    st.n++;
+    if (!isCorrect) st.w++;
+    st.h = (st.h + (isCorrect ? "1" : "0")).slice(-QSTATS_HISTORY_LEN);
+    st.a = chosen || "";
+    st.t = ts;
+    store[key][qid] = st;
+  }
+
+  function recordQStats() {
+    if (!state.selectedDeck) return;
+    var store = loadQStats();
+    var key = qstatsKey(currentExam, state.selectedDeck);
+    var now = Date.now();
+    state.questions.forEach(function (q, idx) {
+      var chosen = state.answers[idx] || "";
+      addQResult(store, key, q.id, chosen, chosen === q.answer, now);
+    });
+    saveQStats(store);
+  }
+
+  function qstatsForDeck(deckKey) {
+    return loadQStats()[qstatsKey(currentExam, deckKey)] || {};
+  }
+
+  function clearQStatsForDeck(deckKey) {
+    var store = loadQStats();
+    delete store[qstatsKey(currentExam, deckKey)];
+    saveQStats(store);
+  }
+
+  // Once per browser: rebuild the stats from the answers already kept in the local history.
+  function initQStats() {
+    if (loadJson(QSTATS_INIT_STORAGE_KEY, false)) return;
+    var store = loadQStats();
+    loadHistory().forEach(function (r) {
+      (r.answers || []).forEach(function (a) {
+        addQResult(store, qstatsKey(r.examKey, r.deckKey), a.q, a.a, !!a.c, r.finishedAt || 0);
+      });
+    });
+    saveJson(QSTATS_STORAGE_KEY, store);
+    saveJson(QSTATS_INIT_STORAGE_KEY, true);
+    if (Object.keys(store).length > 0) touchState();
+  }
+
+  function mergeQStats(a, b) {
+    var out = {};
+    [a, b].forEach(function (src) {
+      Object.keys(src || {}).forEach(function (k) {
+        out[k] = out[k] || {};
+        Object.keys(src[k] || {}).forEach(function (qid) {
+          var x = src[k][qid], y = out[k][qid];
+          if (!y) { out[k][qid] = { n: x.n || 0, w: x.w || 0, h: x.h || "", a: x.a || "", t: x.t || 0 }; return; }
+          var newer = (x.t || 0) > (y.t || 0) ? x : y;
+          out[k][qid] = { n: (y.n || 0) + (x.n || 0), w: (y.w || 0) + (x.w || 0),
+                          h: newer.h || "", a: newer.a || "", t: newer.t || 0 };
+        });
+      });
+    });
+    return out;
   }
 
   // ---- Unfinished quizzes: one save per question set (and run kind), so switching sets keeps both ----
@@ -559,6 +639,7 @@
     return {
       wrong: loadWrongStore(),
       topicStats: loadTopicStats(),
+      qstats: loadQStats(),
       saves: compactSaves(loadSaves()),
       cleared: loadJson(CLEARED_STORAGE_KEY, {}),
     };
@@ -566,16 +647,20 @@
 
   function applySyncedState(remote) {
     remote = remote || {};
+    // A device running an older version saves no qstats: keep ours and push them back up.
+    var keepLocalQStats = !remote.qstats && Object.keys(loadQStats()).length > 0;
     applyingRemote = true;
     try {
       saveWrongStore(remote.wrong || {});
       saveTopicStats(remote.topicStats || {});
+      if (remote.qstats) saveQStats(remote.qstats);
       writeSaves(cleanupSaves(expandSaves(remoteSaves(remote)), Date.now()));
       saveJson(CLEARED_STORAGE_KEY, remote.cleared || {});
       saveHistory(filterCleared(loadHistory(), remote.cleared || {}));
     } finally {
       applyingRemote = false;
     }
+    if (keepLocalQStats) touchState();
   }
 
   // First sign-in on a browser: combine what it has locally with what the account already has.
@@ -609,7 +694,7 @@
         if (!saves[slot] || (m[slot].savedAt || 0) > (saves[slot].savedAt || 0)) saves[slot] = m[slot];
       });
     });
-    return { wrong: wrong, topicStats: topicStats, saves: saves, cleared: cleared };
+    return { wrong: wrong, topicStats: topicStats, qstats: mergeQStats(a.qstats, b.qstats), saves: saves, cleared: cleared };
   }
 
   function mergeRemoteAttempts(remoteList, cleared) {
@@ -737,7 +822,7 @@
       var unsynced = syncStatus.kind !== "ok" || loadJson(PENDING_STORAGE_KEY, []).length > 0;
       if (unsynced && !confirm("Could not sync the latest changes. Sign out anyway? They will be lost from this browser.")) return;
       // The data lives in the cloud now: clear this browser so another username starts clean.
-      [HISTORY_STORAGE_KEY, WRONG_STORAGE_KEY, TOPIC_STATS_STORAGE_KEY, INPROGRESS_STORAGE_KEY, SAVES_STORAGE_KEY,
+      [HISTORY_STORAGE_KEY, WRONG_STORAGE_KEY, TOPIC_STATS_STORAGE_KEY, QSTATS_STORAGE_KEY, INPROGRESS_STORAGE_KEY, SAVES_STORAGE_KEY,
         CLEARED_STORAGE_KEY, PENDING_STORAGE_KEY, STATE_TS_STORAGE_KEY, LINKED_STORAGE_KEY, USER_STORAGE_KEY]
         .forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } });
       syncStatus = { kind: "idle", at: null, message: "" };
@@ -888,11 +973,12 @@
           state.screen === "home" ? "Choose a question set to begin" : ""
         ]),
         state.screen !== "quiz" ? renderAccountBar() : null,
-        state.screen === "home" || state.screen === "overview" ? renderNavTabs() : null,
+        state.screen === "home" || state.screen === "overview" || state.screen === "heatmap" ? renderNavTabs() : null,
       ])
     );
     if (state.screen === "home") renderHome();
     else if (state.screen === "overview") renderOverview();
+    else if (state.screen === "heatmap") renderHeatmap();
     else if (state.screen === "quiz") renderQuiz();
     else if (state.screen === "results") renderResults();
   }
@@ -926,6 +1012,7 @@
               onclick: function () {
                 clearHistoryForDeck(key);
                 clearTopicStatsForDeck(key);
+                clearQStatsForDeck(key);
                 render();
               },
             },
@@ -997,10 +1084,167 @@
     return wrap;
   }
 
+  // ---- Heatmap: one square per question, coloured by how often it was answered wrong ----
+  function heatLevel(st) {
+    if (!st || !st.n) return "h-none";
+    var r = st.w / st.n;
+    return r === 0 ? "h-good" : r <= 0.34 ? "h-1" : r <= 0.67 ? "h-2" : "h-3";
+  }
+
+  function lastWasWrong(st) { return !!(st && st.h && st.h.charAt(st.h.length - 1) === "0"); }
+
+  function everMissedIds(deckKey) {
+    var stats = qstatsForDeck(deckKey);
+    return Object.keys(stats).filter(function (qid) { return stats[qid].w > 0; }).map(Number);
+  }
+
+  function renderHeatLegend() {
+    var items = [
+      ["h-none", "Not done yet"], ["h-good", "Never wrong"], ["h-1", "Wrong ≤ 1/3 of the time"],
+      ["h-2", "Wrong ≤ 2/3"], ["h-3", "Wrong most of the time"],
+    ];
+    var legend = el("div", { class: "heat-legend" }, items.map(function (it) {
+      return el("span", { class: "heat-legend-item" }, [el("span", { class: "heat-swatch " + it[0] }), it[1]]);
+    }));
+    legend.appendChild(el("span", { class: "heat-legend-item" }, [
+      el("span", { class: "heat-swatch h-good last-wrong" }), "Dot: wrong last time",
+    ]));
+    return legend;
+  }
+
+  function renderHeatDetail(deckKey, q, num, st) {
+    var box = el("div", { class: "heat-detail" });
+    box.appendChild(el("div", { class: "heat-detail-head" }, [
+      el("strong", {}, ["Question " + num]),
+      el("button", { class: "ghost", onclick: function () { state.heatSel = null; render(); } }, ["Close"]),
+    ]));
+    if (st && st.n) {
+      box.appendChild(el("div", { class: "count" }, [
+        "Answered " + st.n + (st.n === 1 ? " time" : " times") + " · wrong " + st.w + " (" +
+          Math.round((st.w / st.n) * 100) + "%) · last on " + formatDate(st.t),
+      ]));
+      var dots = el("div", { class: "heat-history", title: "Last " + st.h.length + " results, oldest → newest" });
+      st.h.split("").forEach(function (c) {
+        dots.appendChild(el("span", { class: "heat-dot " + (c === "1" ? "good" : "bad") }, [c === "1" ? "✓" : "✗"]));
+      });
+      box.appendChild(dots);
+    } else {
+      box.appendChild(el("div", { class: "count" }, ["Not answered yet."]));
+    }
+    box.appendChild(el("div", { class: "question-text", html: renderMd(q.question) }));
+    if (st && st.n) {
+      var last = st.a;
+      var lastOpt = (q.options || []).filter(function (o) { return o.letter === last; })[0];
+      var ok = last === q.answer;
+      box.appendChild(el("div", { class: ok ? "correct-ans" : "your-ans" }, [
+        "Your last answer: " + (last ? last + ". " + (lastOpt ? lastOpt.text : "") : "(blank)") + (ok ? " ✓" : ""),
+      ]));
+    }
+    box.appendChild(el("div", { class: "correct-ans" }, ["Correct answer: " + q.answer + ". " + (q.answerText || "")]));
+    if (q.explanation) box.appendChild(el("div", { class: "explanation", html: renderMd(q.explanation) }));
+    return box;
+  }
+
+  function renderHeatmap() {
+    var keys = deckKeys();
+    var totalQ = 0, done = 0, missed = 0;
+    keys.forEach(function (key) {
+      var stats = qstatsForDeck(key);
+      DECKS[key].questions.forEach(function (q) {
+        totalQ++;
+        var st = stats[q.id];
+        if (st && st.n) { done++; if (st.w > 0) missed++; }
+      });
+    });
+
+    var intro = el("div", { class: "card" });
+    intro.appendChild(el("h2", { class: "section-title" }, ["Question Heatmap"]));
+    intro.appendChild(el("div", { class: "count" }, [
+      done + " / " + totalQ + " questions answered at least once · " + missed +
+        " answered wrong at least once. Click a square to see your answers and the explanation.",
+    ]));
+    intro.appendChild(renderHeatLegend());
+    root.appendChild(intro);
+
+    keys.forEach(function (key) {
+      var deck = DECKS[key];
+      var stats = qstatsForDeck(key);
+      var deckDone = 0;
+      deck.questions.forEach(function (q) { if (stats[q.id] && stats[q.id].n) deckDone++; });
+      var everMissed = everMissedIds(key).filter(function (id) {
+        return deck.questions.some(function (q) { return q.id === id; });
+      }).length;
+      var toReview = wrongCountForDeck(key);
+
+      var card = el("div", { class: "card heat-card" });
+      card.appendChild(el("div", { class: "heat-head" }, [
+        el("div", { class: "meta" }, [
+          el("div", { class: "name" }, [deck.label]),
+          el("div", { class: "count" }, [
+            deckDone + " / " + deck.questions.length + " done · " + everMissed + " ever missed · " +
+              toReview + " wrong last time",
+          ]),
+        ]),
+        el("div", { class: "heat-actions" }, [
+          el("button", {
+            class: "secondary", disabled: toReview ? null : "disabled",
+            onclick: function () { startWrongReview(key); },
+          }, ["Review wrong last time (" + toReview + ")"]),
+          el("button", {
+            class: "secondary", disabled: everMissed ? null : "disabled",
+            onclick: function () { startWeakReview(key); },
+          }, ["Review all ever missed (" + everMissed + ")"]),
+        ]),
+      ]));
+
+      var grid = el("div", { class: "heat-grid" });
+      var sel = null;
+      deck.questions.forEach(function (q, i) {
+        var st = stats[q.id];
+        var isSel = state.heatSel && state.heatSel.deck === key && state.heatSel.qid === q.id;
+        if (isSel) sel = { q: q, num: i + 1, st: st };
+        grid.appendChild(el("button", {
+          class: "heat-cell " + heatLevel(st) + (lastWasWrong(st) ? " last-wrong" : "") + (isSel ? " selected" : ""),
+          title: "Q" + (i + 1) + (st && st.n ? " · wrong " + st.w + "/" + st.n : " · not done yet"),
+          onclick: function () {
+            state.heatSel = isSel ? null : { deck: key, qid: q.id };
+            render();
+          },
+        }, [String(i + 1)]));
+      });
+      card.appendChild(grid);
+      if (sel) card.appendChild(renderHeatDetail(key, sel.q, sel.num, sel.st));
+
+      // The questions missed most often, worst first.
+      var worst = deck.questions
+        .map(function (q, i) { return { q: q, num: i + 1, st: stats[q.id] }; })
+        .filter(function (x) { return x.st && x.st.w > 0; })
+        .sort(function (a, b) { return (b.st.w / b.st.n) - (a.st.w / a.st.n) || b.st.w - a.st.w; })
+        .slice(0, 5);
+      if (worst.length) {
+        var list = el("div", { class: "heat-worst" }, [el("div", { class: "topic-dist-title" }, ["Missed most often"])]);
+        worst.forEach(function (x) {
+          list.appendChild(el("button", {
+            class: "heat-worst-row",
+            onclick: function () { state.heatSel = { deck: key, qid: x.q.id }; render(); },
+          }, [
+            el("span", { class: "heat-swatch " + heatLevel(x.st) }),
+            el("span", { class: "heat-worst-num" }, ["Q" + x.num]),
+            el("span", { class: "heat-worst-text" }, [String(x.q.question || "").replace(/[*_`#>\[\]]/g, "").slice(0, 110)]),
+            el("span", { class: "heat-worst-rate" }, [x.st.w + "/" + x.st.n + " wrong"]),
+          ]));
+        });
+        card.appendChild(list);
+      }
+      root.appendChild(card);
+    });
+  }
+
   function renderNavTabs() {
     var tabs = [
       { key: "home", label: "Practice" },
       { key: "overview", label: "📊 Overview" },
+      { key: "heatmap", label: "🔥 Heatmap" },
     ];
     return el("nav", { class: "nav-tabs" }, tabs.map(function (t) {
       return el("button", {
@@ -1257,7 +1501,8 @@
   }
 
   function runKindLabel(kind) {
-    return kind === "review" ? " · Wrong-Answer Review" : kind === "retry" ? " · Retry wrong answers" : "";
+    return kind === "review" ? " · Wrong-Answer Review" : kind === "retry" ? " · Retry wrong answers" :
+      kind === "weak" ? " · Every question ever missed" : "";
   }
 
   function renderSavesCard() {
@@ -1520,6 +1765,27 @@
     buildQuizFromPool(pool, "review");
   }
 
+  // Every question of the set that was ever answered wrong, worst first.
+  function startWeakReview(deckKey) {
+    var deck = DECKS[deckKey];
+    if (!deck) return;
+    var stats = qstatsForDeck(deckKey);
+    var pool = deck.questions.filter(function (q) { return stats[q.id] && stats[q.id].w > 0; });
+    if (pool.length === 0) return;
+    pool.sort(function (a, b) {
+      var x = stats[a.id], y = stats[b.id];
+      return (y.w / y.n) - (x.w / x.n) || y.w - x.w;
+    });
+    if (state.shuffleQuestions) pool = shuffle(pool);
+    var existing = loadInProgress(slotKeyFor(currentExam, deckKey, "weak"));
+    if (existing && answeredCount(existing) > 0 &&
+        !confirm("You have an unfinished review of these questions (" + answeredCount(existing) + "/" +
+          existing.questions.length + " answered). Start over and discard it?")) return;
+    state.selectedDeck = deckKey;
+    state.isWrongReview = true;
+    buildQuizFromPool(pool, "weak");
+  }
+
   function quizQuestion(q, options) {
     return {
       id: q.id,
@@ -1680,6 +1946,7 @@
     recordQuizResults();
     recordHistory();
     recordTopicStats();
+    recordQStats();
     clearInProgress(state.slotKey);
     state.screen = "results";
     render();
@@ -1920,6 +2187,7 @@
   window.addEventListener("online", function () { scheduleSync(0); });
 
   runSavesCleanup();
+  initQStats();
   render();
   if (currentUser()) syncNow();
 })();

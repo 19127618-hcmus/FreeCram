@@ -26,6 +26,8 @@
 
   var root = document.getElementById("app");
   var timerInterval = null;
+  var IDLE_PAUSE_MS = 10 * 60 * 1000; // practice mode: pause the quiz after 10 minutes without any input
+  var lastActivityAt = Date.now();
   var WRONG_STORAGE_KEY = "mcquiz_wrong_v1";
   var INPROGRESS_STORAGE_KEY = "mcquiz_inprogress_v1"; // old single save, migrated into the v2 map
   var SAVES_STORAGE_KEY = "mcquiz_inprogress_v2"; // slotKey -> unfinished quiz snapshot
@@ -57,7 +59,9 @@
     current: 0,
     answers: {}, // index -> selected letter
     locked: {}, // index -> true once answered (practice mode)
-    startTime: null, // Date.now() when the current quiz run started
+    timerAccMs: 0, // answering time counted so far, excluding the running segment
+    timerRunStart: null, // Date.now() when the running segment started, or null while the clock is stopped
+    paused: false, // true after IDLE_PAUSE_MS without any input (practice mode)
     finishedMs: null, // elapsed ms captured when the quiz was submitted
     isWrongReview: false, // true when this run was started from the "Wrong-Answer Review" bank
     runKind: "", // "" (normal) | "review" (wrong-answer bank) | "retry" (retry wrong answers of a result) | "weak" (every question ever missed)
@@ -867,25 +871,71 @@
     return h > 0 ? (h + ":" + pad(m) + ":" + pad(s)) : (pad(m) + ":" + pad(s));
   }
 
+  // The clock only counts answering time: in practice mode it stops while the explanation of an
+  // answered question is shown, and it stops while the quiz is paused for inactivity.
   function startTimer(initialElapsedMs) {
     stopTimer();
-    state.startTime = Date.now() - (initialElapsedMs || 0);
+    state.timerAccMs = initialElapsedMs || 0;
+    state.timerRunStart = null;
     state.finishedMs = null;
-    timerInterval = setInterval(function () {
-      var elText = document.getElementById("quiz-timer");
-      if (elText) elText.textContent = formatTime(Date.now() - state.startTime);
-    }, 1000);
+    state.paused = false;
+    lastActivityAt = Date.now();
+    timerInterval = setInterval(timerTick, 1000);
+    syncTimerRunning();
+  }
+
+  function timerShouldRun() {
+    if (state.screen !== "quiz" || state.paused) return false;
+    if (state.mode === "practice" && state.locked[state.current]) return false;
+    return true;
+  }
+
+  function foldRunningSegment(until) {
+    if (state.timerRunStart === null) return;
+    state.timerAccMs += Math.max(0, until - state.timerRunStart);
+    state.timerRunStart = null;
+  }
+
+  // Start or stop the clock to match what is on screen; called on every render.
+  function syncTimerRunning() {
+    if (!timerInterval || state.finishedMs !== null) return; // no quiz running
+    var run = timerShouldRun();
+    if (run && state.timerRunStart === null) state.timerRunStart = Date.now();
+    else if (!run) foldRunningSegment(Date.now());
+  }
+
+  function timerTick() {
+    var now = Date.now();
+    if (state.mode === "practice" && state.timerRunStart !== null && now - lastActivityAt >= IDLE_PAUSE_MS) {
+      // Idle: the time since the last input is not counted.
+      foldRunningSegment(Math.max(lastActivityAt, state.timerRunStart));
+      state.paused = true;
+      render();
+      return;
+    }
+    var elText = document.getElementById("quiz-timer");
+    if (elText) elText.textContent = formatTime(currentElapsedMs());
+  }
+
+  function resumeFromPause() {
+    state.paused = false;
+    lastActivityAt = Date.now();
+    render();
   }
 
   function stopTimer() {
+    foldRunningSegment(Date.now());
     if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
   }
 
   function currentElapsedMs() {
     if (state.finishedMs !== null) return state.finishedMs;
-    if (state.startTime) return Date.now() - state.startTime;
-    return 0;
+    return state.timerAccMs + (state.timerRunStart !== null ? Date.now() - state.timerRunStart : 0);
   }
+
+  ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "scroll"].forEach(function (type) {
+    window.addEventListener(type, function () { lastActivityAt = Date.now(); }, { passive: true, capture: true });
+  });
 
   function el(tag, attrs, children) {
     var e = document.createElement(tag);
@@ -957,6 +1007,7 @@
   }
 
   function render() {
+    syncTimerRunning();
     // Auto-save on every change while a quiz is running, so closing the tab never loses progress.
     if (state.screen === "quiz") saveInProgress();
     root.innerHTML = "";
@@ -1463,6 +1514,9 @@
     });
     recentCard.appendChild(list);
     root.appendChild(recentCard);
+
+    var historyCard = renderHistoryCard();
+    if (historyCard) root.appendChild(historyCard);
   }
 
   function renderExamSwitcher() {
@@ -1731,9 +1785,6 @@
         ])
       );
     }
-
-    var historyCard = renderHistoryCard();
-    if (historyCard) root.appendChild(historyCard);
   }
 
   function startQuiz() {
@@ -1826,9 +1877,24 @@
         el("div", { style: "width:" + Math.round(((idx) / total) * 100) + "%" }),
       ]),
       el("div", { class: "progress-text" }, [(idx + 1) + " / " + total]),
-      el("div", { class: "timer", id: "quiz-timer" }, [formatTime(currentElapsedMs())]),
+      el("div", {
+        class: "timer" + (state.timerRunStart === null ? " stopped" : ""),
+        id: "quiz-timer",
+        title: state.timerRunStart === null ? "Timer stopped (it only counts while you are choosing an answer)" : "Answering time",
+      }, [formatTime(currentElapsedMs())]),
     ]);
     card.appendChild(progressWrap);
+
+    if (state.paused) {
+      card.appendChild(el("div", { class: "pause-panel" }, [
+        el("div", { class: "pause-icon" }, ["⏸"]),
+        el("h2", { class: "section-title" }, ["Paused"]),
+        el("p", { class: "count" }, ["No activity for 10 minutes, so the quiz was paused. The idle time is not counted."]),
+        el("button", { class: "primary", style: "width:auto;padding:12px 28px;", onclick: resumeFromPause }, ["▶ Resume"]),
+      ]));
+      root.appendChild(card);
+      return;
+    }
 
     if (state.isWrongReview) {
       card.appendChild(el("span", { class: "tag warn" }, ["🔁 Wrong-Answer Review"]));
@@ -2158,6 +2224,10 @@
 
   document.addEventListener("keydown", function (e) {
     if (state.screen !== "quiz") return;
+    if (state.paused) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); resumeFromPause(); }
+      return;
+    }
     var tag = e.target && e.target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") return;
     if (e.key === "ArrowRight") {

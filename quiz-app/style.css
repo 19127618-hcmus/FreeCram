@@ -988,3 +988,15 @@ footer.hint {
   .heat-actions { width: 100%; }
   .heat-actions button { flex: 1; }
 }
+
+.timer.stopped {
+  color: var(--text-dim);
+  background: rgba(138,147,166,0.12);
+}
+
+.pause-panel {
+  text-align: center;
+  padding: 36px 12px 20px;
+}
+.pause-panel .pause-icon { font-size: 2.4rem; margin-bottom: 6px; }
+.pause-panel .count { margin: 6px 0 18px; }

@@ -355,6 +355,22 @@
     touchState();
   }
 
+  // A saved run keeps its own copy of each question. Swap in the current text (question,
+  // explanation, answer…) from the loaded deck so edits show up, keeping the saved option order.
+  function refreshQuestions(saved, deck) {
+    var byId = {};
+    deck.questions.forEach(function (q) { byId[q.id] = q; });
+    return saved.map(function (sq) {
+      var q = byId[sq.id];
+      if (!q) return sq;
+      var byLetter = {};
+      q.options.forEach(function (o) { byLetter[o.letter] = o; });
+      var options = (sq.options || []).map(function (o) { return byLetter[o.letter]; }).filter(Boolean);
+      if (options.length !== q.options.length) options = q.options.slice();
+      return quizQuestion(q, options);
+    });
+  }
+
   function resumeInProgress(slot) {
     var snap = loadInProgress(slot);
     if (snap && snap.examKey && EXAMS[snap.examKey]) setExam(snap.examKey);
@@ -364,7 +380,7 @@
     state.isWrongReview = !!snap.isWrongReview;
     state.runKind = snap.runKind || (snap.isWrongReview ? "review" : "");
     state.slotKey = slot;
-    state.questions = snap.questions;
+    state.questions = refreshQuestions(snap.questions, DECKS[snap.deckKey]);
     state.current = snap.current || 0;
     state.answers = snap.answers || {};
     state.locked = snap.locked || {};

@@ -12,6 +12,9 @@
   --warn: #f2b84b;
   --radius: 12px;
   font-size: 16px;
+  /* Stop iOS/Android from inflating text unevenly when the phone is rotated to landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 * { box-sizing: border-box; }

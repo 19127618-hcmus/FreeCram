@@ -43,7 +43,8 @@
   // Cloud sync (see cloud.js / supabase/schema.sql)
   var USER_STORAGE_KEY = "mcquiz_user_v1"; // username signed in on this browser
   var LINKED_STORAGE_KEY = "mcquiz_linked_user_v1"; // username this browser's data was merged into
-  var STATE_TS_STORAGE_KEY = "mcquiz_state_ts_v1"; // epoch ms of the last local change to the synced state
+  var STATE_TS_STORAGE_KEY = "mcquiz_state_ts_v1"; // no longer used, only removed on sign-out
+  var BASE_STORAGE_KEY = "mcquiz_sync_base_v1"; // the cloud state this browser last synced with
   var PENDING_STORAGE_KEY = "mcquiz_pending_attempts_v1"; // history ids not yet uploaded
   var CLEARED_STORAGE_KEY = "mcquiz_cleared_v1"; // "examKey:deckKey" -> history cleared up to this time
 
@@ -519,8 +520,10 @@
   }
 
   // ==== Cloud sync (Supabase, username-only) ====
-  // History records are merged by id (never lost). The rest (wrong-answer bank, topic stats,
-  // in-progress quiz, "cleared" markers) is one document per user: the most recent change wins.
+  // History records are merged by id (never lost). The rest (wrong-answer bank, stats, unfinished
+  // quizzes, "cleared" markers) is one document per user. Each browser remembers the cloud copy it
+  // last synced with (the base) and only adds what changed here since then, so a browser holding
+  // old data can never overwrite what another device did.
   function loadJson(key, fallback) {
     try {
       var raw = localStorage.getItem(key);
@@ -550,18 +553,9 @@
   function normalizeUsername(name) { return String(name || "").trim().toLowerCase(); }
   function validUsername(u) { return /^[a-z0-9._-]{3,32}$/.test(u); }
 
-  function stateTs() {
-    try { return Number(localStorage.getItem(STATE_TS_STORAGE_KEY)) || 0; } catch (e) { return 0; }
-  }
-
-  function setStateTs(ts) {
-    try { localStorage.setItem(STATE_TS_STORAGE_KEY, String(ts)); } catch (e) { /* ignore */ }
-  }
-
   // Call after any local change to the synced state document.
   function touchState(delay) {
     if (applyingRemote) return;
-    setStateTs(Math.max(Date.now(), stateTs() + 1));
     scheduleSync(delay === undefined ? 1500 : delay);
   }
 
@@ -667,20 +661,17 @@
 
   function applySyncedState(remote) {
     remote = remote || {};
-    // A device running an older version saves no qstats: keep ours and push them back up.
-    var keepLocalQStats = !remote.qstats && Object.keys(loadQStats()).length > 0;
     applyingRemote = true;
     try {
       saveWrongStore(remote.wrong || {});
       saveTopicStats(remote.topicStats || {});
-      if (remote.qstats) saveQStats(remote.qstats);
+      saveQStats(remote.qstats || {});
       writeSaves(cleanupSaves(expandSaves(remoteSaves(remote)), Date.now()));
       saveJson(CLEARED_STORAGE_KEY, remote.cleared || {});
       saveHistory(filterCleared(loadHistory(), remote.cleared || {}));
     } finally {
       applyingRemote = false;
     }
-    if (keepLocalQStats) touchState();
   }
 
   // First sign-in on a browser: combine what it has locally with what the account already has.
@@ -715,6 +706,87 @@
       });
     });
     return { wrong: wrong, topicStats: topicStats, qstats: mergeQStats(a.qstats, b.qstats), saves: saves, cleared: cleared };
+  }
+
+  // JSON with sorted keys (the database does not keep key order), to compare two values.
+  function canonical(v) {
+    if (Array.isArray(v)) return "[" + v.map(canonical).join(",") + "]";
+    if (v && typeof v === "object") {
+      return "{" + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ":" + canonical(v[k]); }).join(",") + "}";
+    }
+    return JSON.stringify(v === undefined ? null : v);
+  }
+
+  function same(a, b) { return canonical(a) === canonical(b); }
+
+  // Three-way merge of { key: value } maps: a key only one side changed takes that side's value;
+  // a key both sides changed goes to both(base, local, remote). undefined = key not there.
+  function merge3(base, local, remote, both) {
+    base = base || {}; local = local || {}; remote = remote || {};
+    var keys = {}, out = {};
+    [base, local, remote].forEach(function (m) { Object.keys(m).forEach(function (k) { keys[k] = true; }); });
+    Object.keys(keys).forEach(function (k) {
+      var b = base[k], l = local[k], r = remote[k];
+      var v = same(l, b) || same(l, r) ? r : same(r, b) ? l : both(b, l, r);
+      if (v !== undefined) out[k] = v;
+    });
+    return out;
+  }
+
+  function mergeWrongDeck(b, l, r) {
+    var out = merge3(b, l, r, function (x, y) { return y; });
+    return Object.keys(out).length ? out : undefined;
+  }
+
+  function mergeTopicDeck(b, l, r) {
+    var out = merge3(b, l, r, function (x, y, z) {
+      x = x || { correct: 0, total: 0 }; y = y || { correct: 0, total: 0 }; z = z || { correct: 0, total: 0 };
+      var total = y.total + z.total - x.total;
+      return total > 0 ? { correct: Math.max(0, y.correct + z.correct - x.correct), total: total } : undefined;
+    });
+    return Object.keys(out).length ? out : undefined;
+  }
+
+  function mergeQStatsDeck(b, l, r) {
+    var out = merge3(b, l, r, function (x, y, z) {
+      if (!y || !z) return y || z; // cleared on one side, answered again on the other
+      x = x || { n: 0, w: 0 };
+      var older = y.t <= z.t ? y : z, newer = older === y ? z : y;
+      var added = newer.n - x.n; // answers only the newer side has
+      if (added <= 0 || older.n <= x.n) return newer; // one side was cleared since the base
+      return { n: y.n + z.n - x.n, w: Math.max(0, y.w + z.w - x.w),
+               h: (older.h + newer.h.slice(-added)).slice(-QSTATS_HISTORY_LEN), a: newer.a, t: newer.t };
+    });
+    return Object.keys(out).length ? out : undefined;
+  }
+
+  function mergeSave(b, l, r) {
+    // Finished or discarded on one side: only keep the run if the other side answered more since.
+    // (An open quiz tab re-saves itself all the time without any new answer.)
+    if (!l || !r) {
+      var left = l || r;
+      return b && same(left.answers, b.answers) ? undefined : left;
+    }
+    return (l.savedAt || 0) > (r.savedAt || 0) ? l : r;
+  }
+
+  function mergeWithBase(base, local, remote) {
+    return {
+      wrong: merge3(base.wrong, local.wrong, remote.wrong, mergeWrongDeck),
+      topicStats: merge3(base.topicStats, local.topicStats, remote.topicStats, mergeTopicDeck),
+      // a device still running an older version may save no qstats: keep the ones we know
+      qstats: merge3(base.qstats, local.qstats, remote.qstats || base.qstats, mergeQStatsDeck),
+      saves: merge3(base.saves, local.saves, remoteSaves(remote), mergeSave),
+      cleared: merge3(base.cleared, local.cleared, remote.cleared, function (b, l, r) { return Math.max(l || 0, r || 0); }),
+    };
+  }
+
+  // A browser that synced before bases existed cannot tell its own changes from old data, so
+  // what it holds now counts as already synced: the cloud copy wins once.
+  function initSyncBase() {
+    var user = currentUser();
+    if (!user || localStorage.getItem(LINKED_STORAGE_KEY) !== user) return;
+    if (!loadJson(BASE_STORAGE_KEY, null)) saveJson(BASE_STORAGE_KEY, localSyncedState());
   }
 
   function mergeRemoteAttempts(remoteList, cleared) {
@@ -757,43 +829,48 @@
         var remoteTs = Number(remote.updated_at) || 0;
         var remoteAttempts = remote.attempts || [];
 
-        if (localStorage.getItem(LINKED_STORAGE_KEY) !== user) {
+        var remoteState = remote.state || {};
+        var local = localSyncedState();
+        var firstLink = localStorage.getItem(LINKED_STORAGE_KEY) !== user;
+        var base = loadJson(BASE_STORAGE_KEY, null) || {};
+        var merged = firstLink ? mergeStates(local, remoteState) : mergeWithBase(base, local, remoteState);
+
+        // The quiz open here was finished on another device and nothing was answered here since:
+        // leave it, or this tab would keep saving it again as unfinished.
+        var slot = state.slotKey, baseSave = (base.saves || {})[slot];
+        if (state.screen === "quiz" && baseSave && !merged.saves[slot] && same(baseSave.answers, state.answers) &&
+            remoteAttempts.some(function (r) {
+              return r.examKey === baseSave.examKey && r.deckKey === baseSave.deckKey &&
+                !!r.isWrongReview === !!baseSave.isWrongReview && r.finishedAt > (baseSave.savedAt || 0);
+            })) {
+          stopTimer();
+          state.screen = "home";
+          changed = true;
+        }
+
+        // Safe during a running quiz too: the run itself lives in memory, only storage changes.
+        if (!same(merged, local)) { applySyncedState(merged); changed = true; }
+        if (mergeRemoteAttempts(remoteAttempts, merged.cleared)) changed = true;
+        saveJson(BASE_STORAGE_KEY, remoteState);
+
+        var upload = Promise.resolve();
+        if (firstLink) {
           var remoteIds = {};
           remoteAttempts.forEach(function (r) { remoteIds[r.id] = true; });
-          var merged = mergeStates(localSyncedState(), remote.state);
-          applySyncedState(merged);
-          mergeRemoteAttempts(remoteAttempts, merged.cleared);
           saveJson(PENDING_STORAGE_KEY, loadHistory()
             .filter(function (r) { return !remoteIds[r.id]; })
             .map(function (r) { return r.id; }));
           localStorage.setItem(LINKED_STORAGE_KEY, user);
-          var ts = Math.max(Date.now(), remoteTs + 1);
-          setStateTs(ts);
           changed = true;
-          return pushPending(user).then(function () {
-            return CloudApi.putState(user, localSyncedState(), ts);
-          });
+          upload = pushPending(user);
         }
-
-        var remoteNewer = remoteTs > stateTs();
-        var cleared = remoteNewer && remote.state ? remote.state.cleared || {} : loadJson(CLEARED_STORAGE_KEY, {});
-        if (mergeRemoteAttempts(remoteAttempts, cleared)) changed = true;
-        var localTs = stateTs();
-        if (remoteTs > localTs) {
-          if (state.screen === "quiz") return; // never swap data under a running quiz
-          applySyncedState(remote.state);
-          setStateTs(remoteTs);
-          changed = true;
-        } else if (localTs > remoteTs) {
-          return CloudApi.putState(user, localSyncedState(), localTs).then(function (res) {
-            var storedTs = Number(res && res.updated_at) || 0;
-            if (storedTs > localTs && state.screen !== "quiz") { // another device saved something newer
-              applySyncedState(res.state);
-              setStateTs(storedTs);
-              changed = true;
-            }
-          });
-        }
+        if (same(merged, remoteState)) return upload;
+        var ts = Math.max(Date.now(), remoteTs + 1);
+        return upload.then(function () { return CloudApi.putState(user, merged, ts); }).then(function (res) {
+          if (currentUser() !== user) return;
+          if (Number(res && res.updated_at) === ts) saveJson(BASE_STORAGE_KEY, merged);
+          else syncQueued = true; // another device saved in between: merge again
+        });
       })
       .then(function () {
         setSyncStatus("ok");
@@ -843,7 +920,7 @@
       if (unsynced && !confirm("Could not sync the latest changes. Sign out anyway? They will be lost from this browser.")) return;
       // The data lives in the cloud now: clear this browser so another username starts clean.
       [HISTORY_STORAGE_KEY, WRONG_STORAGE_KEY, TOPIC_STATS_STORAGE_KEY, QSTATS_STORAGE_KEY, INPROGRESS_STORAGE_KEY, SAVES_STORAGE_KEY,
-        CLEARED_STORAGE_KEY, PENDING_STORAGE_KEY, STATE_TS_STORAGE_KEY, LINKED_STORAGE_KEY, USER_STORAGE_KEY]
+        CLEARED_STORAGE_KEY, PENDING_STORAGE_KEY, STATE_TS_STORAGE_KEY, BASE_STORAGE_KEY, LINKED_STORAGE_KEY, USER_STORAGE_KEY]
         .forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } });
       syncStatus = { kind: "idle", at: null, message: "" };
       state.screen = "home";
@@ -2274,6 +2351,7 @@
 
   runSavesCleanup();
   initQStats();
+  initSyncBase();
   render();
   if (currentUser()) syncNow();
 })();

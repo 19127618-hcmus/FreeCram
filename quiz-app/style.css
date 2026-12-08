@@ -959,36 +959,45 @@ footer.hint {
 .set-switch.quick { border-color: var(--warn); }
 .set-switch.quick button.active { background: var(--warn); color: var(--on-warn); }
 
-/* ---- Theme switch (light / dark / system) ---- */
-.theme-switch {
-  display: inline-flex;
+/* ---- Theme switch: one icon that opens a small menu ---- */
+.theme-switch { position: relative; }
+.theme-switch button { display: flex; align-items: center; border: none; background: transparent; color: var(--text-dim); font: inherit; cursor: pointer; }
+.theme-switch svg { display: block; }
+.theme-trigger { justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; }
+.theme-trigger:hover, .theme-switch.open .theme-trigger { background: var(--panel-2); color: var(--text); }
+.theme-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+  padding-top: 6px; /* not a margin: the mouse must not leave the switch on its way to the menu */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .15s ease, transform .15s ease, visibility .15s;
+}
+.theme-switch.open .theme-menu { visibility: visible; opacity: 1; transform: none; }
+.theme-list {
+  display: flex;
+  flex-direction: column;
   gap: 2px;
-  padding: 2px;
+  min-width: 124px;
+  padding: 4px;
   border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--panel-2);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 8px 28px var(--shadow);
 }
-.theme-switch button {
-  width: 32px;
-  height: 28px;
-  padding: 0;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  font-size: 0.85rem;
-  line-height: 1;
-  opacity: 0.55;
-  cursor: pointer;
-}
-.theme-switch button:hover { opacity: 1; }
-.theme-switch button.active { background: var(--panel); box-shadow: 0 0 0 1px var(--accent); opacity: 1; }
+.theme-list button { gap: 10px; padding: 8px 10px; border-radius: 7px; font-size: 0.88rem; }
+.theme-list button:hover { background: var(--panel-2); color: var(--text); }
+.theme-list button.active { color: var(--accent); }
 @media (max-width: 480px) {
   /* Same row as the logo, so the switch does not take a row of its own. */
   header.top { column-gap: 10px; }
-  header.top .brand-row { flex: 1 1 0; gap: 10px; }
-  header.top h1 { font-size: 0.95rem; }
+  header.top .brand-row { flex: 1 1 0; }
   .theme-switch { order: 1; }
-  .theme-switch button { width: 28px; height: 32px; }
+  .theme-trigger { width: 40px; height: 40px; }
+  .theme-list button { min-height: 42px; }
   .account-bar { order: 2; flex-basis: 100%; }
   .nav-row-top { order: 3; }
 }

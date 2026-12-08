@@ -1063,30 +1063,66 @@
     }));
   }
 
+  function themeIcon(shapes) {
+    return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + shapes + "</svg>";
+  }
+  var THEMES = [
+    { key: "light", label: "Light", icon: themeIcon('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>') },
+    { key: "dark", label: "Dark", icon: themeIcon('<path d="M20.5 14A8.5 8.5 0 1 1 10 3.5 6.8 6.8 0 0 0 20.5 14z"/>') },
+    { key: "system", label: "System", icon: themeIcon('<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/>') },
+  ];
+
+  // One icon; the choices open on hover, or on click / tap where there is no mouse.
   // Changes the colours in place, without render(), so nothing on the current screen is reset.
   function renderThemeSwitch() {
-    var buttons = [
-      { key: "light", icon: "☀️", label: "Light theme" },
-      { key: "dark", icon: "🌙", label: "Dark theme" },
-      { key: "system", icon: "💻", label: "Same as system" },
-    ].map(function (t) {
-      return el("button", {
-        title: t.label,
-        "aria-label": t.label,
-        "data-choice": t.key,
-        onclick: function () { window.Theme.set(t.key); mark(); },
-      }, [t.icon]);
+    var hovering = false;
+    var trigger = el("button", {
+      class: "theme-trigger", "aria-haspopup": "true",
+      onclick: function () { setOpen(hovering || !wrap.classList.contains("open")); },
     });
+    var items = THEMES.map(function (t) {
+      return el("button", {
+        "data-choice": t.key,
+        onclick: function () { window.Theme.set(t.key); mark(); trigger.focus(); setOpen(false); },
+      }, [el("span", { html: t.icon }), t.label]);
+    });
+    var wrap = el("div", {
+      class: "theme-switch",
+      onpointerenter: function (e) { if (e.pointerType === "mouse") { hovering = true; setOpen(true); } },
+      onpointerleave: function (e) { if (e.pointerType === "mouse") { hovering = false; setOpen(false); } },
+      onkeydown: function (e) { if (e.key === "Escape") { trigger.focus(); setOpen(false); } },
+      onfocusout: function (e) { if (e.relatedTarget && !wrap.contains(e.relatedTarget)) setOpen(false); },
+    }, [
+      trigger,
+      el("div", { class: "theme-menu" }, [el("div", { class: "theme-list", role: "group", "aria-label": "Theme" }, items)]),
+    ]);
+    function setOpen(open) {
+      wrap.classList.toggle("open", open);
+      trigger.setAttribute("aria-expanded", String(open));
+    }
     function mark() {
-      buttons.forEach(function (b) {
-        var active = b.getAttribute("data-choice") === window.Theme.get();
-        b.className = active ? "active" : "";
-        b.setAttribute("aria-pressed", String(active));
+      THEMES.forEach(function (t, i) {
+        var active = t.key === window.Theme.get();
+        items[i].className = active ? "active" : "";
+        items[i].setAttribute("aria-pressed", String(active));
+        if (!active) return;
+        trigger.innerHTML = t.icon;
+        trigger.setAttribute("aria-label", "Theme: " + t.label);
       });
     }
     mark();
-    return el("div", { class: "theme-switch", role: "group", "aria-label": "Theme" }, buttons);
+    setOpen(false);
+    return wrap;
   }
+
+  // A tap anywhere else closes the theme menu.
+  document.addEventListener("pointerdown", function (e) {
+    var open = document.querySelector(".theme-switch.open");
+    if (!open || open.contains(e.target)) return;
+    open.classList.remove("open");
+    open.querySelector(".theme-trigger").setAttribute("aria-expanded", "false");
+  });
 
   function renderAccountBar() {
     if (!cloudEnabled()) return null;

@@ -10,11 +10,37 @@
   --good: #3ecf8e;
   --bad: #ef5a5a;
   --warn: #f2b84b;
+  --on-warn: #1b1400;
+  --strong: #fff;
+  --link-hover: #7aa8ff;
+  --badge-text: #9dbdff;
+  --shadow: rgba(0,0,0,0.5);
+  color-scheme: dark;
   --radius: 12px;
   font-size: 16px;
   /* Stop iOS/Android from inflating text unevenly when the phone is rotated to landscape. */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f6fa;
+  --panel: #ffffff;
+  --panel-2: #f3f5f9;
+  --border: #d5dbe6;
+  --text: #1a1f2b;
+  --text-dim: #566074;
+  --accent: #2563eb;
+  --accent-2: #1d4fc4;
+  --good: #0b7347;
+  --bad: #c22f2f;
+  --warn: #8a5800;
+  --on-warn: #fff;
+  --strong: #0b0f18;
+  --link-hover: #1d4fc4;
+  --badge-text: #1d4fc4;
+  --shadow: rgba(26,31,43,0.18);
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -319,7 +345,7 @@ button.ghost {
 
 .question-text ul { margin: 4px 0 10px; padding-left: 20px; }
 .question-text li { margin: 4px 0; }
-.question-text strong { color: #fff; }
+.question-text strong { color: var(--strong); }
 .question-text p { margin: 0 0 10px; }
 .question-text p:last-child { margin-bottom: 0; }
 
@@ -610,7 +636,7 @@ footer.hint {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.explanation a:hover { color: #7aa8ff; }
+.explanation a:hover { color: var(--link-hover); }
 
 /* ---- Cloud sync account bar ---- */
 .account-bar {
@@ -931,7 +957,41 @@ footer.hint {
 .set-switch button:hover { color: var(--text); }
 .set-switch.full button.active { background: var(--accent); color: #fff; }
 .set-switch.quick { border-color: var(--warn); }
-.set-switch.quick button.active { background: var(--warn); color: #1b1400; }
+.set-switch.quick button.active { background: var(--warn); color: var(--on-warn); }
+
+/* ---- Theme switch (light / dark / system) ---- */
+.theme-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-2);
+}
+.theme-switch button {
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.85rem;
+  line-height: 1;
+  opacity: 0.55;
+  cursor: pointer;
+}
+.theme-switch button:hover { opacity: 1; }
+.theme-switch button.active { background: var(--panel); box-shadow: 0 0 0 1px var(--accent); opacity: 1; }
+@media (max-width: 480px) {
+  /* Same row as the logo, so the switch does not take a row of its own. */
+  header.top { column-gap: 10px; }
+  header.top .brand-row { flex: 1 1 0; gap: 10px; }
+  header.top h1 { font-size: 0.95rem; }
+  .theme-switch { order: 1; }
+  .theme-switch button { width: 28px; height: 32px; }
+  .account-bar { order: 2; flex-basis: 100%; }
+  .nav-row-top { order: 3; }
+}
 
 .quick-start { display: flex; align-items: center; gap: 12px 20px; padding: 14px 20px; border-color: var(--warn); }
 .quick-start .meta { flex: 1; min-width: 140px; }
@@ -973,7 +1033,7 @@ h2.group-title span { font-size: 0.78rem; font-weight: 400; text-transform: none
 .tile-head { display: flex; align-items: baseline; gap: 8px; font-size: 0.95rem; }
 .tile-head .name { flex: 1; min-width: 0; font-weight: 600; }
 .tile-sub { color: var(--text-dim); font-size: 0.78rem; }
-.tile-badge { padding: 0 7px; border-radius: 99px; background: rgba(79,140,255,0.18); color: #9dbdff; font-size: 0.75rem; }
+.tile-badge { padding: 0 7px; border-radius: 99px; background: rgba(79,140,255,0.18); color: var(--badge-text); font-size: 0.75rem; }
 
 .start-bar {
   position: sticky;
@@ -986,7 +1046,7 @@ h2.group-title span { font-size: 0.78rem; font-weight: 400; text-transform: none
   border: 1px solid var(--accent);
   border-radius: var(--radius);
   background: var(--panel);
-  box-shadow: 0 8px 28px rgba(0,0,0,0.5);
+  box-shadow: 0 8px 28px var(--shadow);
 }
 .start-bar .name { flex: 1; min-width: 0; font-weight: 600; }
 .start-bar button.primary { width: auto; margin: 0; padding: 11px 24px; white-space: nowrap; }

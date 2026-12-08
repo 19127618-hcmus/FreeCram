@@ -1063,6 +1063,31 @@
     }));
   }
 
+  // Changes the colours in place, without render(), so nothing on the current screen is reset.
+  function renderThemeSwitch() {
+    var buttons = [
+      { key: "light", icon: "☀️", label: "Light theme" },
+      { key: "dark", icon: "🌙", label: "Dark theme" },
+      { key: "system", icon: "💻", label: "Same as system" },
+    ].map(function (t) {
+      return el("button", {
+        title: t.label,
+        "aria-label": t.label,
+        "data-choice": t.key,
+        onclick: function () { window.Theme.set(t.key); mark(); },
+      }, [t.icon]);
+    });
+    function mark() {
+      buttons.forEach(function (b) {
+        var active = b.getAttribute("data-choice") === window.Theme.get();
+        b.className = active ? "active" : "";
+        b.setAttribute("aria-pressed", String(active));
+      });
+    }
+    mark();
+    return el("div", { class: "theme-switch", role: "group", "aria-label": "Theme" }, buttons);
+  }
+
   function renderAccountBar() {
     if (!cloudEnabled()) return null;
     var user = currentUser();
@@ -1249,6 +1274,7 @@
           ]),
         ]),
         state.screen !== "quiz" ? renderAccountBar() : null,
+        renderThemeSwitch(),
         ["home", "overview", "heatmap", "overall"].indexOf(state.screen) >= 0 ? renderNavTabs() : null,
       ])
     );

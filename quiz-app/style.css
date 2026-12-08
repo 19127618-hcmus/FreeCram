@@ -1003,3 +1003,37 @@ footer.hint {
 }
 .pause-panel .pause-icon { font-size: 2.4rem; margin-bottom: 6px; }
 .pause-panel .count { margin: 6px 0 18px; }
+
+/* ---- Set mode switch (60 questions / Speed 10) ---- */
+.set-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-2);
+}
+.set-switch button {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.set-switch button:hover { color: var(--text); }
+.set-switch.full button.active { background: var(--accent); color: #fff; }
+.set-switch.quick { border-color: var(--warn); }
+.set-switch.quick button.active { background: var(--warn); color: #1b1400; }
+
+.quick-start { border-color: var(--warn); }
+.tag.source { margin-left: 6px; }
+.overall-avg { margin-bottom: 16px; color: var(--text-dim); }
+.overall-avg strong { font-size: 1.8rem; }
+@media (max-width: 480px) {
+  .nav-tabs { gap: 4px; }
+  .nav-tab { flex: 1; padding-left: 6px; padding-right: 6px; }
+}

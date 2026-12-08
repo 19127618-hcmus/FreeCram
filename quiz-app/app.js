@@ -10,10 +10,112 @@
   var DECKS = {};
   var EXAM_META = { blueprint: [], examInfo: {} };
 
+  // ---- Speed mode: every question of an exam, without repeats, cut into sets of 10 ----
+  // The speed sets are normal decks with their own keys (q10_...), so their history, wrong answers
+  // and stats never mix with the full sets. Which of the two kinds is shown depends on setMode.
+  var SET_MODE_STORAGE_KEY = "mcquiz_setmode_v1";
+  var QUICK_SIZE = 10;
+  var QUICK_PREFIX = "q10_";
+  // Same question as another one, only worded differently ("examKey:deckKey:questionId").
+  var QUICK_SKIP = { "agentforce:exam1:23": true }; // = freecram3 #52
+  var setMode = "full"; // full | quick
+  try { if (localStorage.getItem(SET_MODE_STORAGE_KEY) === "quick") setMode = "quick"; } catch (e) { /* ignore */ }
+
+  function isQuickKey(deckKey) { return String(deckKey).indexOf(QUICK_PREFIX) === 0; }
+  function inSetMode(deckKey) { return isQuickKey(deckKey) === (setMode === "quick"); }
+
+  // "Đề 1 - Agentforce Specialist (60 câu)" -> "Đề 1"
+  function shortDeckLabel(label) {
+    return String(label).replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+-\s+.*$/, "");
+  }
+
+  // Question ids are only unique inside their own deck, and a mixed set draws from several decks.
+  function quickId(deckKey, qid) {
+    var h = 5381, str = deckKey + ":" + qid;
+    for (var i = 0; i < str.length; i++) h = ((h * 33) ^ str.charCodeAt(i)) >>> 0;
+    return h;
+  }
+
+  function buildQuickDecks(examKey, decks) {
+    function isFree(key) { return /^freecram/.test(key); }
+    var keys = Object.keys(decks);
+    var ordered = keys.filter(isFree).concat(keys.filter(function (k) { return !isFree(k); }));
+    var seen = {}, free = [], other = [], leftovers = [], out = {};
+
+    ordered.forEach(function (key) {
+      var source = shortDeckLabel(decks[key].label);
+      var fresh = [];
+      decks[key].questions.forEach(function (q, i) {
+        var text = String(q.question).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+        if (seen[text]) return;
+        seen[text] = true;
+        if (QUICK_SKIP[examKey + ":" + key + ":" + q.id]) return;
+        var copy = Object.assign({}, q);
+        copy.id = quickId(key, q.id);
+        copy.source = source + " · Q" + (i + 1);
+        fresh.push({ q: copy, source: source, free: isFree(key) });
+      });
+      var parts = Math.floor(fresh.length / QUICK_SIZE);
+      for (var p = 0; p < parts; p++) {
+        (isFree(key) ? free : other).push({
+          key: QUICK_PREFIX + key + "_" + (p + 1),
+          from: source + " (part " + (p + 1) + "/" + parts + ")",
+          items: fresh.slice(p * QUICK_SIZE, (p + 1) * QUICK_SIZE),
+        });
+      }
+      leftovers = leftovers.concat(fresh.slice(parts * QUICK_SIZE));
+    });
+
+    // What is left of each deck goes into mixed sets; a tiny last one joins the set before it.
+    var chunks = [];
+    for (var i = 0; i < leftovers.length; i += QUICK_SIZE) chunks.push(leftovers.slice(i, i + QUICK_SIZE));
+    if (chunks.length > 1 && chunks[chunks.length - 1].length < QUICK_SIZE / 2) {
+      var tail = chunks.pop();
+      chunks.push(chunks.pop().concat(tail));
+    }
+    chunks.forEach(function (items, n) {
+      var names = [];
+      items.forEach(function (it) { if (names.indexOf(it.source) < 0) names.push(it.source); });
+      (items[0].free ? free : other).push({
+        key: QUICK_PREFIX + "mix_" + (n + 1), from: "Mix: " + names.join(" + "), items: items,
+      });
+    });
+
+    free.concat(other).forEach(function (set, n) {
+      out[set.key] = {
+        label: "Speed " + (n + 1) + " · " + set.from,
+        questions: set.items.map(function (it) { return it.q; }),
+      };
+    });
+    return out;
+  }
+
+  Object.keys(EXAMS).forEach(function (examKey) {
+    var exam = EXAMS[examKey];
+    exam.decks = Object.assign({}, exam.decks, buildQuickDecks(examKey, exam.decks || {}));
+  });
+
+  function decksInMode(examKey) {
+    var all = EXAMS[examKey].decks, out = {};
+    Object.keys(all).forEach(function (key) { if (inSetMode(key)) out[key] = all[key]; });
+    return out;
+  }
+
+  function switchSetMode(mode) {
+    if (mode === setMode) return;
+    setMode = mode;
+    try { localStorage.setItem(SET_MODE_STORAGE_KEY, mode); } catch (e) { /* ignore */ }
+    DECKS = decksInMode(currentExam);
+    state.selectedDeck = null;
+    state.heatSel = null;
+    if (state.screen === "results") state.screen = "home";
+    render();
+  }
+
   function setExam(examKey) {
     if (!EXAMS[examKey]) examKey = Object.keys(EXAMS)[0];
     currentExam = examKey;
-    DECKS = EXAMS[examKey].decks || {};
+    DECKS = decksInMode(examKey);
     EXAM_META = EXAMS[examKey].meta || { blueprint: [], examInfo: {} };
     try { localStorage.setItem(EXAM_STORAGE_KEY, examKey); } catch (e) { /* ignore */ }
   }
@@ -33,7 +135,7 @@
   var SAVES_STORAGE_KEY = "mcquiz_inprogress_v2"; // slotKey -> unfinished quiz snapshot
   var SAVE_MAX_AGE_MS = 30 * 24 * 3600 * 1000; // unfinished quizzes are dropped after 30 days
   var SAVE_EMPTY_MAX_AGE_MS = 24 * 3600 * 1000; // ...or after 1 day if no question was answered
-  var SAVE_MAX_COUNT = 20; // keep at most this many unfinished quizzes (newest first)
+  var SAVE_MAX_COUNT = 20; // keep at most this many unfinished quizzes per set mode (newest first)
   var HISTORY_STORAGE_KEY = "mcquiz_history_v1";
   var HISTORY_KEEP_ANSWERS = 30; // once synced, only the newest attempts keep per-question answers locally
   var TOPIC_STATS_STORAGE_KEY = "mcquiz_topicstats_v1";
@@ -274,7 +376,10 @@
       keep[slot] = snap;
     });
     var slots = Object.keys(keep).sort(function (a, b) { return (keep[b].savedAt || 0) - (keep[a].savedAt || 0); });
-    slots.slice(SAVE_MAX_COUNT).forEach(function (slot) { delete keep[slot]; });
+    [true, false].forEach(function (quick) {
+      slots.filter(function (slot) { return isQuickKey(keep[slot].deckKey) === quick; })
+        .slice(SAVE_MAX_COUNT).forEach(function (slot) { delete keep[slot]; });
+    });
     return keep;
   }
 
@@ -314,6 +419,7 @@
     var map = loadSaves();
     return Object.keys(map)
       .map(function (slot) { return map[slot]; })
+      .filter(function (snap) { return inSetMode(snap.deckKey); })
       .sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); });
   }
 
@@ -350,9 +456,11 @@
     touchState();
   }
 
+  // Only the saves of the set mode on screen.
   function clearAllSaves() {
-    if (Object.keys(loadSaves()).length === 0) return;
-    writeSaves({});
+    var map = loadSaves();
+    Object.keys(map).forEach(function (slot) { if (inSetMode(map[slot].deckKey)) delete map[slot]; });
+    writeSaves(map);
     touchState();
   }
 
@@ -491,7 +599,7 @@
   }
 
   function historyForExam(examKey) {
-    return loadHistory().filter(function (r) { return r.examKey === examKey; });
+    return loadHistory().filter(function (r) { return r.examKey === examKey && inSetMode(r.deckKey); });
   }
 
   function historyForDeck(deckKey) {
@@ -928,8 +1036,21 @@
     });
   }
 
+  function renderSetModeSwitch() {
+    return el("div", { class: "set-switch " + setMode, role: "group", "aria-label": "Question set size" }, [
+      { key: "full", label: "📚 60 questions" },
+      { key: "quick", label: "⚡ Speed 10" },
+    ].map(function (m) {
+      return el("button", {
+        class: m.key === setMode ? "active" : "",
+        "aria-pressed": String(m.key === setMode),
+        onclick: function () { switchSetMode(m.key); },
+      }, [m.label]);
+    }));
+  }
+
   function renderAccountBar() {
-    if (!cloudEnabled()) return null;
+    if (!cloudEnabled()) return el("div", { class: "account-bar" }, [renderSetModeSwitch()]);
     var user = currentUser();
     if (!user) {
       var input = el("input", {
@@ -945,6 +1066,7 @@
         el("span", { class: "account-hint" }, ["Sign in to save your history to the cloud:"]),
         input,
         el("button", { class: "secondary", onclick: function () { signIn(input.value); } }, ["Sign in"]),
+        renderSetModeSwitch(),
       ]);
     }
     return el("div", { class: "account-bar" }, [
@@ -952,6 +1074,7 @@
       el("span", { class: "sync-status " + syncStatus.kind, id: "sync-status" }, [syncStatusText()]),
       el("button", { class: "ghost", onclick: function () { syncNow(); } }, ["Sync now"]),
       el("button", { class: "ghost", onclick: signOut }, ["Sign out"]),
+      renderSetModeSwitch(),
     ]);
   }
 
@@ -1117,12 +1240,13 @@
           state.screen === "home" ? "Choose a question set to begin" : ""
         ]),
         state.screen !== "quiz" ? renderAccountBar() : null,
-        state.screen === "home" || state.screen === "overview" || state.screen === "heatmap" ? renderNavTabs() : null,
+        ["home", "overview", "heatmap", "overall"].indexOf(state.screen) >= 0 ? renderNavTabs() : null,
       ])
     );
     if (state.screen === "home") renderHome();
     else if (state.screen === "overview") renderOverview();
     else if (state.screen === "heatmap") renderHeatmap();
+    else if (state.screen === "overall") renderOverall();
     else if (state.screen === "quiz") renderQuiz();
     else if (state.screen === "results") renderResults();
   }
@@ -1389,6 +1513,7 @@
       { key: "home", label: "Practice" },
       { key: "overview", label: "📊 Overview" },
       { key: "heatmap", label: "🔥 Heatmap" },
+      { key: "overall", label: "🏆 Overall" },
     ];
     return el("nav", { class: "nav-tabs" }, tabs.map(function (t) {
       return el("button", {
@@ -1612,6 +1737,49 @@
     if (historyCard) root.appendChild(historyCard);
   }
 
+  // Both set modes together: one chart with the average score of every set done so far.
+  function renderOverall() {
+    var decks = EXAMS[currentExam].decks;
+    var passPct = (EXAM_META.examInfo || {}).passingScorePct || null;
+    var scores = {}; // deckKey -> [pct, ...]
+    loadHistory().forEach(function (r) {
+      if (r.examKey !== currentExam || r.isWrongReview || !decks[r.deckKey]) return;
+      (scores[r.deckKey] = scores[r.deckKey] || []).push(r.pct);
+    });
+    function mean(list) { return list.reduce(function (a, b) { return a + b; }, 0) / list.length; }
+    var done = Object.keys(decks).filter(function (key) { return scores[key]; });
+
+    var card = el("div", { class: "card" }, [el("h2", { class: "section-title" }, ["Overall · 60 questions + Speed 10"])]);
+    root.appendChild(card);
+    if (done.length === 0) {
+      card.appendChild(el("p", { class: "count" }, ["No finished sets yet. Finish one in either mode and its average shows up here."]));
+      return;
+    }
+    var rows = done.map(function (key) {
+      return { label: (isQuickKey(key) ? "⚡ " : "📚 ") + decks[key].label, avg: mean(scores[key]), n: scores[key].length };
+    });
+    var overall = Math.round(mean(rows.map(function (r) { return r.avg; })));
+    card.appendChild(el("div", { class: "overall-avg" }, [
+      el("strong", { class: "pct " + scoreClass(overall) }, [overall + "%"]),
+      " average of " + rows.length + (rows.length === 1 ? " set" : " sets"),
+    ]));
+    card.appendChild(el("div", { class: "chart" }, rows.map(function (r) {
+      var avg = Math.round(r.avg);
+      return el("div", { class: "chart-row" }, [
+        el("div", { class: "chart-label" }, [r.label]),
+        el("div", { class: "chart-bar-track" }, [
+          el("div", { class: "chart-bar " + scoreClass(avg), style: "width:" + avg + "%" }),
+          passPct ? el("div", { class: "chart-pass-mark", style: "left:" + passPct + "%", title: "Pass mark " + passPct + "%" }) : null,
+        ]),
+        el("div", { class: "chart-value" }, [avg + "% (" + r.n + (r.n === 1 ? " attempt)" : " attempts)")]),
+      ]);
+    })));
+    card.appendChild(el("div", { class: "chart-hint" }, [
+      "Every set counts the same, however long it is. Wrong-answer reviews are not counted." +
+        (passPct ? " The line marks the pass score (" + passPct + "%)." : ""),
+    ]));
+  }
+
   function renderExamSwitcher() {
     var keys = Object.keys(EXAMS);
     if (keys.length < 2) return null;
@@ -1620,7 +1788,7 @@
     var tabs = el("div", { class: "exam-tabs" });
     keys.forEach(function (key) {
       var exam = EXAMS[key];
-      var count = Object.keys(exam.decks || {}).length;
+      var count = Object.keys(decksInMode(key)).length;
       tabs.appendChild(
         el(
           "button",
@@ -1713,11 +1881,15 @@
     var savesCard = renderSavesCard();
     if (savesCard) root.appendChild(savesCard);
 
+    var quick = setMode === "quick";
+    if (quick) root.appendChild(renderQuickStart());
+
     var card = el("div", { class: "card" });
-    card.appendChild(el("h2", { class: "section-title" }, ["Question Sets"]));
+    card.appendChild(el("h2", { class: "section-title" }, [quick ? "Speed Sets" : "Question Sets"]));
 
     var list = el("div", { class: "deck-list" });
-    deckKeys().forEach(function (key) {
+    if (quick) deckKeys().forEach(function (key) { list.appendChild(renderQuickRow(key)); });
+    else deckKeys().forEach(function (key) {
       var deck = DECKS[key];
       var opt = el(
         "label",
@@ -1797,7 +1969,7 @@
     var maxQ = state.selectedDeck ? DECKS[state.selectedDeck].questions.length : 999;
 
     var row = el("div", { class: "row" }, [
-      el("div", { class: "field" }, [
+      quick ? null : el("div", { class: "field" }, [
         el("label", {}, ["Number of questions"]),
         el("input", {
           type: "number",
@@ -1864,9 +2036,11 @@
       },
       ["Start quiz"]
     );
-    settingsCard.appendChild(startBtn);
+    if (!quick) settingsCard.appendChild(startBtn); // speed sets have their own start buttons
 
-    root.appendChild(settingsCard);
+    // The long list of speed sets would push the settings out of sight: show them above it.
+    if (quick) root.insertBefore(settingsCard, card);
+    else root.appendChild(settingsCard);
 
     var info = EXAM_META.examInfo || {};
     if (info.totalQuestions) {
@@ -1880,6 +2054,60 @@
     }
   }
 
+  function quickRuns(deckKey) {
+    return historyForDeck(deckKey).filter(function (r) { return !r.isWrongReview; });
+  }
+
+  // The first speed set not finished yet, in list order; null when all are done.
+  function nextQuickKey() {
+    return deckKeys().filter(function (key) { return quickRuns(key).length === 0; })[0] || null;
+  }
+
+  // Continues the set's unfinished attempt if there is one.
+  function startQuickSet(key) {
+    var slot = slotKeyFor(currentExam, key, "");
+    if (loadInProgress(slot)) { resumeInProgress(slot); return; }
+    state.selectedDeck = key;
+    startQuiz();
+  }
+
+  function renderQuickStart() {
+    var keys = deckKeys();
+    var next = nextQuickKey();
+    var done = keys.filter(function (key) { return quickRuns(key).length > 0; }).length;
+    return el("div", { class: "card quick-start" }, [
+      el("h2", { class: "section-title" }, ["⚡ Speed 10"]),
+      el("div", { class: "count" }, [done + " / " + keys.length + " sets done · no question appears twice"]),
+      el("div", { class: "save-progress" }, [
+        el("div", { style: "width:" + Math.round((done / Math.max(1, keys.length)) * 100) + "%" }),
+      ]),
+      next
+        ? el("button", { class: "primary", onclick: function () { startQuickSet(next); } }, ["▶ " + DECKS[next].label])
+        : el("div", { class: "count" }, ["All sets done. Pick any set below to do it again."]),
+    ]);
+  }
+
+  function renderQuickRow(key) {
+    var deck = DECKS[key];
+    var runs = quickRuns(key);
+    var latest = runs[runs.length - 1];
+    var snap = loadInProgress(slotKeyFor(currentExam, key, ""));
+    var wrong = wrongCountForDeck(key);
+    return el("div", { class: "deck-option wrong-bank-row" }, [
+      el("div", { class: "meta" }, [
+        el("div", { class: "name" }, [deck.label]),
+        el("div", { class: "count" }, [
+          deck.questions.length + " questions" +
+            (snap ? " · unfinished " + answeredCount(snap) + "/" + snap.questions.length : "") +
+            (wrong > 0 ? " · " + wrong + " to review" : ""),
+        ]),
+      ]),
+      latest ? el("span", { class: "pct " + scoreClass(latest.pct), title: "Latest score" }, [latest.pct + "%"]) : null,
+      el("button", { class: "secondary", onclick: function () { startQuickSet(key); } },
+        [snap ? "Resume" : latest ? "Again" : "Start"]),
+    ]);
+  }
+
   function startQuiz() {
     if (!state.selectedDeck) return;
     var existing = loadInProgress(slotKeyFor(currentExam, state.selectedDeck, ""));
@@ -1889,7 +2117,7 @@
     var deck = DECKS[state.selectedDeck];
     var pool = deck.questions.slice();
     if (state.shuffleQuestions) pool = shuffle(pool);
-    var n = Math.max(1, Math.min(state.numQuestions || pool.length, pool.length));
+    var n = setMode === "quick" ? pool.length : Math.max(1, Math.min(state.numQuestions || pool.length, pool.length));
     pool = pool.slice(0, n);
     state.isWrongReview = false;
     buildQuizFromPool(pool, "");
@@ -1934,6 +2162,7 @@
     return {
       id: q.id,
       section: q.section,
+      source: q.source, // speed sets only: which full set the question comes from
       examSection: q.examSection,
       question: q.question,
       explanation: q.explanation,
@@ -1995,6 +2224,7 @@
     if (q.section) {
       card.appendChild(el("span", { class: "tag" }, [q.section]));
     }
+    if (q.source) card.appendChild(el("span", { class: "tag source" }, ["📚 " + q.source]));
 
     card.appendChild(el("div", { class: "question-text", html: renderMd(q.question) }));
 
@@ -2218,7 +2448,10 @@
     ]);
     root.appendChild(hero);
 
+    var next = setMode === "quick" ? nextQuickKey() : null;
     var actions = el("div", { class: "row" }, [
+      next ? el("button", { class: "primary", onclick: function () { startQuickSet(next); window.scrollTo(0, 0); } },
+        ["▶ Next: " + DECKS[next].label]) : null,
       el("button", { class: "secondary", onclick: goHome }, ["← Choose another set"]),
       el("button", { class: "secondary", onclick: function () { state.screen = "overview"; render(); window.scrollTo(0, 0); } }, ["📊 Overview"]),
       el("button", { class: "secondary", onclick: function () { startQuiz(); } }, ["Retake this set"]),
@@ -2275,7 +2508,7 @@
             el("span", { class: "badge " + (isCorrect ? "good" : "bad") }, [
               isCorrect ? "Correct" : "Incorrect",
             ]),
-            "Question " + (idx + 1),
+            "Question " + (idx + 1) + (q.source ? " · " + q.source : ""),
           ])
         );
         item.appendChild(el("div", { class: "question-text", html: renderMd(q.question) }));
@@ -2305,6 +2538,7 @@
     });
     if (wrong.length === 0) { goHome(); return; }
     state.runKind = "retry";
+    state.isWrongReview = true; // only the missed questions: must not count as a score for the whole set
     state.slotKey = slotKeyFor(currentExam, state.selectedDeck, "retry");
     state.questions = wrong;
     state.current = 0;

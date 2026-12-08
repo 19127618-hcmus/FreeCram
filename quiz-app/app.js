@@ -10,19 +10,22 @@
   var DECKS = {};
   var EXAM_META = { blueprint: [], examInfo: {} };
 
-  // ---- Speed mode: every question of an exam, without repeats, cut into sets of 10 ----
-  // The speed sets are normal decks with their own keys (q10_...), so their history, wrong answers
+  // ---- Speed mode: every question of an exam, without repeats, cut into sets of QUICK_SIZE ----
+  // The speed sets are normal decks with their own keys (q15_...), so their history, wrong answers
   // and stats never mix with the full sets. Which of the two kinds is shown depends on setMode.
   var SET_MODE_STORAGE_KEY = "mcquiz_setmode_v1";
-  var QUICK_SIZE = 10;
-  var QUICK_PREFIX = "q10_";
+  var QUICK_SIZE = 15;
+  var QUICK_PREFIX = "q" + QUICK_SIZE + "_"; // the size is in the key: other sizes hold other questions
+  var QUICK_NAME = "Speed " + QUICK_SIZE;
   // Same question as another one, only worded differently ("examKey:deckKey:questionId").
   var QUICK_SKIP = { "agentforce:exam1:23": true }; // = freecram3 #52
   var setMode = "full"; // full | quick
   try { if (localStorage.getItem(SET_MODE_STORAGE_KEY) === "quick") setMode = "quick"; } catch (e) { /* ignore */ }
 
   function isQuickKey(deckKey) { return String(deckKey).indexOf(QUICK_PREFIX) === 0; }
-  function inSetMode(deckKey) { return isQuickKey(deckKey) === (setMode === "quick"); }
+  // Speed sets of a size no longer in use (the first version had 10 questions) belong to neither mode.
+  function isRetiredKey(deckKey) { return /^q\d+_/.test(deckKey) && !isQuickKey(deckKey); }
+  function inSetMode(deckKey) { return !isRetiredKey(deckKey) && isQuickKey(deckKey) === (setMode === "quick"); }
 
   // "Đề 1 - Agentforce Specialist (60 câu)" -> "Đề 1"
   function shortDeckLabel(label) {
@@ -1039,7 +1042,7 @@
   function renderSetModeSwitch() {
     return el("div", { class: "set-switch " + setMode, role: "group", "aria-label": "Question set size" }, [
       { key: "full", label: "📚 60 questions" },
-      { key: "quick", label: "⚡ Speed 10" },
+      { key: "quick", label: "⚡ " + QUICK_NAME },
     ].map(function (m) {
       return el("button", {
         class: m.key === setMode ? "active" : "",
@@ -1050,12 +1053,13 @@
   }
 
   function renderAccountBar() {
-    if (!cloudEnabled()) return el("div", { class: "account-bar" }, [renderSetModeSwitch()]);
+    if (!cloudEnabled()) return null;
     var user = currentUser();
     if (!user) {
       var input = el("input", {
         type: "text",
         placeholder: "username",
+        title: "Sign in to save your history to the cloud",
         maxlength: "32",
         autocomplete: "username",
         autocapitalize: "off",
@@ -1063,10 +1067,8 @@
         onkeydown: function (e) { if (e.key === "Enter") signIn(input.value); },
       });
       return el("div", { class: "account-bar" }, [
-        el("span", { class: "account-hint" }, ["Sign in to save your history to the cloud:"]),
         input,
         el("button", { class: "secondary", onclick: function () { signIn(input.value); } }, ["Sign in"]),
-        renderSetModeSwitch(),
       ]);
     }
     return el("div", { class: "account-bar" }, [
@@ -1074,7 +1076,6 @@
       el("span", { class: "sync-status " + syncStatus.kind, id: "sync-status" }, [syncStatusText()]),
       el("button", { class: "ghost", onclick: function () { syncNow(); } }, ["Sync now"]),
       el("button", { class: "ghost", onclick: signOut }, ["Sign out"]),
-      renderSetModeSwitch(),
     ]);
   }
 
@@ -1235,9 +1236,6 @@
             el("div", { class: "brand-name", html: 'Pass<span>Force</span>' }),
             el("h1", {}, [(EXAMS[currentExam].title || currentExam) + " · Local Exam Prep"]),
           ]),
-        ]),
-        el("div", { class: "sub" }, [
-          state.screen === "home" ? "Choose a question set to begin" : ""
         ]),
         state.screen !== "quiz" ? renderAccountBar() : null,
         ["home", "overview", "heatmap", "overall"].indexOf(state.screen) >= 0 ? renderNavTabs() : null,
@@ -1515,12 +1513,13 @@
       { key: "heatmap", label: "🔥 Heatmap" },
       { key: "overall", label: "🏆 Overall" },
     ];
-    return el("nav", { class: "nav-tabs" }, tabs.map(function (t) {
+    var nav = el("nav", { class: "nav-tabs" }, tabs.map(function (t) {
       return el("button", {
         class: "nav-tab" + (state.screen === t.key ? " active" : ""),
         onclick: function () { state.screen = t.key; render(); window.scrollTo(0, 0); },
       }, [t.label]);
     }));
+    return el("div", { class: "nav-row-top" }, [nav, renderSetModeSwitch()]);
   }
 
   function pctOf(st) { return st && st.total > 0 ? Math.round((st.correct / st.total) * 100) : null; }
@@ -1749,7 +1748,7 @@
     function mean(list) { return list.reduce(function (a, b) { return a + b; }, 0) / list.length; }
     var done = Object.keys(decks).filter(function (key) { return scores[key]; });
 
-    var card = el("div", { class: "card" }, [el("h2", { class: "section-title" }, ["Overall · 60 questions + Speed 10"])]);
+    var card = el("div", { class: "card" }, [el("h2", { class: "section-title" }, ["Overall · 60 questions + " + QUICK_NAME])]);
     root.appendChild(card);
     if (done.length === 0) {
       card.appendChild(el("p", { class: "count" }, ["No finished sets yet. Finish one in either mode and its average shows up here."]));
@@ -2076,7 +2075,7 @@
     var next = nextQuickKey();
     var done = keys.filter(function (key) { return quickRuns(key).length > 0; }).length;
     return el("div", { class: "card quick-start" }, [
-      el("h2", { class: "section-title" }, ["⚡ Speed 10"]),
+      el("h2", { class: "section-title" }, ["⚡ " + QUICK_NAME]),
       el("div", { class: "count" }, [done + " / " + keys.length + " sets done · no question appears twice"]),
       el("div", { class: "save-progress" }, [
         el("div", { style: "width:" + Math.round((done / Math.max(1, keys.length)) * 100) + "%" }),

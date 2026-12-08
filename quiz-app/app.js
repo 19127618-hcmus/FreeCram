@@ -39,6 +39,17 @@
     return h;
   }
 
+  // ["Set 1", "Set 2", "Other"] -> "Set 1, 2 + Other"
+  function joinSources(names) {
+    var groups = [];
+    names.forEach(function (name) {
+      var m = /^(.*\S)\s+(\d+)$/.exec(name), last = groups[groups.length - 1];
+      if (m && last && last.base === m[1]) last.text += ", " + m[2];
+      else groups.push({ base: m ? m[1] : null, text: name });
+    });
+    return groups.map(function (g) { return g.text; }).join(" + ");
+  }
+
   function buildQuickDecks(examKey, decks) {
     function isFree(key) { return /^freecram/.test(key); }
     var keys = Object.keys(decks);
@@ -80,7 +91,7 @@
       var names = [];
       items.forEach(function (it) { if (names.indexOf(it.source) < 0) names.push(it.source); });
       (items[0].free ? free : other).push({
-        key: QUICK_PREFIX + "mix_" + (n + 1), from: "Mix: " + names.join(" + "), items: items,
+        key: QUICK_PREFIX + "mix_" + (n + 1), from: "Mix: " + joinSources(names), items: items,
       });
     });
 
@@ -1257,7 +1268,7 @@
     var decksWithHistory = deckKeys().filter(function (key) { return historyForDeck(key).length > 0; });
     if (decksWithHistory.length === 0) return null;
 
-    var card = el("div", { class: "card" });
+    var card = el("div", { class: "card history-card" });
     card.appendChild(el("h2", { class: "section-title" }, ["Study History"]));
 
     decksWithHistory.forEach(function (key) {
@@ -1307,7 +1318,7 @@
       row.appendChild(sparkline);
 
       var topicChart = renderTopicDistribution(key);
-      if (topicChart) row.appendChild(topicChart);
+      if (topicChart) row.appendChild(el("details", {}, [el("summary", {}, ["Score by topic"]), topicChart]));
 
       card.appendChild(row);
     });
@@ -1432,6 +1443,8 @@
     intro.appendChild(renderHeatLegend());
     root.appendChild(intro);
 
+    var cards = el("div", { class: "heat-cards" + (setMode === "quick" ? " two" : "") });
+    root.appendChild(cards);
     keys.forEach(function (key) {
       var deck = DECKS[key];
       var stats = qstatsForDeck(key);
@@ -1502,7 +1515,8 @@
         });
         card.appendChild(list);
       }
-      root.appendChild(card);
+      if (sel) card.classList.add("open");
+      cards.appendChild(card);
     });
   }
 
@@ -1736,46 +1750,60 @@
     if (historyCard) root.appendChild(historyCard);
   }
 
-  // Both set modes together: one chart with the average score of every set done so far.
+  // Section scores of one attempt; null for old attempts that kept neither scores nor answers.
+  function attemptSections(r) {
+    if (r.sections || !r.answers) return r.sections || null;
+    var out = {};
+    r.answers.forEach(function (a) {
+      var st = out[a.s || "_other"] = out[a.s || "_other"] || { correct: 0, total: 0 };
+      st.total++;
+      if (a.c) st.correct++;
+    });
+    return out;
+  }
+
+  // Both set modes together: the average of every set done so far, and one chart by exam section.
   function renderOverall() {
     var decks = EXAMS[currentExam].decks;
     var passPct = (EXAM_META.examInfo || {}).passingScorePct || null;
     var scores = {}; // deckKey -> [pct, ...]
+    var sections = {}, skipped = 0;
     loadHistory().forEach(function (r) {
       if (r.examKey !== currentExam || r.isWrongReview || !decks[r.deckKey]) return;
       (scores[r.deckKey] = scores[r.deckKey] || []).push(r.pct);
+      var secs = attemptSections(r);
+      if (secs) addScores(sections, secs);
+      else skipped++;
     });
     function mean(list) { return list.reduce(function (a, b) { return a + b; }, 0) / list.length; }
-    var done = Object.keys(decks).filter(function (key) { return scores[key]; });
+    var done = Object.keys(scores);
 
     var card = el("div", { class: "card" }, [el("h2", { class: "section-title" }, ["Overall · 60 questions + " + QUICK_NAME])]);
     root.appendChild(card);
     if (done.length === 0) {
-      card.appendChild(el("p", { class: "count" }, ["No finished sets yet. Finish one in either mode and its average shows up here."]));
+      card.appendChild(el("p", { class: "count" }, ["No finished sets yet. Finish one in either mode and your scores show up here."]));
       return;
     }
-    var rows = done.map(function (key) {
-      return { label: (isQuickKey(key) ? "⚡ " : "📚 ") + decks[key].label, avg: mean(scores[key]), n: scores[key].length };
-    });
-    var overall = Math.round(mean(rows.map(function (r) { return r.avg; })));
+    var overall = Math.round(mean(done.map(function (key) { return mean(scores[key]); })));
     card.appendChild(el("div", { class: "overall-avg" }, [
       el("strong", { class: "pct " + scoreClass(overall) }, [overall + "%"]),
-      " average of " + rows.length + (rows.length === 1 ? " set" : " sets"),
+      " average of " + done.length + (done.length === 1 ? " set" : " sets"),
     ]));
-    card.appendChild(el("div", { class: "chart" }, rows.map(function (r) {
-      var avg = Math.round(r.avg);
+    card.appendChild(el("div", { class: "chart one-line" }, (EXAM_META.blueprint || []).map(function (sec) {
+      var st = sections[sec.key], pct = pctOf(st);
       return el("div", { class: "chart-row" }, [
-        el("div", { class: "chart-label" }, [r.label]),
+        el("div", { class: "chart-label" }, [sec.label, el("span", { class: "chart-weight" }, [sec.weight + "% of exam"])]),
         el("div", { class: "chart-bar-track" }, [
-          el("div", { class: "chart-bar " + scoreClass(avg), style: "width:" + avg + "%" }),
+          el("div", { class: "chart-bar " + scoreClass(pct), style: "width:" + (pct || 0) + "%" }),
           passPct ? el("div", { class: "chart-pass-mark", style: "left:" + passPct + "%", title: "Pass mark " + passPct + "%" }) : null,
         ]),
-        el("div", { class: "chart-value" }, [avg + "% (" + r.n + (r.n === 1 ? " attempt)" : " attempts)")]),
+        el("div", { class: "chart-value" }, [pct === null ? "No data yet" : pct + "% (" + st.correct + "/" + st.total + ")"]),
       ]);
     })));
     card.appendChild(el("div", { class: "chart-hint" }, [
-      "Every set counts the same, however long it is. Wrong-answer reviews are not counted." +
-        (passPct ? " The line marks the pass score (" + passPct + "%)." : ""),
+      "Bars: correct answers per exam section, all attempts in both modes. Wrong-answer reviews are not counted." +
+        (passPct ? " The line marks the pass score (" + passPct + "%)." : "") +
+        (skipped ? " " + skipped + " old attempt" + (skipped === 1 ? " has" : "s have") + " no section data and only count in the average." : ""),
     ]));
   }
 
@@ -1825,7 +1853,11 @@
     var card = el("div", { class: "card resume-card" });
     card.appendChild(
       el("div", { class: "card-head" }, [
-        el("h2", { class: "section-title" }, ["Unfinished Quizzes (" + saves.length + ")"]),
+        el("h2", {
+          class: "section-title",
+          title: "Saves are removed automatically after 30 days (after 1 day if nothing was answered), and only the newest " +
+            SAVE_MAX_COUNT + " are kept.",
+        }, ["Unfinished Quizzes (" + saves.length + ")"]),
         saves.length > 1
           ? el("button", {
               class: "ghost",
@@ -1864,182 +1896,162 @@
       );
     });
     card.appendChild(list);
-    card.appendChild(
-      el("div", { class: "chart-hint" }, [
-        "Every question set keeps its own unfinished attempt. Saves are removed automatically after 30 days " +
-          "(after 1 day if nothing was answered), and only the newest " + SAVE_MAX_COUNT + " are kept.",
-      ])
-    );
     return card;
   }
 
-  function renderHome() {
-    var switcher = renderExamSwitcher();
-    if (switcher) root.appendChild(switcher);
-
-    var savesCard = renderSavesCard();
-    if (savesCard) root.appendChild(savesCard);
-
-    var quick = setMode === "quick";
-    if (quick) root.appendChild(renderQuickStart());
-
-    var card = el("div", { class: "card" });
-    card.appendChild(el("h2", { class: "section-title" }, [quick ? "Speed Sets" : "Question Sets"]));
-
-    var list = el("div", { class: "deck-list" });
-    if (quick) deckKeys().forEach(function (key) { list.appendChild(renderQuickRow(key)); });
-    else deckKeys().forEach(function (key) {
-      var deck = DECKS[key];
-      var opt = el(
-        "label",
-        {
-          class: "deck-option" + (state.selectedDeck === key ? " selected" : ""),
-        },
-        [
-          el("input", {
-            type: "radio",
-            name: "deck",
-            checked: state.selectedDeck === key ? "checked" : null,
-            onclick: function () {
-              state.selectedDeck = key;
-              // each set is a full exam, so default to all of its questions (still editable in Settings)
-              state.numQuestions = deck.questions.length;
-              render();
-            },
-          }),
-          el("div", { class: "meta" }, [
-            el("div", { class: "name" }, [deck.label]),
-            el("div", { class: "count" }, [
-              deck.questions.length + " questions" +
-                (function () {
-                  var snap = loadInProgress(slotKeyFor(currentExam, key, ""));
-                  return snap ? " · unfinished " + answeredCount(snap) + "/" + snap.questions.length : "";
-                })() +
-                (wrongCountForDeck(key) > 0 ? " · " + wrongCountForDeck(key) + " to review" : ""),
-            ]),
-          ]),
-        ]
-      );
-      list.appendChild(opt);
+  // Finished runs of each set in the current exam, without wrong-answer reviews: deckKey -> [record]
+  function runsByDeck() {
+    var out = {};
+    historyForExam(currentExam).forEach(function (r) {
+      if (!r.isWrongReview) (out[r.deckKey] = out[r.deckKey] || []).push(r);
     });
-    card.appendChild(list);
-    root.appendChild(card);
+    return out;
+  }
 
-    var wrongDecks = deckKeys().filter(function (key) { return wrongCountForDeck(key) > 0; });
-    if (wrongDecks.length > 0) {
-      var wrongCard = el("div", { class: "card" });
-      wrongCard.appendChild(el("h2", { class: "section-title" }, ["Wrong-Answer Review"]));
-      var wrongList = el("div", { class: "deck-list" });
-      wrongDecks.forEach(function (key) {
-        var deck = DECKS[key];
-        var count = wrongCountForDeck(key);
-        wrongList.appendChild(
-          el("div", { class: "deck-option wrong-bank-row" }, [
-            el("div", { class: "meta" }, [
-              el("div", { class: "name" }, [deck.label]),
-              el("div", { class: "count" }, [count + " to review"]),
-            ]),
-            el(
-              "button",
-              {
-                class: "secondary",
-                onclick: function () { startWrongReview(key); },
-              },
-              ["Review now"]
-            ),
-            el(
-              "button",
-              {
-                class: "ghost",
-                onclick: function () { clearWrongForDeck(key); render(); },
-              },
-              ["Clear"]
-            ),
-          ])
-        );
-      });
-      wrongCard.appendChild(wrongList);
-      root.appendChild(wrongCard);
+  // The sets in groups, so a long list stays easy to scan.
+  function deckGroups() {
+    var groups = [];
+    deckKeys().forEach(function (key) {
+      var name = /freecram/i.test(DECKS[key].label) ? "FreeCram" : /master/i.test(key) ? "Master" : "Practice exams";
+      var g = groups.filter(function (x) { return x.name === name; })[0];
+      if (!g) groups.push(g = { name: name, keys: [] });
+      g.keys.push(key);
+    });
+    return groups;
+  }
+
+  // One set as a small tile. Speed sets start right away; full sets are selected first.
+  function renderDeckTile(key, runs, saves) {
+    var deck = DECKS[key], quick = isQuickKey(key), total = deck.questions.length;
+    var cutAt = deck.label.indexOf(" · ");
+    var name = quick ? deck.label.slice(0, cutAt) : shortDeckLabel(deck.label);
+    var latest = runs[key] && runs[key][runs[key].length - 1];
+    var snap = saves[slotKeyFor(currentExam, key, "")];
+    var wrong = wrongCountForDeck(key);
+    var info = [];
+    if (!quick || total !== QUICK_SIZE) info.push(total + " questions");
+    if (wrong) info.push(wrong + " to review");
+    var selected = !quick && state.selectedDeck === key;
+    return el("button", {
+      class: "deck-tile" + (selected ? " selected" : "") + (latest ? " done" : ""),
+      title: deck.label,
+      "aria-pressed": quick ? null : String(selected),
+      onclick: function () {
+        if (quick) { startQuickSet(key); window.scrollTo(0, 0); return; }
+        state.selectedDeck = key;
+        // each set is a full exam, so default to all of its questions (still editable in the start bar)
+        state.numQuestions = total;
+        render();
+      },
+    }, [
+      el("span", { class: "tile-head" }, [
+        el("span", { class: "name" }, [name]),
+        snap ? el("span", { class: "tile-badge" }, [answeredCount(snap) + "/" + snap.questions.length]) : null,
+        latest ? el("span", { class: "pct " + scoreClass(latest.pct), title: "Latest score" }, [latest.pct + "%"]) : null,
+      ]),
+      quick ? el("span", { class: "tile-sub" }, [deck.label.slice(cutAt + 3)]) : null,
+      info.length ? el("span", { class: "tile-sub" }, [info.join(" · ")]) : null,
+    ]);
+  }
+
+  function renderSettingsBar() {
+    function toggle(field, label) {
+      return el("label", { class: "toggle" }, [
+        el("input", {
+          type: "checkbox",
+          checked: state[field] ? "checked" : null,
+          onchange: function (e) { state[field] = e.target.checked; },
+        }),
+        label,
+      ]);
     }
+    return el("div", { class: "settings-bar" }, [
+      el("div", { class: "set-switch full", role: "group", "aria-label": "Answer mode" }, [
+        { key: "practice", title: "Practice", desc: "See the answer & explanation right after each question" },
+        { key: "exam", title: "Exam", desc: "See results only after submitting" },
+      ].map(function (m) {
+        return el("button", {
+          class: state.mode === m.key ? "active" : "",
+          title: m.desc,
+          "aria-pressed": String(state.mode === m.key),
+          onclick: function () { state.mode = m.key; render(); },
+        }, [m.title]);
+      })),
+      toggle("shuffleQuestions", "Shuffle questions"),
+      toggle("shuffleOptions", "Shuffle answers"),
+      state.mode === "practice" ? toggle("hideExplanation", "Hide explanation") : null,
+    ]);
+  }
 
-    var settingsCard = el("div", { class: "card" });
-    settingsCard.appendChild(el("h2", { class: "section-title" }, ["Settings"]));
-
-    var maxQ = state.selectedDeck ? DECKS[state.selectedDeck].questions.length : 999;
-
-    var row = el("div", { class: "row" }, [
-      quick ? null : el("div", { class: "field" }, [
-        el("label", {}, ["Number of questions"]),
+  // Full sets: stays at the bottom of the window once a set is selected.
+  function renderStartBar() {
+    var deck = DECKS[state.selectedDeck];
+    return el("div", { class: "start-bar" }, [
+      el("div", { class: "name" }, [shortDeckLabel(deck.label)]),
+      el("label", { class: "start-count" }, [
         el("input", {
           type: "number",
           min: "1",
-          max: String(maxQ),
+          max: String(deck.questions.length),
           value: String(state.numQuestions),
+          "aria-label": "Number of questions",
           oninput: function (e) {
             var v = parseInt(e.target.value, 10);
             if (!isNaN(v)) state.numQuestions = v;
           },
         }),
+        "/ " + deck.questions.length,
       ]),
-      el("label", { class: "toggle" }, [
-        el("input", {
-          type: "checkbox",
-          checked: state.shuffleQuestions ? "checked" : null,
-          onchange: function (e) { state.shuffleQuestions = e.target.checked; },
-        }),
-        "Shuffle question order",
-      ]),
-      el("label", { class: "toggle" }, [
-        el("input", {
-          type: "checkbox",
-          checked: state.shuffleOptions ? "checked" : null,
-          onchange: function (e) { state.shuffleOptions = e.target.checked; },
-        }),
-        "Shuffle answer order",
-      ]),
-      el("label", { class: "toggle" }, [
-        el("input", {
-          type: "checkbox",
-          checked: state.hideExplanation ? "checked" : null,
-          onchange: function (e) { state.hideExplanation = e.target.checked; },
-        }),
-        "Hide explanation (Practice mode)",
-      ]),
+      el("button", { class: "primary", onclick: startQuiz }, ["Start quiz"]),
     ]);
-    settingsCard.appendChild(row);
+  }
 
-    var modeRow = el("div", { class: "mode-options" });
-    [
-      { key: "practice", title: "Practice", desc: "See the answer & explanation right after each question" },
-      { key: "exam", title: "Exam", desc: "See results only after submitting" },
-    ].forEach(function (m) {
-      modeRow.appendChild(
-        el(
-          "div",
-          {
-            class: "mode-btn" + (state.mode === m.key ? " active" : ""),
-            onclick: function () { state.mode = m.key; render(); },
-          },
-          [m.title, el("span", { class: "desc" }, [m.desc])]
-        )
-      );
+  function renderWrongCard() {
+    var wrongDecks = deckKeys().filter(function (key) { return wrongCountForDeck(key) > 0; });
+    if (wrongDecks.length === 0) return null;
+    return el("div", { class: "card" }, [
+      el("h2", { class: "section-title" }, ["Wrong-Answer Review"]),
+      el("div", { class: "review-chips" }, wrongDecks.map(function (key) {
+        var label = DECKS[key].label;
+        var name = isQuickKey(key) ? label.split(" · ")[0] : shortDeckLabel(label);
+        return el("div", { class: "review-chip" }, [
+          el("button", { title: "Review the wrong answers of " + label, onclick: function () { startWrongReview(key); window.scrollTo(0, 0); } }, [
+            name, el("strong", {}, [String(wrongCountForDeck(key))]),
+          ]),
+          el("button", {
+            class: "chip-clear",
+            "aria-label": "Clear the wrong answers of " + label,
+            title: "Clear",
+            onclick: function () {
+              if (confirm("Clear the wrong-answer list of " + label + "?")) { clearWrongForDeck(key); render(); }
+            },
+          }, ["✕"]),
+        ]);
+      })),
+    ]);
+  }
+
+  function renderHome() {
+    var quick = setMode === "quick";
+    var runs = runsByDeck(), saves = loadSaves();
+    [renderExamSwitcher(), renderSavesCard(), quick ? renderQuickStart(runs) : null].forEach(function (c) {
+      if (c) root.appendChild(c);
     });
-    settingsCard.appendChild(modeRow);
 
-    var startBtn = el(
-      "button",
-      {
-        class: "primary",
-        disabled: state.selectedDeck ? null : "disabled",
-        onclick: startQuiz,
-      },
-      ["Start quiz"]
-    );
-    if (!quick) settingsCard.appendChild(startBtn); // speed sets have their own start buttons
+    var card = el("div", { class: "card" }, [renderSettingsBar()]);
+    deckGroups().forEach(function (g) {
+      var done = g.keys.filter(function (key) { return runs[key]; }).length;
+      card.appendChild(el("h2", { class: "section-title group-title" }, [
+        g.name, el("span", {}, [done + "/" + g.keys.length + " done"]),
+      ]));
+      card.appendChild(el("div", { class: "deck-grid" + (quick ? " quick" : "") }, g.keys.map(function (key) {
+        return renderDeckTile(key, runs, saves);
+      })));
+    });
+    root.appendChild(card);
 
-    // The long list of speed sets would push the settings out of sight: show them above it.
-    if (quick) root.insertBefore(settingsCard, card);
-    else root.appendChild(settingsCard);
+    var wrongCard = renderWrongCard();
+    if (wrongCard) root.appendChild(wrongCard);
 
     var info = EXAM_META.examInfo || {};
     if (info.totalQuestions) {
@@ -2051,15 +2063,12 @@
         ])
       );
     }
-  }
-
-  function quickRuns(deckKey) {
-    return historyForDeck(deckKey).filter(function (r) { return !r.isWrongReview; });
+    if (!quick && DECKS[state.selectedDeck]) root.appendChild(renderStartBar());
   }
 
   // The first speed set not finished yet, in list order; null when all are done.
-  function nextQuickKey() {
-    return deckKeys().filter(function (key) { return quickRuns(key).length === 0; })[0] || null;
+  function nextQuickKey(runs) {
+    return deckKeys().filter(function (key) { return !runs[key]; })[0] || null;
   }
 
   // Continues the set's unfinished attempt if there is one.
@@ -2070,40 +2079,20 @@
     startQuiz();
   }
 
-  function renderQuickStart() {
+  function renderQuickStart(runs) {
     var keys = deckKeys();
-    var next = nextQuickKey();
-    var done = keys.filter(function (key) { return quickRuns(key).length > 0; }).length;
+    var next = nextQuickKey(runs);
+    var done = keys.filter(function (key) { return runs[key]; }).length;
     return el("div", { class: "card quick-start" }, [
-      el("h2", { class: "section-title" }, ["⚡ " + QUICK_NAME]),
-      el("div", { class: "count" }, [done + " / " + keys.length + " sets done · no question appears twice"]),
-      el("div", { class: "save-progress" }, [
-        el("div", { style: "width:" + Math.round((done / Math.max(1, keys.length)) * 100) + "%" }),
-      ]),
-      next
-        ? el("button", { class: "primary", onclick: function () { startQuickSet(next); } }, ["▶ " + DECKS[next].label])
-        : el("div", { class: "count" }, ["All sets done. Pick any set below to do it again."]),
-    ]);
-  }
-
-  function renderQuickRow(key) {
-    var deck = DECKS[key];
-    var runs = quickRuns(key);
-    var latest = runs[runs.length - 1];
-    var snap = loadInProgress(slotKeyFor(currentExam, key, ""));
-    var wrong = wrongCountForDeck(key);
-    return el("div", { class: "deck-option wrong-bank-row" }, [
       el("div", { class: "meta" }, [
-        el("div", { class: "name" }, [deck.label]),
-        el("div", { class: "count" }, [
-          deck.questions.length + " questions" +
-            (snap ? " · unfinished " + answeredCount(snap) + "/" + snap.questions.length : "") +
-            (wrong > 0 ? " · " + wrong + " to review" : ""),
+        el("div", {}, [el("strong", {}, ["⚡ " + done + " / " + keys.length + " sets done"])]),
+        el("div", { class: "save-progress" }, [
+          el("div", { style: "width:" + Math.round((done / Math.max(1, keys.length)) * 100) + "%" }),
         ]),
       ]),
-      latest ? el("span", { class: "pct " + scoreClass(latest.pct), title: "Latest score" }, [latest.pct + "%"]) : null,
-      el("button", { class: "secondary", onclick: function () { startQuickSet(key); } },
-        [snap ? "Resume" : latest ? "Again" : "Start"]),
+      next
+        ? el("button", { class: "primary", onclick: function () { startQuickSet(next); window.scrollTo(0, 0); } }, ["▶ " + DECKS[next].label])
+        : el("div", { class: "count" }, ["All done. Pick any set to do it again."]),
     ]);
   }
 
@@ -2447,7 +2436,7 @@
     ]);
     root.appendChild(hero);
 
-    var next = setMode === "quick" ? nextQuickKey() : null;
+    var next = setMode === "quick" ? nextQuickKey(runsByDeck()) : null;
     var actions = el("div", { class: "row" }, [
       next ? el("button", { class: "primary", onclick: function () { startQuickSet(next); window.scrollTo(0, 0); } },
         ["▶ Next: " + DECKS[next].label]) : null,

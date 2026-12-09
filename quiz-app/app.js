@@ -1160,6 +1160,10 @@
     return h > 0 ? (h + ":" + pad(m) + ":" + pad(s)) : (pad(m) + ":" + pad(s));
   }
 
+  // The quiz clock shows at most 99:59:59, so its fixed-width box never has to grow.
+  var TIMER_MAX_MS = (99 * 3600 + 59 * 60 + 59) * 1000;
+  function formatTimerTime(ms) { return formatTime(Math.min(ms, TIMER_MAX_MS)); }
+
   // The clock only counts answering time: in practice mode it stops while the explanation of an
   // answered question is shown, and it stops while the quiz is paused for inactivity.
   function startTimer(initialElapsedMs) {
@@ -1203,7 +1207,7 @@
       return;
     }
     var elText = document.getElementById("quiz-timer");
-    if (elText) elText.textContent = formatTime(currentElapsedMs());
+    if (elText) elText.textContent = formatTimerTime(currentElapsedMs());
   }
 
   function resumeFromPause() {
@@ -2253,7 +2257,7 @@
         class: "timer" + (state.timerRunStart === null ? " stopped" : ""),
         id: "quiz-timer",
         title: state.timerRunStart === null ? "Timer stopped (it only counts while you are choosing an answer)" : "Answering time",
-      }, [formatTime(currentElapsedMs())]),
+      }, [formatTimerTime(currentElapsedMs())]),
     ]);
     card.appendChild(progressWrap);
 

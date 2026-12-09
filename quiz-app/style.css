@@ -319,6 +319,11 @@ button.ghost {
   border-radius: 99px;
   padding: 3px 10px;
   white-space: nowrap;
+  /* Fixed width that fits the longest value, 99:59:59, so the box does not jump at 60:00 -> 1:00:00. */
+  display: inline-block;
+  box-sizing: content-box;
+  width: 8ch;
+  text-align: center;
 }
 
 .tag {

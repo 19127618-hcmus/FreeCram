@@ -1315,8 +1315,24 @@
   }
 
   // Minimal markdown-ish renderer: **bold**, bullet lines starting with * / -, line breaks
+  // The parts of a Vietnamese explanation, by the start of their heading. style.css gives each its colours.
+  var EXPLANATION_PARTS = [
+    [/^\*\*(Dịch đề bài|Câu hỏi đang hỏi gì|Nói ngắn gọn)/, "ask"],
+    [/^\*\*Vì sao chọn/, "right"],
+    [/^\*\*Vì sao loại/, "wrong"],
+    [/^\*\*Ghi nhớ khi thi/, "memo"],
+    [/^(\*\*(Thuật ngữ trong đề|Ví dụ dễ hiểu|Lưu ý)|📚|✅|⚠️|Nguồn:)/, ""],
+  ];
+
   function renderMd(text) {
     if (!text) return "";
+    var part = "";
+    function setPart(next) {
+      if (next === part) return;
+      if (part) html += "</div>";
+      if (next) html += '<div class="ex-' + next + '">';
+      part = next;
+    }
     var lines = text.split("\n");
     var html = "";
     var inList = false;
@@ -1326,18 +1342,25 @@
       var isViDivider = /^\*\*Giải thích \(Tiếng Việt\):?\*\*$/.test(trimmed);
       if (isBullet) {
         if (!inList) { html += "<ul>"; inList = true; }
-        html += "<li>" + inlineMd(trimmed.replace(/^[*\-]\s+/, "")) + "</li>";
+        var item = inlineMd(trimmed.replace(/^[*\-]\s+/, ""));
+        // In "why the others are wrong", set the option apart from the reason.
+        if (part === "wrong") item = item.replace(/^((?:[^<]|<\/?(?:code|strong)>){2,220}?): /, '<span class="ex-option">$1:</span> ');
+        html += "<li>" + item + "</li>";
       } else {
         if (inList) { html += "</ul>"; inList = false; }
+        EXPLANATION_PARTS.some(function (p) { return p[0].test(trimmed) && (setPart(p[1]), true); });
         if (isViDivider) {
           html += '<div class="lang-divider">🇻🇳 Tiếng Việt</div>';
         } else if (trimmed !== "") {
-          html += "<p>" + inlineMd(trimmed) + "</p>";
+          // A heading of the question part is not a keyword, so it gets no marker.
+          html += "<p>" + inlineMd(trimmed).replace(/^<strong>((?:Dịch đề bài|Câu hỏi đang hỏi gì|Nói ngắn gọn):)<\/strong>/,
+            '<span class="ex-head"><strong>$1</strong></span>') + "</p>";
         }
         // blank lines are skipped: paragraph spacing comes from CSS margin on <p>, not an extra <br>
       }
     });
     if (inList) html += "</ul>";
+    setPart("");
     return html;
   }
 

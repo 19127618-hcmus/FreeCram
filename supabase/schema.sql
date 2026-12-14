@@ -105,14 +105,43 @@ end $$;
 
 -- Save the state document, but only if it is newer than the stored one.
 -- Returns whatever is stored afterwards, so the caller can tell if it lost the race.
+-- Refused (errcode FC409) if it would lose answers of an unfinished quiz: for every save the
+-- stored document holds, a save of the same run in the new document must keep every answered
+-- question. The caller must then fetch the stored document, merge, and try again.
+-- Same run: the same runId; saves from before run ids (no runId on either side) by their questions.
+-- A save missing from the new document is fine (the quiz was finished or discarded).
+create or replace function public.fc_lost_answers(p_old jsonb, p_new jsonb)
+returns text
+language sql immutable
+as $$
+  select string_agg(o.slot, ', ')
+  from jsonb_each(coalesce(p_old -> 'saves', '{}'::jsonb)) as o(slot, v)
+  join jsonb_each(coalesce(p_new -> 'saves', '{}'::jsonb)) as n(slot, v) using (slot)
+  where jsonb_typeof(o.v) = 'object' and jsonb_typeof(n.v) = 'object'
+    and case when coalesce(o.v ->> 'runId', n.v ->> 'runId') is not null
+             then o.v ->> 'runId' is not distinct from n.v ->> 'runId'
+             else o.v -> 'questions' = n.v -> 'questions' end
+    and exists (select 1 from jsonb_object_keys(coalesce(o.v -> 'answers', '{}'::jsonb)) k
+                where not coalesce(n.v -> 'answers', '{}'::jsonb) ? k)
+$$;
+
 create or replace function public.fc_put_state(p_username text, p_state jsonb, p_updated_at bigint)
 returns jsonb
 language plpgsql security definer set search_path = public
 as $$
-declare u text := fc_user(p_username);
+declare
+  u text := fc_user(p_username);
+  v_old jsonb;
+  lost text;
 begin
   if pg_column_size(p_state) > 2000000 then
     raise exception 'state too large' using errcode = '22023';
+  end if;
+  select s.state into v_old from user_state s where s.username = u for update;
+  lost := fc_lost_answers(v_old, p_state);
+  if lost is not null then
+    raise exception 'stale_answers: this device has fewer answers than the cloud for %', lost
+      using errcode = 'FC409', hint = 'fetch the stored state, merge, and save again';
   end if;
   insert into user_state (username, state, updated_at)
   values (u, coalesce(p_state, '{}'::jsonb), p_updated_at)
@@ -142,6 +171,7 @@ end $$;
 revoke all on function public.fc_get_user_data(text)                  from public;
 revoke all on function public.fc_push_attempts(text, jsonb)           from public;
 revoke all on function public.fc_put_state(text, jsonb, bigint)       from public;
+revoke all on function public.fc_lost_answers(jsonb, jsonb)          from public;
 revoke all on function public.fc_delete_attempts(text, text, text, bigint) from public;
 grant execute on function public.fc_get_user_data(text)                  to anon, authenticated;
 grant execute on function public.fc_push_attempts(text, jsonb)           to anon, authenticated;

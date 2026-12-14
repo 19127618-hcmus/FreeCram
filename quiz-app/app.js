@@ -666,6 +666,7 @@
   var syncTimer = null;
   var syncRunning = null; // promise of the sync in flight
   var syncQueued = false;
+  var staleRejects = 0; // saves the server refused in a row because they would lose answers
   var syncStatus = { kind: "idle", at: null, message: "" };
 
   function cloudEnabled() { return !!(window.CloudApi && window.CloudApi.enabled); }
@@ -901,15 +902,11 @@
     return unionRun(l, r);
   }
 
-  // Is the unfinished save on both sides one run? Runs saved before run ids: the same questions,
-  // and one side's answers are all in the other side's (an older copy of that run).
+  // Is the unfinished save on both sides one run? Runs saved before run ids: the same questions.
+  // The server (fc_put_state) uses the same rule to refuse a save that loses answers.
   function sameRun(l, r) {
     if (l.runId || r.runId) return l.runId === r.runId;
-    if (!same(l.questions, r.questions)) return false;
-    function within(a, b) {
-      return Object.keys(a || {}).every(function (k) { return (b || {})[k] === a[k]; });
-    }
-    return within(l.answers, r.answers) || within(r.answers, l.answers);
+    return same(l.questions, r.questions);
   }
 
   // One run answered on two devices: keep every answer, the newer one where both answered.
@@ -1051,8 +1048,14 @@
         var ts = Math.max(Date.now(), remoteTs + 1);
         return upload.then(function () { return CloudApi.putState(user, merged, ts); }).then(function (res) {
           if (currentUser() !== user) return;
+          staleRejects = 0;
           if (Number(res && res.updated_at) === ts) saveJson(BASE_STORAGE_KEY, merged);
           else syncQueued = true; // another device saved in between: merge again
+        }, function (err) {
+          // The cloud has answers this device does not: fetch them, merge and save again.
+          if (!err || err.code !== "FC409") throw err;
+          if (++staleRejects > 3) { staleRejects = 0; throw err; } // stop here; the next sync tries again
+          syncQueued = true;
         });
       })
       .then(function () {

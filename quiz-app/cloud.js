@@ -18,10 +18,11 @@
     }).then(function (res) {
       if (res.ok) return res.json();
       return res.text().then(function (text) {
-        var msg = text;
-        try { msg = JSON.parse(text).message || text; } catch (e) { /* keep raw text */ }
+        var msg = text, code = "";
+        try { var body = JSON.parse(text); msg = body.message || text; code = body.code || ""; } catch (e) { /* keep raw text */ }
         var err = new Error(msg || ("HTTP " + res.status));
         err.status = res.status;
+        err.code = code; // Postgres errcode, e.g. FC409: the save would lose answers
         throw err;
       });
     });

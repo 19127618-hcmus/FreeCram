@@ -183,6 +183,7 @@
     isWrongReview: false, // true when this run was started from the "Wrong-Answer Review" bank
     runKind: "", // "" (normal) | "review" (wrong-answer bank) | "retry" (retry wrong answers of a result) | "weak" (every question ever missed)
     slotKey: null, // where this run's unfinished state is saved: examKey:deckKey[:runKind]
+    runId: null, // tells this run apart from an earlier run of the same set in the same slot
     heatSel: null, // heatmap: { deck, qid } of the question whose details are open
   };
 
@@ -442,6 +443,7 @@
     var map = loadSaves();
     map[state.slotKey] = {
       slotKey: state.slotKey,
+      runId: state.runId,
       examKey: currentExam,
       deckKey: state.selectedDeck,
       runKind: state.runKind,
@@ -503,6 +505,7 @@
     state.isWrongReview = !!snap.isWrongReview;
     state.runKind = snap.runKind || (snap.isWrongReview ? "review" : "");
     state.slotKey = slot;
+    state.runId = snap.runId || null;
     state.questions = refreshQuestions(snap.questions, DECKS[snap.deckKey]);
     state.current = snap.current || 0;
     state.answers = snap.answers || {};
@@ -889,7 +892,63 @@
       var left = l || r;
       return b && same(left.answers, b.answers) ? undefined : left;
     }
-    return (l.savedAt || 0) > (r.savedAt || 0) ? l : r;
+    // Changed on both sides. A side whose answers are still the base's only re-saved itself
+    // (an open tab, the timer, a resume after idle): the side that answered wins.
+    var lSame = b && same(l.answers, b.answers), rSame = b && same(r.answers, b.answers);
+    if (lSame && !rSame) return r;
+    if (rSame && !lSame) return l;
+    if (!same(l.questions, r.questions)) return (l.savedAt || 0) > (r.savedAt || 0) ? l : r; // two different runs
+    return unionRun(l, r);
+  }
+
+  // Is the unfinished save on both sides one run? Runs saved before run ids: the same questions,
+  // and one side's answers are all in the other side's (an older copy of that run).
+  function sameRun(l, r) {
+    if (l.runId || r.runId) return l.runId === r.runId;
+    if (!same(l.questions, r.questions)) return false;
+    function within(a, b) {
+      return Object.keys(a || {}).every(function (k) { return (b || {})[k] === a[k]; });
+    }
+    return within(l.answers, r.answers) || within(r.answers, l.answers);
+  }
+
+  // One run answered on two devices: keep every answer, the newer one where both answered.
+  function unionRun(l, r) {
+    var newer = (l.savedAt || 0) > (r.savedAt || 0) ? l : r, older = newer === l ? r : l;
+    var out = {};
+    Object.keys(newer).forEach(function (k) { out[k] = newer[k]; });
+    out.answers = Object.assign({}, older.answers, newer.answers);
+    out.locked = Object.assign({}, older.locked, newer.locked);
+    out.elapsedMs = Math.max(l.elapsedMs || 0, r.elapsedMs || 0);
+    if (Object.keys(out.answers).length > Object.keys(newer.answers || {}).length) {
+      out.current = Object.keys(older.answers || {}).length > Object.keys(newer.answers || {}).length ? older.current : newer.current;
+    }
+    return out;
+  }
+
+  // A run never loses answers: an old copy of a run (e.g. from a tab left open on another device)
+  // must not replace the answers made since, whichever side the merge picked.
+  function keepRunAnswers(merged, local, remote) {
+    Object.keys(merged).forEach(function (slot) {
+      var l = local[slot], r = remote[slot];
+      if (l && r && sameRun(l, r)) merged[slot] = unionRun(l, r);
+    });
+    return merged;
+  }
+
+  // The quiz open in this tab: if the synced copy of its run holds answers made on another
+  // device, continue from that copy, or the next save here would put the old answers back.
+  function adoptSyncedRun(saves) {
+    if (state.screen !== "quiz" || !state.slotKey) return false;
+    var snap = (saves || {})[state.slotKey];
+    if (!snap || same(snap.answers, state.answers)) return false;
+    if (!same(snap.questions, compactSnapshot({ questions: state.questions }).questions)) return false;
+    state.answers = Object.assign({}, snap.answers);
+    state.locked = Object.assign({}, snap.locked);
+    if (typeof snap.current === "number" && snap.current < state.questions.length) state.current = snap.current;
+    foldRunningSegment(Date.now());
+    state.timerAccMs = Math.max(state.timerAccMs, snap.elapsedMs || 0);
+    return true;
   }
 
   function mergeWithBase(base, local, remote) {
@@ -898,7 +957,7 @@
       topicStats: merge3(base.topicStats, local.topicStats, remote.topicStats, mergeTopicDeck),
       // a device still running an older version may save no qstats: keep the ones we know
       qstats: merge3(base.qstats, local.qstats, remote.qstats || base.qstats, mergeQStatsDeck),
-      saves: merge3(base.saves, local.saves, remoteSaves(remote), mergeSave),
+      saves: keepRunAnswers(merge3(base.saves, local.saves, remoteSaves(remote), mergeSave), local.saves || {}, remoteSaves(remote)),
       cleared: merge3(base.cleared, local.cleared, remote.cleared, function (b, l, r) { return Math.max(l || 0, r || 0); }),
     };
   }
@@ -972,6 +1031,7 @@
 
         // Safe during a running quiz too: the run itself lives in memory, only storage changes.
         if (!same(merged, local)) { applySyncedState(merged); changed = true; }
+        var adopted = adoptSyncedRun(merged.saves);
         if (mergeRemoteAttempts(remoteAttempts, merged.cleared)) changed = true;
         saveJson(BASE_STORAGE_KEY, remoteState);
 
@@ -986,6 +1046,7 @@
           changed = true;
           upload = pushPending(user);
         }
+        if (adopted) render(); // shows the other device's answers (and saves the run with them)
         if (same(merged, remoteState)) return upload;
         var ts = Math.max(Date.now(), remoteTs + 1);
         return upload.then(function () { return CloudApi.putState(user, merged, ts); }).then(function (res) {
@@ -2229,6 +2290,7 @@
   function buildQuizFromPool(pool, runKind) {
     state.runKind = runKind || "";
     state.slotKey = slotKeyFor(currentExam, state.selectedDeck, state.runKind);
+    state.runId = newId();
     state.questions = pool.map(function (q) {
       return quizQuestion(q, state.shuffleOptions ? shuffle(q.options) : q.options.slice());
     });
@@ -2594,6 +2656,7 @@
     state.runKind = "retry";
     state.isWrongReview = true; // only the missed questions: must not count as a score for the whole set
     state.slotKey = slotKeyFor(currentExam, state.selectedDeck, "retry");
+    state.runId = newId();
     state.questions = wrong;
     state.current = 0;
     state.answers = {};

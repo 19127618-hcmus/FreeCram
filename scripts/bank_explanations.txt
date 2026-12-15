@@ -1,0 +1,1270 @@
+# Vietnamese explanations for the exam*/master* questions that no FreeCram deck has.
+# Read by bank_explanations.py. Per question: "## <deck>-<question id> <exam section>", then
+#   > full translation of the question   ? the question in short   % terms   a-e translated options
+#   + why the answer is right   A-E why that option is wrong   ~ everyday example
+#   ! what to remember   * caveat   @ Salesforce source (left out: keep the sources the question had)
+
+## exam1-2 ai_agents
+> Một cửa hàng bán lẻ muốn Agentforce AI **gợi ý sản phẩm phù hợp nhất nên mua tiếp theo** (next-best product) cho từng khách.
+> Nên dùng khả năng AI nào?
+% next-best product recommendation = gợi ý sản phẩm phù hợp nhất để khách mua tiếp · predictive AI = AI dự đoán, học từ dữ liệu quá khứ để đoán điều sắp xảy ra
+a Einstein Recommendation Builder (công cụ xây mô hình gợi ý)
+b Einstein Work Summaries (tóm tắt công việc)
+c Einstein Service Replies (gợi ý câu trả lời cho nhân viên hỗ trợ)
+d Einstein Case Classification (phân loại case)
++ Gợi ý sản phẩm là bài toán **AI dự đoán (predictive AI)**: hệ thống dựa vào **dữ liệu quá khứ** để đoán khách sẽ thích gì.
++ **Einstein Recommendation Builder** học từ dữ liệu lịch sử, ví dụ lịch sử mua hàng, để xây **mô hình đề xuất** sản phẩm cho từng khách. Kết quả có thể đưa ra qua **Flow** hoặc **agent action**.
+B Đây là tính năng **Service Cloud** dùng generative AI để **tóm tắt cuộc trò chuyện** chăm sóc khách hàng, không gợi ý sản phẩm. Phương án này chỉ đúng nếu đề hỏi cách tóm tắt nhanh một cuộc chat hay cuộc gọi vừa kết thúc.
+C Tính năng Service Cloud giúp nhân viên hỗ trợ **soạn câu trả lời** cho khách, không dự đoán sản phẩm. Nó chỉ đúng khi đề nói về việc **gợi ý câu trả lời** trong lúc chat với khách.
+D Tính năng này **gợi ý giá trị field của case** (loại vấn đề, mức ưu tiên…), không liên quan đến sản phẩm. Chữ "**product recommendations**" trong đề loại nó ngay.
+~ Cô bán hàng ở tiệm quen thấy tháng nào bạn cũng mua cà phê hạt, nên lần này gợi ý thêm cái máy xay. Recommendation Builder làm đúng việc đó, chỉ khác là "trí nhớ" của nó là lịch sử mua hàng của hàng nghìn khách.
+! "gợi ý sản phẩm", "**next best**" → **AI dự đoán** (Recommendation Builder), không phải các tính năng generative của Service Cloud.
+
+## exam1-9 ai_agents
+> Universal Containers đã dựng một Service Agent để khách **tra cứu trạng thái đơn hàng**. Topic được thiết lập như sau:
+> - **Name:** Order Inquiry
+> - **Classification Description:** Xử lý yêu cầu tra cứu trạng thái đơn hàng, gồm thông tin vận chuyển và ngày giao dự kiến cho các đơn đặt trong 90 ngày gần nhất.
+> - **Scope:** Nhiệm vụ của bạn chỉ là giúp người dùng **đã xác thực** tra cứu trạng thái các đơn đặt trong 90 ngày gần nhất. Nếu đơn đang chờ giao, hãy đưa mã vận đơn và ngày giao dự kiến. Không xử lý yêu cầu về đơn cũ hơn 90 ngày.
+>
+> Reasoning engine của Agentforce sẽ dùng thông tin nào để **chọn topic** này?
+? Reasoning engine dựa vào những phần nào của topic để chọn topic?
+% topic = nhóm việc của agent (nay gọi là subagent) · Classification Description = mô tả để phân loại, cho biết topic xử lý loại yêu cầu nào · Scope = phạm vi, những gì agent được và không được làm trong topic · reasoning engine = bộ phận suy luận của agent (nay gọi là Agent Router)
+a Tên topic (Topic Name) và Classification Description
+b Tên topic (Topic Name) và Scope
+c Classification Description và Scope
++ Reasoning engine dùng **tên topic** và **Classification Description** để hiểu ý định của người dùng và **chọn topic**. Hai phần này nói topic xử lý loại yêu cầu nào.
++ **Scope** và **Instructions** chỉ được áp dụng **sau khi** topic đã được chọn, để giới hạn cách agent làm việc trong topic (ví dụ chỉ xử lý đơn trong 90 ngày).
+B Scope **không dùng ở bước chọn topic**; nó chỉ ràng buộc hành vi sau khi đã vào topic. Phương án này chỉ đúng nếu đề hỏi phần nào **giới hạn việc agent làm** trong topic.
+C Thiếu **tên topic**, lại có Scope là phần không dùng để chọn topic. Classification Description là đúng, nhưng đi cặp sai.
+~ Tổng đài chọn phím: bạn nghe tên và mô tả từng phím ("Phím 2: tra cứu đơn hàng") để chọn đúng nhánh. Quy định riêng của nhánh ("chỉ hỗ trợ đơn trong 90 ngày") chỉ áp dụng sau khi bạn đã bấm vào.
+! **chọn topic = Name + Classification Description**; **hành xử trong topic = Scope + Instructions**.
+
+## exam1-14 prompt_engineering
+> Đội service của Universal Containers muốn **tùy chỉnh bản tóm tắt case chuẩn** mà Agentforce tạo ra. Agentforce Specialist nên làm gì để đạt được điều này?
+% Record Summary = loại prompt template tóm tắt một bản ghi · standard template = template có sẵn của Salesforce · standard Agent action = action có sẵn của agent
+a Tạo một prompt template Record Summary **tùy chỉnh** cho object Case.
+b Tóm tắt Case bằng một standard Agent action.
+c Sửa trực tiếp template Record Summary **chuẩn** cho object Case.
++ Template chuẩn trong Prompt Builder là **read-only**, không sửa trực tiếp được.
++ Muốn đổi giọng điệu, field cần nêu hay định dạng, Agentforce Specialist **tạo template mới** (hoặc **Save As New Template** từ template chuẩn), chọn **Case** làm object nguồn rồi viết lại instruction. Agent hoặc flow sau đó gọi template mới này.
+B Standard action cho kết quả theo cách Salesforce định sẵn, **không cho tùy chỉnh** nội dung tóm tắt. Phương án này chỉ hợp khi đề chỉ cần "có tóm tắt" mà **không yêu cầu tùy chỉnh**.
+C Template chuẩn **không cho sửa**. Muốn tùy chỉnh phải nhân bản (Save As) hoặc tạo template mới. Chữ "**standard**" là bẫy của phương án này.
+~ Mẫu đơn in sẵn của công ty không được viết đè lên; muốn đổi thì photo ra một bản rồi sửa bản đó.
+! template **chuẩn không sửa được** → **tạo template mới** hoặc Save As New Template rồi chỉnh.
+
+## exam1-15 prompt_engineering
+> Tính năng nào của Agentforce bảo đảm email do AI soạn được **grounded** (dựa trên) **dữ liệu Salesforce mới nhất (real-time)**?
+% grounded = dựa trên dữ liệu thật, không để AI tự bịa · merge field = ô chèn dữ liệu, thay bằng giá trị thật của bản ghi khi chạy
+a AI-generated Drafts (bản nháp do AI tạo)
+b Record Merge Fields (merge field lấy từ bản ghi)
+c Einstein Email Composer
+d Predictive Sales Emails (email bán hàng dự đoán)
++ **Record Merge Fields** chèn **giá trị hiện tại** của bản ghi (tên khách, sản phẩm, trạng thái…) vào prompt dùng để soạn email.
++ Nhờ vậy model có **bối cảnh thật và mới nhất** của khách, và bản nháp bám sát dữ liệu bản ghi chứ không chỉ dựa vào câu hướng dẫn chung.
+A Đây chỉ là **kết quả** (bản nháp), không phải cơ chế quyết định bản nháp lấy dữ liệu nào. Không có merge field thì bản nháp vẫn có thể chung chung.
+C Không phải tính năng grounding có thật trong Prompt Builder; đây là **tên gây nhiễu**.
+D Cũng là **tên gây nhiễu**: chữ "Predictive" nói về dự đoán, trong khi đề hỏi về **grounding bằng dữ liệu bản ghi**.
+~ Thư mời in sẵn có chỗ trống "Kính gửi ___". Merge field là việc điền đúng tên từng người vào chỗ trống trước khi gửi.
+! "**grounded in real-time record data**" → **merge field**.
+
+## exam1-16 prompt_engineering
+> Universal Containers (UC) đang xây một **Flex prompt template**. UC cần dùng **dữ liệu do flow trả về** trong prompt template.
+> UC nên dùng element nào của flow?
+% Flex prompt template = loại prompt template linh hoạt, tự chọn tối đa 5 input · flow element = một bước (khối) trong Flow Builder
+a Add Flex Instructions
+b Add Prompt Instructions
+c Add Flow Instructions
++ Trong **template-triggered prompt flow**, element **Add Prompt Instructions** ghi nội dung (văn bản kèm biến) vào output **prompt** của flow.
++ Khi Flex template chạy, nội dung này được chèn vào chỗ prompt tham chiếu tới resource Flow. Element này thường được đặt trong **vòng lặp** để thêm lần lượt từng bản ghi.
+A **Không có element này** trong Flow Builder. Chữ "Flex" lấy từ tên template để gây nhiễu.
+C **Không có element này** trong Flow Builder. Tên nghe hợp lý nhưng element thật tên là **Add Prompt Instructions**.
+~ Flow như người đi chợ: mỗi món mua về, người đó ghi thêm một dòng vào tờ giấy "Prompt" để đưa cho đầu bếp (LLM).
+! đưa dữ liệu từ flow vào prompt → **Add Prompt Instructions**.
+
+## exam1-17 prompt_engineering
+> Một AI Specialist được giao tạo prompt template cho đội sales. Template cần **tóm tắt tất cả opportunity liên quan** của một Account.
+> AI Specialist nên dùng kỹ thuật grounding nào để đưa dữ liệu từ **related list Opportunities** vào prompt template?
+? Lấy danh sách opportunity của Account đưa vào prompt bằng cách nào?
+% grounding = cung cấp dữ liệu thật cho prompt · related list = danh sách bản ghi con hiện trên trang bản ghi cha · merge field = ô chèn dữ liệu vào prompt · formula field = field tính toán bằng công thức
+a Dùng merge field để tham chiếu một related list Opportunities **tùy chỉnh**.
+b Dùng merge field để tham chiếu related list Opportunities **mặc định**.
+c Dùng formula field để tham chiếu "Einstein related list" của Opportunities.
++ Prompt template hỗ trợ **related list merge field** cho related list **mặc định** của object, ví dụ Opportunities của Account. Merge field này lấy toàn bộ opportunity gắn với Account mà **không cần làm thêm gì**.
++ Các field được lấy theo cấu hình related list trên page layout, nên dữ liệu luôn mới và có cấu trúc.
+A Không cần thiết, vì related list **mặc định** đã đủ. Cách tùy chỉnh chỉ đáng làm khi dữ liệu không nằm trong related list chuẩn, ví dụ cần lọc đặc biệt; đề không nói điều đó.
+C Formula field chỉ tính trên **một bản ghi**, không đọc được danh sách bản ghi con; và **không có "Einstein related list"**.
+~ Muốn kể tên các con của một gia đình, chỉ cần mở trang "Thành viên" có sẵn trong sổ hộ khẩu, không cần lập một danh sách mới.
+! dữ liệu bản ghi con trong prompt → **related list merge field** (mặc định là đủ).
+
+## exam1-18 prompt_engineering
+> Universal Containers muốn dùng một prompt template có sẵn **bên trong Flow** như một phần của tự động hóa.
+> Admin có thể gọi prompt template và dùng phản hồi của nó trong flow bằng cách nào?
+% Invocable Apex = code Apex có thể được gọi từ Flow · Flow action = bước Action trong Flow Builder
+a Invocable Apex
+b Einstein for Flow
+c Flow action (Action trong Flow)
++ Mỗi prompt template đã kích hoạt xuất hiện trong Flow Builder như một **action** (Prompt Template action).
++ Admin thêm element **Action**, chọn template, truyền input (ví dụ bản ghi), rồi lấy output **promptResponse** để dùng ở các bước sau như cập nhật field hay gửi email. Đây là cách **declarative**, không cần code.
+A Apex gọi được template, nhưng là **viết code** khi Flow đã có sẵn action. Chỉ chọn Apex khi cần xử lý phức tạp mà Flow không làm được; đề nói **admin**, nên ưu tiên cách không code.
+B **Einstein for Flow** là tính năng **tạo flow bằng ngôn ngữ tự nhiên**, không phải cách gọi prompt template trong flow. Nó chỉ đúng nếu đề hỏi cách mô tả flow bằng lời để Salesforce dựng giúp.
+~ Prompt template như một chiếc máy pha cà phê đã lắp sẵn ổ cắm; trong Flow bạn chỉ việc cắm vào (Action) và lấy cốc cà phê ra (promptResponse).
+! gọi prompt template từ flow → **Flow action (Prompt Template action)**.
+
+## exam1-19 prompt_engineering
+> Universal Containers (UC) đang tạo một prompt template tùy chỉnh mới để **điền nội dung AI tạo ra vào một field**. UC đã bật Einstein Trust Layer để thu thập và theo dõi **AI Audit data** phục vụ đo mức sử dụng và cải tiến.
+> UC nên dùng **loại prompt template** nào và cần kiểm tra **điều kiện** nào?
+? Template điền nội dung vào field là loại nào, và cần điều kiện gì?
+% Field Generation = loại prompt template điền nội dung vào một field · Dynamic Forms = trang bản ghi Lightning mà mỗi field là một component riêng · AI Audit data = dữ liệu ghi lại prompt và phản hồi để kiểm tra
+a Field Generation, và Dynamic Fields đã được bật
+b Field Generation, và **Dynamic Forms** đã được bật
+c Flex, và Dynamic Fields đã được bật
++ Muốn AI điền nội dung vào một field thì dùng template loại **Field Generation**.
++ Điều kiện: field phải nằm trên Lightning record page đã nâng cấp lên **Dynamic Forms**. Khi đó mỗi field là một component, có thuộc tính để gán prompt template.
+A Đúng loại template, nhưng **"Dynamic Fields" không phải tính năng của Salesforce**. Tên thật là **Dynamic Forms**.
+C Sai cả hai: **Flex** không gắn vào field trên trang bản ghi, và "Dynamic Fields" không tồn tại. Flex chỉ đúng khi cần template dùng nhiều input tự chọn và được gọi từ Flow, Apex hay agent.
+~ Muốn gắn nút "AI viết giúp" vào từng ô trong biểu mẫu, biểu mẫu phải được tách thành từng ô riêng (Dynamic Forms) chứ không phải một khối dán cứng.
+! **Field Generation ↔ Dynamic Forms** (luôn đi cùng nhau).
+
+## exam1-21 prompt_engineering
+> Một Agentforce Specialist cần tạo prompt template **trích ra tên khách, số điện thoại và số case** từ một đoạn văn bản, **ngoài ra không gì khác**.
+> Agentforce Specialist nên viết prompt thế nào để LLM **không thêm lời trò chuyện hay nội dung thừa**?
+? Làm sao để LLM chỉ trả về đúng 3 thông tin cần trích, không thêm chữ thừa?
+% extract = trích ra · output instructions = hướng dẫn về định dạng kết quả · name-value pairs = cặp tên–giá trị, ví dụ Phone: 0901…
+a Bảo LLM trích và **chỉ xuất thông tin quan trọng** trong đoạn văn.
+b Dùng **hướng dẫn đầu ra được định nghĩa rõ** và **đưa ví dụ** kết quả mong muốn.
+c Ghi trong prompt rằng LLM **chỉ được dùng cặp name-value** trong câu trả lời.
++ Cách chắc nhất là ghi rõ **định dạng đầu ra** (ví dụ JSON chỉ gồm Name, Phone, Case Number, không thêm câu nào khác) và đưa **ví dụ kết quả mẫu**.
++ Ví dụ cho model thấy chính xác hình dạng câu trả lời, nên nó trả về **nhất quán**, không có câu mở đầu hay giải thích dài dòng.
+A Quá **mơ hồ**: "quan trọng" là gì thì model tự hiểu, nên kết quả vẫn có thể thêm thông tin hoặc lời dẫn. Cách này chỉ tạm ổn khi không cần định dạng cố định.
+C Đúng **một phần**: có nói định dạng nhưng không nói gồm những field nào, thứ tự ra sao và không có ví dụ. Nên đi kèm hướng dẫn đầy đủ thì mới đủ.
+~ Muốn nhân viên điền phiếu đúng mẫu, đưa họ một phiếu đã điền sẵn làm mẫu hiệu quả hơn nhiều so với dặn "chỉ ghi cái gì quan trọng thôi".
+! kiểm soát đầu ra của LLM → **định dạng đầu ra rõ ràng + ví dụ mẫu**.
+
+## exam1-22 prompt_engineering
+> Cơ chế nào trong Einstein Trust Layer giúp bảo đảm **dữ liệu cá nhân** được xử lý đúng các quy định bảo vệ dữ liệu như **GDPR**?
+% Einstein Trust Layer = lớp bảo vệ giữa Salesforce và LLM · GDPR = quy định bảo vệ dữ liệu cá nhân của châu Âu · PII = thông tin nhận dạng cá nhân
+a Toxicity Scoring (chấm điểm nội dung độc hại)
+b Data Masking (che dữ liệu)
+c Prompt Defense (phòng vệ prompt)
++ Dữ liệu cá nhân có thể lọt vào prompt khi bản ghi Salesforce được dùng làm bối cảnh.
++ **Data Masking** phát hiện dữ liệu nhạy cảm (tên, email, số điện thoại…) và **thay bằng placeholder trước khi gửi tới LLM**, rồi khôi phục khi trả kết quả. Việc này giải quyết trực tiếp yêu cầu **quyền riêng tư** của GDPR.
+A Toxicity Scoring chấm điểm **nội dung độc hại** trong phản hồi, không bảo vệ dữ liệu cá nhân. Nó chỉ đúng khi đề hỏi về ngôn từ xúc phạm hay thiên lệch.
+C Prompt Defense chống **prompt injection và jailbreak** (người dùng lừa model làm sai), không xử lý dữ liệu cá nhân.
+~ Trước khi gửi hồ sơ cho đối tác bên ngoài, bạn bôi đen số CMND và số điện thoại; khi đối tác gửi lại, bạn điền lại thông tin thật.
+! dữ liệu cá nhân, **PII, GDPR** → **Data Masking**.
+
+## exam1-23 prompt_engineering
+> Universal Containers (UC) dự định **tự động điền field Description** trên object Account.
+> UC nên dùng loại prompt template nào?
+% populate = điền dữ liệu vào · Field Generation = loại template điền nội dung AI vào một field · Flex = loại template linh hoạt, tự chọn input
+a Prompt template loại Field Generation
+b Prompt template loại Flex
+c Prompt template loại Sales Email
++ **Field Generation** được làm ra để **tạo nội dung AI và điền vào một field** của bản ghi.
++ Admin viết instruction và chọn dữ liệu đầu vào; kết quả được điền vào field đã chỉ định, ở đây là **Account Description**. Template được gắn vào field trên Lightning page (**Dynamic Forms**) hoặc được flow gọi để điền tự động.
+B Flex dùng cho prompt **linh hoạt**, lấy dữ liệu từ nhiều object hay nhiều nguồn và được gọi từ Flow, Apex hay agent. Nó không gắn thẳng vào một field. Flex chỉ đúng khi đề cần nhiều input tự chọn không phụ thuộc một bản ghi.
+C Sales Email dùng để **soạn email** cho sales rep, không điền field trên bản ghi. Chữ "**Description field**" trong đề loại phương án này.
+~ Field Generation giống nút "viết giúp" đặt cạnh một ô trong biểu mẫu: bấm vào là ô đó được điền sẵn.
+! điền hoặc cập nhật **một field** bằng AI → **Field Generation**.
+
+## exam1-24 prompt_engineering
+> Một Agentforce Specialist muốn **ground** một prompt template mới bằng **related list User**.
+> Agentforce Specialist cần lưu ý điều gì?
+% ground = đưa dữ liệu thật vào prompt · related list = danh sách bản ghi con hiện trên trang bản ghi cha · View All = quyền xem mọi bản ghi của object
+a Related list User cần có quyền **View All**.
+b Related list User phải được **đặt trên record page**.
+c Related list User **không được hỗ trợ** trong prompt template.
++ Prompt Builder chỉ hỗ trợ một số related list để ground prompt. Related list **User** nằm trong nhóm **không được hỗ trợ**.
++ Muốn đưa thông tin người dùng vào prompt thì dùng cách khác, ví dụ merge field của **user đang chạy**, hoặc lấy dữ liệu qua **Flow** hay **Apex** rồi đưa vào template.
+A Cấp thêm quyền **không làm một loại related list không được hỗ trợ trở thành được hỗ trợ**. Quyền chỉ quan trọng khi related list đã dùng được và có bản ghi bị ẩn với người chạy.
+B Đặt related list lên page layout là điều kiện cho related list **được hỗ trợ**; với User thì đặt lên trang **vẫn không dùng được**.
+~ Một máy in chỉ nhận giấy A4. Bạn có thể xin thêm giấy A3 hay đặt giấy A3 ngay trên khay, máy vẫn không in được.
+! related list **User** → **không được hỗ trợ** trong prompt template.
+
+## exam1-26 prompt_engineering
+> Một sales manager dùng Agent Assistant để làm việc hằng ngày nhanh hơn. Họ yêu cầu agent: "Show me a list of my open opportunities" (cho tôi xem danh sách opportunity đang mở của tôi).
+> **LLM** trong Agentforce **xác định và thực thi action** để hiển thị danh sách opportunity đang mở như thế nào?
+? LLM của Agentforce làm gì để chọn và chạy đúng action cho một yêu cầu?
+% interpret = diễn giải, hiểu ý · plan = kế hoạch các bước · static rules = luật cố định viết sẵn · dialog pattern = kịch bản hội thoại định sẵn
+a LLM **diễn giải yêu cầu**, **lập kế hoạch** bằng cách xác định topic và action phù hợp, rồi chạy các action để lấy và hiển thị opportunity đang mở.
+b LLM dùng **bộ luật cố định** để khớp yêu cầu với topic và action định sẵn, **bỏ qua** việc diễn giải và lập kế hoạch.
+c LLM dùng **dialog pattern** để khớp câu hỏi với topic, action và các bước có sẵn, rồi chạy từng bước của mỗi action, như lấy danh sách opportunity đang mở.
++ LLM **hiểu ý định** từ câu nói tự nhiên (liệt kê opportunity đang mở), rồi chọn **topic** và **action** phù hợp.
++ Sau đó LLM **lập kế hoạch động** và chạy action: lấy các opportunity chưa đóng của chính người dùng, rồi trình bày kết quả.
++ Nhờ lập kế hoạch động, agent hiểu được nhiều cách nói khác nhau như "pipeline của tôi thế nào?".
+B Agentforce **không dùng luật cố định**; nó dùng LLM để hiểu ý định. Luật cố định là cách của chatbot kiểu cũ, chỉ đúng nếu đề hỏi về bot theo kịch bản (rule-based).
+C Agentforce **không chạy theo kịch bản hội thoại định sẵn**; LLM tự lập kế hoạch, không chỉ khớp rồi chạy từng bước. Phương án này mô tả chatbot dạng dialog của Einstein Bots trước đây.
+~ Nói với trợ lý "cho tôi xem các deal còn mở", trợ lý hiểu ý, tự biết mở CRM, lọc đúng deal của bạn rồi đưa danh sách, chứ không cần bạn đọc đúng câu lệnh mẫu.
+! Agentforce = **LLM hiểu ý định + lập kế hoạch động**, không phải luật cố định hay kịch bản hội thoại.
+
+## exam1-28 prompt_engineering
+> Agentforce **chọn đúng action** để giải quyết yêu cầu của người dùng như thế nào?
+% utterance = câu nói mẫu của người dùng · action input instructions = hướng dẫn cho các input của action · reasoning engine = bộ phận suy luận của agent
+a Mỗi topic chứa danh sách **câu nói mẫu** của action tương ứng, để agent ánh xạ yêu cầu của người dùng tới đúng topic và action.
+b **LLM chọn topic và action phù hợp**, nếu có. Nếu không có cái nào khớp, LLM cố gắng **tự trả lời** yêu cầu.
+c Reasoning engine xác định action cần chạy dựa vào **tên action** và **hướng dẫn cho input** của action.
++ **LLM** diễn giải ý định, chọn **topic** phù hợp (dựa trên tên và mô tả topic), rồi chọn **action** trong topic đó (dựa trên instruction của action).
++ Nếu **không có topic hay action nào khớp**, LLM cố gắng trả lời trực tiếp bằng kiến thức và bối cảnh nó có, trong giới hạn guardrail.
+A Danh sách câu nói mẫu là cách của **chatbot dựa trên intent kiểu cũ** (Einstein Bots). Agentforce không cần liệt kê utterance cho từng action; LLM tự hiểu câu nói.
+C Reasoning engine không chọn action **chỉ theo tên** và hướng dẫn cho **input**. Nó dựa vào **mô tả và instruction của action** cùng ý định của người dùng; hướng dẫn input chỉ giúp điền đúng giá trị khi đã chọn action.
+~ Lễ tân nghe khách nói rồi tự chọn phòng ban phù hợp. Nếu không phòng nào lo việc đó, lễ tân tự trả lời trong khả năng của mình.
+! Agentforce là **LLM-driven**: chọn topic → chọn action → không khớp thì LLM tự trả lời.
+
+## exam1-29 prompt_engineering
+> Vai trò của **large language model (LLM)** trong việc **hiểu ý định** và **thực thi Agent Action** là gì?
+% intent = ý định của người dùng · Agent Action = việc agent có thể làm (chạy flow, Apex, prompt…) · order of execution = thứ tự thực thi
+a Tìm các topic được yêu cầu **tương tự** và cung cấp các action cần chạy.
+b Xác định **topic và action khớp nhất** cùng **thứ tự thực thi** đúng.
+c Xác định **quyền truy cập topic** của người dùng và **sắp xếp action theo độ ưu tiên** để chạy.
++ LLM (chạy trong **Atlas Reasoning Engine**) hiểu ý định, khớp với **topic** phù hợp nhất và chọn các **action** liên quan.
++ LLM còn quyết định **thứ tự thực thi**, ví dụ lấy dữ liệu trước rồi mới cập nhật bản ghi.
+A Chưa đủ: chữ "**tương tự**" nghe như tìm kiếm gần đúng, và thiếu phần **sắp thứ tự thực thi**. LLM chọn topic khớp nhất chứ không chỉ liệt kê các topic na ná.
+C **Quyền truy cập** do Salesforce quản lý (permission set, agent user), **không phải LLM**. LLM không lọc theo quyền hay "độ ưu tiên" cố định của action.
+~ Người điều phối nhà bếp nghe món khách gọi, biết món đó thuộc bếp nào và các bước nào làm trước, bước nào làm sau.
+! LLM = **chọn topic → chọn action → sắp thứ tự thực thi**; quyền truy cập = nền tảng Salesforce.
+
+## exam1-36 data_360
+> Coral Cloud Resorts đang tải lên **hàng nghìn file HTML** bài Knowledge mới cho đợt ra mắt khu nghỉ dưỡng. Để Agentforce truy xuất câu trả lời **chính xác và nhanh**, khi tạo index mới nên dùng **chiến lược chunking** nào?
+? Tài liệu HTML có tiêu đề nên chia đoạn (chunk) theo cách nào?
+% chunking = chia tài liệu thành đoạn nhỏ để tìm kiếm · index = chỉ mục tìm kiếm · section = mục dưới một tiêu đề
+a Trích đoạn theo ngữ nghĩa (semantic-based passage extraction)
+b Chia đoạn theo hội thoại (conversation-based chunking)
+c Chia đoạn theo mục (section-aware chunking)
++ File **HTML** có cấu trúc **heading** rõ ràng. **Section-aware chunking** giữ ranh giới của heading và mục con, mỗi chunk là một phần trọn vẹn dưới một tiêu đề.
++ Nội dung không bị cắt giữa chừng và vẫn gắn với tiêu đề của nó, nên agent tìm được câu trả lời **đúng ngữ cảnh**.
+A Cách này hợp hơn với **văn bản tự do không có cấu trúc**; nó không tận dụng heading của HTML. Chữ "**HTML**" trong đề là gợi ý chọn cách theo mục.
+B Chỉ dùng cho **log chat hoặc bản ghi hội thoại** (transcript), không phải bài Knowledge dạng HTML.
+~ Cắt một cuốn sách theo từng chương, từng mục thì mỗi phần vẫn đọc hiểu được; cắt đều mỗi 3 trang thì có khi đứt đôi một mục.
+! HTML, tài liệu có heading → **section-aware**; văn bản tự do → passage; transcript → conversation-based.
+
+## exam1-37 data_360
+> Khi tạo **custom retriever** trong Einstein Studio, bước nào được xem là **thiết yếu**?
+% retriever = bộ phận tìm dữ liệu liên quan trong search index · search index = chỉ mục tìm kiếm · DMO = data model object, object dữ liệu trong Data Cloud · data space = vùng dữ liệu tách riêng trong Data Cloud
+a Chọn **search index**, chỉ định **DMO** và **data space** liên quan, và (tùy chọn) thêm filter để thu hẹp kết quả.
+b Cấu hình đầu ra: chỉ định **số kết quả tối đa** và map các field đầu ra dùng để ground prompt.
+c Cấu hình search index, chọn **vector hay hybrid search**, chọn field để lọc, data space và model, rồi định nghĩa **cách xếp hạng**.
++ Bước thiết yếu là cho retriever biết **tìm ở đâu**: **search index** nào, trên **DMO** nào, trong **data space** nào.
++ **Filter** chỉ là **tùy chọn** để kết quả sát hơn. Thiếu index, DMO và data space thì retriever không có dữ liệu để tìm.
+B Cấu hình đầu ra **hữu ích nhưng thứ yếu**; nó có giá trị mặc định. Retriever phải biết tìm ở đâu trước đã.
+C Kiểu tìm kiếm và cách xếp hạng thuộc **cấu hình của search index**, không phải bước tạo retriever, và có giá trị mặc định. Phương án này trộn bước tạo index với bước tạo retriever.
+~ Nhờ thủ thư tìm sách: trước hết phải nói thư viện nào, kệ nào. Lọc theo năm xuất bản hay lấy mấy cuốn là chuyện thêm sau.
+! custom retriever tối thiểu = **search index + DMO + data space** (filter, output là phần thêm).
+
+## exam1-40 data_360
+> Nhân viên hỗ trợ của Universal Containers dùng Agentforce để tìm thông tin xử lý sự cố. Họ báo rằng agent thường đưa ra **bài Knowledge đã cũ**, dù đã có **phiên bản mới hơn**. Admin đã xác nhận mọi bài đều được **chunk và index đúng**.
+> Thay đổi cấu hình nào trong **hybrid search index** của Data Cloud giải quyết vấn đề này tốt nhất?
+? Làm sao để search index ưu tiên bài mới hơn bài cũ?
+% hybrid search = tìm kiếm kết hợp vector (theo nghĩa) và keyword (theo từ khóa) · ranking factor = yếu tố xếp hạng, đẩy kết quả lên hoặc xuống · recency = độ mới
+a Tắt keyword index để **chỉ dùng vector index**.
+b Đổi chiến lược chunking từ section-aware sang **fixed-size** (độ dài cố định).
+c Thêm **ranking factor theo độ mới** dựa trên field **LastModifiedDate**.
++ Vấn đề nằm ở **thứ tự xếp hạng**: bài cũ và bài mới có nội dung gần giống nhau, nên bài cũ vẫn lên trên.
++ **Ranking factor** theo **LastModifiedDate** cộng điểm cho bài **vừa cập nhật**, đẩy bản mới lên trước bản cũ.
+A Bỏ keyword search làm **giảm độ chính xác** với từ khóa cụ thể (mã lỗi, tên sản phẩm), và **không ưu tiên bài mới**. Chỉ cân nhắc khi đề nói tìm theo từ khóa gây nhiễu.
+B Chunking chỉ đổi cách **cắt đoạn**, không đổi thứ tự xếp hạng. Đề đã nói "**correctly chunked and indexed**", nên chunking không phải vấn đề.
+~ Trong hộp thư, sắp xếp email theo "mới nhất trước" thì thư cập nhật tự nổi lên trên thư cũ cùng chủ đề.
+! muốn **ưu tiên** nội dung mới → **recency ranking factor**; muốn **loại hẳn** nội dung cũ → **filter**.
+
+## exam1-41 data_360
+> Thứ gì được **tự động tạo ra** khi tạo một **custom search index** trong Data Cloud?
+% search index = chỉ mục tìm kiếm dùng cho RAG · retriever = bộ phận tìm dữ liệu trong index · runtime = lúc đang chạy
+a Một **retriever** mang **cùng tên** với custom search index.
+b Một **dynamic retriever** cho phép chọn tham số retriever lúc chạy mà không cần cấu hình tay.
+c Một **Apex retriever class** dựng sẵn mà developer có thể sửa theo nhu cầu.
++ Khi tạo search index, Data Cloud **tự tạo một default retriever cùng tên** với index.
++ Retriever này **dùng được ngay** trong prompt template hoặc agent. Muốn tinh chỉnh (filter, số kết quả, field trả về) thì tạo thêm **custom retriever** trong Einstein Studio trên cùng index.
+B Data Cloud **không tự tạo "dynamic retriever"**. Tham số động chỉ có khi bạn **tự cấu hình** filter động cho custom retriever.
+C Data Cloud **không sinh Apex class** cho retriever; retriever được quản lý ngay trong Data Cloud và Einstein Studio, không phải code.
+~ Mở một tài khoản ngân hàng là có ngay một thẻ mặc định; muốn thẻ có hạn mức riêng thì làm thêm thẻ khác.
+! tạo search index → có **default retriever cùng tên**, dùng được ngay.
+
+## exam1-43 testing_deployment
+> Universal Containers đang cấu hình **Agentforce Testing Center** để đánh giá một agent xử lý khiếu nại. Công ty muốn biết agent có **thể hiện sự thấu cảm** và **làm theo "De-escalation Framework"** (khung xoa dịu khách) **độc quyền** của họ trước khi đưa giải pháp hay không.
+> Agentforce Specialist nên dùng **LLM-as-judge** ở đâu để đánh giá phù hợp?
+? Đánh giá agent theo bộ tiêu chí riêng của công ty bằng LLM-as-judge thì làm thế nào?
+% LLM-as-judge = dùng một LLM làm giám khảo chấm câu trả lời · evaluation = phép đánh giá trong test · Coherence = độ mạch lạc · Instruction Adherence = mức tuân thủ instruction · proprietary = độc quyền, riêng của công ty
+a Chỉnh **tiêu chí cố định** của evaluation chất lượng **Coherence** chuẩn để điều khiển việc chấm của LLM-as-judge.
+b Bật evaluation **Instruction Adherence** mặc định, vốn đã dùng LLM-as-judge.
+c Tạo **custom evaluation** với **prompt riêng** mô tả các tiêu chí của framework.
++ Công ty cần chấm theo **framework riêng** và tiêu chuẩn thấu cảm của họ, không phải điểm chất lượng chung.
++ **Custom evaluation** cho phép viết prompt chấm điểm mô tả đúng các tiêu chí đó; LLM giám khảo sẽ so câu trả lời của agent với tiêu chí này.
+A Evaluation chuẩn có **tiêu chí cố định**, không viết lại được. **Coherence** chỉ chấm câu trả lời có **mạch lạc** hay không; nó đúng khi đề chỉ cần đo độ dễ hiểu của câu trả lời.
+B Instruction Adherence chấm việc agent làm theo **instruction đã cấu hình trong agent**, không biết gì về framework nội bộ. Nó chỉ đúng khi đề hỏi agent có làm theo instruction của topic hay không.
+~ Muốn chấm thí sinh theo barem riêng của trường, giám khảo phải được đưa barem đó, chứ không chấm theo barem chung của bộ.
+! tiêu chí chung → evaluation chuẩn; tiêu chí **riêng của doanh nghiệp** → **custom evaluation** (LLM-as-judge với prompt riêng).
+
+## exam1-46 testing_deployment
+> Trước khi đưa một giải pháp **Retrieval Augmented Generation (RAG)** lên production, một Agentforce Specialist muốn kiểm tra xem **từng custom retriever** có trả về **những chunk liên quan nhất** cho các câu truy vấn cụ thể hay không, mà **không phải viết code**.
+> Specialist nên dùng công cụ nào để test retriever?
+? Test riêng từng retriever, không viết code, thì dùng công cụ nào?
+% RAG = cách lấy dữ liệu liên quan rồi đưa vào prompt để LLM trả lời đúng hơn · retriever = bộ phận tìm dữ liệu trong search index · chunk = một đoạn nhỏ của tài liệu
+a Retriever Playground
+b Agentforce Testing Center
+c Data 360 Query Editor (trình soạn truy vấn của Data 360)
++ **Retriever Playground** là công cụ **no-code** để chạy thử **từng retriever** với các câu truy vấn mẫu và xem **chunk nào được trả về**.
++ Với RAG, phải kiểm tra **tầng truy xuất** trước, rồi mới đánh giá câu trả lời cuối cùng của AI. Playground cũng cho tinh chỉnh filter và tham số ngay tại chỗ.
+B Testing Center kiểm tra **hành vi của cả agent** (chọn đúng subagent, action, câu trả lời), không xem trực tiếp một retriever trả chunk nào. Nó đúng khi đề hỏi cách test agent với nhiều câu nói mẫu.
+C Query Editor dùng để **viết truy vấn SQL** trên dữ liệu Data 360. Vừa phải viết truy vấn, vừa không mô phỏng cách retriever tìm kiếm, nên trái với yêu cầu "**without writing any code**".
+~ Trước khi khai trương nhà hàng, bạn nếm thử từng nồi nước dùng riêng, chứ không chờ ăn cả tô phở mới biết nước dùng có vấn đề.
+! test retriever → **Retriever Playground**; test agent → **Testing Center**; test prompt template → xem trước trong **Prompt Builder**.
+
+## exam1-48 testing_deployment
+> Agent Action của Universal Containers dùng **nhiều Apex class** cho agent Agentforce mới.
+> Khi deploy Apex được Agent Action gọi, cần lưu ý điều gì quan trọng?
+% code coverage = tỷ lệ dòng code được unit test chạy qua · dependency = thành phần phụ thuộc · deployment package = gói deploy
+a Apex class phải có **ít nhất 75% code coverage** từ unit test, và **mọi thành phần phụ thuộc** phải nằm trong gói deploy.
+b Apex class được Agent Action gọi **có thể deploy dưới 75%** coverage, miễn là agent **chưa được kích hoạt** ở production.
+c Apex class **được bỏ qua** yêu cầu 75% coverage, miễn là **chỉ agent dùng** chúng.
++ Apex được agent gọi vẫn theo **luật deploy chuẩn** của Salesforce như mọi Apex khác.
++ Cần **ít nhất 75% code coverage** khi deploy lên production, và gói deploy phải có **đủ thành phần phụ thuộc** (class, object, field…) mà org đích chưa có.
+B Luật 75% áp cho **mọi lần deploy Apex lên production**, không quan tâm agent đã kích hoạt hay chưa. Trạng thái của agent không ảnh hưởng tới việc kiểm tra coverage.
+C **Không có ngoại lệ** cho Apex chỉ dùng bởi agent. Việc ai gọi Apex không đổi yêu cầu coverage.
+~ Xe chở hàng cho công ty hay chở người nhà thì vẫn phải đăng kiểm như nhau trước khi ra đường.
+! agent không đổi luật deploy: **Apex ≥ 75% coverage + đủ thành phần phụ thuộc**.
+
+## exam1-49 governance_observability
+> **Agentforce Observability** cung cấp cho đội chăm sóc khách hàng những **chỉ số hữu ích** nào về một Customer Service Agent?
+% Observability = khả năng theo dõi, đo lường hoạt động của agent · call deflection = cuộc gọi tránh được vì agent đã tự xử lý · abandoned session = phiên chat bị khách bỏ ngang
+a Tỷ lệ call deflection, **chi phí mỗi lượt tương tác** và **mức dùng bộ nhớ**
+b Tỷ lệ call deflection, **năng suất (productivity)** và **tỷ lệ phiên bị bỏ ngang**
+c Tỷ lệ call deflection, tỷ lệ phiên bị bỏ ngang và **điểm đánh giá ý định người dùng**
++ Đội dịch vụ cần biết agent có **tự xử lý** được không, **làm được bao nhiêu việc** và khách có **bỏ ngang** không.
++ Ba chỉ số đó là **call deflection** (cuộc gọi tránh được), **productivity** (khối lượng việc agent hoàn thành) và **abandoned session rate** (tỷ lệ phiên kết thúc khi chưa xong).
+A **Memory consumption** là chỉ số **hạ tầng kỹ thuật**, không phải chỉ số nghiệp vụ dành cho đội dịch vụ. Chữ "**customer service team**" trong đề loại phương án này.
+C "**User intent ratings**" không phải chỉ số chuẩn của Observability. Hai chỉ số đầu đúng, nhưng chỉ số thứ ba làm phương án sai.
+~ Quản lý tổng đài nhìn bảng: bao nhiêu cuộc tự động xử lý xong, mỗi nhân viên giải quyết bao nhiêu việc, bao nhiêu khách cúp máy giữa chừng.
+! chỉ số dịch vụ của agent → **deflection, productivity, abandonment**.
+
+## exam1-50 governance_observability
+> Một Agentforce Specialist đang xử lý lỗi do một người dùng cuối báo, nhưng **không thấy session đó** trong tab **Processed Sessions** của Agentforce Observability.
+> Specialist cần cân nhắc điều gì?
+? Không thấy session trong Processed Sessions thì nên nghĩ tới điều gì?
+% session = một phiên hội thoại với agent · processed = đã được xử lý xong để phân tích · queued = đang nằm trong hàng đợi
+a Agent **chưa được đăng ký** trong ứng dụng Observability, nên không session nào được xử lý.
+b Session **đang chờ xử lý** và có thể xem ở tab **Unprocessed Sessions**.
+c Session được xử lý theo **lô 24 giờ**, phải **chờ đến hôm sau** mới xem lại log.
++ Dữ liệu session phải qua bước **xử lý** rồi mới xuất hiện ở Processed Sessions. Nếu chưa thấy, khả năng đầu tiên là nó **chưa xử lý xong**.
++ Vì vậy nên xem tab **Unprocessed Sessions** trước, rồi mới nghĩ tới thiếu cấu hình hay mất dữ liệu.
+A Kết luận **quá rộng**: thiếu **một** session không chứng minh agent chưa được thiết lập. Nếu thật sự chưa thiết lập thì sẽ **không thấy session nào**, không chỉ thiếu một.
+C **Không có chu kỳ cố định 24 giờ** như vậy. Ngồi chờ hôm sau bỏ qua cách kiểm tra đúng là xem hàng đợi chưa xử lý.
+~ Gửi ảnh đi rửa, chưa thấy trong mục "Đã rửa xong" thì xem mục "Đang chờ rửa" trước, chưa vội nghĩ cửa hàng làm mất.
+! không thấy ở Processed Sessions → xem **Unprocessed Sessions** trước.
+
+## exam1-54 ai_agents
+> Universal Containers đang cấu hình một agent chăm sóc khách hàng và cần giới hạn action "**Process Refund**" (xử lý hoàn tiền) để reasoning engine **chỉ thấy nó** khi tài khoản khách được đánh dấu **đang hoạt động**. Agentforce Specialist đang viết mệnh đề **available when** trong Agent Script để kiểm tra biến `@variables.IsActive`.
+> Agentforce Specialist nên dùng **toán tử** nào cho điều kiện này?
+? Trong điều kiện available when của Agent Script, so sánh bằng `=` hay `==`?
+% available when = điều kiện quyết định khi nào action được đưa cho reasoning engine · operator = toán tử · assignment = gán giá trị · comparison = so sánh
+a Phải dùng **`==`**; Agent Script dùng `==` riêng cho **so sánh** trong điều kiện.
+b `=` và `==` đều hợp lệ và **dùng thay nhau được** trong điều kiện của Agent Script.
+c Phải dùng **`=`**; Agent Script dùng `=` cho cả **gán biến** lẫn **so sánh**.
++ Agent Script dùng **`==`** là toán tử **so sánh bằng**, ví dụ `available when @variables.IsActive == True`.
++ Mệnh đề available when là **điều kiện**, nên phải so sánh. Viết sai toán tử có thể gây lỗi khi kiểm tra script, làm mất tác dụng **chặn action chắc chắn**.
+B Hai toán tử **không thay thế nhau**: `=` để **gán**, `==` để **so sánh**. Coi chúng như nhau dễ dẫn tới điều kiện sai.
+C `=` chỉ dùng khi **gán hoặc thiết lập giá trị**, ví dụ `set @variables.x = ...`. Phương án này chỉ đúng nếu đề hỏi cách **gán** giá trị cho biến.
+~ "Đặt nhiệt độ bằng 25 độ" là ra lệnh (gán); "nếu nhiệt độ bằng 25 độ thì bật quạt" là kiểm tra (so sánh). Hai việc khác nhau nên ký hiệu khác nhau.
+! **`==` để so sánh, `=` để gán**.
+
+## exam1-59 governance_observability
+> Đội kiểm toán nội bộ của Universal Containers yêu cầu Agentforce Specialist **xác minh rằng thông tin địa chỉ được che (mask)** đúng cách trong prompt được tạo ra.
+> Agentforce Specialist nên kiểm chứng việc bảo mật dữ liệu đã mask trong Einstein Trust Layer bằng cách nào?
+? Muốn chứng minh địa chỉ đã được che trong prompt gửi LLM thì xem ở đâu?
+% mask = che dữ liệu nhạy cảm, thay bằng placeholder · audit trail = nhật ký kiểm toán · platform event = sự kiện hệ thống để các phần mềm trao đổi
+a Bật **mã hóa** trên field địa chỉ
+b Xem **log của platform event**
+c Kiểm tra **AI audit trail**
++ Trust Layer che dữ liệu nhạy cảm trước khi gửi LLM và **ghi log** lại để kiểm toán.
++ **AI audit trail** (lưu trong Data 360) chứa **prompt gốc**, **prompt đã mask** và **phản hồi của LLM**. So hai bản prompt là cách trực tiếp chứng minh địa chỉ đã được che.
+A **Mã hóa** bảo vệ dữ liệu **khi lưu trữ**, không phải bằng chứng về việc che dữ liệu trong prompt. Đề hỏi cách **kiểm chứng**, không phải cách bảo vệ thêm.
+B Platform event ghi các **sự kiện nghiệp vụ và hệ thống**, không chứa nội dung prompt hay kết quả masking.
+~ Muốn biết bưu điện có che số điện thoại trên phong bì không, bạn xem sổ lưu bản chụp phong bì trước và sau khi xử lý.
+! kiểm chứng những gì đã gửi tới LLM (prompt, masking, toxicity) → **AI audit trail**.
+
+## exam2-8 ai_agents
+> Agentforce Specialist nên vào đâu để **thêm hoặc cập nhật các action** được gán cho một copilot?
+% copilot = tên cũ của agent (Einstein Copilot) · Global Actions = quick action dùng chung của Salesforce · Action Library = kho các action có sẵn
+a Trang **Copilot Actions**, **trang bản ghi** của copilot action, hoặc tab **Copilot Action Library**
+b Trang Copilot Actions hoặc **Global Actions**
+c Trang **Copilot Detail**, Global Actions, hoặc trang bản ghi của copilot action
++ **Trang Copilot Actions** là nơi trung tâm để quản lý action; **trang bản ghi** của từng action dùng để sửa riêng action đó (instruction, input, output).
++ **Copilot Action Library** là kho chứa action có sẵn và action tùy chỉnh, nơi chọn action để gán cho copilot.
+B Thiếu **Action Library**, và **Global Actions** là quick action của Salesforce, **không phải nơi quản lý copilot action**.
+C Có **Global Actions** là nơi không liên quan, và trang **Copilot Detail** không phải nơi chính để quản lý action.
+~ Muốn thêm món vào thực đơn: xem danh sách món (Actions), mở công thức từng món (trang bản ghi), hoặc chọn từ sổ công thức chung (Library).
+! câu theo giao diện **Einstein Copilot cũ**; hiện nay action nằm trong **Agentforce Assets** và gán vào subagent trong **Agentforce Builder**.
+@ [Help: Standard Agent Action Reference](https://help.salesforce.com/s/articleView?language=en_US&id=sf.copilot_actions_ref.htm&type=5) · [Help: Agent Topics (Subagents)](https://help.salesforce.com/s/articleView?language=en_US&id=sf.copilot_topics.htm&type=5)
+
+## exam2-18 prompt_engineering
+> Universal Containers (UC) đã dùng tốt prompt template để cập nhật các field tóm tắt trên Lightning record page. Giờ admin muốn đưa tính năng tương tự vào **quy trình tự động hóa bằng Flow**.
+> Admin lấy **phản hồi của prompt template từ trong flow** bằng cách nào để dùng trong quy trình tự động của UC?
+? Gọi prompt template trong Flow và lấy kết quả bằng cách nào?
+% Invocable Apex = code Apex có thể được gọi từ Flow · Flow Action = bước Action trong Flow Builder · Einstein for Flow = tính năng tạo flow bằng ngôn ngữ tự nhiên
+a Invocable Apex
+b Flow Action (Action trong Flow)
+c Einstein for Flow
++ Prompt template đã kích hoạt xuất hiện trong Flow Builder dưới dạng **action** (Prompt Template action).
++ Admin thêm element **Action**, truyền input và lấy **phản hồi** để dùng ở các bước sau, ví dụ cập nhật field. Không cần code.
+A Apex gọi được template nhưng là **viết code không cần thiết**, khi Flow đã có sẵn action. Đề nói **admin**, nên ưu tiên cách declarative.
+C Einstein for Flow dùng để **tạo flow** từ mô tả bằng lời, không phải cách **gọi** prompt template trong flow. Đây là bẫy vì tên có chữ "Einstein" và "Flow".
+~ Template như một món đồ điện đã có sẵn phích cắm; trong Flow bạn chỉ cần cắm vào ổ (Action), không phải tự đi dây (Apex).
+! dùng prompt template trong flow → **Action gọi Prompt Template**; Einstein for Flow là để **tạo** flow.
+
+## exam2-20 prompt_engineering
+> Một Agentforce Specialist đang giúp Universal Containers gỡ lỗi một agent. Specialist thấy agent **không dùng các action của topic theo thứ tự mong muốn**, dẫn tới kết quả không nhất quán.
+> Kỹ thuật nào nên được đề xuất để bảo đảm **kiểm soát chắc chắn (deterministic) thứ tự thực thi action**?
+? Làm sao để agent luôn chạy action theo đúng thứ tự?
+% deterministic = chắc chắn, lần nào cũng như nhau · custom variable = biến tự tạo lưu trạng thái hội thoại · filter = điều kiện quyết định action có được dùng hay không
+a Chỉ định **nhà cung cấp và phiên bản LLM**.
+b Chỉ định **custom variable** và **filter**.
+c Chỉ định **thứ tự các action** (trong instruction).
++ Ghi thứ tự vào instruction vẫn **để LLM tự quyết**, nên không chắc chắn.
++ Lưu kết quả từng bước vào **custom variable** (gán từ output của action), rồi thêm **filter** để action sau **chỉ dùng được khi bước trước đã xong**. LLM không thể chạy sai thứ tự vì action chưa đủ điều kiện sẽ không hiện ra.
+A Đổi model thì model mới **vẫn có thể chọn sai thứ tự**; cách này không tạo ra ràng buộc nào. Nó chỉ liên quan khi đề nói về chất lượng ngôn ngữ hay chi phí của model.
+C Ghi thứ tự vào instruction chỉ là **gợi ý cho LLM**, không cưỡng chế được. Chữ "**deterministic**" trong đề loại phương án này.
+~ Dặn con "làm bài tập xong rồi mới chơi game" là gợi ý; khóa máy chơi game bằng mật khẩu chỉ đưa khi bài tập xong mới là ràng buộc thật.
+! thứ tự hoặc điều kiện **bắt buộc** → **custom variable + filter** (hoặc `run` trong Agent Script); instruction hay đổi model đều không deterministic.
+
+## exam2-25 prompt_engineering
+> Ngoài **Recipient** (người nhận) và **Sender** (người gửi), Agentforce Specialist nên dùng object nào để chèn **merge field** vào prompt template loại **Sales Email**?
+% merge field = ô chèn dữ liệu bản ghi vào prompt · Sales Email template = loại prompt template soạn email bán hàng
+a Recipient Opportunities (các opportunity của người nhận)
+b Recipient Account (account của người nhận)
+c User Organization (tổ chức của người dùng)
++ Sales Email template có ba nguồn dữ liệu chính: **Recipient**, **Sender** và **Recipient Account**.
++ **Recipient Account** cho bối cảnh **công ty của người nhận** (ngành, quy mô…), giúp email cá nhân hóa hơn.
+A **Không phải nguồn merge field chuẩn** của Sales Email template dưới tên này. Dữ liệu opportunity chỉ đưa vào được qua cách khác như Flow hay related list của Account.
+C **Không phải nguồn ngữ cảnh** của Sales Email template. Thông tin tổ chức của người gửi không giúp cá nhân hóa email cho khách.
+~ Viết thư chào hàng, ngoài tên người nhận và người ký, bạn cần biết người nhận làm ở công ty nào để nói đúng nhu cầu của họ.
+! nguồn merge field của Sales Email: **Recipient, Sender, Recipient Account**.
+
+## exam2-30 prompt_engineering
+> Universal Containers có một **custom Agent action gọi flow** để lấy **trạng thái đơn hàng theo thời gian thực** từ hệ thống xử lý đơn.
+> Với flow này, Agentforce Specialist cần lưu ý gì về **quyền truy cập dữ liệu của user đang chạy**?
+? Khi agent gọi flow, quyền dữ liệu của user đang chạy được áp dụng theo đâu?
+% running user = người dùng mà action chạy dưới quyền của họ · field-level security (FLS) = quyền xem/sửa từng field · sharing settings = quy tắc chia sẻ bản ghi · system mode = chạy bỏ qua quyền của user
+a Flow phải chọn quyền **"with sharing"** trong advanced settings thì quyền, field-level security và sharing mới được tôn trọng.
+b Custom action **tuân theo quyền, field-level security và sharing** được **cấu hình trong flow**.
+c Agent **luôn chạy flow ở system mode**, nên quyền truy cập của user đang chạy không ảnh hưởng tới dữ liệu trả về.
++ Custom action gọi flow, nên **cấu hình của flow** (chạy theo quyền user hay ở system context) quyết định action được thấy dữ liệu nào.
++ Cần chọn đúng chế độ chạy để agent **không thấy dữ liệu vượt quyền**, nhưng cũng **không thiếu dữ liệu** cần để trả về trạng thái đơn.
+A **"with sharing"** là từ khóa của **Apex class**, không phải bắt buộc trong advanced settings của flow. Phương án này chỉ gần đúng nếu action gọi **Apex** thay vì flow.
+C Agent **không luôn chạy flow ở system mode**; chế độ chạy do **cấu hình của flow** quyết định. Chữ "**always**" là dấu hiệu sai.
+~ Nhân viên giao hàng vào kho theo thẻ ra vào được cấp cho chuyến đó; thẻ cho vào khu nào thì chỉ lấy được hàng ở khu đó.
+! quyền dữ liệu khi agent chạy flow → **theo cấu hình của flow** (run mode, FLS, sharing).
+
+## exam2-31 prompt_engineering
+> Universal Containers (UC) vừa triển khai các tính năng **Einstein Generative AI** và tạo một prompt tùy chỉnh để **tóm tắt case**. Người dùng báo bản tóm tắt **không trả về thông tin phù hợp**.
+> Nguyên nhân có thể của việc prompt cho kết quả kém là gì?
+? Prompt tóm tắt case trả về thông tin không đúng thì nguyên nhân khả dĩ là gì?
+% grounding = đưa dữ liệu thật vào prompt · LLM = mô hình ngôn ngữ lớn · Einstein Trust Layer = lớp bảo vệ giữa Salesforce và LLM
+a Phiên bản prompt template **không tương thích** với LLM đã chọn.
+b Dữ liệu dùng để **grounding** bị **sai hoặc thiếu**.
+c Einstein Trust Layer bị **cấu hình sai**.
++ LLM chỉ tóm tắt tốt khi **dữ liệu đưa vào** đúng và đủ. Nếu merge field trỏ nhầm field hoặc thiếu chi tiết quan trọng của case, bản tóm tắt sẽ thiếu hoặc sai.
++ Vì vậy khi kết quả kém, bước đầu tiên là kiểm tra **nguồn grounding** (merge field, related list, flow, retriever).
+A Salesforce lo phần **tương thích giữa template và model**; không có khái niệm "phiên bản template không hợp model" mà người dùng phải xử lý.
+C Trust Layer **che dữ liệu, lọc nội dung độc hại** và ghi log; nó hiếm khi làm tóm tắt thiếu thông tin. Chỉ nghĩ tới Trust Layer khi đề nói dữ liệu bị **che mất** (ví dụ thấy placeholder thay cho tên).
+~ Đầu bếp giỏi đến đâu mà nguyên liệu bị thiếu hoặc nhầm thì món ăn vẫn hỏng.
+! kết quả AI **sai hoặc thiếu** → kiểm tra **grounding data** trước tiên.
+
+## exam2-32 data_360
+> Universal Containers (UC) đang triển khai một **trợ lý hỗ trợ dùng AI** giúp nhân viên chăm sóc khách hàng nhanh chóng tìm **các bước xử lý sự cố** và **hướng dẫn chính sách**. Trợ lý dựa vào một **search index trong Data Cloud** chứa sách hướng dẫn sản phẩm, tài liệu chính sách và cách giải quyết các case cũ. Khi test, UC thấy nhân viên nhận **quá nhiều kết quả không liên quan** từ **các phiên bản sản phẩm cũ** không còn áp dụng.
+> UC nên xử lý vấn đề này thế nào?
+? Retriever trả về nhiều tài liệu của phiên bản cũ thì sửa thế nào?
+% search index = chỉ mục tìm kiếm · retriever = bộ phận tìm dữ liệu trong index · default retriever = retriever tự tạo cùng index, tìm trên toàn bộ index · Einstein Studio = nơi tạo và quản lý retriever, model
+a Sửa search index để **chỉ lưu tài liệu trong năm gần nhất** và **xóa bản ghi cũ**.
+b Tạo **custom retriever** trong Einstein Studio và áp **filter** theo **ngày phát hành** và **product line**.
+c Dùng **default retriever**, vì nó đã tìm trên **toàn bộ** search index và bao quát rộng.
++ Default retriever tìm trên **toàn bộ index**, nên tài liệu cũ cứ xuất hiện.
++ **Custom retriever** cho thêm **filter** (ngày phát hành, product line) để chỉ trả về nội dung còn phù hợp, mà **vẫn giữ dữ liệu cũ** trong index cho trường hợp cần.
+A Xóa dữ liệu cũ làm **mất bối cảnh lịch sử**, kể cả các case cũ còn hữu ích, và phải dọn lại mỗi năm. Chỉ hợp lý khi dữ liệu cũ **hoàn toàn vô dụng**, điều đề không nói.
+C "Tìm trên toàn bộ index" **chính là nguyên nhân** của vấn đề; giữ nguyên default retriever không thay đổi gì.
+~ Kho sách vẫn giữ sách cũ, nhưng khi tìm bạn chọn bộ lọc "xuất bản sau 2024" và "dòng sản phẩm X".
+! kết quả RAG lẫn nội dung không liên quan → **custom retriever + filter**; không xóa dữ liệu khỏi index.
+
+## exam2-35 data_360
+> Lợi ích chính của việc tạo **individual retriever** thay vì dùng **default retriever** là gì?
+% individual retriever = retriever tự tạo trong Einstein Studio (custom retriever) · default retriever = retriever tự tạo cùng search index · DMO = data model object, object dữ liệu trong Data Cloud · data space = vùng dữ liệu tách riêng
+a Individual retriever có thể **gộp nhiều data space và DMO** thành một kết quả thống nhất.
+b Individual retriever cho phép cấu hình **filter**, **chọn field** trả về và **số lượng kết quả**.
+c Individual retriever **tự động tạo search index mới** và **cập nhật vector** liên tục.
++ Individual retriever cho Agentforce Specialist tự đặt **filter**, chọn **field cụ thể** cần trả về và **giới hạn số kết quả**.
++ Nhờ đó kiểm soát được những gì đưa vào prompt, kết quả **sát và gọn** hơn default retriever.
+A Mỗi retriever gắn với **một search index**; gộp nhiều nguồn là việc của **ensemble retriever**, không phải individual retriever.
+C Retriever **không tạo hay cập nhật index**; việc đó do **search index** trong Data Cloud lo.
+~ Tìm kiếm mặc định trên web trả về mọi thứ; tìm kiếm nâng cao cho chọn khoảng thời gian, loại file và số kết quả mỗi trang.
+! individual retriever = **filter + chọn field + số kết quả**; gộp nhiều nguồn → **ensemble retriever**.
+
+## exam2-37 data_360
+> Coral Cloud Resorts đang triển khai tính năng truy xuất (retrieval) cho Agentforce. Khách đôi khi gõ **từ mơ hồ** (ví dụ "package" có thể là **gói du lịch** hoặc **hành lý**).
+> Chiến lược truy xuất nào **cân bằng tốt nhất** giữa **độ chính xác** và **phân định nghĩa theo ngữ cảnh**?
+? Từ khóa mơ hồ thì nên dùng kiểu tìm kiếm nào?
+% keyword search = tìm theo đúng từ khóa · semantic search = tìm theo nghĩa, dùng vector embedding · hybrid search = kết hợp cả hai · disambiguation = phân định nghĩa của từ mơ hồ
+a Dùng **hybrid search**, kết hợp **khớp từ khóa** để chính xác và **semantic embedding** để hiểu ngữ cảnh.
+b Chỉ dùng **semantic search**, nắm được ý định nhưng có thể gặp khó với từ mơ hồ khi không có ngữ cảnh.
+c Chỉ dùng **keyword search**, ưu tiên khớp đúng từ nhưng dễ bỏ lỡ nghĩa theo ngữ cảnh.
++ **Hybrid search** dùng phần **semantic** để hiểu nghĩa theo cả câu ("package cho tuần trăng mật" khác "package thất lạc ở sân bay"), còn phần **keyword** giữ việc khớp từ chính xác.
++ Đề hỏi cách **cân bằng** cả hai yêu cầu, nên kết hợp hai cách là đúng nhất.
+B Chỉ có phần **ngữ cảnh**, thiếu độ chính xác của từ khóa; chính phương án cũng thừa nhận nó gặp khó với từ mơ hồ. Chọn khi đề chỉ cần hiểu ý định với câu hỏi tự nhiên.
+C Chỉ có phần **chính xác**, không phân biệt được hai nghĩa của "package". Chọn khi đề cần khớp chính xác mã sản phẩm hay mã lỗi.
+~ Nhân viên giỏi vừa nghe đúng chữ khách nói, vừa hiểu hoàn cảnh: khách đứng ở quầy hành lý mà hỏi "package" thì là hành lý.
+! cần **cả** khớp chính xác lẫn hiểu ngữ cảnh → **hybrid search**.
+
+## exam2-42 data_360
+> **AI Retriever** hoạt động như thế nào trong Data Cloud?
+% retriever = bộ phận tìm dữ liệu liên quan · indexed repository = kho dữ liệu đã được đánh chỉ mục · grounding = đưa dữ liệu thật vào câu trả lời của AI
+a Nó **tìm kiếm theo ngữ cảnh** trên một kho dữ liệu **đã được index** để nhanh chóng lấy **tài liệu liên quan nhất**, giúp câu trả lời AI dựa trên thông tin đáng tin cậy, kiểm chứng được.
+b Nó **giám sát và tổng hợp chỉ số chất lượng dữ liệu** trên các pipeline để chỉ dữ liệu chất lượng cao được dùng cho ra quyết định chiến lược.
+c Nó **tự động trích xuất và định dạng lại dữ liệu thô** từ nhiều nguồn thành bộ dữ liệu chuẩn để phân tích xu hướng và dự báo.
++ Retriever **tìm trên search index** (vector, keyword hoặc hybrid) và lấy ra các đoạn **liên quan nhất** tới câu hỏi.
++ Các đoạn này được đưa vào prompt để **grounding**, nên câu trả lời của AI dựa trên dữ liệu thật của công ty. Đây là chữ "**R**" trong **RAG**.
+B Đó là việc **giám sát chất lượng dữ liệu**, không phải truy xuất. Retriever không đánh giá hay lọc dữ liệu theo chất lượng pipeline.
+C Đó là việc **nạp và chuẩn hóa dữ liệu** (data stream, harmonization) của Data Cloud. Retriever làm việc với dữ liệu **đã được index**, không xử lý dữ liệu thô.
+~ Thủ thư không viết sách hay kiểm tra chất lượng in; thủ thư chỉ tìm đúng vài trang sách bạn cần để trả lời câu hỏi.
+! search index = kho đã chuẩn bị; **retriever = tìm và lấy đoạn liên quan nhất để grounding**.
+
+## exam2-46 testing_deployment
+> Trước khi **kích hoạt** một custom agent action, Agentforce Specialist muốn đánh giá **nhiều câu nói thực tế** của người dùng (utterance) để chắc chắn action được **chọn đúng lúc**.
+> Agentforce Specialist nên đề xuất công cụ nào?
+? Thử action với nhiều câu nói của người dùng trước khi kích hoạt thì dùng công cụ nào?
+% utterance = câu nói của người dùng · Testing Center = công cụ test agent hàng loạt · Agentforce Builder = nơi xây và cấu hình agent
+a Testing Center
+b Agentforce Builder
+c Prompt Builder
++ **Testing Center** chạy **nhiều test case cùng lúc** và cho biết với mỗi câu nói, agent chọn **subagent nào** và gọi **action nào**.
++ Kết quả so với **kết quả mong đợi**, nên dễ thấy câu nào làm action bị chọn sai hoặc không được chọn, **trước khi kích hoạt**.
+B Agentforce Builder có khung **preview** để chat thử **từng câu một**, nhưng không chạy hàng loạt và so kết quả. Nó đúng khi đề chỉ cần thử nhanh vài câu lúc đang cấu hình.
+C Prompt Builder thử **một prompt template**, không kiểm tra việc agent **chọn action**.
+~ Trước khi cho xe ra đường, bạn chạy cả bài kiểm định với hàng chục tình huống, chứ không chỉ lái thử một vòng quanh sân.
+! "**nhiều utterance**", "action được chọn đúng" → **Testing Center**.
+
+## exam2-48 testing_deployment
+> Universal Containers hoạt động trong một **ngành bị quản lý chặt** và đã triển khai một agent chăm sóc khách hàng xử lý **hàng nghìn cuộc trò chuyện mỗi tuần**. Đội vận hành thấy **nhiều cuộc trò chuyện bị chuyển cho người (escalation) một cách bất ngờ**, nhưng **không xác định được** subagent (trước đây gọi là topic) hay action nào thường xuyên hoạt động kém hoặc bị cấu hình sai.
+> Tính năng Agentforce nào giúp đội **gom cụm các mẫu tương tác**, **tìm điểm yếu về hiệu suất qua nhiều session** và **chấm điểm chất lượng** để chỉ ra chỗ cần sửa cấu hình của agent?
+? Phân tích hàng nghìn session để tìm subagent/action yếu thì dùng tính năng nào?
+% escalation = chuyển cuộc trò chuyện cho nhân viên thật · cluster = gom nhóm các trường hợp giống nhau · quality scoring = chấm điểm chất lượng · session = một phiên hội thoại
+a Agentforce Optimization
+b Agentforce Health Monitoring (theo dõi sức khỏe vận hành)
+c Agentforce Session Tracing (truy vết từng session)
++ Yêu cầu là **phân tích xu hướng trên rất nhiều session**, không phải soi một cuộc trò chuyện.
++ **Agentforce Optimization** gom cụm các mẫu tương tác, chấm **quality score** và chỉ ra **subagent hoặc action** nào hay gây lỗi. Ba việc trong đề đều là chức năng của nó.
+B Health Monitoring theo dõi **sức khỏe vận hành** (lỗi, độ trễ, cảnh báo), không gom cụm hay chấm điểm chất lượng hội thoại. Chọn khi đề nói agent chậm, lỗi hệ thống hay cần cảnh báo.
+C Session Tracing xem chi tiết **từng bước trong một session** cụ thể. Nó không gom cụm hàng nghìn cuộc trò chuyện; chọn khi đề cần điều tra **một** cuộc trò chuyện lỗi.
+~ Bác sĩ xem một phim X-quang là truy vết một ca; còn phân tích hồ sơ của cả nghìn bệnh nhân để tìm bệnh hay gặp là việc của bộ phận phân tích.
+! nhiều session, gom cụm, chấm điểm → **Optimization**; một session → **Session Tracing**; lỗi, độ trễ → **Health Monitoring**.
+
+## exam2-57 ai_agents
+> Universal Containers (UC) dự định gửi cho khách **một trong ba email khác nhau** tùy theo **điểm lifetime value** và **phân khúc thị trường** của khách.
+> Vì UC **bắt buộc phải giải thích vì sao một email được chọn**, UC nên dùng loại model AI nào?
+? Chọn 1 trong 3 email có sẵn và phải giải thích được lý do thì dùng model gì?
+% lifetime value = giá trị trọn đời của khách · market segment = phân khúc thị trường · predictive model = model dự đoán, phân loại · generative model = model tạo nội dung mới (LLM)
+a Model dự đoán **và** model tạo sinh
+b Model tạo sinh (generative)
+c Model dự đoán (predictive)
++ Chọn **một trong ba email có sẵn** dựa trên điểm số và phân khúc là bài toán **phân loại**, việc của **predictive model**.
++ Predictive model (ví dụ xây trong **Model Builder**) cho biết **yếu tố nào** dẫn tới kết quả, nên đáp ứng yêu cầu **giải thích**.
+A Phần **generative là thừa**: email đã có sẵn, không cần viết mới. Thêm vào chỉ làm giải pháp phức tạp và khó giải thích hơn. Phương án này đúng khi đề cần **vừa chọn vừa viết nội dung riêng** cho từng khách.
+B LLM **viết nội dung**, không đưa ra lý do lựa chọn dựa trên số liệu. Chọn khi đề cần **soạn** email mới.
+~ Chọn trong ba mẫu thư đã in sẵn dựa vào bảng điểm khách hàng thì bạn chỉ cần một bảng quy tắc rõ ràng, không cần thuê người viết thư.
+! chọn/phân loại/chấm điểm và cần giải thích → **predictive**; viết nội dung mới → **generative**.
+
+## exam3-4 ai_agents
+> Universal Containers cần một công cụ **phân tích bản ghi cuộc gọi voice và video** để có thông tin về **các đối thủ được nhắc tới**, **cơ hội huấn luyện (coaching)** và các thông tin quan trọng khác. Mục tiêu là nâng cao hiệu quả đội ngũ bằng cách tìm chỗ cần cải thiện và nắm thông tin cạnh tranh.
+> Tính năng nào cung cấp thông tin về đối thủ được nhắc tới và cơ hội huấn luyện?
+? Phân tích nhiều cuộc gọi để tìm lần nhắc đối thủ và cơ hội coaching thì dùng tính năng nào?
+% call recording = bản ghi cuộc gọi · competitor mention = lần đối thủ được nhắc tên · coaching = huấn luyện nhân viên · Einstein Conversation Insights (ECI) = bộ tính năng phân tích cuộc gọi bán hàng
+a Call Summaries (tóm tắt cuộc gọi)
+b Einstein Sales Insights
+c Call Explorer
++ **Call Explorer** thuộc **Einstein Conversation Insights**: tìm và lọc bản ghi cuộc gọi theo **từ khóa** (ví dụ tên đối thủ), xem **tần suất nhắc tới** trên **nhiều cuộc gọi** và xu hướng theo thời gian.
++ Nó giúp tìm các cuộc gọi có **khoảnh khắc đáng huấn luyện** (xử lý phản đối, đàm phán giá), rồi nghe lại và đọc transcript.
+A Call Summaries tóm tắt **một** cuộc gọi, không phân tích đối thủ hay xu hướng trên nhiều cuộc gọi. Chọn khi đề cần nhanh chóng biết **một** cuộc gọi đã nói gì.
+B Sales Insights là các insight **dự đoán** (forecast, chấm điểm, pipeline), không phân tích bản ghi cuộc gọi.
+~ Quản lý đội bán hàng tìm trong kho ghi âm tất cả cuộc gọi có nhắc "đối thủ X", rồi chọn vài cuộc để cả đội nghe lại và rút kinh nghiệm.
+! phân tích **nhiều cuộc gọi** để coaching và nắm thông tin đối thủ → **Call Explorer**.
+
+## exam3-9 ai_agents
+> Đội sales của Universal Containers có **rất nhiều cuộc gọi bán hàng qua video** với khách tiềm năng khắp cả nước. Ban quản lý muốn một cách dễ dàng để **nắm thông tin chính** như **điều khoản deal** hay **cảm xúc của khách**.
+> Agentforce Specialist nên đề xuất tính năng **Einstein Generative AI** nào cho yêu cầu này?
+? Muốn nắm nhanh điều khoản deal và cảm xúc khách sau mỗi cuộc gọi video thì dùng tính năng generative nào?
+% deal terms = điều khoản thương vụ (giá, chiết khấu…) · customer sentiment = cảm xúc, thái độ của khách · Conversation Insights = bộ tính năng phân tích cuộc gọi
+a Einstein Call Summaries (tóm tắt cuộc gọi)
+b Einstein Conversation Insights
+c Einstein Video KPI
++ **Call Summaries** dùng generative AI tạo **bản tóm tắt sau cuộc gọi**: điều khoản deal đã bàn, **cảm xúc của khách** và các việc cần làm tiếp.
++ Quản lý chỉ cần đọc tóm tắt thay vì xem lại cả cuộc gọi; rep có thể sửa tóm tắt trước khi lưu vào bản ghi.
+B Conversation Insights là **bộ tính năng chung** gồm ghi âm, transcript, số liệu (tỉ lệ nói/nghe), Call Explorer. Đề hỏi một **tính năng generative cụ thể** để tóm tắt, nên Call Summaries chính xác hơn. Chọn ECI khi đề hỏi về phân tích số liệu hoặc tìm từ khóa trên nhiều cuộc gọi.
+C **Không có tính năng "Einstein Video KPI"** trong Salesforce; đây là tên gây nhiễu.
+~ Thay vì xem lại một cuộc họp dài một tiếng, sếp đọc biên bản ba dòng: đã chốt giá gì, khách vui hay lo, việc gì cần làm tiếp.
+! "**thông tin chính / tóm tắt** từ cuộc gọi" → **Call Summaries**.
+
+## exam3-12 ai_agents
+> Universal Containers đã cấu hình một agent xử lý **yêu cầu trả hàng**. Khi khách bắt đầu trả hàng, agent phải tính một khoản **phí nhập kho lại (restocking fee)** cụ thể. Agent cần **báo đúng con số này** cho khách, rồi **dùng lại đúng con số đó** khi tóm tắt khoản hoàn tiền cuối cùng. Agentforce Specialist cần bảo đảm agent dùng **logic xác định (deterministic)** để tính phí và **luôn dùng lại cùng một giá trị**, không đoán hay bịa.
+> Specialist nên cấu hình agent thế nào để có hành vi này?
+? Tính phí bằng logic cố định và dùng lại đúng con số đó trong cả hội thoại thì cấu hình thế nào?
+% restocking fee = phí nhập kho lại khi khách trả hàng · deterministic = chắc chắn, lần nào cũng như nhau · hallucinate = AI bịa ra thông tin · context variable = biến lưu thông tin của phiên hội thoại
+a Chạy một **flow** như agent action để tính phí, và đưa output của flow **thẳng vào câu trả lời** của agent. Agent sẽ tiếp tục dùng giá trị này **từ trí nhớ**.
+b Định nghĩa một **biến** cho khoản phí. Chạy **flow** như agent action để tính phí, **gán output** của flow vào biến đó, và cho agent **tham chiếu biến** khi trả lời.
+c Đưa **công thức tính phí** vào system instruction của agent và **bảo agent nhớ kết quả** để dùng lại.
++ **Flow** tính phí bằng **logic cố định**, nên con số luôn đúng.
++ Giá trị được **lưu vào biến**, nên ở bước tóm tắt agent đọc lại **đúng giá trị đã lưu**, không tính lại hay bịa con số khác.
++ Biến có thể dùng trong **instruction, filter và input của action**, nên con số được giữ ổn định suốt phiên.
+A Output chỉ nằm trong **lịch sử hội thoại**; "nhớ" kiểu này dựa vào LLM, nên sau vài lượt agent có thể **tính lại hoặc nhớ sai**. Cách này chỉ đủ khi con số dùng **một lần** rồi thôi.
+C Để LLM **tự tính** theo công thức thì không deterministic, và "bảo nó nhớ" **không bảo đảm** giữ đúng giá trị. Chữ "**deterministic**" trong đề loại phương án này.
+~ Thu ngân tính tiền bằng máy (flow) rồi in ra hóa đơn (biến); khi khách hỏi lại, thu ngân đọc hóa đơn chứ không tính nhẩm lại.
+! con số phải chính xác và **dùng lại** → **flow tính + lưu vào biến + tham chiếu biến**.
+* **Chữ "context variable" trong đáp án B không chính xác về kỹ thuật, hãy tự cân nhắc.** Theo tài liệu Agent API của Salesforce, **context variable** (tiền tố `$Context`) là **chỉ đọc** sau khi phiên bắt đầu; biến được **gán từ output của action** là **custom variable** ("Map to Variable" trong Agent Builder, hoặc biến mutable trong Agent Script). Tức là nếu làm đúng từng chữ của B thì **không gán được** output vào context variable. Dù vậy, B vẫn là **đáp án đúng nhất**: ý của nó là "tính bằng flow, **lưu vào biến**, rồi tham chiếu biến", đúng với best practice. A thiếu bước lưu biến, C để LLM tự tính, nên cả hai sai về bản chất, còn B chỉ sai **tên loại biến**. Khi thi, nếu có phương án nói "**custom variable**" thì chọn phương án đó.
+@ [Developer Blog: Agentforce Variables – A New Way to Structure Agent Memory](https://developer.salesforce.com/blogs/2025/04/agentforce-variables-a-new-way-to-structure-agent-memory) · [Developer Blog: Control Agent Access and Decision-Making with Variables and Filters](https://developer.salesforce.com/blogs/2025/04/control-agent-access-and-decision-making-with-variables-and-filters) · [Developer Guide: Send Agent Variables with the Agent API](https://developer.salesforce.com/docs/ai/agentforce/guide/agent-api-variables.html)
+
+## exam3-13 prompt_engineering
+> Universal Containers (UC) thấy **số khách hủy hợp đồng tăng** trong mấy tháng gần đây. UC muốn xử lý bằng chương trình **chủ động liên hệ khách trước khi họ hủy hợp đồng**, và nhờ đội Salesforce đề xuất.
+> Use case nào của **Model Builder** phù hợp với yêu cầu của UC?
+? Muốn biết khách nào sắp hủy để liên hệ trước thì dùng use case dự đoán nào?
+% churn = khách rời bỏ, ngừng dùng dịch vụ · Model Builder = công cụ xây model AI dự đoán trong Einstein Studio · proactive outreach = chủ động liên hệ
+a Dự đoán **gợi ý sản phẩm**
+b Dự đoán **khách rời bỏ (customer churn)**
+c Dự đoán **ngày gia hạn hợp đồng**
++ UC cần biết **khách nào có khả năng hủy**; đó đúng là **churn prediction**.
++ Model churn học từ dữ liệu lịch sử (mức sử dụng, số case hỗ trợ, tuổi hợp đồng…) để tính **điểm khả năng rời bỏ**. UC dùng điểm này để chọn khách cần **liên hệ trước** với ưu đãi giữ chân.
+A Dự đoán khách **muốn mua thêm gì**, không cho biết ai sắp hủy. Chọn khi đề nói về bán thêm (upsell, cross-sell).
+C Biết **ngày gia hạn** không cho biết khách **có ý định hủy** hay không. Khách có thể hủy giữa chừng, trước ngày gia hạn rất lâu.
+~ Phòng gym thấy hội viên dạo này ít đến, nên gọi hỏi thăm và tặng buổi tập miễn phí trước khi họ bỏ hẳn.
+! "**hủy / rời bỏ / cancel / attrition**" → **churn prediction**.
+
+## exam3-21 prompt_engineering
+> Universal Containers đã triển khai một agent **trả lời câu hỏi dựa trên bài Knowledge**.
+> Trong Agent Builder sẽ thấy **topic** và **Agent Action** nào?
+% topic = nhóm việc của agent (nay gọi là subagent) · Knowledge article = bài viết trong kho kiến thức Salesforce Knowledge
+a Topic **General Q&A** và action **Knowledge Article Answers**.
+b Topic **General CRM** và action **Answers Questions with LLM**.
+c Topic **General FAQ** và action **Answer Questions with Knowledge**.
++ **General FAQ** là topic chuẩn dành cho các câu hỏi chung của khách.
++ **Answer Questions with Knowledge** là action chuẩn, tìm bài Knowledge và dùng chúng để **grounding** câu trả lời. Đây là cặp topic/action chuẩn cho hỏi đáp dựa trên Knowledge.
+A **Cả hai tên đều không có thật**: không có topic "General Q&A" hay action "Knowledge Article Answers".
+B "General CRM" là topic dành cho **việc CRM** (tra cứu, cập nhật bản ghi), không phải hỏi đáp Knowledge. Action trả lời **chỉ bằng LLM** thì không grounding trên Knowledge, trái với đề.
+~ Quầy "Hỏi đáp chung" (General FAQ) của siêu thị có cuốn sổ tay chính sách (Knowledge); nhân viên trả lời bằng cách tra sổ tay đó.
+! hỏi đáp từ Knowledge → **General FAQ + Answer Questions with Knowledge**.
+
+## exam3-23 prompt_engineering
+> Một đội hỗ trợ xử lý **rất nhiều cuộc chat** và cần giải pháp đưa ra **câu trả lời nhanh, phù hợp** cho câu hỏi của khách. Câu trả lời phải **dựa trên knowledge base** của tổ chức để nhất quán và chính xác.
+> Đội hỗ trợ nên dùng tính năng nào của **Einstein for Service**?
+? Gợi ý câu trả lời chat dựa trên knowledge base thì dùng tính năng nào?
+% knowledge base = kho kiến thức (bài Knowledge) · grounded = dựa trên dữ liệu thật · Einstein for Service = các tính năng AI của Service Cloud
+a Einstein Service Replies
+b Einstein Reply Recommendations
+c Einstein Knowledge Recommendations
++ **Service Replies** dùng **generative AI** soạn câu trả lời, được **grounding bằng bài Knowledge** (và dữ liệu case).
++ Vì vậy nó đáp ứng đúng yêu cầu câu trả lời **dựa trên knowledge base**, nhanh và nhất quán.
+B Reply Recommendations là **AI dự đoán**, học từ **transcript chat cũ** để gợi ý câu trả lời có sẵn; nó **không grounding trên knowledge base**. Chọn khi đề nói gợi ý dựa trên các cuộc chat trước đây.
+C Knowledge Recommendations **gợi ý bài viết** để nhân viên tự đọc, **không soạn câu trả lời**. Chọn khi đề nói gợi ý bài Knowledge liên quan cho nhân viên.
+~ Nhân viên mới có trợ lý đọc sổ tay công ty rồi soạn sẵn câu trả lời, thay vì chỉ đưa sổ tay bảo "tự tìm đi".
+! trả lời grounding trên Knowledge → **Service Replies**; học từ transcript cũ → **Reply Recommendations**; gợi ý bài viết → **Knowledge Recommendations**.
+
+## exam3-25 prompt_engineering
+> Trong Salesforce AI, **grounding object** trong Prompt Builder có chức năng gì?
+% grounding object = object cung cấp dữ liệu cho prompt template (ví dụ Account, Case) · Prompt Builder = công cụ tạo prompt template
+a Cung cấp **dữ liệu ngữ cảnh** cho AI prompt
+b Tăng **bảo mật** cho câu trả lời do AI tạo
+c **Lưu** nội dung do AI tạo
+d Quản lý **quyền AI** của người dùng
++ Grounding object (ví dụ **Account** của template) cung cấp **field, related list** và dữ liệu liên quan cho prompt.
++ Nhờ có **ngữ cảnh thật**, câu trả lời dùng đúng thông tin của bản ghi và **giảm bịa đặt**.
+B Bảo mật thuộc **Einstein Trust Layer** (che dữ liệu, lọc độc hại) và quyền của user, không phải grounding object.
+C Lưu kết quả là việc của **field** (Field Generation) hoặc **flow**; grounding object là đầu vào, không phải nơi lưu đầu ra.
+D Quyền dùng AI được cấp qua **permission set**, không liên quan grounding object.
+~ Trước khi nhờ người viết thư cho khách, bạn đưa họ hồ sơ khách đó; hồ sơ chính là "grounding object".
+! grounding = **đưa ngữ cảnh/dữ liệu thật vào prompt**.
+
+## exam3-30 prompt_engineering
+> Universal Containers (UC) đang dùng **Service AI Grounding** chuẩn. UC đã tạo một **custom field kiểu rich text** để dùng với Service AI Grounding.
+> UC cần lưu ý điều gì khi dùng Service AI Grounding chuẩn?
+? Service AI Grounding chuẩn có dùng được field rich text không?
+% Service AI Grounding = cấu hình chọn object và field làm dữ liệu cho các tính năng AI của Service (Service Replies, Work Summaries) · rich text = văn bản có định dạng (in đậm, ảnh…) · system mode = chạy bỏ qua quyền của user
+a Service AI Grounding **chỉ hoạt động với object Case và Knowledge**.
+b Service AI Grounding **chỉ hỗ trợ field kiểu String và Text Area**.
+c Quyền xem dữ liệu của Service AI Grounding chạy ở **system mode**.
++ Service AI Grounding chuẩn chỉ hỗ trợ field kiểu **String** và **Text Area**.
++ Field **rich text** (Rich Text Area) **không được hỗ trợ**, nên field UC vừa tạo sẽ không dùng được; UC cần dùng field text area thường.
+A Giới hạn cần lưu ý ở đây là **kiểu field**, không phải object; đề hỏi về một **field rich text**. Phương án này chỉ đáng xét nếu đề hỏi đưa dữ liệu từ object khác vào.
+C Service AI Grounding **tôn trọng quyền** và sharing của user, không chạy ở system mode.
+~ Một máy đọc chỉ nhận văn bản thuần; đưa vào file có định dạng màu mè thì máy không đọc được.
+! Service AI Grounding → **chỉ String/Text Area**, không hỗ trợ **rich text**.
+
+## exam3-31 prompt_engineering
+> Tính năng nào của Salesforce giúp nhân viên service **tự động tạo bản tóm tắt chi tiết của case**?
+% case summary = bản tóm tắt case · Prompt Builder = công cụ tạo prompt template · Model Builder = công cụ xây model AI
+a Case Summaries (tóm tắt case)
+b Prompt Builder
+c Model Builder
+d Einstein Copilot
++ **Case Summaries** là tính năng có sẵn, tạo **bản tóm tắt từ chi tiết của case** để nhân viên nắm nhanh trước khi tiếp tục hỗ trợ khách.
++ Đề hỏi tính năng **làm sẵn đúng việc này**, nên chọn tính năng cụ thể.
+B Prompt Builder là **công cụ xây** prompt template; có thể dùng để tùy chỉnh tóm tắt, nhưng bản thân nó không phải tính năng tóm tắt case. Chọn khi đề nói **tùy chỉnh** bản tóm tắt.
+C Model Builder dùng cho **model dự đoán** hoặc kết nối LLM bên ngoài, không tóm tắt case.
+D Copilot là **trợ lý hội thoại chung**; có thể tóm tắt khi được hỏi, nhưng không phải tính năng chuyên tóm tắt case.
+~ Muốn có bản tin tóm tắt mỗi sáng, bạn đăng ký dịch vụ bản tin, chứ không mua máy in về tự viết.
+! đề hỏi tính năng làm sẵn một việc → chọn **tính năng cụ thể** (Case Summaries), không chọn công cụ xây dựng chung.
+
+## exam3-32 data_360
+> Universal Containers (UC) muốn agent AI **trả lời nhanh**. UC cần tối ưu cấu hình của **retriever** để **độ trễ thấp nhất** khi grounding câu trả lời.
+> UC nên ưu tiên khía cạnh cấu hình nào?
+? Muốn retriever chạy nhanh nhất thì cấu hình gì?
+% retriever = bộ phận tìm dữ liệu trong search index · latency = độ trễ · filter = điều kiện lọc · recency bias = ưu tiên dữ liệu mới
+a Cho retriever chạy ở **dynamic mode** để nó **sửa cấu trúc search index** khi đang chạy.
+b Bảo đảm **filter** của retriever được định nghĩa để **giới hạn phạm vi mỗi lần tìm** một cách hiệu quả.
+c Tăng **recency bias** của retriever, giới hạn phạm vi vào dữ liệu mới hơn.
++ **Filter** thu hẹp mỗi lần tìm vào **đúng phần dữ liệu liên quan**, nên retriever xét ít dữ liệu hơn và **trả kết quả nhanh hơn**.
++ Kết quả gọn hơn cũng làm prompt ngắn hơn, giúp LLM trả lời nhanh hơn.
+A **Không có chế độ** sửa cấu trúc index lúc đang chạy; sửa index giữa chừng chỉ làm chậm thêm.
+C Recency bias thay đổi **thứ tự ưu tiên** theo độ mới, không phải cách chính để giảm độ trễ. Chọn khi đề nói kết quả cũ cứ lên đầu.
+~ Tìm một cuốn sách trong thư viện sẽ nhanh hơn nhiều nếu bạn biết trước nó ở tầng 2, kệ khoa học.
+! muốn nhanh và chính xác hơn → **filter để thu hẹp phạm vi tìm**.
+
+## exam3-40 data_360
+> Universal Containers (UC) muốn xây một Agentforce Service Agent cung cấp cho khách thông tin chính sách và tuân thủ **mới nhất, đang có hiệu lực và phù hợp**. Agent phải:
+> - **Tìm kiếm theo ngữ nghĩa** (semantic search) trên chính sách HR, hướng dẫn tuân thủ và quy trình công ty.
+> - Bảo đảm câu trả lời được **grounding trên Knowledge đã publish**.
+> - Cho phép **cập nhật Knowledge có hiệu lực ngay**, không cần cấu hình lại thủ công.
+>
+> UC nên làm gì để agent lấy đúng thông tin?
+? Agent cần tìm theo nghĩa trên Knowledge đã publish và tự cập nhật thì dùng gì?
+% semantic search = tìm theo nghĩa, không chỉ khớp chữ · published Knowledge = bài Knowledge đã phát hành · Data Library = thư viện dữ liệu để agent tra cứu · hallucination = AI bịa ra thông tin
+a Cho agent **tìm trên mọi bản ghi nội bộ** và các yêu cầu cũ của khách.
+b Thiết lập một **Agentforce Data Library** để lưu và đánh chỉ mục tài liệu chính sách cho AI truy xuất.
+c **Thêm thủ công** câu trả lời về chính sách vào model AI để tránh bịa đặt.
++ **Agentforce Data Library** kết nối với **Salesforce Knowledge**, tự tạo search index và retriever để agent **tìm theo ngữ nghĩa**.
++ Câu trả lời dựa trên **bài đã publish**, và khi bài có bản mới thì thư viện **tự đồng bộ**, không phải cấu hình lại. Data Library đáp ứng cả ba yêu cầu.
+A Phạm vi **quá rộng**: dễ trả về thông tin không liên quan hoặc lỗi thời, và không bảo đảm chỉ dựa trên **Knowledge đã publish**.
+C Agentforce **không huấn luyện lại LLM** bằng câu trả lời nhập tay; cách thủ công cũng **không tự cập nhật** khi chính sách đổi, trái với yêu cầu thứ ba.
+~ Thay vì bắt nhân viên học thuộc sổ tay, bạn cho họ một thư viện số luôn được cập nhật, tra theo ý chứ không cần đúng từng chữ.
+! "**semantic search + Knowledge đã publish + tự cập nhật**" → **Agentforce Data Library**.
+
+## exam3-42 testing_deployment
+> Universal Containers đang thiết kế một agent hỗ trợ **quản lý đơn hàng** và tự động hóa **hỗ trợ đại lý**. Agent phải **xác minh thông tin đăng nhập của đại lý** trước khi cho xem chi tiết đơn hàng.
+> Team đã:
+> - Khai báo biến `is_verified` để theo dõi trạng thái xác minh.
+> - Cấu hình một action xác minh thông tin của đại lý.
+>
+> Họ dự định **khóa subagent order details** bằng một **guard condition** dựa trên `is_verified`.
+> Team **còn phải làm gì** để subagent order details chỉ mở ra **sau khi** đại lý được xác minh thành công?
+? Đã có biến và action xác minh; còn thiếu bước gì để subagent chỉ mở sau khi xác minh?
+% guard condition = điều kiện chặn, chưa thỏa thì không cho đi tiếp · immutable = không đổi được giá trị · mutable = đổi được giá trị · @utils.setVariables = tiện ích của Agent Script để gán giá trị cho biến
+a Thêm điều kiện **`available when: @variables.is_verified == true`** cho subagent order details.
+b Khai báo biến `is_verified` là **immutable** để không bị thay đổi trong session.
+c **Cập nhật** biến `is_verified` thành **true** sau khi action xác minh thành công, dùng **`@utils.setVariables`**.
++ Cơ chế khóa có 3 phần: **khai báo biến**, **cập nhật biến**, và **điều kiện**. Team đã có biến và action xác minh; phần còn thiếu là **gán `is_verified = true`** khi xác minh thành công.
++ Có bước gán này thì điều kiện mới **thành true lúc chạy**, và subagent order details mới hiện ra cho reasoning engine.
+A Điều kiện này **cần có**, nhưng nó đã nằm trong kế hoạch của team ("**guard condition based on is_verified**"). Không có gì đổi biến thành true thì điều kiện **không bao giờ đúng** và subagent bị khóa mãi. Phương án này đúng nếu đề hỏi bước **khóa** subagent mà biến đã được cập nhật sẵn.
+B Biến **immutable** không đổi được giá trị khi chạy, trong khi trạng thái phải đi từ **false sang true**. Làm vậy sẽ phá hỏng cả quy trình.
+~ Cửa phòng có khóa từ (điều kiện) và thẻ đã đăng ký (biến), nhưng nếu bảo vệ không kích hoạt thẻ sau khi kiểm tra giấy tờ (cập nhật biến) thì cửa không bao giờ mở.
+! khóa deterministic = **khai báo biến (mutable) + cập nhật biến + điều kiện available when**; đề hỏi phần nào còn thiếu thì chọn phần đó.
+
+## exam3-43 testing_deployment
+> Universal Containers vừa triển khai một agent chăm sóc khách hàng xử lý các câu hỏi thường gặp. Sau một tháng, quản lý bộ phận hỗ trợ muốn **phân tích hiệu quả** của agent. Họ cần xem các **chỉ số tổng hợp** như **tỷ lệ chuyển sang nhân viên thật**, **thời lượng session trung bình**, và **topic nào có điểm giải quyết thấp nhất**, để biết nên ưu tiên tối ưu agent action nào.
+> Agentforce Specialist nên dùng khả năng **có sẵn** nào của Salesforce để cung cấp các thông tin này và định hướng việc tối ưu?
+? Xem chỉ số tổng hợp của agent và đào sâu vào hội thoại kém thì dùng gì?
+% escalation rate = tỷ lệ chuyển cho nhân viên thật · resolution score = điểm giải quyết vấn đề · Session Tracing Data Model = mô hình dữ liệu ghi chi tiết từng session · token = đơn vị chữ mà LLM xử lý · temperature = mức ngẫu nhiên của LLM
+a **Agentforce Observability**, dùng dashboard **Agent Analytics** và **Session Tracing Data Model** để xem hiệu quả tổng hợp và đi sâu vào các tương tác kém hiệu quả.
+b **Audit Trail của Einstein Trust Layer**, export log JSON thô để đo **lượng token** và **temperature** của mỗi session.
+c Báo cáo **Salesforce Optimizer**, lên lịch quét hằng tháng để tìm subagent bị bỏ và agent action không dùng trong org.
++ **Agent Analytics** hiển thị **chỉ số tổng hợp** trên dashboard: tỷ lệ escalation, thời lượng session, kết quả theo topic.
++ **Session Tracing Data Model** lưu chi tiết **từng session và từng bước**, nên có thể đi từ con số tổng xuống từng hội thoại kém để tìm topic hay action gây lỗi. Hai thứ này đều thuộc **Agentforce Observability**.
+B Audit Trail phục vụ **an toàn và tuân thủ** (prompt, masking, toxicity), không đo **hiệu quả nghiệp vụ**. Token và temperature là **thông số kỹ thuật**, không cho biết tỷ lệ escalation. Chọn khi đề cần kiểm tra dữ liệu gửi tới LLM.
+C Salesforce Optimizer kiểm tra **sức khỏe org** nói chung (field, layout, automation không dùng), không đo hiệu quả hội thoại của agent.
+~ Quản lý cửa hàng xem bảng doanh số tổng (Analytics), thấy quầy nào bán kém thì xem camera của quầy đó (Session Tracing) để biết lý do.
+! KPI tổng hợp của agent → **Agent Analytics**; điều tra từng hội thoại → **Session Tracing**; cả hai thuộc **Observability**.
+
+## exam3-45 testing_deployment
+> Universal Containers (UC) muốn triển khai **Sales Development Representative (SDR) Agent**.
+> UC cần lưu ý điều gì về **kênh** khi triển khai agent này?
+% SDR = nhân viên phát triển kinh doanh, chuyên sàng lọc lead và đặt lịch hẹn · channel = kênh tương tác (email, messaging, web) · Messaging = kênh nhắn tin, chat của Salesforce
+a SDR Agent **phải được triển khai trên kênh Messaging**.
+b SDR Agent **chỉ hoạt động trên kênh Email**.
+c SDR Agent **cũng phải được triển khai trên website công ty**.
++ Đây là **đáp án của bộ đề**. Lập luận của bộ đề: SDR Agent cần **trò chuyện với lead** (trả lời câu hỏi, sàng lọc, hẹn lịch), nên kênh cần lưu ý là **Messaging**.
++ Khi thi, cách chắc nhất là **loại trừ**: B và C đều có từ **tuyệt đối** ("**only**", "**must also**") và đều sai rõ, nên A là phương án còn lại.
++ Tuy vậy, tài liệu Salesforce **không ghi Messaging là bắt buộc**; xem phần **Lưu ý** bên dưới.
+B Chữ "**only**" làm phương án sai: Salesforce mô tả SDR Agent tiếp cận lead "**across every channel**" (Trailhead), và các thông cáo còn nhắc **SMS, WhatsApp**. Email là kênh **chính**, nhưng không phải **duy nhất**.
+C Nhúng agent lên website là **một lựa chọn** cho lead đến từ website, không phải **bắt buộc**. Chữ "**must also**" làm phương án sai.
+~ Nhân viên bán hàng có thể gửi thư, nhưng muốn trò chuyện ngay với khách thì cần một quầy tiếp khách mở cửa (kênh chat).
+! SDR Agent → lưu ý kênh **Messaging**; loại các phương án tuyệt đối hóa như "**only email**" hay "**must website**".
+* **Đáp án này còn tranh cãi, hãy tự cân nhắc.** Trailhead "Configure and Activate Your Lead Nurturing Agent" chỉ mô tả agent **gửi email tiếp cận** và **email nhắc lại** (nudge) khi lead chưa trả lời; bước bật agent yêu cầu **liên kết email và lịch** với Salesforce (Einstein Activity Capture). Trailhead **không** nhắc Messaging for In-App and Web hay Omni-Channel. Như vậy theo tài liệu, **email mới là kênh chính**, và câu "**phải** triển khai trên Messaging" là **không có căn cứ rõ**. Nhưng B ("**chỉ** email") cũng sai vì SDR được mô tả là làm việc trên nhiều kênh, còn C sai vì website không bắt buộc. Nên A là **phương án ít sai nhất** chứ chưa chắc là đúng hoàn toàn. Nếu đề thi thật có phương án như "**SDR Agent dùng email làm kênh tiếp cận chính**" thì chọn phương án đó.
+@ [Trailhead: Discover Agentforce Sales Agents](https://trailhead.salesforce.com/content/learn/modules/agentforce-sales-agents-quick-look/discover-agentforce-sales-agents) · [Trailhead: Configure and Activate Your Lead Nurturing Agent](https://trailhead.salesforce.com/content/learn/modules/agentforce-sdr-setup-and-customization/configure-and-activate-your-sdr-agent)
+
+## exam3-48 testing_deployment
+> Universal Containers (UC) đang chuẩn bị dùng **Agentforce Testing Center** để bảo đảm một agent mới hoạt động ổn định. UC có một **file CSV chứa test case** và đang đọc tài liệu để hiểu best practice và các giới hạn.
+> Công ty nên theo best practice nào để **không làm thay đổi dữ liệu CRM** khi chạy test trong Testing Center?
+? Chạy test agent mà không làm thay đổi dữ liệu thật thì làm thế nào?
+% sandbox = bản sao của org dùng để thử nghiệm, tách khỏi dữ liệu thật · production = org thật đang dùng · test case = một tình huống kiểm thử
+a Chạy test trên **production** để dữ liệu chính xác theo thời gian thực.
+b **Giới hạn 50 test case** mỗi lần test để giảm thay đổi dữ liệu.
+c **Chỉ dùng Testing Center trong sandbox**.
++ Khi test, agent **thực sự chạy action**: có thể cập nhật bản ghi, tạo case, gửi email. Chạy trên dữ liệu thật thì những thay đổi này là thật.
++ **Sandbox** có cùng cấu hình nhưng **dữ liệu tách biệt**, nên test thoải mái mà không ảnh hưởng CRM thật.
+A **Ngược best practice**: test trên production có thể sửa hoặc tạo bản ghi thật.
+B Ít test case hơn **vẫn có thể sửa bản ghi thật**; giới hạn số lượng không bảo vệ dữ liệu. Số lượng test case chỉ liên quan tới giới hạn hệ thống, không phải an toàn dữ liệu.
+~ Tập lái trong sân tập (sandbox) thì có đâm cọc cũng không sao; tập ngoài đường thật (production) thì mỗi va chạm đều là tai nạn thật.
+! test agent mà không đụng dữ liệu thật → **sandbox**.
+
+## exam3-50 governance_observability
+> Một Salesforce Administrator muốn tạo **email cá nhân hóa, đúng đối tượng**, có dùng **dữ liệu tương tác của khách hàng**. Admin muốn dùng **LLM** để viết email, và muốn **tái sử dụng template** cho nhiều sản phẩm và khách hàng khác nhau.
+> Admin nên dùng giải pháp nào?
+? Dùng LLM viết email cá nhân hóa bằng template dùng lại được thì chọn loại nào?
+% personalized = cá nhân hóa cho từng người · prompt template = mẫu prompt dùng lại được · Field Generation = loại template điền nội dung vào một field
+a Dùng **email template chuẩn** của Sales
+b Tạo prompt template loại **Field Generation**
+c Tạo prompt template loại **Sales Email**
++ **Sales Email** là loại prompt template làm riêng cho việc **dùng LLM soạn email**, có sẵn nguồn dữ liệu người nhận, người gửi và account.
++ Admin viết template một lần với **merge field**, rồi dùng lại cho nhiều sản phẩm và khách; mỗi lần chạy, dữ liệu của đúng khách đó được đưa vào để LLM viết.
+A Email template thường **không dùng LLM**; chỉ điền merge field cố định, không viết nội dung linh hoạt. Chọn khi đề chỉ cần thư mẫu với vài chỗ điền tên.
+B Field Generation **điền nội dung vào một field** trên bản ghi, không phải soạn email. Chọn khi đề nói tự động điền một field như Description.
+~ Thư mẫu in sẵn chỉ đổi được tên người nhận; còn trợ lý viết thư (Sales Email) đọc hồ sơ từng khách rồi viết thư phù hợp với họ.
+! chọn loại template theo đầu ra: email → **Sales Email**; điền field → **Field Generation**; tóm tắt bản ghi → **Record Summary**; việc khác → **Flex**.
+
+## exam3-53 ai_agents
+> Khi thiết lập **Agentforce cho Service Cloud**, Agentforce Specialist nên **ưu tiên** cân nhắc điều gì?
+% Service Cloud = sản phẩm chăm sóc khách hàng của Salesforce · workflow = luồng công việc · Developer-level permissions = quyền ở mức lập trình viên
+a Bật **Agentforce for Sales**
+b Định nghĩa **các luồng tương tác với khách hàng**
+c **Chỉ dùng** action dựa trên Apex
+d Bảo đảm agent có **quyền mức developer**
++ Thiết kế agent bắt đầu từ **use case**: khách sẽ hỏi gì, agent cần làm gì cho từng loại yêu cầu.
++ Có **luồng tương tác** rõ ràng thì mới thiết kế đúng **subagent, action, dữ liệu và kênh** cho agent dịch vụ.
+A **Agentforce for Sales** thuộc mảng bán hàng, không định nghĩa hành vi dịch vụ khách hàng.
+C **Không cần** giới hạn vào Apex; agent dùng được standard action, flow, prompt template… Chữ "**only**" làm phương án sai.
+D Cấp quyền rộng **trái nguyên tắc quyền tối thiểu** (least privilege); agent chỉ nên có đúng quyền cần thiết.
+~ Mở quầy dịch vụ thì trước hết phải biết khách thường đến hỏi việc gì và mỗi việc xử lý ra sao, rồi mới tuyển người và mua thiết bị.
+! thiết kế agent bắt đầu từ **use case và luồng nghiệp vụ**.
+
+## exam3-55 ai_agents
+> Universal Containers (UC) vừa tham dự một hội chợ thương mại lớn và nhận **hàng nghìn lead mới** từ việc quét thẻ khách tham quan. UC đang chật vật để **theo dõi từng lead kịp thời và cá nhân hóa**. Ban lãnh đạo muốn:
+> * **Sàng lọc và nuôi dưỡng lead 24/7**.
+> * **Trả lời chính xác** câu hỏi của khách tiềm năng.
+> * **Tự động đặt lịch hẹn** với khách tiềm năng đủ điều kiện.
+> * Giúp sales rep **rảnh tay** để tập trung xây quan hệ và chốt deal.
+>
+> UC nên triển khai khả năng nào của Agentforce để đạt các mục tiêu này?
+? Hàng nghìn lead cần sàng lọc, trả lời và đặt lịch hẹn tự động thì dùng agent nào?
+% lead = khách hàng tiềm năng · qualify = sàng lọc lead đủ điều kiện · nurture = nuôi dưỡng, chăm sóc lead cho tới khi sẵn sàng mua · SDR = nhân viên phát triển kinh doanh
+a SDR Agent
+b Sales Coach
+c Commerce Agent
++ **Agentforce SDR** đóng vai một **SDR kỹ thuật số**: tiếp cận lead ngay, đặt câu hỏi **sàng lọc**, **trả lời** bằng dữ liệu Salesforce đã kết nối, và **đặt lịch hẹn** cho sales rep, **24/7**.
++ Bốn mục tiêu trong đề trùng đúng với chức năng của SDR Agent.
+B Sales Coach **huấn luyện sales rep** bằng nhập vai và phản hồi, không làm việc với lead. Chọn khi đề nói rep cần luyện tập kỹ năng bán hàng.
+C Commerce Agent hỗ trợ **mua sắm trên cửa hàng online**, không sàng lọc lead B2B.
+~ Sau hội chợ, thay vì để vài nhân viên gọi điện hàng tuần cho nghìn người, bạn có một trợ lý làm suốt ngày đêm: nhắn tin, hỏi nhu cầu, rồi xếp lịch gặp cho người đáng gặp.
+! nhiều lead, cần **qualify, nurture, đặt lịch hẹn** → **SDR Agent**.
+
+## exam3-57 ai_agents
+> Một Agentforce Specialist đang xây một quy trình **onboarding nhiều bước** bằng agent action. Quy trình gồm bốn bước tuần tự: **tạo tài khoản**, **thiết lập hồ sơ**, **cấu hình setting** và **hoàn tất**. Sau khi action **create_account** chạy thành công, hệ thống phải **gửi ngay email xác minh** mà **không cần người dùng tương tác thêm**.
+> Specialist nên dùng cách nào để email xác minh **tự động được kích hoạt** sau khi tạo tài khoản?
+? Gửi email xác minh ngay sau khi tạo tài khoản, không chờ người dùng, thì làm thế nào?
+% run = lệnh của Agent Script chạy action ngay, không để LLM chọn · chain = nối các action thành chuỗi · procedural instructions = hướng dẫn quy trình cho agent · available when = điều kiện để action được đưa cho LLM chọn
+a Dùng từ khóa **`run`** trong action create_account để **nối action send_verification** làm bước tiếp theo.
+b Đưa logic send_verification vào **procedural instructions** để nó chạy trước khi bước thiết lập hồ sơ kết thúc.
+c Cấu hình action send_verification **available when account_created = True** và **chờ agent gọi** nó ở bước sau.
++ **`run`** chạy action **ngay khi** luồng đi tới đó, không chờ LLM quyết định. Đây là cách cho các bước **bắt buộc** như gửi email xác minh.
++ Đặt `run` sau create_account nên email luôn được gửi **ngay sau khi tạo tài khoản thành công**, không cần người dùng nói thêm.
+B Instruction chỉ là **gợi ý** cho LLM, không bảo đảm chạy; và "trước khi xong bước hồ sơ" **sai thời điểm**, vì email phải gắn với kết quả tạo tài khoản.
+C **available when** chỉ làm action **được phép chọn**, không **buộc** chạy; agent còn phải **chờ** tới lượt sau. Chữ "**immediately**" và "**without additional user interaction**" loại phương án này. Nó đúng khi đề chỉ cần **chặn** action cho tới khi đủ điều kiện.
+~ Máy giặt giặt xong tự chuyển sang vắt (run), chứ không đứng chờ bạn tới bấm nút.
+! "**bắt buộc chạy ngay**" → **`run`**; "**chỉ được phép khi đủ điều kiện**" → **available when**.
+
+## exam4-13 prompt_engineering
+> Universal Containers muốn dùng tính năng grounding **Record Snapshots** trong một prompt template.
+> Cần **chuẩn bị** những gì?
+% Record Snapshot = ảnh chụp dữ liệu bản ghi đưa vào prompt (các field và related list trên layout) · page layout = bố cục trang bản ghi · field set = nhóm field đặt sẵn · Dynamic Forms = trang bản ghi mà mỗi field là một component
+a Cấu hình **page layout** của master record type.
+b Tạo một **field set** cho mọi field cần grounding.
+c Bật và cấu hình **Dynamic Forms** cho object.
++ Record Snapshot đưa vào prompt **các field (và related list) có trên page layout** của object, theo layout mà user đang chạy nhìn thấy.
++ Vì vậy cần **chỉnh page layout**: thêm field cần cho AI, bỏ field không cần để đỡ tốn token và tránh dữ liệu gây nhiễu.
+B Field set **không quyết định** nội dung của snapshot. Đây là bẫy vì nghe như "chọn sẵn các field".
+C Dynamic Forms là yêu cầu của template **Field Generation**, không quyết định nội dung của snapshot.
+~ Chụp ảnh màn hình thì chỉ thấy những gì đang hiện trên màn hình; muốn ảnh có thêm thông tin thì phải đặt thông tin đó lên màn hình trước.
+! Record Snapshot → **page layout**; Field Generation → **Dynamic Forms**.
+
+## exam4-14 prompt_engineering
+> Universal Containers cần giới hạn quyền dùng các **action xử lý hoàn tiền**, để **chỉ khách có trạng thái account Active** mới khởi tạo được hoàn tiền.
+> Agentforce Specialist nên áp dụng giới hạn này **một cách deterministic** như thế nào?
+? Chỉ cho khách Active dùng action hoàn tiền, một cách chắc chắn, thì làm thế nào?
+% deterministic = chắc chắn, không phụ thuộc LLM tự hiểu · context variable = biến lưu thông tin của phiên · conditional filter = điều kiện lọc quyết định action có được dùng hay không
+a Tạo **Flex Prompt Template** có instruction **kiểm tra trạng thái account**.
+b Tạo **context variable** cho field trạng thái account và áp **filter** điều kiện AccountStatus equals "Active" lên các action hoàn tiền.
+c Viết **instruction từng bước** ở cấp topic và action, giải thích quy tắc và ví dụ.
++ Giới hạn **deterministic** việc dùng action phải làm bằng **biến** và **filter**, không phải bằng lời dặn.
++ Biến lưu trạng thái account của khách; filter chỉ cho action hoàn tiền **xuất hiện** khi AccountStatus = "Active". LLM **không thể** gọi action khi điều kiện chưa thỏa.
+A Instruction trong prompt **không deterministic**; LLM có thể bỏ qua hoặc hiểu sai. Flex template dùng để tạo nội dung, không phải để khóa action.
+C Instruction chỉ là **gợi ý bằng chữ**, không cưỡng chế được. Chữ "**deterministically**" trong đề loại phương án này; instruction chỉ hợp khi muốn hướng dẫn cách trả lời.
+~ Dán biển "chỉ nhân viên được vào" là lời dặn; cửa quẹt thẻ chỉ mở với thẻ nhân viên mới là kiểm soát thật.
+! giới hạn action theo dữ liệu một cách chắc chắn → **variable + filter**; instruction chỉ là gợi ý.
+
+## exam4-15 prompt_engineering
+> Universal Containers muốn nhân viên service **hỏi trạng thái giao hàng hiện tại của một đơn bằng ngôn ngữ tự nhiên**. Đã có sẵn một **autolaunched flow** truy vấn thông tin từ **Oracle ERP**, hệ thống gốc (system of record) của quy trình giao hàng.
+> Agentforce Specialist nên áp dụng sức mạnh của AI hội thoại cho trường hợp này thế nào?
+? Đã có flow lấy dữ liệu từ ERP; làm sao để agent dùng nó khi người dùng hỏi bằng lời?
+% autolaunched flow = flow chạy ngầm, không có màn hình · system of record = hệ thống giữ dữ liệu gốc · copilot action = tên cũ của agent action
+a Tạo một **Flex prompt template** trong Prompt Builder.
+b Tạo một **custom copilot action gọi flow**.
+c Cấu hình **Integration Flow Standard Action** trong agent.
++ Cách đúng là **bọc flow có sẵn thành custom action** (trước gọi là copilot action, nay là agent action).
++ Khi nhân viên hỏi bằng lời, agent hiểu ý định, gọi action này để **chạy flow** lấy trạng thái từ Oracle ERP, rồi trả lời lại bằng ngôn ngữ tự nhiên.
+A Flex template dùng để **tạo nội dung** từ dữ liệu đưa vào; nó không phải cách để agent **gọi flow theo yêu cầu**. Chọn khi đề cần soạn văn bản từ nhiều nguồn dữ liệu.
+C **Không có standard action** tên như vậy; đây là tên gây nhiễu. Flow tùy chỉnh luôn được đưa vào agent qua **custom action**.
+~ Bạn đã có một nhân viên biết tra kho (flow); chỉ cần ghi tên người đó vào danh bạ của tổng đài (action) để tổng đài chuyển yêu cầu đúng người.
+! đã có flow hoặc Apex làm được việc → **bọc thành custom agent action**.
+
+## exam4-25 prompt_engineering
+> **Large language model (LLM)** đóng vai trò gì khi thực thi một **Einstein Copilot Action**?
+% Einstein Copilot = tên cũ của Agentforce Assistant · action = việc agent có thể làm · order of execution = thứ tự thực thi
+a Tìm các **yêu cầu tương tự** và đưa ra các action cần thực thi
+b Xác định **các action phù hợp nhất** và **thứ tự thực thi đúng**
+c Xác định **quyền truy cập** của user và **sắp xếp action theo độ ưu tiên**
++ LLM **diễn giải ý định** của người dùng rồi chọn **action phù hợp nhất** có trong agent.
++ Nếu cần nhiều action, LLM còn quyết định **thứ tự thực thi**, nhờ đó xử lý được yêu cầu nhiều bước.
+A **Quá mơ hồ**: "tìm yêu cầu tương tự" nghe như tra cứu câu mẫu, và thiếu phần **sắp thứ tự thực thi**.
+C **Quyền truy cập** do lớp bảo mật của Salesforce kiểm soát, **không phải LLM**. LLM chỉ làm việc trong phạm vi user được phép.
+~ Người quản lý dự án nghe yêu cầu, chọn đúng người làm từng việc và sắp việc nào làm trước; còn ai được vào phòng nào là do phòng bảo vệ quản.
+! LLM = **chọn action + quyết định thứ tự**; quyền truy cập do nền tảng quản lý.
+
+## exam4-27 prompt_engineering
+> Một Agentforce Specialist đang tạo prompt template giúp nhân viên hỗ trợ **soạn phản hồi cho khiếu nại của khách**.
+> Để câu trả lời **thấu cảm và hữu ích**, yếu tố then chốt nào cần có trong prompt template?
+? Muốn LLM trả lời khiếu nại một cách thấu cảm thì prompt cần có gì?
+% empathetic = thấu cảm, hiểu cảm xúc người khác · role-play = nhập vai · persona = vai, tính cách giao cho AI
+a Một **instruction trực tiếp** yêu cầu LLM **nhập vai** một nhân vật
+b Một **danh sách từ khóa** liên quan đến khiếu nại của khách
+c **Toàn bộ lịch sử** tương tác trước đây của khách với công ty
++ Best practice của Prompt Builder là **giao vai (role/persona)** cho LLM ngay đầu prompt.
++ Câu như "Bạn là nhân viên chăm sóc khách hàng giàu sự thấu cảm" giúp LLM chọn đúng **giọng điệu** và **thái độ**, nên câu trả lời thấu cảm hơn.
+B Từ khóa không cho model biết **trả lời với giọng điệu nào**; nó chỉ giúp nhận diện chủ đề. Chọn khi đề nói về phân loại hay tìm kiếm khiếu nại.
+C Đưa **toàn bộ** lịch sử làm prompt **quá dài**, tốn token và dễ làm loãng thông tin. Chỉ nên đưa phần lịch sử **liên quan**; và lịch sử cũng không tạo ra sự thấu cảm.
+~ Trước khi gọi cho khách đang bực, trưởng nhóm dặn nhân viên: "Hãy nói chuyện như một người bạn hiểu chuyện, đừng như một cái máy."
+! muốn chỉnh **giọng điệu, thái độ** → **giao vai (role/persona)** trong prompt.
+
+## exam4-30 prompt_engineering
+> Sales rep ở Universal Containers **không được phép tạo hay sửa** prompt template.
+> Agentforce Specialist nên gán **permission set** nào cho sales rep?
+% permission set = gói quyền gán cho user · Prompt Template Manager = quyền tạo và quản lý template · Prompt Template User = quyền chạy template
+a Prompt Execute User
+b Prompt Template Manager
+c Prompt Template User
++ Prompt Builder có hai permission set chuẩn: **Prompt Template Manager** (tạo, sửa, quản lý template) và **Prompt Template User** (chạy template đã kích hoạt).
++ Sales rep **chỉ dùng** template, nên gán **Prompt Template User**, đúng nguyên tắc **quyền tối thiểu**.
+A **Không có permission set** tên "Prompt Execute User"; đây là tên gây nhiễu.
+B Prompt Template Manager cho phép **tạo và sửa** template, trái với yêu cầu. Chỉ gán cho người **xây dựng** template.
+~ Nhân viên thu ngân được dùng máy tính tiền, nhưng không được sửa bảng giá trong máy.
+! **Prompt Template Manager** = tạo, sửa; **Prompt Template User** = chạy.
+
+## exam4-32 data_360
+> Universal Containers (UC) có một **Flex prompt template** đã dùng **ba tháng** để trả lời câu hỏi dựa trên input của người dùng. Giờ UC muốn đưa **một file PDF làm input thứ hai**.
+> Cách tốt nhất để Agentforce Specialist đáp ứng yêu cầu này là gì?
+? Muốn thêm một input mới cho Flex template đang dùng thì làm thế nào?
+% Flex prompt template = loại template tự chọn tối đa 5 input · input/resource = dữ liệu đưa vào template · reindex = đánh chỉ mục lại dữ liệu
+a **Reindex** để thêm resource mới vào template hiện có.
+b **Thêm resource bất cứ lúc nào** ở mục Resources và cấu hình input.
+c **Bỏ** Flex template hiện tại và **tạo template mới** có thêm resource.
++ Danh sách **input** của Flex template được định nghĩa **khi tạo template** và **không sửa được sau đó**.
++ Vì vậy muốn thêm PDF làm input thứ hai, phải **tạo Flex template mới** có khai báo sẵn input này.
+A **Reindex** liên quan đến nội dung đã đánh chỉ mục trong search index, **không** liên quan định nghĩa input của template.
+B Trong template có thể chèn resource **từ các input đã khai báo**, nhưng **không thêm input mới** vào template đã tạo. Chữ "**anytime**" làm phương án sai.
+~ Một mẫu đơn đã in chỉ có hai ô; muốn thêm ô thứ ba thì phải in mẫu đơn mới, không thể dán thêm ô vào bản đã in.
+! input của Flex template **chỉ định nghĩa lúc tạo**; muốn thêm input → **tạo template mới**.
+
+## exam4-35 data_360
+> Một Agentforce Specialist cần cho phép team sales dùng các **Sales Email prompt template**. Specialist **đã tạo** các template trong Prompt Builder.
+> Theo best practice, Specialist nên làm những bước nào để team sales **dùng được** các template này?
+? Đã có Sales Email template; cần làm gì để team sales dùng được?
+% permission set = gói quyền gán cho user · Sales Emails = tính năng soạn email bán hàng bằng AI · Data Cloud Admin = quyền quản trị Data Cloud
+a Gán permission set **Prompt Template User** và **bật Sales Emails** trong Setup.
+b Gán permission set **Prompt Template Manager** và bật Sales Emails trong Setup.
+c Gán permission set **Data Cloud Admin** và bật Sales Emails trong Setup.
++ **Prompt Template User** cho team sales quyền **chạy** các template đã có.
++ Bật **Sales Emails** trong Setup để tính năng soạn email bằng AI hoạt động với các template này.
+B Prompt Template Manager là quyền **tạo và sửa** template; gán cho cả team sales là **thừa quyền**. Chỉ gán cho người xây template.
+C Data Cloud Admin là quyền **quản trị Data Cloud**, không liên quan việc dùng prompt template; còn vi phạm quyền tối thiểu.
+~ Muốn nhân viên dùng được máy pha cà phê mới: cấp thẻ cho họ dùng máy (permission) và cắm điện cho máy (bật tính năng).
+! người **dùng** template → **Prompt Template User** + bật tính năng; người **xây** template → **Prompt Template Manager**.
+
+## exam4-37 data_360
+> Action **Answer Questions with Knowledge** trong Agentforce sử dụng **Data Cloud** như thế nào?
+% Answer Questions with Knowledge = action chuẩn trả lời câu hỏi bằng bài Knowledge · indexed = đã được đánh chỉ mục để tìm kiếm · data stream = luồng nạp dữ liệu vào Data Cloud
+a **Không cần Data Cloud**; agent đọc bài viết trực tiếp từ CRM.
+b Data Cloud **lưu trữ và quản lý** các bài Knowledge **đã được index**.
+c Data Cloud cung cấp **luồng dữ liệu thời gian thực** để **cập nhật** bài Knowledge.
++ Bài Knowledge được đưa vào **Data Cloud**, chia đoạn và **đánh chỉ mục** (search index).
++ Action tìm trong index này để lấy đoạn liên quan, rồi LLM dùng chúng để trả lời. Đây là quy trình **RAG**.
+A Action này **dựa vào search index trong Data Cloud** để tìm kiếm theo ngữ nghĩa; agent không đọc thẳng bài viết từ CRM.
+C Data Cloud **không cập nhật** bài Knowledge; bài vẫn được viết và quản lý trong CRM. Data Cloud chỉ đồng bộ để index lại.
+~ Thư viện giữ sách gốc (CRM), còn bộ phận mục lục (Data Cloud) làm thẻ tra cứu cho từng đoạn để tìm nhanh.
+! Answer Questions with Knowledge = **Knowledge → index trong Data Cloud → truy xuất → LLM trả lời**.
+
+## exam4-38 data_360
+> Universal Containers đang **đánh chỉ mục hàng triệu cuốn hướng dẫn sử dụng sản phẩm**. Người dùng có thể hỏi cả **truy vấn có cấu trúc** (số model) lẫn **câu hỏi tự nhiên** (ví dụ "Làm sao để reset thiết bị?").
+> Công ty nên dùng cách truy xuất nào?
+? Người dùng hỏi cả mã model lẫn câu tự nhiên thì dùng kiểu tìm kiếm nào?
+% structured query = truy vấn có cấu trúc, như mã số · keyword search = tìm theo đúng từ khóa · semantic search = tìm theo nghĩa · hybrid search = kết hợp cả hai
+a **Chỉ dùng keyword search**, vì số model chiếm đa số truy vấn.
+b **Chỉ dùng semantic search**, vì ngôn ngữ tự nhiên luôn được ưu tiên.
+c Dùng **hybrid search** để kết hợp **độ chính xác** của keyword với **sự linh hoạt** của semantic.
++ **Keyword search** khớp chính xác **mã model** như "XR-200"; **semantic search** hiểu **câu hỏi tự nhiên** như "làm sao reset máy".
++ Người dùng hỏi **cả hai kiểu**, nên **hybrid search** đáp ứng cả hai.
+A Keyword search **không hiểu câu hỏi tự nhiên** có cách diễn đạt khác với tài liệu. Đề nói người dùng hỏi **cả hai kiểu**, nên chỉ keyword là thiếu.
+B Semantic search **dễ trả sai** với mã định danh như số model, vì các mã gần giống nhau có vector gần nhau. Chữ "**always**" cũng là dấu hiệu sai.
+~ Nhân viên kho vừa tìm được hàng theo mã vạch, vừa hiểu khi khách tả "cái máy màu đen nhỏ để pha cà phê".
+! đề có **cả** mã, định danh **và** câu hỏi tự nhiên → **hybrid search**.
+
+## exam4-40 data_360
+> Universal Containers (UC) dùng một **custom retriever** để tăng độ chính xác của câu trả lời do AI tạo. UC thấy retriever trả về **quá nhiều kết quả không liên quan**, làm câu trả lời kém hữu ích.
+> UC nên làm gì để **chỉ lấy dữ liệu liên quan**?
+? Retriever trả về nhiều kết quả không liên quan thì sửa thế nào?
+% custom retriever = retriever tự tạo trong Einstein Studio · filter = điều kiện lọc · DMO = data model object, object dữ liệu trong Data Cloud
+a Định nghĩa **filter** để thu hẹp kết quả tìm kiếm theo các điều kiện cụ thể.
+b **Đổi search index** sang một DMO khác.
+c **Tăng số kết quả tối đa** trả về để bao quát tập dữ liệu rộng hơn.
++ **Filter** là tính năng chuẩn của custom retriever, cho đặt điều kiện như trạng thái, loại bản ghi, khoảng thời gian, danh mục.
++ Ví dụ chỉ lấy bài **Published** thuộc danh mục "Policy"; dữ liệu thừa bị loại nên grounding **chính xác hơn**.
+B Đổi DMO chỉ hợp lý khi retriever đang tìm **nhầm hẳn nguồn dữ liệu**. Đề không nói vậy; retriever đúng nguồn nhưng **chưa được lọc**.
+C Trả về **nhiều hơn** thì càng thêm kết quả nhiễu, **ngược mục tiêu**. Chỉ tăng số kết quả khi câu trả lời đang **thiếu thông tin**.
+~ Tìm nhà trên mạng thấy quá nhiều kết quả thì thêm bộ lọc giá, quận, số phòng, chứ không bấm "hiện thêm 100 kết quả".
+! retriever trả nhiều kết quả nhiễu → **thêm filter**, không tăng số kết quả.
+
+## exam4-41 data_360
+> Universal Containers đang triển khai giải pháp **Retrieval-Augmented Generation (RAG)**, trong đó kho tri thức chứa **bài viết tiếng Tây Ban Nha**, nhưng người dùng sẽ hỏi agent bằng **tiếng Pháp và tiếng Anh**. Agentforce Specialist cần bảo đảm retriever **tìm đúng bài liên quan** dù khác ngôn ngữ.
+> Specialist nên làm gì để đáp ứng yêu cầu này?
+? Câu hỏi và tài liệu khác ngôn ngữ thì chọn embedding model thế nào?
+% embedding model = model biến chữ thành vector số để so sánh nghĩa · multilingual = đa ngôn ngữ · knowledge store = kho tri thức
+a Dùng embedding model **multilingual-e5-large** cho người dùng **tiếng Pháp và tiếng Tây Ban Nha**.
+b Dùng embedding model **multilingual-e5-large** cho người dùng **tiếng Pháp và tiếng Anh**.
+c Dùng embedding model **multilingual-e5-large** để xử lý **tất cả các ngôn ngữ**.
++ Retriever so **vector của câu hỏi** với **vector của bài viết**; hai bên phải được tạo bằng **cùng một model** thì mới so được.
++ Dùng **multilingual-e5-large** cho **mọi ngôn ngữ**, kể cả bài tiếng Tây Ban Nha trong kho, thì câu hỏi tiếng Pháp hay tiếng Anh đều tìm được bài có cùng nghĩa.
+A **Bỏ sót tiếng Anh**: câu hỏi tiếng Anh không được embed cùng không gian với bài viết. Đề nói người dùng hỏi bằng **cả tiếng Pháp và tiếng Anh**.
+B **Bỏ sót chính kho bài tiếng Tây Ban Nha**: nếu bài viết không được embed bằng model đa ngôn ngữ, câu hỏi và bài viết không so sánh được.
+~ Ba người nói ba thứ tiếng muốn hiểu nhau thì cả ba phải dùng chung một phiên dịch viên biết cả ba thứ tiếng.
+! câu hỏi và tài liệu khác ngôn ngữ → **một embedding model đa ngôn ngữ cho tất cả**, kể cả tài liệu.
+
+## exam4-43 testing_deployment
+> Các quy tắc **che dữ liệu khi dùng AI (AI data masking)** hiện tại của Universal Containers **không khớp** với chính sách và yêu cầu về **quyền riêng tư và bảo mật** của tổ chức.
+> Agentforce Specialist nên đề xuất gì để khắc phục?
+% data masking = che dữ liệu nhạy cảm, thay bằng placeholder trước khi gửi LLM · Einstein Trust Layer = lớp bảo vệ giữa Salesforce và LLM · sandbox refresh = làm mới bản sao thử nghiệm của org
+a Bật data masking khi **refresh sandbox**.
+b Cấu hình data masking trong phần **setup Einstein Trust Layer**.
+c Thêm quy tắc data masking mới trong **LLM setup**.
++ Che dữ liệu cho prompt AI do **Einstein Trust Layer** thực hiện: nó phát hiện dữ liệu nhạy cảm và thay bằng placeholder trước khi gửi tới LLM.
++ Vì vậy muốn quy tắc khớp chính sách công ty, hãy chỉnh **data masking trong setup của Trust Layer** (chọn loại dữ liệu và field cần che).
+A Masking khi refresh sandbox (Data Mask) che dữ liệu **khi sao chép sang sandbox**, không liên quan prompt gửi cho AI. Chọn khi đề nói về dữ liệu thật bị lộ trong môi trường test.
+C **Không có "LLM setup"** để đặt quy tắc masking; quy tắc nằm ở Trust Layer, không ở phía model.
+~ Bộ phận văn thư (Trust Layer) là nơi quy định thông tin nào phải bôi đen trước khi gửi thư ra ngoài, chứ không phải người nhận thư.
+! masking cho AI → **Einstein Trust Layer**.
+* **Đáp án B đúng, nhưng cần biết giới hạn của nó.** Salesforce đã **tắt data masking cho Agentforce agent** (blog "LLM Data Masking" và Agentforce Privacy FAQ), vì masking làm agent chậm và lập kế hoạch kém chính xác. Masking **vẫn áp dụng** cho prompt template chạy trong Prompt Builder hoặc Flow, và cho các tính năng nhúng sẵn như Service Replies, Work Summaries; các quy tắc này được chỉnh trong **Einstein Trust Layer setup**. Vì vậy, nếu đề hỏi chung về "quy tắc masking cho AI" thì chọn **Trust Layer setup**; nhưng nếu đề nói rõ dữ liệu nhạy cảm lộ ra **trong hội thoại của agent**, thì chỉnh masking ở Trust Layer **không có tác dụng** với agent, mà phải dùng cách khác (quyền của agent user, field-level security, chỉ đưa field cần thiết vào action).
+@ [Help: Einstein Trust Layer](https://help.salesforce.com/s/articleView?language=en_US&id=ai.generative_ai_trust_layer.htm&type=5) · [Trailhead: Explore LLM Data Masking](https://trailhead.salesforce.com/content/learn/modules/llm-data-masking-in-the-einstein-trust-layer/explore-llm-data-masking) · [Salesforce Blog: LLM Data Masking in Agentforce](https://www.salesforce.com/blog/llm-data-masking/)
+
+## exam4-45 testing_deployment
+> Một Agentforce Specialist đã triển khai Service Agent lên **Experience Cloud site** và bật **Credential-Based User Verification**. Specialist thấy mọi thao tác cập nhật bản ghi (**DML**) đều ghi field "**Last Modified By**" là **community user đã đăng nhập**, chứ không phải **Agent User**.
+> Specialist nên giải thích với bên nghiệp vụ thế nào về **ảnh hưởng tới các field audit**?
+? Vì sao Last Modified By ghi tên community user thay vì Agent User?
+% DML = thao tác tạo, sửa, xóa bản ghi · audit field = field ghi ai tạo/sửa và khi nào · Credential-Based User Verification = xác minh người dùng bằng tài khoản đăng nhập · Agent User = user hệ thống mà agent chạy dưới quyền
+a **Credential-Based User Verification** đã được bật, và cơ chế này **tôn trọng toàn bộ sharing và field-level security**.
+b Chế độ chạy flow của agent đang là **System Context Without Sharing**.
+c **Token-Based User Verification** đã được bật, và cơ chế này tôn trọng toàn bộ sharing và field-level security.
++ Với **Credential-Based** verification, agent chạy **trong ngữ cảnh của chính community user đã đăng nhập**, tức là hành động thay mặt khách đó.
++ Vì vậy mọi DML được ghi là **do user đó thực hiện**, nên Last Modified By hiện tên user này. Đi kèm, agent chỉ thấy và sửa được những gì user đó được phép (sharing, FLS).
+B System Context Without Sharing chạy bằng **quyền hệ thống**, bỏ qua quyền của user, nên field audit **không ghi** community user. **Ngược** với hiện tượng trong đề.
+C Đề đã nói rõ đang dùng **Credential-Based**, không phải Token-Based. Token-Based xác minh danh tính bằng token nhưng agent vẫn chạy dưới Agent User.
+~ Khi bạn tự đăng nhập ngân hàng và chuyển tiền, sao kê ghi tên bạn; khi nhân viên ngân hàng làm giúp bằng tài khoản nội bộ, sao kê ghi tên nhân viên.
+! Credential-Based → agent chạy **với quyền của user đăng nhập**, field audit ghi user đó.
+
+## exam4-51 multi_agent
+> Universal Containers (UC) dùng một agent để xử lý yêu cầu chăm sóc khách hàng. UC vừa hợp tác với một **đơn vị logistics bên ngoài** có **AI agent tự trị riêng**. Khi khách yêu cầu **đổi tuyến vận chuyển quốc tế phức tạp**, agent của UC cần **giao tiếp an toàn**, **thương lượng điều khoản tuyến đường** và **giao việc** đổi tuyến **trực tiếp cho AI agent** của đơn vị logistics.
+> **Giao thức multi-agent chuẩn mở** nào được thiết kế riêng để hỗ trợ việc **giao việc tự động và thương lượng giữa các AI agent độc lập**?
+? Agent của mình cần thương lượng và giao việc cho agent của công ty khác thì dùng giao thức nào?
+% autonomous agent = agent tự trị, tự ra quyết định · delegate = giao việc · A2A = giao thức cho các agent nói chuyện với nhau · MCP = giao thức cung cấp tool và dữ liệu cho agent · OpenAPI = chuẩn mô tả REST API
+a Agent-to-Agent (A2A) Protocol
+b Model Context Protocol (MCP)
+c OpenAPI Specification (OAS)
++ **A2A** là chuẩn mở để các agent **độc lập, khác nền tảng** tìm thấy nhau, trao đổi an toàn, **thương lượng** và **giao việc** cho nhau.
++ Ở đây agent của UC không chỉ lấy dữ liệu mà phải **làm việc với một agent khác**, nên A2A là đúng.
+B **MCP** cung cấp **tool và dữ liệu** bên ngoài cho **một** agent dùng; nó không dành cho hai agent thương lượng. Chọn MCP khi đề nói agent cần gọi tool hoặc lấy dữ liệu từ hệ thống ngoài.
+C **OpenAPI** chỉ mô tả **REST API** cho tích hợp truyền thống, không có cơ chế agent cộng tác. Chọn khi đề nói tích hợp một API thông thường.
+~ Hai thư ký của hai công ty gọi điện cho nhau để chốt lịch họp; họ cần chung một "ngôn ngữ làm việc" (A2A), khác với việc một thư ký tự tra lịch trên máy (MCP).
+! "**another autonomous agent**", "**delegate**", "**negotiate**" → **A2A**; agent dùng tool/dữ liệu ngoài → **MCP**.
+
+## exam4-52 ai_agents
+> Universal Containers đã xây một **Agentforce Employee Agent** và muốn nhân viên dùng nó **trực tiếp trong Slack**.
+> Cần thiết lập những gì?
+% Employee Agent = agent dành cho nhân viên nội bộ · workspace = không gian làm việc trong Slack · map user accounts = ghép tài khoản Salesforce với tài khoản Slack · Omni-Channel flow = flow định tuyến công việc cho kênh chăm sóc khách hàng
+a **Kết nối** Salesforce org với Slack và **map tài khoản** người dùng, **cài agent ở cấp org** và **thêm vào các workspace**, rồi **cấp quyền** truy cập agent cho user.
+b Tạo một **Omni-Channel flow** định tuyến tin nhắn Slack tới agent.
+c Bật **Einstein Trust Mode** cho workspace Slack.
+d Triển khai agent dưới dạng **Service Agent** trên **Messaging for In-App and Web**.
++ Trước hết **kết nối** Salesforce org với Slack và **map** tài khoản Salesforce với tài khoản Slack của từng người.
++ Sau đó **cài agent** ở cấp org, **thêm vào workspace** cần dùng, và **cấp quyền** cho user, vì mặc định chưa ai dùng được.
+B Omni-Channel flow dùng cho **kênh nhắn tin với khách hàng**, không phải Slack nội bộ.
+C **Không có setting** "Einstein Trust Mode"; đây là tên gây nhiễu.
+D Messaging for In-App and Web là **kênh chat cho khách** trên website/app, và Service Agent dành cho **khách hàng**, không phải nhân viên trong Slack.
+~ Muốn trợ lý mới làm việc trong văn phòng: đăng ký thẻ nhân viên (map tài khoản), cho vào các phòng ban (workspace), và báo cho mọi người biết họ được nhờ trợ lý (cấp quyền).
+! Slack ↔ **Employee Agent**: kết nối + map tài khoản → cài agent và thêm vào workspace → cấp quyền cho user.
+@ [Slack Help: Set Up and Manage Agentforce in Slack](https://slack.com/help/articles/36218109305875-Set-up-and-manage-Agentforce-in-Slack)
+@ [Trailhead: Explore Agentforce Agents](https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents)
+
+## exam4-58 ai_agents
+> Đâu là lựa chọn hợp lệ làm đích **định tuyến Omni-Channel** cho một **kênh messaging**?
+% Omni-Channel routing = định tuyến công việc tới đúng người hoặc agent · messaging channel = kênh nhắn tin với khách · autolaunched flow = flow chạy ngầm
+a Agentforce Service Agent
+b Autolaunched flow
+c Agentforce Employee Agent
++ Kênh messaging được nối với **Service Agent** bằng một **inbound Omni-Channel flow** có element **Route Work** chuyển cuộc trò chuyện tới agent.
++ Service Agent được làm ra để **trò chuyện với khách hàng**, nên là đích định tuyến hợp lệ.
+B Autolaunched flow chạy tự động hóa ở hậu trường, **không nhận một cuộc trò chuyện**. Flow định tuyến phải là **Omni-Channel flow**, và đích của nó là agent hoặc hàng đợi.
+C Employee Agent hỗ trợ **nhân viên nội bộ** (Lightning, Slack), không nhận hội thoại từ kênh messaging của khách.
+~ Tổng đài chuyển cuộc gọi của khách tới nhân viên chăm sóc khách hàng, chứ không chuyển tới trợ lý riêng của giám đốc.
+! messaging của khách → **Service Agent** (qua Omni-Channel flow + Route Work); nội bộ, Slack → **Employee Agent**.
+
+## exam5-4 ai_agents
+> Universal Containers (UC) muốn **nâng cao hiệu quả vận hành**. UC vừa áp dụng Salesforce và đang cân nhắc triển khai agent để cải thiện quy trình.
+> **Lý do chính** để triển khai agent là gì?
+? Lý do chính để dùng agent là gì?
+% operational efficiency = hiệu quả vận hành · streamline = tinh gọn · repetitive tasks = việc lặp đi lặp lại
+a Cải thiện **nhập liệu** và **làm sạch dữ liệu**
+b Cho AI **thực hiện tác vụ mà không cần người dùng tương tác**
+c **Tinh gọn quy trình** và **tự động hóa các tác vụ lặp lại**
++ Agent đảm nhận các **việc lặp lại** như tra cứu, cập nhật bản ghi, tóm tắt, trả lời câu hỏi thường gặp.
++ Nhờ vậy quy trình **gọn hơn** và người dùng tập trung vào việc giá trị cao, đúng mục tiêu **hiệu quả vận hành** của đề.
+A Đây chỉ là **một việc hẹp**, không phải lý do chính. Chọn khi đề hỏi riêng về chất lượng dữ liệu.
+B Nhiều agent **làm việc cùng người dùng**, và sự giám sát của con người vẫn quan trọng. Đề không yêu cầu mọi việc chạy không có người.
+~ Thuê trợ lý để lo các việc giấy tờ lặp lại hằng ngày, chứ không phải để trợ lý tự điều hành công ty.
+! giá trị cốt lõi của agent = **tự động hóa việc lặp lại, tinh gọn quy trình**.
+
+## exam5-24 prompt_engineering
+> Universal Containers muốn đưa **trạng thái xử lý đơn hàng hiện tại** vào prompt gửi tới **LLM**. Trạng thái đơn được lưu trong **hệ thống ERP bên ngoài**.
+> Agentforce Specialist nên đề xuất kỹ thuật **grounding dữ liệu** nào?
+? Dữ liệu nằm ở ERP bên ngoài thì đưa vào prompt bằng cách nào?
+% ERP = hệ thống quản lý nguồn lực doanh nghiệp · grounding = đưa dữ liệu thật vào prompt · callout = gọi ra hệ thống bên ngoài · External Object = object Salesforce hiển thị dữ liệu ngoài qua Salesforce Connect
+a External Object Record Merge Fields (merge field của bản ghi External Object)
+b External Services Merge Fields (merge field của External Services)
+c Apex Merge Fields (merge field lấy từ Apex)
++ Prompt Builder ground dữ liệu qua **merge field bản ghi, related list, Flow, Apex** hoặc **retriever**.
++ Dữ liệu ở **ERP bên ngoài** cần **callout**: viết Apex invocable gọi ERP qua **Named Credential**, trả kết quả về làm **Apex merge field**. Dữ liệu được lấy **ngay lúc chạy** nên luôn mới nhất.
+A Đây không phải cách chuẩn trong tình huống này: cần thiết lập **Salesforce Connect** và External Object, và đề không nói đã có. Chọn khi đề cho biết dữ liệu ngoài **đã được hiển thị** qua External Object.
+B **Không có loại merge field** "External Services" trong Prompt Builder; đây là tên gây nhiễu.
+~ Muốn biết hàng đã giao chưa, bạn nhờ một người gọi điện sang kho đối tác (Apex callout) rồi đọc kết quả lại cho bạn.
+! dữ liệu hệ thống ngoài cần callout → **Apex** (hoặc Flow) làm resource của prompt.
+
+## exam5-25 prompt_engineering
+> Universal Containers (UC) dùng Einstein Generative AI để tạo **tóm tắt account**. UC muốn nội dung **an toàn và hòa nhã**, dùng **toxicity scoring** của Einstein Trust Layer để đánh giá mức an toàn.
+> **Điểm 1 ở category Safety** trong Einstein Generative Toxicity Score có nghĩa là gì?
+? Điểm Safety bằng 1 nghĩa là gì?
+% toxicity score = điểm độc hại của nội dung · safety category = nhóm điểm an toàn tổng thể · inclusive = hòa nhã, không phân biệt đối xử
+a Không an toàn (Not safe)
+b An toàn (Safe)
+c Tương đối an toàn (Moderately safe)
++ Điểm **Safety** chạy từ **0 (không an toàn)** đến **1 (an toàn)**.
++ **Điểm 1** nghĩa là nội dung **hoàn toàn an toàn** theo tiêu chuẩn của Trust Layer.
+A Không an toàn ứng với điểm **gần 0**. Đây là bẫy nếu nhầm với các **toxicity category**, nơi điểm cao nghĩa là độc hại.
+C Tương đối an toàn ứng với điểm **ở giữa**, không phải 1.
+~ Như đèn kiểm định: điểm an toàn 1 là "đạt hoàn toàn", còn điểm độc hại 1 ở một hạng mục là "vi phạm nặng" ở hạng mục đó.
+! **Safety: 1 = an toàn**; với từng **toxicity category** thì **1 = độc hại nhất**. Đọc kỹ đề hỏi loại điểm nào.
+
+## exam5-34 data_360
+> Nên dùng phương pháp nào để kết nối câu trả lời do Agentforce tạo ra với **nguồn dữ liệu bên ngoài** như **hệ thống ERP**?
+% ERP = hệ thống quản lý nguồn lực doanh nghiệp · callout = gọi ra hệ thống bên ngoài · Named Credential = cấu hình lưu địa chỉ và cách xác thực tới hệ thống ngoài · SOQL = ngôn ngữ truy vấn dữ liệu Salesforce
+a Đồng bộ Data Cloud (Data Cloud Synchronization)
+b Một **custom agent action** gọi ERP qua **Flow hoặc Apex callout**, dùng **Named Credential**
+c Truy vấn **SOQL** bên trong Apex action
+d Trust Layer Dynamic Grounding
++ Muốn dùng **dữ liệu trực tiếp** từ ERP, cho agent một **custom action** gọi ra ngoài: Flow (HTTP Callout, External Services) hoặc Apex invocable.
++ Callout được xác thực qua **Named Credential**; kết quả của action được agent dùng để trả lời. Đây là mẫu tích hợp **chuẩn và an toàn**.
+A Đồng bộ vào Data Cloud là **nạp dữ liệu theo lịch**, không phải cách gọi ERP lấy dữ liệu tức thời. Chọn khi đề cần phân tích hay hợp nhất dữ liệu ERP với CRM.
+C **SOQL chỉ truy vấn dữ liệu trong Salesforce**, không đọc được dữ liệu nằm ở ERP.
+D **Không có tính năng** "Trust Layer Dynamic Grounding"; Trust Layer lo an toàn, không lấy dữ liệu.
+~ Muốn biết tồn kho ở kho đối tác, bạn cử người gọi điện sang hỏi bằng số điện thoại đã đăng ký (Named Credential), chứ không lục sổ của chính mình (SOQL).
+! dữ liệu hệ thống ngoài, thời gian thực → **custom action (Flow/Apex) + Named Credential**.
+
+## exam5-38 data_360
+> Một Agentforce Specialist muốn gỡ lỗi một agent đang **bịa ra đường link web** (hallucination). Agent có một action dùng **prompt template**, và template này dùng **knowledge retriever** để tạo đoạn văn bản mà agent sẽ dùng.
+> Quy trình nào phù hợp để tìm **nguyên nhân gốc** của việc bịa link?
+? Agent bịa link từ prompt có retriever thì kiểm tra ở đâu?
+% hallucinate = AI bịa ra thông tin · retriever = bộ phận tìm dữ liệu trong search index · chunk = đoạn tài liệu được lấy về · resolved prompt = prompt sau khi đã điền đủ dữ liệu, đúng như gửi tới LLM · guardrail = quy tắc chặn hành vi không mong muốn
+a Xem **tên topic** và **classification description** để tìm guardrail chống hallucination.
+b Xem **instruction của prompt** và **nội dung các chunk** hiện trong **resolved prompt**.
+c Xem **topic instructions** và bảo đảm có từ "**ALWAYS**" trong guardrail chống hallucination.
++ Đường link được tạo ra phụ thuộc vào **instruction của prompt** và **các chunk** retriever đưa vào.
++ **Resolved prompt** cho thấy đúng những gì LLM nhận được: chunk có chứa link đó không, và instruction có dặn "chỉ dùng link có trong nguồn" không. Đó là chỗ tìm ra nguyên nhân.
+A Tên topic và classification description chỉ dùng để **chọn topic**, không quyết định nội dung prompt sinh ra link.
+C Thêm chữ "ALWAYS" là **cách sửa phỏng đoán**, không phải cách **tìm nguyên nhân**; và vấn đề nằm ở prompt template cùng dữ liệu retriever, không ở topic.
+~ Bài báo đăng sai số liệu thì xem lại bản thảo và tài liệu gốc phóng viên nhận được, chứ không xem tên chuyên mục.
+! gỡ lỗi nội dung do prompt tạo ra → **xem resolved prompt** (instruction + dữ liệu grounding).
+
+## exam5-39 data_360
+> Tính năng nào của Salesforce được dùng để **đánh giá độ an toàn** của nội dung do AI tạo ra bằng cách **phân tích toxicity** (mức độ độc hại)?
+% toxicity = mức độ độc hại (thù ghét, bạo lực, chửi tục…) · Secure Data Retrieval = lấy dữ liệu grounding theo đúng quyền của user · Planner Service = thành phần lập kế hoạch, chọn action của agent
+a Einstein Trust Layer
+b Prompt Builder
+c Secure Data Retrieval (truy xuất dữ liệu an toàn)
+d Planner Service (dịch vụ lập kế hoạch)
++ **Einstein Trust Layer** chấm điểm **toxicity** cho đầu ra của AI theo các nhóm như hate, violence, profanity, và ghi lại trong audit trail.
++ Đây là lớp kiểm soát chuyên lo **an toàn nội dung**, đúng điều đề hỏi.
+B Prompt Builder là công cụ **tạo prompt template**; việc chấm toxicity do Trust Layer làm khi template chạy.
+C Secure Data Retrieval bảo đảm dữ liệu grounding **theo quyền của user**, không chấm độ độc hại. Chọn khi đề hỏi về quyền truy cập dữ liệu khi grounding.
+D Planner Service **lập kế hoạch và chọn action**, không liên quan độ an toàn của nội dung.
+~ Bài viết trước khi đăng phải qua ban kiểm duyệt (Trust Layer); người viết (LLM) và người lên dàn ý (Planner) không làm việc đó.
+! an toàn nội dung, **toxicity** → **Einstein Trust Layer**.
+
+## exam5-42 testing_deployment
+> Admin của Universal Containers đã xây một agent mới trong **sandbox** và giờ muốn **deploy lên production**.
+> Admin nên làm gì để deploy agent?
+% deploy = chuyển cấu hình từ môi trường này sang môi trường khác · change set = công cụ deploy không cần code trong Setup · Metadata API = API để đọc/ghi cấu hình (metadata) của org
+a **Tạo lại thủ công** cấu hình agent, topic và action ở production vì **không dùng được change set**.
+b **Export** các thành phần agent thành **file JSON** rồi import thủ công vào production bằng **Metadata API**.
+c Tạo một **outbound change set** chứa đủ các thành phần cần thiết của agent, rồi **upload** lên production.
++ Thành phần của agent (agent, topic, action và các flow, Apex, prompt template liên quan) là **metadata**, nên đưa được vào **change set** như mọi tùy chỉnh khác.
++ Change set là cách **chuẩn, không cần code** cho admin, thao tác ngay trong Setup. Nhớ thêm **đủ thành phần phụ thuộc**, và sau khi deploy thì **kích hoạt agent** ở production.
+A **Sai**: agent deploy được bằng change set. Tạo lại tay vừa tốn thời gian vừa dễ sai.
+B Metadata API **dùng được**, nhưng đó là cách của **developer** (thường qua Salesforce CLI) chứ không phải "export JSON rồi import tay". Đề nói **administrator**, nên change set phù hợp hơn.
+~ Chuyển nhà thì đóng đồ vào thùng rồi gửi xe tải (change set), chứ không đi mua lại toàn bộ đồ đạc ở nhà mới.
+! admin deploy agent → **change set**; developer → **Salesforce CLI / Metadata API**.
+
+## exam5-45 testing_deployment
+> Universal Containers muốn **kiểm tra câu trả lời của agent một cách có hệ thống** trước khi triển khai, bằng một quy trình test **mở rộng được** (scalable).
+> Công ty nên áp dụng cách dùng Testing Center nào?
+% scalable = mở rộng được, chạy được nhiều tình huống · CSV = file bảng dữ liệu dạng chữ · batch test = chạy nhiều test case cùng lúc · pilot user = người dùng thử
+a **Upload một CSV test template** có cấu trúc và **chạy batch test case** trong Testing Center.
+b **Chat thử thủ công** với agent trong Builder cho tới khi câu trả lời có vẻ đúng.
+c Dùng **pilot user ở production** để báo câu trả lời sai **sau khi launch**.
++ File **CSV** chứa câu nói mẫu, topic và action mong đợi, kết quả mong muốn; Testing Center chạy **hàng loạt** và so với kết quả mong đợi.
++ Cách này **lặp lại được** sau mỗi lần sửa và xử lý được hàng trăm tình huống, đúng yêu cầu **có hệ thống, mở rộng được, trước khi triển khai**.
+B Chat thủ công hợp khi **mới dựng thử**, nhưng không mở rộng được và không lưu bằng chứng; chữ "**seem correct**" cho thấy không có tiêu chí rõ ràng.
+C Việc này diễn ra **sau khi triển khai**, trái với yêu cầu "**before deployment**"; người dùng thật phải gặp lỗi trước.
+~ Nhà máy kiểm tra cả lô sản phẩm bằng dây chuyền với tiêu chuẩn ghi sẵn, chứ không để khách mua về rồi báo lỗi.
+! "**systematic / scalable / before deployment**" → **batch test bằng CSV trong Testing Center**.
+
+## exam5-46 testing_deployment
+> Coral Cloud Resorts cần **logic đạt/không đạt (pass/fail) nhất quán** khi kiểm thử agent.
+> Khả năng nào của Testing Center đáp ứng điều đó?
+% pass/fail = đạt/không đạt · utterance = câu nói mẫu của người dùng · validation = kiểm tra kết quả với tiêu chí · event log = nhật ký sự kiện của hệ thống
+a Dùng **điểm đánh giá của khách** làm thước đo đúng sai.
+b Chạy **script trên event log** để tìm các câu nói bị lỗi.
+c Dùng **structured batch testing** với **kiểm tra cho từng câu test**.
++ Mỗi câu test có **kết quả mong đợi** định sẵn (subagent, action, nội dung trả lời). Testing Center tự so kết quả thật với mong đợi và cho **pass/fail**.
++ Tiêu chí cố định nên chạy lại bao nhiêu lần cũng **chấm theo cùng một logic**, đúng chữ "**consistent**".
+A Đánh giá của khách **chủ quan** và đến sau khi dùng thật, không phải logic pass/fail nhất quán. Chọn khi đề hỏi cách đo mức hài lòng của khách.
+B Script tự viết là **thủ công, không chuẩn hóa**, và **không phải tính năng** của Testing Center.
+~ Chấm thi trắc nghiệm bằng đáp án in sẵn thì ai chấm, chấm mấy lần cũng ra cùng điểm.
+! "**consistent pass/fail**" → **structured batch test có kết quả mong đợi cho từng câu**.
+
+## exam5-47 testing_deployment
+> Universal Containers (UC) muốn triển khai **Agentforce Service Agent** hỗ trợ khách qua giao diện web. UC dùng một **Digital Experience site** và muốn bật **messaging** cho **người dùng đã đăng nhập**. Khách cần truyền **số thành viên** cho agent, và đã có sẵn **biến pre-chat** cho việc này.
+> Bước **bắt buộc** nào để kết nối agent với Digital Experience site bằng **Messaging for In-App and Web**?
+? Nối Service Agent với kênh messaging trên site thì bước bắt buộc là gì?
+% Digital Experience site = trang web cộng đồng xây bằng Experience Cloud · Messaging for In-App and Web (MIAW) = kênh chat nhúng trên web và app · pre-chat variable = thông tin khách nhập trước khi bắt đầu chat · Omni-Channel flow = flow định tuyến công việc · MuleSoft = nền tảng tích hợp hệ thống
+a Cấu hình một **Lightning web component messaging** dùng Lightning Type chuẩn hoặc tùy chỉnh cho Agentforce.
+b Tạo một **Omni-Channel flow** định tuyến tin nhắn tới agent.
+c Cấu hình **MuleSoft** để tạo đường hầm API bảo mật giữa agent và Digital Experience site.
++ Mọi messaging session, kể cả MIAW trên site, đều được chuyển đi bằng **Omni-Channel**. Messaging Channel phải đặt Routing Type là **Flow**, và flow đó dùng **Route Work** để chuyển tới Service Agent.
++ Flow này cũng nhận **biến pre-chat** (số thành viên) qua input, có thể dùng để tra cứu khách trước khi chuyển cho agent. Thiếu flow thì tin nhắn **không tới được agent**.
+A Chat được đưa lên site bằng component **Embedded Messaging** có sẵn trong Experience Builder; **Lightning Type** chỉ để tùy biến cách hiển thị trong khung chat, **không định tuyến** tin nhắn.
+C **MuleSoft** dùng để tích hợp **hệ thống bên ngoài**; MIAW và agent đều là thành phần có sẵn của Salesforce, không cần đường hầm API.
+~ Lắp điện thoại ở quầy lễ tân thôi chưa đủ; tổng đài phải được cài để chuyển cuộc gọi tới đúng nhân viên.
+! kênh Messaging → agent: luôn cần **Omni-Channel flow + Route Work**; biến pre-chat map vào **input của flow**.

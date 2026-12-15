@@ -1,0 +1,36 @@
+{
+ "Salesforce.AI-201.v2026-06-30.q147.pdf": {
+  "10": "How does an Agent respond when it can't understand the request or find any requested information?",
+  "20": "What considerations should an Agentforce Specialist be aware of when using Record Snapshots grounding in a prompt template?",
+  "30": "Universal Containers is very concerned about security compliance and wants to understand:\n- Which prompt text is sent to the large language model (LLM)\n- How it is masked\n- The masked response\nWhat should the Agentforce Specialist recommend?",
+  "40": "Based on the user utterance, 'Show me all the customers in New York', which standard Agent action will the planner service use?",
+  "50": "Universal Containers (UC) needs to improve the agent productivity in replying to customer chats.\nWhich generative AI feature should help UC address this issue?",
+  "60": "What is the correct process to leverage Prompt Builder in a Salesforce org?",
+  "70": "After a successful implementation of Agentforce Sates Agent with sales users. Universal Containers now aims to deploy it to the service team. Which key consideration should the Agentforce Specialist keep in mind for this deployment?",
+  "80": "How does Secure Data Retrieval ensure that only authorized users can access necessary Salesforce data for dynamic grounding?",
+  "90": "Cloud Kicks (CK) is launching a new partner portal on Experience Cloud, CK wants to provide partners with an agent that can answer questions about product specifications from the knowledge base and allow them to submit a new Lead for a potential customer they've identified.\nThe agent must be accessible only to authenticated partner users on the portal. Which agent type is required to meet this scenario?",
+  "100": "Universal Containers is using Agentforce for Sales to find similar opportunities to help close deals faster. The team wants to understand the criteria used by the Agent to match opportunities.",
+  "110": "A sales rep at Universal Containers is extremely busy and sometimes will have very long sales calls on voice and video calls and might miss key details. They are just starting to adopt new generative AI features. Which Einstein Generative AI feature should An Agentforce recommend to help the rep get the details they might have missed during a conversation?",
+  "120": "Universal Containers (UC) configured a new PDF file ingestion in Data Cloud with all the required fields, and also created the mapping and the search Index. UC is now setting up the retriever and notices a required field is missing. How should UC resolve this?",
+  "130": "An agent must decide whether to resolve a Case automatically or escalate it to a human. Which design principle BEST supports this behavior?",
+  "140": "What is the primary function of the planner service in the Agent system?"
+ },
+ "Salesforce.Agentforce-Specialist.v2026-08-19.q164.pdf": {
+  "10": "Choose 1 option.\nUniversal Containers (UC) has registered an external service and created a template-triggered prompt flow that invokes the external service to fetch data from a REST API. UC now needs to make the response data from the external service usable inside a prompt template as a merge field when the template runs.\nHow should UC meet this requirement?",
+  "20": "Cloud Kicks uses a third-party agent for research and an Agentforce agent for customer service.\nWhich purpose-built protocol allows cross-vendor agents to communicate?",
+  "30": "An Agentforce created a custom Agent action, but it is not being picked up by the planner service in the correct order.\nWhich adjustment should the AI Specialist make in the custom Agent action instructions for the planner service to work as expected?",
+  "40": "An Agentforce Agent has been developed with multiple topics and Agent Actions that use flows and Apex.\nWhich options are available for deploying these to production?",
+  "50": "Universal Containers has successfully chunked and vectorized its unstructured meeting notes into a Data 360 search index. An Agentforce Specialist needs to connect this data to a prompt template to dynamically refine search criteria and retrieve the most relevant information.\nHow should the specialist achieve this?",
+  "60": "Universal Containers (UC) wants to enable its sales team with automatic post-call visibility into mention of competitors, products, and other custom phrases.\nWhich feature should the Agentforce Specialist set up to enable UC's sales team?",
+  "70": "Universal Containers wants to test agents while preserving real data and isolating from production.\nWhich environment should the company use with Testing Center?",
+  "80": "What is a key benefit of the Agent-to-Agent (A2A) protocol?",
+  "90": "In the context of retriever and search indexes, what best describes the data preparation process in Data Cloud?",
+  "100": "Universal Containers is building a custom agent and creating a new Apex action that accepts a collection of text values, such as a list of product names, as an input parameter. The Agentforce Specialist is configuring the action's metadata in Agentforce Assets and needs to properly map this input so the reasoning engine can pass the list of strings correctly.\nWhen defining this input, which complex_data_type_name should the Agentforce Specialist use?",
+  "110": "Choose 1 option.\nUniversal Containers (UC) needs to create a custom prompt template that can be called from a Lightning web component.\nWhich prompt template type should UC create?",
+  "120": "Universal Containers (UC) users are complaining that agent answers are not satisfactory. The agent is using PDF files as a knowledge source.\nHow should UC troubleshoot this issue?",
+  "130": "An administrator at Universal Containers is setting up a new Sales Development Representative (SDR) Agent.\nThe agent's purpose is to nurture cold leads before connecting them to the assigned sales rep.\nTo ensure the agent has all the necessary access to the leads in the North America sales region, what should the administrator data?",
+  "140": "Universal Containers deployed the new Agentforce Sales Development Representative (SDR) Into production, but sales reps are saying they can't find it. What is causing this issue?",
+  "150": "When using a prompt template, what should an Agentforce Specialist consider with their grounding data and chosen model?",
+  "160": "A company's support agent is inconsistently executing a mandatory fraud check action before processing refunds. In some conversations the fraud check fires, but in others the agent skips directly to issuing the refund. Upon review, an Agentforce Specialist recommends placing the instruction guideline with run @actions.fraud_check followed by run @actions.process_refund.\nWhat is the effect of this configuration change?"
+ }
+}

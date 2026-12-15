@@ -54,10 +54,11 @@ html, body {
 }
 
 #app {
-  max-width: 2200px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 24px 32px 64px;
 }
+#app.wide { max-width: 2200px; }
 
 @media (max-width: 900px) {
   #app {
@@ -930,7 +931,7 @@ footer.hint {
   .heat-actions button { flex: 1; }
 }
 
-/* ---- Question list of the running quiz: beside the question, or folded above it on small screens ---- */
+/* ---- Question list of the running quiz: folded above the question; open, it is beside it on wide screens ---- */
 .q-done { background: var(--accent); color: #fff; }
 .q-nav .heat-cell.selected { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--text); }
 .quiz-main { min-width: 0; }
@@ -952,22 +953,21 @@ footer.hint {
 .q-nav .heat-legend { gap: 6px 12px; }
 /* The padding leaves room for the ring of the current question, which the scroll box would cut off. */
 .q-nav-grid { overflow-y: auto; margin: 8px -14px -6px -6px; padding: 6px 14px 6px 6px; }
+.quiz-layout { display: flex; flex-direction: column; }
+.q-nav { order: -1; padding: 0 14px; }
+.q-nav-toggle { min-height: 44px; cursor: pointer; }
+.q-nav-count::after { content: " ▾"; }
+.q-nav.open { padding-bottom: 14px; }
+.q-nav.open .q-nav-count::after { content: " ▴"; }
+.q-nav.open .heat-legend { margin-top: 2px; }
+.q-nav:not(.open) .heat-legend, .q-nav:not(.open) .q-nav-grid { display: none; }
+.q-nav-grid { max-height: 45vh; }
 @media (min-width: 901px) {
-  .quiz-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 22vw, 480px); gap: 16px; align-items: start; }
-  .q-nav { position: sticky; top: 16px; display: flex; flex-direction: column; max-height: calc(100vh - 32px); margin-bottom: 0; }
-  .q-nav-toggle { pointer-events: none; }
-  .q-nav-grid { min-height: 0; }
-}
-@media (max-width: 900px) {
-  .quiz-layout { display: flex; flex-direction: column; }
-  .q-nav { order: -1; padding: 0 14px; }
-  .q-nav-toggle { min-height: 44px; cursor: pointer; }
-  .q-nav-count::after { content: " ▾"; }
-  .q-nav.open { padding-bottom: 14px; }
-  .q-nav.open .q-nav-count::after { content: " ▴"; }
-  .q-nav.open .heat-legend { margin-top: 2px; }
-  .q-nav:not(.open) .heat-legend, .q-nav:not(.open) .q-nav-grid { display: none; }
-  .q-nav-grid { max-height: 45vh; }
+  .q-nav { padding-left: 20px; padding-right: 20px; }
+  .quiz-layout.open { display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 22vw, 480px); gap: 16px; align-items: start; }
+  .q-nav.open { order: 0; position: sticky; top: 16px; display: flex; flex-direction: column; max-height: calc(100vh - 32px); margin-bottom: 0; }
+  .q-nav.open .q-nav-grid { min-height: 0; max-height: none; }
+  .q-nav.open .q-nav-toggle { flex-shrink: 0; }
 }
 
 .timer.stopped {

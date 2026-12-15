@@ -184,7 +184,7 @@
     runKind: "", // "" (normal) | "review" (wrong-answer bank) | "retry" (retry wrong answers of a result) | "weak" (every question ever missed)
     slotKey: null, // where this run's unfinished state is saved: examKey:deckKey[:runKind]
     runId: null, // tells this run apart from an earlier run of the same set in the same slot
-    navOpen: false, // small screens: the question list of the quiz is unfolded
+    navOpen: false, // the question list of the quiz is unfolded
     heatSel: null, // heatmap: { deck, qid } of the question whose details are open
   };
 
@@ -512,7 +512,7 @@
     state.answers = snap.answers || {};
     state.locked = snap.locked || {};
     state.screen = "quiz";
-    state.navOpen = false;
+    state.navOpen = navOpenAtStart();
     startTimer(snap.elapsedMs || 0);
     render();
   }
@@ -1393,6 +1393,8 @@
     // Auto-save on every change while a quiz is running, so closing the tab never loses progress.
     if (state.screen === "quiz") saveInProgress();
     root.innerHTML = "";
+    // The page only gets wide to make room for the open question list.
+    root.classList.toggle("wide", state.screen === "quiz" && state.navOpen && !state.paused);
     root.appendChild(
       el("header", { class: "top" }, [
         el("div", { class: "brand-row" }, [
@@ -2326,7 +2328,7 @@
     state.answers = {};
     state.locked = {};
     state.screen = "quiz";
-    state.navOpen = false;
+    state.navOpen = navOpenAtStart();
     startTimer();
     render();
   }
@@ -2424,7 +2426,7 @@
       el("div", { class: "spacer" }),
       nextButton(idx, total, q),
     ]);
-    root.appendChild(el("div", { class: "quiz-layout" }, [
+    root.appendChild(el("div", { class: "quiz-layout" + (state.navOpen ? " open" : "") }, [
       el("div", { class: "quiz-main" }, [card, nav]),
       renderQuestionNav(),
     ]));
@@ -2440,6 +2442,22 @@
     return state.answers[idx] === state.questions[idx].answer
       ? { cls: "h-good", label: "Correct" }
       : { cls: "h-3", label: "Wrong" };
+  }
+
+  // Wide screens show the open list beside the question, so it stays open and is remembered for the
+  // next quiz. On small screens it covers the question, so it folds again after each pick.
+  var NAV_OPEN_STORAGE_KEY = "mcquiz_navopen_v1";
+  function isWideScreen() { return window.matchMedia("(min-width: 901px)").matches; }
+  function navOpenAtStart() {
+    try { return isWideScreen() && localStorage.getItem(NAV_OPEN_STORAGE_KEY) === "1"; } catch (e) { return false; }
+  }
+  function toggleQuestionNav() {
+    state.navOpen = !state.navOpen;
+    if (isWideScreen()) {
+      try { localStorage.setItem(NAV_OPEN_STORAGE_KEY, state.navOpen ? "1" : "0"); } catch (e) { /* ignore */ }
+    }
+    render();
+    root.querySelector(".q-nav-toggle").focus({ preventScroll: true });
   }
 
   // The question list of the running quiz: one square per question, click to go there.
@@ -2464,7 +2482,7 @@
       el("button", {
         class: "q-nav-toggle",
         "aria-expanded": state.navOpen ? "true" : "false",
-        onclick: function () { state.navOpen = !state.navOpen; render(); },
+        onclick: toggleQuestionNav,
       }, [
         el("span", {}, ["Questions"]),
         el("span", { class: "q-nav-count" }, [(total - (counts["h-none"] || 0)) + " / " + total + " answered"]),
@@ -2497,7 +2515,7 @@
 
   function goToQuestion(idx) {
     state.current = idx;
-    state.navOpen = false;
+    if (!isWideScreen()) state.navOpen = false;
     render();
     window.scrollTo(0, 0);
     var cell = root.querySelector(".q-nav-grid .selected");
@@ -2771,7 +2789,7 @@
     state.answers = {};
     state.locked = {};
     state.screen = "quiz";
-    state.navOpen = false;
+    state.navOpen = navOpenAtStart();
     startTimer();
     render();
   }

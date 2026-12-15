@@ -27498,6 +27498,213 @@
   "label": "Đề anh Lễ (80 câu)",
   "questions": [
    {
+    "id": 7,
+    "section": "Prompt Engineering",
+    "examSection": "prompt_engineering",
+    "question": "An Agentforce Specialist needs to create a prompt template to fill a custom field named Latest Opportunities Summary on the Account object with information from the three most recently opened opportunities.\nHow should the Agentforce Specialist gather the necessary data for the prompt template?",
+    "options": [
+     {
+      "letter": "A",
+      "text": "Select the latest Opportunities related list as a merge field"
+     },
+     {
+      "letter": "B",
+      "text": "Create a flow to retrieve the opportunity information"
+     },
+     {
+      "letter": "C",
+      "text": "Select the Account Opportunity object as a resource when creating the prompt template"
+     }
+    ],
+    "answer": "B",
+    "answerText": "Create a flow to retrieve the opportunity information",
+    "explanation": "The requirement needs query logic: sort the account's opportunities by date and keep only three. A flow can retrieve exactly those records and pass them to the prompt template. A related list merge field is meant for simpler grounding and offers no \"latest three\" logic, and there is no standard \"Account Opportunity\" object to select.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột Agentforce Specialist cần tạo prompt template để điền vào field tùy chỉnh **Latest Opportunities Summary** trên object Account, dùng thông tin của **ba opportunity được mở gần đây nhất**.\nAgentforce Specialist nên lấy dữ liệu cần thiết cho prompt template bằng cách nào?\n\n**Nói ngắn gọn:** Prompt cần đúng 3 opportunity mới nhất của account thì lấy dữ liệu bằng gì?\n\n**Thuật ngữ trong đề:**\n- grounding = đưa dữ liệu thật vào prompt\n- related list = danh sách bản ghi liên quan\n- merge field = chỗ giữ giá trị, được thay bằng dữ liệu khi chạy\n\n**Vì sao chọn \"Tạo một flow để lấy thông tin opportunity\":**\n- Đề yêu cầu **sắp xếp** theo ngày và **chỉ lấy 3** bản ghi. Đây là logic truy vấn, và flow làm được: Get Records với điều kiện, thứ tự sắp xếp và giới hạn số bản ghi.\n- Flow trả phần nội dung đã lọc về cho prompt template, nên LLM chỉ nhận đúng dữ liệu cần tóm tắt.\n\n**Vì sao loại các phương án khác:**\n- \"Chọn related list Opportunities mới nhất làm merge field\": Merge field related list hợp với việc đưa **danh sách liên quan** vào prompt, không phải chỗ để viết logic \"ba cái mới nhất\". Không có sẵn merge field nào tên \"latest Opportunities\".\n- \"Chọn object Account Opportunity làm resource khi tạo prompt template\": Không có object chuẩn nào tên \"Account Opportunity\". Opportunity là object riêng, liên kết với Account.\n\n**Ví dụ dễ hiểu:** Muốn ba hóa đơn mới nhất, bạn nhờ kế toán lọc rồi đưa đúng ba tờ, chứ không bê cả tủ hồ sơ ra.\n\n**Ghi nhớ khi thi:** cần **lọc, sắp xếp, giới hạn** dữ liệu cho prompt → **Flow** (hoặc Apex); chỉ cần field hay danh sách liên quan → merge field.\n\n📚 **Tài liệu Salesforce:** [Developer Blog: Ground Your Prompt Templates with Data Using Flow or Apex](https://developer.salesforce.com/blogs/2024/04/ground-your-prompt-templates-with-data-using-flow-or-apex) · [Trailhead: Create and Ground Prompt Templates](https://trailhead.salesforce.com/content/learn/modules/prompt-builder-basics/create-and-ground-prompt-templates)\n\nNguồn: Đề anh Lễ (file gốc: đề 1, câu 7)"
+   },
+   {
+    "id": 9,
+    "section": "Data 360 Fundamentals",
+    "examSection": "data_360",
+    "question": "Universal Containers (UC) wants to implement an AI-powered customer service agent that can:\n- Retrieve proprietary policy documents that are stored as PDFs.\n- Ensure responses are grounded in approved company data, not generic LLM knowledge.\nWhat should UC do first?",
+    "options": [
+     {
+      "letter": "A",
+      "text": "Set up an Agentforce Data Library for AI retrieval of policy documents"
+     },
+     {
+      "letter": "B",
+      "text": "Expand the AI agent's scope to search all Salesforce records"
+     },
+     {
+      "letter": "C",
+      "text": "Add the files to the content, and then select the data library option"
+     }
+    ],
+    "answer": "A",
+    "answerText": "Set up an Agentforce Data Library for AI retrieval of policy documents",
+    "explanation": "An Agentforce Data Library accepts uploaded files, including PDFs, then chunks and indexes them and creates a retriever, so the agent can answer from approved company content. Searching all Salesforce records does not cover the PDF content, and the library has to be created before files can be added to it.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nUniversal Containers (UC) muốn triển khai một agent chăm sóc khách hàng dùng AI, có thể:\n- Lấy thông tin từ các tài liệu chính sách nội bộ lưu dưới dạng **PDF**.\n- Bảo đảm câu trả lời dựa trên **dữ liệu đã được công ty duyệt**, không phải kiến thức chung của LLM.\nUC nên làm gì **đầu tiên**?\n\n**Nói ngắn gọn:** Muốn agent trả lời dựa trên file PDF chính sách thì bước đầu tiên là gì?\n\n**Thuật ngữ trong đề:**\n- proprietary = thuộc sở hữu nội bộ\n- grounded = câu trả lời dựa trên nguồn cụ thể\n- Agentforce Data Library = kho dữ liệu được index cho AI tra cứu\n\n**Vì sao chọn \"Thiết lập một Agentforce Data Library để AI truy xuất tài liệu chính sách\":**\n- Data Library nhận **file tải lên, gồm cả PDF**. Salesforce tự chia nhỏ nội dung, index và tạo retriever để agent tra cứu.\n- Agent trả lời từ các đoạn tìm được trong tài liệu đã duyệt, thay vì dựa vào kiến thức chung của LLM.\n\n**Vì sao loại các phương án khác:**\n- \"Mở rộng phạm vi của agent để tìm trong mọi bản ghi Salesforce\": Tìm trong mọi bản ghi vừa **thừa quyền truy cập** vừa không giải quyết được nội dung nằm trong PDF.\n- \"Thêm file vào phần content rồi chọn tùy chọn data library\": Nghe gần đúng nhưng **ngược thứ tự**: phải tạo Data Library trước, rồi mới tải file vào chính library đó.\n\n**Ví dụ dễ hiểu:** Muốn nhân viên mới trả lời đúng quy định, việc đầu tiên là lập tủ tài liệu có mục lục, rồi mới bỏ tài liệu vào.\n\n**Ghi nhớ khi thi:** PDF chính sách + câu trả lời có căn cứ → **Agentforce Data Library** (loại file).\n\n📚 **Tài liệu Salesforce:** [Trailhead: Build a File-Based Data Library for an Agent](https://trailhead.salesforce.com/content/learn/modules/agentforce-data-library-basics/build-a-file-based-data-library-for-an-agent) · [Trailhead: Upgrade AI with Real-World Data (Data Libraries)](https://trailhead.salesforce.com/content/learn/modules/agentforce-data-library-basics/upgrade-ai-with-real-world-data)\n\nNguồn: Đề anh Lễ (file gốc: đề 1, câu 9)"
+   },
+   {
+    "id": 14,
+    "section": "Prompt Engineering",
+    "examSection": "prompt_engineering",
+    "question": "When configuring a prompt template, an Agentforce Specialist previews the results of the prompt template they've written. They see two distinct text outputs: Resolution and Response.\nWhich information does the Resolution text provide?",
+    "options": [
+     {
+      "letter": "A",
+      "text": "It shows the full text that is sent to the Trust Layer"
+     },
+     {
+      "letter": "B",
+      "text": "It shows the response from the LLM based on the sample record"
+     },
+     {
+      "letter": "C",
+      "text": "It shows which sensitive data is masked before it is sent to the LLM"
+     }
+    ],
+    "answer": "C",
+    "answerText": "It shows which sensitive data is masked before it is sent to the LLM",
+    "explanation": "In the Prompt Builder preview, the resolved prompt shows the prompt with merge fields filled in and sensitive values replaced by placeholders. Trailhead describes it as the text that goes to the LLM, which lets you preview what is masked. The LLM output appears in the Response section instead, and the text entering the Trust Layer has not been masked yet.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nKhi cấu hình prompt template, một Agentforce Specialist xem trước kết quả của template vừa viết và thấy hai phần văn bản riêng: **Resolution** và **Response**.\nPhần **Resolution** cho biết thông tin gì?\n\n**Nói ngắn gọn:** Trong màn hình preview của Prompt Builder, phần Resolution cho thấy điều gì?\n\n**Thuật ngữ trong đề:**\n- Resolution (Resolved Prompt) = prompt sau khi đã thay dữ liệu thật vào\n- Response = câu trả lời của LLM\n- mask = che dữ liệu nhạy cảm\n\n**Vì sao chọn \"Cho thấy dữ liệu nhạy cảm nào bị che trước khi gửi tới LLM\":**\n- Trailhead mô tả tab Resolved Prompt hiện nội dung prompt với **giá trị thay thế (placeholder)**, tức là đúng nội dung gửi tới LLM, nhờ đó bạn **xem trước được dữ liệu nào đã bị che**.\n- Các merge field cũng đã được thay bằng giá trị của bản ghi đang chọn, nên đây là chỗ kiểm tra grounding.\n\n**Vì sao loại các phương án khác:**\n- \"Cho thấy toàn bộ nội dung được gửi tới Trust Layer\": Dễ nhầm nhất. Nội dung **gửi tới Trust Layer** là bản chưa che, còn Resolution hiện bản **đã che**, sẵn sàng gửi tới LLM.\n- \"Cho thấy câu trả lời của LLM dựa trên bản ghi mẫu\": Đó là phần **Response**: kết quả LLM trả về, đã được khôi phục dữ liệu thật.\n\n**Ví dụ dễ hiểu:** Giống xem bản photo hồ sơ đã bôi đen số căn cước trước khi gửi cho bên ngoài.\n\n**Ghi nhớ khi thi:** **Resolution** = prompt gửi đi, đã che dữ liệu; **Response** = câu trả lời nhận về.\n\n**Lưu ý:** Một số bộ đề trên mạng có thể chọn \"toàn bộ nội dung được gửi tới Trust Layer\". Đáp án ở đây theo cách Trailhead mô tả.\n\n📚 **Tài liệu Salesforce:** [Trailhead: Configure LLM Data Masking Policies](https://trailhead.salesforce.com/content/learn/modules/llm-data-masking-in-the-einstein-trust-layer/configure-llm-data-masking-policies) · [Trailhead: Review, Revise, and Save Prompt Templates](https://trailhead.salesforce.com/content/learn/modules/prompt-builder-basics/review-revise-and-repeat-testing-prompt-templates)\n\nNguồn: Đề anh Lễ (file gốc: đề 1, câu 14)"
+   },
+   {
+    "id": 34,
+    "section": "Data 360 Fundamentals",
+    "examSection": "data_360",
+    "question": "In a Knowledge-based data library configuration, what is the primary difference between the identifying fields and the content fields?",
+    "options": [
+     {
+      "letter": "A",
+      "text": "Identifying fields help locate the correct Knowledge article, while content fields enrich AI responses with detailed information"
+     },
+     {
+      "letter": "B",
+      "text": "Identifying fields categorize articles for indexing purposes, while content fields provide a brief summary for display"
+     },
+     {
+      "letter": "C",
+      "text": "Identifying fields highlight key terms for relevance scoring, while content fields store the full text of the article for retrieval"
+     }
+    ],
+    "answer": "A",
+    "answerText": "Identifying fields help locate the correct Knowledge article, while content fields enrich AI responses with detailed information",
+    "explanation": "Identifying fields, such as the title or summary, help find the right Knowledge article. Content fields hold the detailed information the AI uses to build its answer. Classifying articles is the job of data categories, and content fields are the fields you select rather than a display summary.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrong cấu hình data library dựa trên **Knowledge**, khác biệt chính giữa **identifying fields** và **content fields** là gì?\n\n**Thuật ngữ trong đề:**\n- identifying fields = các field để nhận diện bài viết\n- content fields = các field chứa nội dung chi tiết\n\n**Vì sao chọn \"Identifying fields giúp tìm đúng bài Knowledge, còn content fields bổ sung thông tin chi tiết cho câu trả lời của AI\":**\n- **Identifying fields** (ví dụ Title, Summary) giúp hệ thống **tìm đúng bài**.\n- **Content fields** (ví dụ phần trả lời, các bước xử lý) cung cấp **nội dung chi tiết** để AI soạn câu trả lời.\n\n**Vì sao loại các phương án khác:**\n- \"Identifying fields phân loại bài viết để index, còn content fields cung cấp tóm tắt ngắn để hiển thị\": Content fields chứa nội dung chi tiết, không phải tóm tắt để hiển thị. Việc phân loại bài viết là của **data category**.\n- \"Identifying fields làm nổi bật từ khóa để chấm điểm liên quan, còn content fields lưu toàn văn bài viết để truy xuất\": Identifying fields không phải công cụ chấm điểm từ khóa, và content fields là các field **do bạn chọn**, không mặc định là toàn văn bài viết.\n\n**Ví dụ dễ hiểu:** Tìm sách trong thư viện: tên sách giúp tìm đúng cuốn, phần ruột sách mới cho bạn câu trả lời.\n\n**Ghi nhớ khi thi:** **identifying** = tìm đúng bài; **content** = làm giàu câu trả lời.\n\n**Lưu ý:** Tài liệu API của Salesforce xác nhận library có hai field index chính (không đổi được sau khi tạo) và nhóm content field riêng, nhưng không định nghĩa nguyên văn như đáp án này. Đáp án theo bộ đề.\n\n📚 **Tài liệu Salesforce:** [Developer Guide: Knowledge Library Example](https://developer.salesforce.com/docs/ai/agentforce/guide/adl-get-started-knowledge-library.html) · [Help: Set Up & Troubleshoot Data Libraries and Answer Questions with Knowledge](https://help.salesforce.com/s/articleView?id=004333412&language=en_US&type=1)\n\nNguồn: Đề anh Lễ (file gốc: đề 1, câu 34)"
+   },
+   {
+    "id": 40,
+    "section": "Data 360 Fundamentals",
+    "examSection": "data_360",
+    "question": "Universal Containers (UC) wants to limit an agent's access to Knowledge articles while deploying the \"Answer Questions with Knowledge\" action.\nHow should UC achieve this?",
+    "options": [
+     {
+      "letter": "A",
+      "text": "Define scope instructions to the agent specifying a list of allowed article titles or IDs"
+     },
+     {
+      "letter": "B",
+      "text": "Update the Data Library Retriever to filter on a custom field on the Knowledge article"
+     },
+     {
+      "letter": "C",
+      "text": "Assign Data Categories to Knowledge articles, and define Data Category filters in the Agentforce Data Library"
+     }
+    ],
+    "answer": "C",
+    "answerText": "Assign Data Categories to Knowledge articles, and define Data Category filters in the Agentforce Data Library",
+    "explanation": "Salesforce lets you scope a Knowledge-based data library to selected data categories, which restricts what the library may search. Scope instructions only guide the LLM and do not enforce access. Filtering a retriever on a custom field is a more advanced setup, while data categories are the built-in way to group and restrict Knowledge articles.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nUniversal Containers (UC) muốn **giới hạn các bài Knowledge mà agent được dùng** khi triển khai action \"Answer Questions with Knowledge\".\nUC nên làm thế nào?\n\n**Thuật ngữ trong đề:**\n- Data Category = danh mục phân loại bài Knowledge\n- retriever = bộ phận truy xuất dữ liệu cho AI\n- scope instructions = hướng dẫn phạm vi cho agent\n\n**Vì sao chọn \"Gán Data Category cho các bài Knowledge, rồi đặt bộ lọc Data Category trong Agentforce Data Library\":**\n- Salesforce hỗ trợ sẵn việc **giới hạn Data Library theo data category**, để library chỉ tìm trong các bài thuộc danh mục được chọn.\n- Giới hạn nằm ở **tầng dữ liệu**, nên bài ngoài danh mục không được đưa vào kết quả tìm kiếm của library.\n\n**Vì sao loại các phương án khác:**\n- \"Viết scope instructions cho agent, liệt kê tiêu đề hoặc ID các bài được phép dùng\": Instruction chỉ **hướng dẫn hành vi** của LLM, không phải cơ chế kiểm soát truy cập. Danh sách tiêu đề hay ID cũng khó duy trì.\n- \"Cập nhật retriever của Data Library để lọc theo một field tùy chỉnh trên bài Knowledge\": Lọc bằng retriever tùy chỉnh là hướng **nâng cao** trong Data 360, cần thêm cấu hình. Đề hỏi cách giới hạn bài Knowledge, và data category được làm ra cho đúng việc này.\n\n**Ví dụ dễ hiểu:** Muốn nhân viên chỉ đọc tài liệu phòng mình, bạn xếp tài liệu theo ngăn và chỉ mở ngăn đó, thay vì dán giấy nhắc \"đừng đọc tài liệu khác\".\n\n**Ghi nhớ khi thi:** giới hạn bài Knowledge cho agent → **Data Category** + bộ lọc trong Data Library.\n\n**Lưu ý:** File gốc tự mâu thuẫn: in đậm phương án \"lọc theo field tùy chỉnh\", nhưng phần giải thích lại chọn Data Category. Đáp án ở đây theo tài liệu Salesforce.\n\n📚 **Tài liệu Salesforce:** [Developer Guide: Knowledge Library Example](https://developer.salesforce.com/docs/ai/agentforce/guide/adl-get-started-knowledge-library.html)\n\nNguồn: Đề anh Lễ (file gốc: đề 1, câu 40)"
+   },
+   {
+    "id": 56,
+    "section": "Data 360 Fundamentals",
+    "examSection": "data_360",
+    "question": "Which scenario best demonstrates when an Agentforce Data Library is most useful for improving an AI agent's response accuracy?",
+    "options": [
+     {
+      "letter": "A",
+      "text": "When the AI agent must provide answers based on a curated set of policy documents that are stored, regularly updated, and indexed in the data library"
+     },
+     {
+      "letter": "B",
+      "text": "When the AI agent needs to combine data from disparate sources based on mutually common data, such as Customer Id and Product Id for grounding"
+     },
+     {
+      "letter": "C",
+      "text": "When data is being retrieved from Snowflake using zero-copy for vectorization and retrieval"
+     }
+    ],
+    "answer": "A",
+    "answerText": "When the AI agent must provide answers based on a curated set of policy documents that are stored, regularly updated, and indexed in the data library",
+    "explanation": "A data library grounds an agent in content such as Knowledge articles and uploaded files by chunking and indexing it for retrieval. A curated, regularly updated set of policy documents fits that purpose. Joining records on shared IDs and zero-copy access to Snowflake are handled by configuring Data 360 directly.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTình huống nào thể hiện rõ nhất lúc **Agentforce Data Library hữu ích nhất** để tăng độ chính xác câu trả lời của AI agent?\n\n**Thuật ngữ trong đề:**\n- curated = được chọn lọc\n- zero-copy = đọc dữ liệu ở hệ thống ngoài mà không sao chép\n- vectorization = chuyển nội dung thành vector để tìm theo nghĩa\n\n**Vì sao chọn \"Khi AI agent phải trả lời dựa trên bộ tài liệu chính sách chọn lọc, được lưu, cập nhật thường xuyên và index trong data library\":**\n- Data Library được làm ra để grounding agent bằng **bài Knowledge, file tải lên và nội dung web**: nội dung được chia nhỏ, index rồi truy xuất khi cần.\n- Bộ tài liệu chính sách chọn lọc chính là loại nội dung phi cấu trúc này.\n\n**Vì sao loại các phương án khác:**\n- \"Khi AI agent cần kết hợp dữ liệu từ nhiều nguồn rời rạc dựa trên khóa chung như Customer Id và Product Id để grounding\": Ghép dữ liệu có cấu trúc theo khóa chung là việc của **Data 360** (data model, identity resolution, data graph).\n- \"Khi dữ liệu được lấy từ Snowflake bằng zero-copy để vector hóa và truy xuất\": Zero-copy từ Snowflake cần cấu hình **trực tiếp trong Data 360** (data stream, search index, retriever), không phải thiết lập nhanh của Data Library.\n\n**Ví dụ dễ hiểu:** Data Library giống tủ tài liệu nội quy có mục lục, không phải phòng kế toán đối chiếu số liệu nhiều chi nhánh.\n\n**Ghi nhớ khi thi:** tài liệu, bài viết cần tra cứu → **Data Library**; ghép dữ liệu nhiều nguồn hoặc zero-copy → **Data 360**.\n\n📚 **Tài liệu Salesforce:** [Trailhead: Upgrade AI with Real-World Data (Data Libraries)](https://trailhead.salesforce.com/content/learn/modules/agentforce-data-library-basics/upgrade-ai-with-real-world-data)\n\nNguồn: Đề anh Lễ (file gốc: đề 2, câu 16)"
+   },
+   {
+    "id": 68,
+    "section": "Governance and Observability",
+    "examSection": "governance_observability",
+    "question": "How does the Einstein Trust Layer ensure that sensitive data is protected while generating useful and meaningful responses?",
+    "options": [
+     {
+      "letter": "A",
+      "text": "Masked data will be de-masked during response journey"
+     },
+     {
+      "letter": "B",
+      "text": "Masked data will be de-masked during request journey"
+     },
+     {
+      "letter": "C",
+      "text": "Responses that do not meet the relevance threshold will be automatically rejected"
+     }
+    ],
+    "answer": "A",
+    "answerText": "Masked data will be de-masked during response journey",
+    "explanation": "The Trust Layer replaces sensitive values with placeholders before the prompt goes to the LLM, then restores the real values when the response comes back. The LLM never sees the masked data, while the user still gets a relevant answer. De-masking during the request would expose the data, and relevance thresholds are not how sensitive data is protected.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nEinstein Trust Layer bảo vệ dữ liệu nhạy cảm bằng cách nào mà vẫn tạo ra **câu trả lời hữu ích và có ý nghĩa**?\n\n**Thuật ngữ trong đề:**\n- mask = che, thay dữ liệu thật bằng placeholder\n- de-mask = khôi phục dữ liệu thật\n- request / response journey = chặng gửi prompt đi / chặng nhận câu trả lời về\n\n**Vì sao chọn \"Dữ liệu đã che được khôi phục ở chặng response\":**\n- Ở **chặng request**, Trust Layer che dữ liệu nhạy cảm trước khi gửi tới LLM, nên LLM không thấy giá trị thật.\n- Ở **chặng response**, Trust Layer khôi phục giá trị thật, nên người dùng vẫn nhận được câu trả lời đầy đủ, đúng người đúng việc.\n\n**Vì sao loại các phương án khác:**\n- \"Dữ liệu đã che được khôi phục ở chặng request\": Khôi phục ngay ở chặng request thì LLM sẽ **thấy dữ liệu thật**, mất ý nghĩa của việc che.\n- \"Câu trả lời không đạt ngưỡng liên quan sẽ tự động bị từ chối\": Đây không phải cơ chế bảo vệ dữ liệu nhạy cảm. Trên chặng response, Trust Layer **chấm điểm độc hại (toxicity)**, là việc khác.\n\n**Ví dụ dễ hiểu:** Gửi bản thảo đi dịch với tên khách thay bằng \"Khách A\"; nhận bản dịch về thì điền lại tên thật.\n\n**Ghi nhớ khi thi:** **che lúc đi (request), khôi phục lúc về (response)**.\n\n📚 **Tài liệu Salesforce:** [Trailhead: Follow the Response Journey (Trust Layer)](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-response-journey) · [Trailhead: Follow the Prompt Journey (Trust Layer)](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-prompt-journey)\n\nNguồn: Đề anh Lễ (file gốc: đề 2, câu 28)"
+   },
+   {
+    "id": 71,
+    "section": "Testing, Deployment, and Maintenance",
+    "examSection": "testing_deployment",
+    "question": "An Agentforce Specialist has created a copilot custom action using flow as the reference action type. However, it is not delivering the expected results to the conversation preview, and therefore needs troubleshooting.\nWhat should the Agentforce Specialist do to identify the root cause of the problem?",
+    "options": [
+     {
+      "letter": "A",
+      "text": "In Copilot Builder within the Dynamic Panel, turn on dynamic debugging to show the inputs and outputs"
+     },
+     {
+      "letter": "B",
+      "text": "In Copilot Builder within the Dynamic Panel, confirm selected action and observe the values in Input and Output sections"
+     },
+     {
+      "letter": "C",
+      "text": "In Copilot Builder, verify the utterance entered by the user and review session event logs for debug information"
+     }
+    ],
+    "answer": "B",
+    "answerText": "In Copilot Builder within the Dynamic Panel, confirm selected action and observe the values in Input and Output sections",
+    "explanation": "To find the cause, confirm that the expected action was selected, then compare the values it received with the values it returned. That separates a problem in how the agent filled the inputs from a problem in the flow itself. The question uses the old Copilot Builder names; current troubleshooting guidance follows the same approach of inspecting each step's inputs and outputs.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột Agentforce Specialist đã tạo custom action cho copilot, dùng **flow** làm loại action tham chiếu. Tuy nhiên action **không cho kết quả như mong đợi trong phần xem trước hội thoại**, nên cần tìm lỗi.\nAgentforce Specialist nên làm gì để xác định **nguyên nhân gốc**?\n\n**Nói ngắn gọn:** Custom action chạy sai trong preview thì xem ở đâu để tìm nguyên nhân?\n\n**Thuật ngữ trong đề:**\n- Copilot Builder = tên cũ của trình dựng agent\n- Dynamic Panel = khung hiện các bước agent đã làm\n- root cause = nguyên nhân gốc\n\n**Vì sao chọn \"Trong Dynamic Panel của Copilot Builder, xác nhận action được chọn và xem giá trị ở phần Input và Output\":**\n- Cần trả lời hai câu: agent có **chọn đúng action** không, và action **nhận gì, trả về gì**. Phương án này xem đúng cả hai.\n- Input sai thì lỗi ở cách agent điền dữ liệu. Input đúng mà output sai thì lỗi ở **flow**.\n\n**Vì sao loại các phương án khác:**\n- \"Trong Dynamic Panel của Copilot Builder, bật dynamic debugging để hiện input và output\": Input và output có sẵn trong phần chi tiết của bước chạy; không tìm thấy tài liệu nào nói phải bật chế độ tên \"dynamic debugging\".\n- \"Trong Copilot Builder, kiểm tra câu người dùng nhập và xem session event log để lấy thông tin debug\": Event log hợp để xem lại **phiên đã diễn ra**. Đang thử trong preview thì xem thẳng từng bước sẽ nhanh và rõ hơn.\n\n**Ví dụ dễ hiểu:** Máy pha cà phê ra nước lã: kiểm tra xem đã bấm đúng nút chưa, cho gì vào và cái gì chảy ra.\n\n**Ghi nhớ khi thi:** action chạy sai → xem **action được chọn + Input + Output**.\n\n**Lưu ý:** Câu này dùng tên cũ (Copilot Builder, Dynamic Panel) và tài liệu hiện tại không còn nhắc tới. Đáp án theo bộ đề; Trailhead bản mới vẫn dạy cùng một cách: mở từng bước để xem input và output của action.\n\n📚 **Tài liệu Salesforce:** [Trailhead: Get Started with Agentforce Troubleshooting](https://trailhead.salesforce.com/content/learn/modules/agent-behavior-troubleshooting-in-agentforce/get-started-with-agentforce-troubleshooting)\n\nNguồn: Đề anh Lễ (file gốc: đề 2, câu 31)"
+   },
+   {
+    "id": 76,
+    "section": "Governance and Observability",
+    "examSection": "governance_observability",
+    "question": "Northern Trail Outfitters (NTO) wants to configure Einstein Trust Layer in its production org but is unable to see the option on the Setup page.\nAfter provisioning Data Cloud, which step must an AI Specialist take to make this option available to NTO?",
+    "options": [
+     {
+      "letter": "A",
+      "text": "Turn on Agent"
+     },
+     {
+      "letter": "B",
+      "text": "Turn on Einstein Generative AI"
+     },
+     {
+      "letter": "C",
+      "text": "Turn on Prompt Builder"
+     }
+    ],
+    "answer": "B",
+    "answerText": "Turn on Einstein Generative AI",
+    "explanation": "Salesforce's setup guide says that Data 360 must be configured and Einstein Generative AI enabled before the Einstein Trust Layer can be set up. Data Cloud is already provisioned here, so the missing step is turning on Einstein. Agents and Prompt Builder rely on Einstein Generative AI and do not make the Trust Layer setting available.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nNorthern Trail Outfitters (NTO) muốn cấu hình **Einstein Trust Layer** trong org production nhưng **không thấy tùy chọn này trong Setup**.\nSau khi đã provision Data Cloud, AI Specialist phải làm bước nào để tùy chọn này xuất hiện?\n\n**Nói ngắn gọn:** Đã có Data Cloud mà chưa thấy Trust Layer trong Setup thì bật gì?\n\n**Thuật ngữ trong đề:**\n- provision = cấp phát, kích hoạt dịch vụ cho org\n- Data Cloud = tên cũ của Data 360\n\n**Vì sao chọn \"Bật Einstein Generative AI\":**\n- Tài liệu Salesforce nêu rõ: trước khi thiết lập Trust Layer phải **cấu hình Data 360** và **bật Einstein Generative AI**.\n- NTO đã xong bước Data Cloud, nên bước còn thiếu là vào **Einstein Setup** và bật Einstein.\n\n**Vì sao loại các phương án khác:**\n- \"Bật Agent\": Agent là tính năng dùng sau, chỉ cần khi triển khai agent. Nó không phải điều kiện để có Trust Layer.\n- \"Bật Prompt Builder\": Prompt Builder là công cụ **chạy trên** nền Einstein Generative AI, không phải công tắc mở Trust Layer.\n\n**Ví dụ dễ hiểu:** Phải có điện vào nhà rồi bật cầu dao tổng thì mới chỉnh được hệ thống báo động.\n\n**Ghi nhớ khi thi:** thứ tự: **Data 360 → bật Einstein Generative AI → Trust Layer** → agent.\n\n📚 **Tài liệu Salesforce:** [Developer Guide: Set Up Einstein Generative AI and Agentforce](https://developer.salesforce.com/docs/einstein/genai/guide/org-setup.html) · [Help: Einstein Trust Layer](https://help.salesforce.com/s/articleView?language=en_US&id=ai.generative_ai_trust_layer.htm&type=5)\n\nNguồn: Đề anh Lễ (file gốc: đề 2, câu 36)"
+   },
+   {
     "id": 1,
     "section": "Prompt Engineering",
     "examSection": "prompt_engineering",
@@ -27636,29 +27843,6 @@
     "explanation": "To populate a field with generated output, use a Field Generation template. The prerequisite is that the field sits on a Lightning record page upgraded to Dynamic Forms so the template can be assigned to the field. 'Dynamic Fields' is not a Salesforce feature.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nUniversal Containers (UC) đang tạo một prompt template tùy chỉnh mới để **điền nội dung AI tạo ra vào một field**. UC đã bật Einstein Trust Layer để thu thập và theo dõi **AI Audit data** phục vụ đo mức sử dụng và cải tiến.\nUC nên dùng **loại prompt template** nào và cần kiểm tra **điều kiện** nào?\n\n**Nói ngắn gọn:** Template điền nội dung vào field là loại nào, và cần điều kiện gì?\n\n**Thuật ngữ trong đề:**\n- Field Generation = loại prompt template điền nội dung vào một field\n- Dynamic Forms = trang bản ghi Lightning mà mỗi field là một component riêng\n- AI Audit data = dữ liệu ghi lại prompt và phản hồi để kiểm tra\n\n**Vì sao chọn \"Field Generation, và **Dynamic Forms** đã được bật\":**\n- Muốn AI điền nội dung vào một field thì dùng template loại **Field Generation**.\n- Điều kiện: field phải nằm trên Lightning record page đã nâng cấp lên **Dynamic Forms**. Khi đó mỗi field là một component, có thuộc tính để gán prompt template.\n\n**Vì sao loại các phương án khác:**\n- \"Field Generation, và Dynamic Fields đã được bật\": Đúng loại template, nhưng **\"Dynamic Fields\" không phải tính năng của Salesforce**. Tên thật là **Dynamic Forms**.\n- \"Flex, và Dynamic Fields đã được bật\": Sai cả hai: **Flex** không gắn vào field trên trang bản ghi, và \"Dynamic Fields\" không tồn tại. Flex chỉ đúng khi cần template dùng nhiều input tự chọn và được gọi từ Flow, Apex hay agent.\n\n**Ví dụ dễ hiểu:** Muốn gắn nút \"AI viết giúp\" vào từng ô trong biểu mẫu, biểu mẫu phải được tách thành từng ô riêng (Dynamic Forms) chứ không phải một khối dán cứng.\n\n**Ghi nhớ khi thi:** **Field Generation ↔ Dynamic Forms** (luôn đi cùng nhau).\n\n📚 **Tài liệu Salesforce:** [Trailhead: Build a Field Generation Prompt Template](https://trailhead.salesforce.com/content/learn/modules/prompt-builder-basics/build-a-field-generation-prompt-template)\n\n✅ **Đã sửa đáp án** (tin cậy: Cao): Bản Link5 ghi đáp án A (\"Dynamic Fields\") – không có tính năng này.\n\nNguồn: [SalesforceExams](https://www.salesforceexams.com/Agentforce-Specialist-Practice-Questions/) Q78 (ghi sai đáp án), Đề anh Lễ (file gốc: đề 1, câu 6)"
    },
    {
-    "id": 7,
-    "section": "Prompt Engineering",
-    "examSection": "prompt_engineering",
-    "question": "An Agentforce Specialist needs to create a prompt template to fill a custom field named Latest Opportunities Summary on the Account object with information from the three most recently opened opportunities.\nHow should the Agentforce Specialist gather the necessary data for the prompt template?",
-    "options": [
-     {
-      "letter": "A",
-      "text": "Select the latest Opportunities related list as a merge field"
-     },
-     {
-      "letter": "B",
-      "text": "Create a flow to retrieve the opportunity information"
-     },
-     {
-      "letter": "C",
-      "text": "Select the Account Opportunity object as a resource when creating the prompt template"
-     }
-    ],
-    "answer": "B",
-    "answerText": "Create a flow to retrieve the opportunity information",
-    "explanation": "The requirement needs query logic: sort the account's opportunities by date and keep only three. A flow can retrieve exactly those records and pass them to the prompt template. A related list merge field is meant for simpler grounding and offers no \"latest three\" logic, and there is no standard \"Account Opportunity\" object to select.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột Agentforce Specialist cần tạo prompt template để điền vào field tùy chỉnh **Latest Opportunities Summary** trên object Account, dùng thông tin của **ba opportunity được mở gần đây nhất**.\nAgentforce Specialist nên lấy dữ liệu cần thiết cho prompt template bằng cách nào?\n\n**Nói ngắn gọn:** Prompt cần đúng 3 opportunity mới nhất của account thì lấy dữ liệu bằng gì?\n\n**Thuật ngữ trong đề:**\n- grounding = đưa dữ liệu thật vào prompt\n- related list = danh sách bản ghi liên quan\n- merge field = chỗ giữ giá trị, được thay bằng dữ liệu khi chạy\n\n**Vì sao chọn \"Tạo một flow để lấy thông tin opportunity\":**\n- Đề yêu cầu **sắp xếp** theo ngày và **chỉ lấy 3** bản ghi. Đây là logic truy vấn, và flow làm được: Get Records với điều kiện, thứ tự sắp xếp và giới hạn số bản ghi.\n- Flow trả phần nội dung đã lọc về cho prompt template, nên LLM chỉ nhận đúng dữ liệu cần tóm tắt.\n\n**Vì sao loại các phương án khác:**\n- \"Chọn related list Opportunities mới nhất làm merge field\": Merge field related list hợp với việc đưa **danh sách liên quan** vào prompt, không phải chỗ để viết logic \"ba cái mới nhất\". Không có sẵn merge field nào tên \"latest Opportunities\".\n- \"Chọn object Account Opportunity làm resource khi tạo prompt template\": Không có object chuẩn nào tên \"Account Opportunity\". Opportunity là object riêng, liên kết với Account.\n\n**Ví dụ dễ hiểu:** Muốn ba hóa đơn mới nhất, bạn nhờ kế toán lọc rồi đưa đúng ba tờ, chứ không bê cả tủ hồ sơ ra.\n\n**Ghi nhớ khi thi:** cần **lọc, sắp xếp, giới hạn** dữ liệu cho prompt → **Flow** (hoặc Apex); chỉ cần field hay danh sách liên quan → merge field.\n\n📚 **Tài liệu Salesforce:** [Developer Blog: Ground Your Prompt Templates with Data Using Flow or Apex](https://developer.salesforce.com/blogs/2024/04/ground-your-prompt-templates-with-data-using-flow-or-apex) · [Trailhead: Create and Ground Prompt Templates](https://trailhead.salesforce.com/content/learn/modules/prompt-builder-basics/create-and-ground-prompt-templates)\n\nNguồn: Đề anh Lễ (file gốc: đề 1, câu 7)"
-   },
-   {
     "id": 8,
     "section": "Governance and Observability",
     "examSection": "governance_observability",
@@ -27680,29 +27864,6 @@
     "answer": "C",
     "answerText": "Run Agent Analytics.",
     "explanation": "Monitoring the usability and action assignments of Agentforce Agents requires insights into how agents perform, how users interact with them, and how actions are executed within conversations. Salesforce provides Agent Analytics (Option C) as a built-in capability specifically designed for this purpose. Agent Analytics offers dashboards and reports that track metrics such as agent response times, user satisfaction, action invocation frequency, and success rates. This tool allows the Agentforce Specialist to assess usability (e.g., are agents meeting user needs?) and monitor action assignments (e.g., which actions are triggered and how often), providing actionable data to optimize the pilot program.\n\nOption A: Platform Debug Logs are low-level logs for troubleshooting Apex, Flows, or system processes. They don’t provide high-level insights into agent usability or action assignments, making this unsuitable.\n\nOption B: The Metadata API is used for retrieving or deploying metadata (e.g., object definitions), not runtime log data about agent performance. While Agent log data might exist, querying it via Metadata API is not a standard or documented approach for this use case.\n\nOption C: Agent Analytics is the dedicated solution, offering a user-friendly way to monitor conversational AI performance without requiring custom development.\n\nOption C is the correct choice for effectively monitoring Agentforce Agents in a pilot program.\n\nSalesforce Agentforce Documentation: \" Agent Analytics Overview \" (Salesforce Help: https://help.salesforce.com/s/articleView?id=sf.agentforce_analytics.htm & type=5)\n\nTrailhead: \" Agentforce for Admins \" (https://trailhead.salesforce.com/content/learn/modules/agentforce-for-admins)\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:** Universal Containers vừa chạy thử (pilot) Agentforce Agents trong các hoạt động CRM. Agentforce Specialist nên theo dõi **mức độ dễ dùng (usability)** của agent và **việc agent gọi các action** bằng cách nào?\n\n**Vì sao chọn \"chạy Agent Analytics\":**\n- Để theo dõi usability và việc gọi action, cần biết agent hoạt động ra sao, người dùng tương tác thế nào và action được thực thi thế nào trong hội thoại. Agent Analytics là tính năng có sẵn của Salesforce dành riêng cho việc này.\n- Agent Analytics có dashboard và report theo dõi các chỉ số như thời gian phản hồi, mức độ hài lòng của người dùng, tần suất gọi action và tỷ lệ thành công.\n- Nhờ đó Agentforce Specialist đánh giá được agent có đáp ứng nhu cầu người dùng không, action nào được kích hoạt và bao nhiêu lần, từ đó có dữ liệu cụ thể để cải thiện chương trình pilot mà không cần tự phát triển gì thêm.\n\n**Vì sao loại các phương án khác:**\n- \"Chạy report trên Platform Debug Logs\": debug log là log kỹ thuật cấp thấp để gỡ lỗi Apex, Flow hay tiến trình hệ thống, không cho cái nhìn tổng quan về usability hay việc gọi action.\n- \"Truy vấn dữ liệu log của agent bằng Metadata API\": Metadata API dùng để lấy hoặc deploy metadata (ví dụ định nghĩa object), không chứa dữ liệu vận hành của agent khi chạy. Dùng nó cho mục đích này không phải cách chuẩn hay được tài liệu hóa.\n\n**Ví dụ dễ hiểu:** Muốn biết quán mới mở bán có ổn không, chủ quán xem báo cáo doanh số theo món, giờ cao điểm, số khách quay lại (Agent Analytics), chứ không đi đọc nhật ký sửa máy pha cà phê (debug log) hay bản thiết kế quầy bar (metadata).\n\n**Ghi nhớ khi thi:** theo dõi mức sử dụng, adoption, action nào được gọi → **Agent Analytics**.\n\n📚 **Tài liệu Salesforce:** [Trailhead: Monitor Agent Metrics and Scores](https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/monitor-agent-metrics-and-scores) · [Agentforce Observability](https://www.salesforce.com/agentforce/observability/)\n\nNguồn: [DumpsPedia](https://www.dumpspedia.com/agentforce-specialist-salesforce-certified-agentforce-specialist-ai-201-dumps.html) Q66, [SalesforceExams](https://www.salesforceexams.com/Agentforce-Specialist-Practice-Questions/) Q74, [FreeCram](https://www.freecram.net/torrent/Salesforce.Agentforce-Specialist.v2026-08-19.q164.html) Q101, [FreeCram](https://www.freecram.net/torrent/Salesforce.AI-201.v2026-06-30.q147.html) Q35, Đề anh Lễ (file gốc: đề 1, câu 8)"
-   },
-   {
-    "id": 9,
-    "section": "Data 360 Fundamentals",
-    "examSection": "data_360",
-    "question": "Universal Containers (UC) wants to implement an AI-powered customer service agent that can:\n- Retrieve proprietary policy documents that are stored as PDFs.\n- Ensure responses are grounded in approved company data, not generic LLM knowledge.\nWhat should UC do first?",
-    "options": [
-     {
-      "letter": "A",
-      "text": "Set up an Agentforce Data Library for AI retrieval of policy documents"
-     },
-     {
-      "letter": "B",
-      "text": "Expand the AI agent's scope to search all Salesforce records"
-     },
-     {
-      "letter": "C",
-      "text": "Add the files to the content, and then select the data library option"
-     }
-    ],
-    "answer": "A",
-    "answerText": "Set up an Agentforce Data Library for AI retrieval of policy documents",
-    "explanation": "An Agentforce Data Library accepts uploaded files, including PDFs, then chunks and indexes them and creates a retriever, so the agent can answer from approved company content. Searching all Salesforce records does not cover the PDF content, and the library has to be created before files can be added to it.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nUniversal Containers (UC) muốn triển khai một agent chăm sóc khách hàng dùng AI, có thể:\n- Lấy thông tin từ các tài liệu chính sách nội bộ lưu dưới dạng **PDF**.\n- Bảo đảm câu trả lời dựa trên **dữ liệu đã được công ty duyệt**, không phải kiến thức chung của LLM.\nUC nên làm gì **đầu tiên**?\n\n**Nói ngắn gọn:** Muốn agent trả lời dựa trên file PDF chính sách thì bước đầu tiên là gì?\n\n**Thuật ngữ trong đề:**\n- proprietary = thuộc sở hữu nội bộ\n- grounded = câu trả lời dựa trên nguồn cụ thể\n- Agentforce Data Library = kho dữ liệu được index cho AI tra cứu\n\n**Vì sao chọn \"Thiết lập một Agentforce Data Library để AI truy xuất tài liệu chính sách\":**\n- Data Library nhận **file tải lên, gồm cả PDF**. Salesforce tự chia nhỏ nội dung, index và tạo retriever để agent tra cứu.\n- Agent trả lời từ các đoạn tìm được trong tài liệu đã duyệt, thay vì dựa vào kiến thức chung của LLM.\n\n**Vì sao loại các phương án khác:**\n- \"Mở rộng phạm vi của agent để tìm trong mọi bản ghi Salesforce\": Tìm trong mọi bản ghi vừa **thừa quyền truy cập** vừa không giải quyết được nội dung nằm trong PDF.\n- \"Thêm file vào phần content rồi chọn tùy chọn data library\": Nghe gần đúng nhưng **ngược thứ tự**: phải tạo Data Library trước, rồi mới tải file vào chính library đó.\n\n**Ví dụ dễ hiểu:** Muốn nhân viên mới trả lời đúng quy định, việc đầu tiên là lập tủ tài liệu có mục lục, rồi mới bỏ tài liệu vào.\n\n**Ghi nhớ khi thi:** PDF chính sách + câu trả lời có căn cứ → **Agentforce Data Library** (loại file).\n\n📚 **Tài liệu Salesforce:** [Trailhead: Build a File-Based Data Library for an Agent](https://trailhead.salesforce.com/content/learn/modules/agentforce-data-library-basics/build-a-file-based-data-library-for-an-agent) · [Trailhead: Upgrade AI with Real-World Data (Data Libraries)](https://trailhead.salesforce.com/content/learn/modules/agentforce-data-library-basics/upgrade-ai-with-real-world-data)\n\nNguồn: Đề anh Lễ (file gốc: đề 1, câu 9)"
    },
    {
     "id": 10,
@@ -27795,29 +27956,6 @@
     "answer": "A",
     "answerText": "Select the search index, specify the associated data model object (DMO) and data space, and optionally define filters to narrow search results.",
     "explanation": "In Salesforce’s Einstein Studio (part of the Agentforce ecosystem), creating a custom retriever involves setting up a mechanism to fetch data for AI prompts or responses. The essential step is defining the foundation of the retriever: selecting the search index, specifying the data model object (DMO), and identifying the data space(Option A). These elements establish where and what the retriever searches:\nSearch Index: Determines the indexed dataset (e.g., a vector database in Data Cloud) the retriever queries.\nData Model Object (DMO): Specifies the object (e.g., Knowledge Articles, Custom Objects) containing the data to retrieve.\nData Space: Defines the scope or environment (e.g., a specific Data Cloud instance) for the data.\nFilters are noted as optional in Option A, which is accurate—they enhance precision but aren’t mandatory for the retriever to function. This step is foundational because without it, the retriever lacks a target dataset, rendering it unusable.\nOption B: Defining output configuration (e.g., max results, field mapping) is important for shaping the retriever’s output, but it’s a secondary step. The retriever must first know where to search (A) before output can be configured.\nOption C: This option includes advanced configurations (vector/hybrid search, filtering fields, ranking method), which are valuable but not essential. A basic retriever can operate without specifying search type or ranking, as defaults apply, but it cannot function without a search index, DMO, and data space.\nOption A: This is the minimum required step to create a functional retriever, making it essential.\nOption A is the correct answer as it captures the core, mandatory components of retriever setup in Einstein Studio.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nKhi tạo **custom retriever** trong Einstein Studio, bước nào được xem là **thiết yếu**?\n\n**Thuật ngữ trong đề:**\n- retriever = bộ phận tìm dữ liệu liên quan trong search index\n- search index = chỉ mục tìm kiếm\n- DMO = data model object, object dữ liệu trong Data Cloud\n- data space = vùng dữ liệu tách riêng trong Data Cloud\n\n**Vì sao chọn \"Chọn **search index**, chỉ định **DMO** và **data space** liên quan, và (tùy chọn) thêm filter để thu hẹp kết quả\":**\n- Bước thiết yếu là cho retriever biết **tìm ở đâu**: **search index** nào, trên **DMO** nào, trong **data space** nào.\n- **Filter** chỉ là **tùy chọn** để kết quả sát hơn. Thiếu index, DMO và data space thì retriever không có dữ liệu để tìm.\n\n**Vì sao loại các phương án khác:**\n- \"Cấu hình đầu ra: chỉ định **số kết quả tối đa** và map các field đầu ra dùng để ground prompt\": Cấu hình đầu ra **hữu ích nhưng thứ yếu**; nó có giá trị mặc định. Retriever phải biết tìm ở đâu trước đã.\n- \"Cấu hình search index, chọn **vector hay hybrid search**, chọn field để lọc, data space và model, rồi định nghĩa **cách xếp hạng**\": Kiểu tìm kiếm và cách xếp hạng thuộc **cấu hình của search index**, không phải bước tạo retriever, và có giá trị mặc định. Phương án này trộn bước tạo index với bước tạo retriever.\n\n**Ví dụ dễ hiểu:** Nhờ thủ thư tìm sách: trước hết phải nói thư viện nào, kệ nào. Lọc theo năm xuất bản hay lấy mấy cuốn là chuyện thêm sau.\n\n**Ghi nhớ khi thi:** custom retriever tối thiểu = **search index + DMO + data space** (filter, output là phần thêm).\n\n📚 **Tài liệu Salesforce:** [Help: Retrieve Data (Retrievers)](https://help.salesforce.com/s/articleView?id=data.c360_a_ai_retriever.htm&language=en_US&type=5) · [Help: Manage Retrievers](https://help.salesforce.com/s/articleView?id=data.c360_a_ai_retriever_version.htm&language=en_US&type=5)\n\nNguồn: [SalesforceExams](https://www.salesforceexams.com/Agentforce-Specialist-Practice-Questions/) Q12, Đề anh Lễ (file gốc: đề 1, câu 13)"
-   },
-   {
-    "id": 14,
-    "section": "Prompt Engineering",
-    "examSection": "prompt_engineering",
-    "question": "When configuring a prompt template, an Agentforce Specialist previews the results of the prompt template they've written. They see two distinct text outputs: Resolution and Response.\nWhich information does the Resolution text provide?",
-    "options": [
-     {
-      "letter": "A",
-      "text": "It shows the full text that is sent to the Trust Layer"
-     },
-     {
-      "letter": "B",
-      "text": "It shows the response from the LLM based on the sample record"
-     },
-     {
-      "letter": "C",
-      "text": "It shows which sensitive data is masked before it is sent to the LLM"
-     }
-    ],
-    "answer": "C",
-    "answerText": "It shows which sensitive data is masked before it is sent to the LLM",
-    "explanation": "In the Prompt Builder preview, the resolved prompt shows the prompt with merge fields filled in and sensitive values replaced by placeholders. Trailhead describes it as the text that goes to the LLM, which lets you preview what is masked. The LLM output appears in the Response section instead, and the text entering the Trust Layer has not been masked yet.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nKhi cấu hình prompt template, một Agentforce Specialist xem trước kết quả của template vừa viết và thấy hai phần văn bản riêng: **Resolution** và **Response**.\nPhần **Resolution** cho biết thông tin gì?\n\n**Nói ngắn gọn:** Trong màn hình preview của Prompt Builder, phần Resolution cho thấy điều gì?\n\n**Thuật ngữ trong đề:**\n- Resolution (Resolved Prompt) = prompt sau khi đã thay dữ liệu thật vào\n- Response = câu trả lời của LLM\n- mask = che dữ liệu nhạy cảm\n\n**Vì sao chọn \"Cho thấy dữ liệu nhạy cảm nào bị che trước khi gửi tới LLM\":**\n- Trailhead mô tả tab Resolved Prompt hiện nội dung prompt với **giá trị thay thế (placeholder)**, tức là đúng nội dung gửi tới LLM, nhờ đó bạn **xem trước được dữ liệu nào đã bị che**.\n- Các merge field cũng đã được thay bằng giá trị của bản ghi đang chọn, nên đây là chỗ kiểm tra grounding.\n\n**Vì sao loại các phương án khác:**\n- \"Cho thấy toàn bộ nội dung được gửi tới Trust Layer\": Dễ nhầm nhất. Nội dung **gửi tới Trust Layer** là bản chưa che, còn Resolution hiện bản **đã che**, sẵn sàng gửi tới LLM.\n- \"Cho thấy câu trả lời của LLM dựa trên bản ghi mẫu\": Đó là phần **Response**: kết quả LLM trả về, đã được khôi phục dữ liệu thật.\n\n**Ví dụ dễ hiểu:** Giống xem bản photo hồ sơ đã bôi đen số căn cước trước khi gửi cho bên ngoài.\n\n**Ghi nhớ khi thi:** **Resolution** = prompt gửi đi, đã che dữ liệu; **Response** = câu trả lời nhận về.\n\n**Lưu ý:** Một số bộ đề trên mạng có thể chọn \"toàn bộ nội dung được gửi tới Trust Layer\". Đáp án ở đây theo cách Trailhead mô tả.\n\n📚 **Tài liệu Salesforce:** [Trailhead: Configure LLM Data Masking Policies](https://trailhead.salesforce.com/content/learn/modules/llm-data-masking-in-the-einstein-trust-layer/configure-llm-data-masking-policies) · [Trailhead: Review, Revise, and Save Prompt Templates](https://trailhead.salesforce.com/content/learn/modules/prompt-builder-basics/review-revise-and-repeat-testing-prompt-templates)\n\nNguồn: Đề anh Lễ (file gốc: đề 1, câu 14)"
    },
    {
     "id": 15,
@@ -28261,29 +28399,6 @@
     "explanation": "For the Agentforce Service Agent to successfully execute a Flow (like the one created for processing returns), the underlying agent user (the system or integration user tied to the agent) must have the appropriate permissions.\n✅ The Run Flows permission allows a user (or agent) to execute autolaunched flows, which is required for Agent Actions that invoke Salesforce Flows.\nThis permission should be included in the permission set assigned to the Agentforce agent user.\n❌ Why the other options are incorrect:\nA. Recreate the flow using the Agentforce agent user\n❌ Incorrect – The user who created the flow doesn’t impact whether another user or system (like the agent) can run it. Access is controlled by permissions, not authorship.\nB. Assign the Manage Users permission to the Agentforce Agent user\n❌ Incorrect – Manage Users is a powerful admin-level permission that allows user management. It is not related to flow execution and is unnecessary (and risky) in this context.\n✅ Summary:\nTo allow an Agentforce Service Agent to run a custom flow from an Agent Action, assign the Run Flows permission to the Agentforce agent user.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:** Universal Containers vừa thêm một custom flow xử lý trả hàng và tạo một Agent Action mới dùng flow đó. Công ty cần làm gì để Agentforce Service Agent **chạy được flow này** trong action mới?\n\n**Vì sao chọn \"gán quyền Run Flows cho Agentforce Agent user\":**\n- Agent chạy action dưới danh nghĩa một **agent user** (user hệ thống gắn với agent). Để chạy flow, user này phải có quyền phù hợp.\n- Quyền **Run Flows** cho phép user (hoặc agent) chạy autolaunched flow, điều bắt buộc với các Agent Action gọi Salesforce Flow.\n- Quyền này nên nằm trong permission set gán cho agent user (kèm quyền trên các object mà flow đọc/ghi).\n\n**Vì sao loại các phương án khác:**\n- \"Tạo lại flow bằng agent user\": người tạo flow không quyết định ai chạy được flow. Việc truy cập do quyền kiểm soát, không phải do ai là tác giả.\n- \"Gán quyền Manage Users\": đây là quyền quản trị rất mạnh, cho phép quản lý người dùng. Nó không liên quan đến việc chạy flow, vừa thừa vừa rủi ro.\n\n**Ví dụ dễ hiểu:** Giống nhân viên mới cần thẻ từ để vào kho lấy hàng trả lại cho khách. Không cần xây lại kho, cũng không cần cấp cho họ quyền tuyển nhân sự; chỉ cần đúng thẻ vào kho.\n\n**Ghi nhớ khi thi:** agent không chạy được flow → gán **Run Flows** (và quyền object) cho **agent user**.\n\n📚 **Tài liệu Salesforce:** [Help: Configure Service Agent Access](https://help.salesforce.com/s/articleView?language=en_US&id=ai.agent_user.htm&type=5) · [Help: Service Agent Readiness & Setup Best Practices](https://help.salesforce.com/s/articleView?id=005317651&language=en_US&type=1)\n\nNguồn: [SalesforceExams](https://www.salesforceexams.com/Agentforce-Specialist-Practice-Questions/) Q57, [VCEHome](https://www.vcehome.com/exam/agentforce-specialist.html) Q23, [FreeCram](https://www.freecram.net/torrent/Salesforce.Agentforce-Specialist.v2026-08-19.q164.html) Q8, Đề anh Lễ (file gốc: đề 1, câu 33)"
    },
    {
-    "id": 34,
-    "section": "Data 360 Fundamentals",
-    "examSection": "data_360",
-    "question": "In a Knowledge-based data library configuration, what is the primary difference between the identifying fields and the content fields?",
-    "options": [
-     {
-      "letter": "A",
-      "text": "Identifying fields help locate the correct Knowledge article, while content fields enrich AI responses with detailed information"
-     },
-     {
-      "letter": "B",
-      "text": "Identifying fields categorize articles for indexing purposes, while content fields provide a brief summary for display"
-     },
-     {
-      "letter": "C",
-      "text": "Identifying fields highlight key terms for relevance scoring, while content fields store the full text of the article for retrieval"
-     }
-    ],
-    "answer": "A",
-    "answerText": "Identifying fields help locate the correct Knowledge article, while content fields enrich AI responses with detailed information",
-    "explanation": "Identifying fields, such as the title or summary, help find the right Knowledge article. Content fields hold the detailed information the AI uses to build its answer. Classifying articles is the job of data categories, and content fields are the fields you select rather than a display summary.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrong cấu hình data library dựa trên **Knowledge**, khác biệt chính giữa **identifying fields** và **content fields** là gì?\n\n**Thuật ngữ trong đề:**\n- identifying fields = các field để nhận diện bài viết\n- content fields = các field chứa nội dung chi tiết\n\n**Vì sao chọn \"Identifying fields giúp tìm đúng bài Knowledge, còn content fields bổ sung thông tin chi tiết cho câu trả lời của AI\":**\n- **Identifying fields** (ví dụ Title, Summary) giúp hệ thống **tìm đúng bài**.\n- **Content fields** (ví dụ phần trả lời, các bước xử lý) cung cấp **nội dung chi tiết** để AI soạn câu trả lời.\n\n**Vì sao loại các phương án khác:**\n- \"Identifying fields phân loại bài viết để index, còn content fields cung cấp tóm tắt ngắn để hiển thị\": Content fields chứa nội dung chi tiết, không phải tóm tắt để hiển thị. Việc phân loại bài viết là của **data category**.\n- \"Identifying fields làm nổi bật từ khóa để chấm điểm liên quan, còn content fields lưu toàn văn bài viết để truy xuất\": Identifying fields không phải công cụ chấm điểm từ khóa, và content fields là các field **do bạn chọn**, không mặc định là toàn văn bài viết.\n\n**Ví dụ dễ hiểu:** Tìm sách trong thư viện: tên sách giúp tìm đúng cuốn, phần ruột sách mới cho bạn câu trả lời.\n\n**Ghi nhớ khi thi:** **identifying** = tìm đúng bài; **content** = làm giàu câu trả lời.\n\n**Lưu ý:** Tài liệu API của Salesforce xác nhận library có hai field index chính (không đổi được sau khi tạo) và nhóm content field riêng, nhưng không định nghĩa nguyên văn như đáp án này. Đáp án theo bộ đề.\n\n📚 **Tài liệu Salesforce:** [Developer Guide: Knowledge Library Example](https://developer.salesforce.com/docs/ai/agentforce/guide/adl-get-started-knowledge-library.html) · [Help: Set Up & Troubleshoot Data Libraries and Answer Questions with Knowledge](https://help.salesforce.com/s/articleView?id=004333412&language=en_US&type=1)\n\nNguồn: Đề anh Lễ (file gốc: đề 1, câu 34)"
-   },
-   {
     "id": 35,
     "section": "Testing, Deployment, and Maintenance",
     "examSection": "testing_deployment",
@@ -28397,29 +28512,6 @@
     "answer": "A",
     "answerText": "Create a custom Record Summary prompt template for the Case object.",
     "explanation": "UC’s service team seeks to customize the standard case summary response provided by Agentforce. Let’s assess the options for tailoring this output.Option A: Create a custom Record Summary prompt template for the Case object.In Prompt Builder, the standard Record Summary prompt template generates summaries for objects like Case. To customize it, the Agentforce Specialist can create a new custom prompt template, specifying the Case object as the source, and adjust the instructions (e.g., tone, fields included) to meet UC’s needs. This new template can then be invoked by an agent or flow, providing a tailored summary. This approach offers full control and aligns with Salesforce’s customization process, making it the correct answer.Option B: Summarize the Case with a standard Agent action.Standard Agent actions (e.g.,  \" Answer Questions \" ) don’t specifically target case summarization—they’re broader in scope. There’s no out-of-the-box  \" Summarize Case \"  action that allows customization of the response format, making this insufficient and incorrect.Option C: Customize the standard Record Summary template for the Case object.Standard prompt templates in Prompt Builder (e.g., Record Summary) are read-only and cannot be directly edited. Customization requires cloning or creating a new template, not modifying the standard one, making this incorrect.Why Option A is Correct:Creating a custom Record Summary prompt template allows full customization of the case summary, leveraging Prompt Builder’s flexibility, as per Salesforce best practices.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nĐội service của Universal Containers muốn **tùy chỉnh bản tóm tắt case chuẩn** mà Agentforce tạo ra. Agentforce Specialist nên làm gì để đạt được điều này?\n\n**Thuật ngữ trong đề:**\n- Record Summary = loại prompt template tóm tắt một bản ghi\n- standard template = template có sẵn của Salesforce\n- standard Agent action = action có sẵn của agent\n\n**Vì sao chọn \"Tạo một prompt template Record Summary **tùy chỉnh** cho object Case\":**\n- Template chuẩn trong Prompt Builder là **read-only**, không sửa trực tiếp được.\n- Muốn đổi giọng điệu, field cần nêu hay định dạng, Agentforce Specialist **tạo template mới** (hoặc **Save As New Template** từ template chuẩn), chọn **Case** làm object nguồn rồi viết lại instruction. Agent hoặc flow sau đó gọi template mới này.\n\n**Vì sao loại các phương án khác:**\n- \"Tóm tắt Case bằng một standard Agent action\": Standard action cho kết quả theo cách Salesforce định sẵn, **không cho tùy chỉnh** nội dung tóm tắt. Phương án này chỉ hợp khi đề chỉ cần \"có tóm tắt\" mà **không yêu cầu tùy chỉnh**.\n- \"Sửa trực tiếp template Record Summary **chuẩn** cho object Case\": Template chuẩn **không cho sửa**. Muốn tùy chỉnh phải nhân bản (Save As) hoặc tạo template mới. Chữ \"**standard**\" là bẫy của phương án này.\n\n**Ví dụ dễ hiểu:** Mẫu đơn in sẵn của công ty không được viết đè lên; muốn đổi thì photo ra một bản rồi sửa bản đó.\n\n**Ghi nhớ khi thi:** template **chuẩn không sửa được** → **tạo template mới** hoặc Save As New Template rồi chỉnh.\n\n**Lưu ý (Đề anh Lễ):** File gốc có hai dấu: chữ x ở \"Customize the standard Record Summary template\", còn in đậm ở đáp án này. Giữ đáp án của app.\n\n📚 **Tài liệu Salesforce:** [Help: Prompt Builder](https://help.salesforce.com/s/articleView?language=en_US&id=sf.prompt_builder_about.htm&type=5) · [Trailhead: Create and Ground Prompt Templates](https://trailhead.salesforce.com/content/learn/modules/prompt-builder-basics/create-and-ground-prompt-templates)\n\nNguồn: [DumpsPedia](https://www.dumpspedia.com/agentforce-specialist-salesforce-certified-agentforce-specialist-ai-201-dumps.html) Q49, [SalesforceExams](https://www.salesforceexams.com/Agentforce-Specialist-Practice-Questions/) Q75, [VCEHome](https://www.vcehome.com/exam/agentforce-specialist.html) Q26, Đề anh Lễ (file gốc: đề 1, câu 39)"
-   },
-   {
-    "id": 40,
-    "section": "Data 360 Fundamentals",
-    "examSection": "data_360",
-    "question": "Universal Containers (UC) wants to limit an agent's access to Knowledge articles while deploying the \"Answer Questions with Knowledge\" action.\nHow should UC achieve this?",
-    "options": [
-     {
-      "letter": "A",
-      "text": "Define scope instructions to the agent specifying a list of allowed article titles or IDs"
-     },
-     {
-      "letter": "B",
-      "text": "Update the Data Library Retriever to filter on a custom field on the Knowledge article"
-     },
-     {
-      "letter": "C",
-      "text": "Assign Data Categories to Knowledge articles, and define Data Category filters in the Agentforce Data Library"
-     }
-    ],
-    "answer": "C",
-    "answerText": "Assign Data Categories to Knowledge articles, and define Data Category filters in the Agentforce Data Library",
-    "explanation": "Salesforce lets you scope a Knowledge-based data library to selected data categories, which restricts what the library may search. Scope instructions only guide the LLM and do not enforce access. Filtering a retriever on a custom field is a more advanced setup, while data categories are the built-in way to group and restrict Knowledge articles.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nUniversal Containers (UC) muốn **giới hạn các bài Knowledge mà agent được dùng** khi triển khai action \"Answer Questions with Knowledge\".\nUC nên làm thế nào?\n\n**Thuật ngữ trong đề:**\n- Data Category = danh mục phân loại bài Knowledge\n- retriever = bộ phận truy xuất dữ liệu cho AI\n- scope instructions = hướng dẫn phạm vi cho agent\n\n**Vì sao chọn \"Gán Data Category cho các bài Knowledge, rồi đặt bộ lọc Data Category trong Agentforce Data Library\":**\n- Salesforce hỗ trợ sẵn việc **giới hạn Data Library theo data category**, để library chỉ tìm trong các bài thuộc danh mục được chọn.\n- Giới hạn nằm ở **tầng dữ liệu**, nên bài ngoài danh mục không được đưa vào kết quả tìm kiếm của library.\n\n**Vì sao loại các phương án khác:**\n- \"Viết scope instructions cho agent, liệt kê tiêu đề hoặc ID các bài được phép dùng\": Instruction chỉ **hướng dẫn hành vi** của LLM, không phải cơ chế kiểm soát truy cập. Danh sách tiêu đề hay ID cũng khó duy trì.\n- \"Cập nhật retriever của Data Library để lọc theo một field tùy chỉnh trên bài Knowledge\": Lọc bằng retriever tùy chỉnh là hướng **nâng cao** trong Data 360, cần thêm cấu hình. Đề hỏi cách giới hạn bài Knowledge, và data category được làm ra cho đúng việc này.\n\n**Ví dụ dễ hiểu:** Muốn nhân viên chỉ đọc tài liệu phòng mình, bạn xếp tài liệu theo ngăn và chỉ mở ngăn đó, thay vì dán giấy nhắc \"đừng đọc tài liệu khác\".\n\n**Ghi nhớ khi thi:** giới hạn bài Knowledge cho agent → **Data Category** + bộ lọc trong Data Library.\n\n**Lưu ý:** File gốc tự mâu thuẫn: in đậm phương án \"lọc theo field tùy chỉnh\", nhưng phần giải thích lại chọn Data Category. Đáp án ở đây theo tài liệu Salesforce.\n\n📚 **Tài liệu Salesforce:** [Developer Guide: Knowledge Library Example](https://developer.salesforce.com/docs/ai/agentforce/guide/adl-get-started-knowledge-library.html)\n\nNguồn: Đề anh Lễ (file gốc: đề 1, câu 40)"
    },
    {
     "id": 41,
@@ -28767,29 +28859,6 @@
     "explanation": "Record Snapshots include the fields (and related lists) that are on the object's page layout for the user running the prompt. Preparing to use snapshots therefore means configuring the page layout appropriately; field sets and Dynamic Forms do not determine what the snapshot contains.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nUniversal Containers muốn dùng tính năng grounding **Record Snapshots** trong một prompt template.\nCần **chuẩn bị** những gì?\n\n**Thuật ngữ trong đề:**\n- Record Snapshot = ảnh chụp dữ liệu bản ghi đưa vào prompt (các field và related list trên layout)\n- page layout = bố cục trang bản ghi\n- field set = nhóm field đặt sẵn\n- Dynamic Forms = trang bản ghi mà mỗi field là một component\n\n**Vì sao chọn \"Cấu hình **page layout** của master record type\":**\n- Record Snapshot đưa vào prompt **các field (và related list) có trên page layout** của object, theo layout mà user đang chạy nhìn thấy.\n- Vì vậy cần **chỉnh page layout**: thêm field cần cho AI, bỏ field không cần để đỡ tốn token và tránh dữ liệu gây nhiễu.\n\n**Vì sao loại các phương án khác:**\n- \"Tạo một **field set** cho mọi field cần grounding\": Field set **không quyết định** nội dung của snapshot. Đây là bẫy vì nghe như \"chọn sẵn các field\".\n- \"Bật và cấu hình **Dynamic Forms** cho object\": Dynamic Forms là yêu cầu của template **Field Generation**, không quyết định nội dung của snapshot.\n\n**Ví dụ dễ hiểu:** Chụp ảnh màn hình thì chỉ thấy những gì đang hiện trên màn hình; muốn ảnh có thêm thông tin thì phải đặt thông tin đó lên màn hình trước.\n\n**Ghi nhớ khi thi:** Record Snapshot → **page layout**; Field Generation → **Dynamic Forms**.\n\n📚 **Tài liệu Salesforce:** [Trailhead: Create and Ground Prompt Templates](https://trailhead.salesforce.com/content/learn/modules/prompt-builder-basics/create-and-ground-prompt-templates)\n\n✅ **Đã sửa đáp án** (tin cậy: Cao): Bản Link5 ghi đáp án B (field set) – sai.\n\nNguồn: [DumpsPedia](https://www.dumpspedia.com/agentforce-specialist-salesforce-certified-agentforce-specialist-ai-201-dumps.html) Q67, [SalesforceExams](https://www.salesforceexams.com/Agentforce-Specialist-Practice-Questions/) Q77 (ghi sai đáp án), Đề anh Lễ (file gốc: đề 2, câu 15)"
    },
    {
-    "id": 56,
-    "section": "Data 360 Fundamentals",
-    "examSection": "data_360",
-    "question": "Which scenario best demonstrates when an Agentforce Data Library is most useful for improving an AI agent's response accuracy?",
-    "options": [
-     {
-      "letter": "A",
-      "text": "When the AI agent must provide answers based on a curated set of policy documents that are stored, regularly updated, and indexed in the data library"
-     },
-     {
-      "letter": "B",
-      "text": "When the AI agent needs to combine data from disparate sources based on mutually common data, such as Customer Id and Product Id for grounding"
-     },
-     {
-      "letter": "C",
-      "text": "When data is being retrieved from Snowflake using zero-copy for vectorization and retrieval"
-     }
-    ],
-    "answer": "A",
-    "answerText": "When the AI agent must provide answers based on a curated set of policy documents that are stored, regularly updated, and indexed in the data library",
-    "explanation": "A data library grounds an agent in content such as Knowledge articles and uploaded files by chunking and indexing it for retrieval. A curated, regularly updated set of policy documents fits that purpose. Joining records on shared IDs and zero-copy access to Snowflake are handled by configuring Data 360 directly.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTình huống nào thể hiện rõ nhất lúc **Agentforce Data Library hữu ích nhất** để tăng độ chính xác câu trả lời của AI agent?\n\n**Thuật ngữ trong đề:**\n- curated = được chọn lọc\n- zero-copy = đọc dữ liệu ở hệ thống ngoài mà không sao chép\n- vectorization = chuyển nội dung thành vector để tìm theo nghĩa\n\n**Vì sao chọn \"Khi AI agent phải trả lời dựa trên bộ tài liệu chính sách chọn lọc, được lưu, cập nhật thường xuyên và index trong data library\":**\n- Data Library được làm ra để grounding agent bằng **bài Knowledge, file tải lên và nội dung web**: nội dung được chia nhỏ, index rồi truy xuất khi cần.\n- Bộ tài liệu chính sách chọn lọc chính là loại nội dung phi cấu trúc này.\n\n**Vì sao loại các phương án khác:**\n- \"Khi AI agent cần kết hợp dữ liệu từ nhiều nguồn rời rạc dựa trên khóa chung như Customer Id và Product Id để grounding\": Ghép dữ liệu có cấu trúc theo khóa chung là việc của **Data 360** (data model, identity resolution, data graph).\n- \"Khi dữ liệu được lấy từ Snowflake bằng zero-copy để vector hóa và truy xuất\": Zero-copy từ Snowflake cần cấu hình **trực tiếp trong Data 360** (data stream, search index, retriever), không phải thiết lập nhanh của Data Library.\n\n**Ví dụ dễ hiểu:** Data Library giống tủ tài liệu nội quy có mục lục, không phải phòng kế toán đối chiếu số liệu nhiều chi nhánh.\n\n**Ghi nhớ khi thi:** tài liệu, bài viết cần tra cứu → **Data Library**; ghép dữ liệu nhiều nguồn hoặc zero-copy → **Data 360**.\n\n📚 **Tài liệu Salesforce:** [Trailhead: Upgrade AI with Real-World Data (Data Libraries)](https://trailhead.salesforce.com/content/learn/modules/agentforce-data-library-basics/upgrade-ai-with-real-world-data)\n\nNguồn: Đề anh Lễ (file gốc: đề 2, câu 16)"
-   },
-   {
     "id": 57,
     "section": "Data 360 Fundamentals",
     "examSection": "data_360",
@@ -29043,29 +29112,6 @@
     "explanation": "Let’s clarify how Einstein Copilot works.\n✅ Einstein Copilot processes user requests as follows:\nA user types a natural-language message or question into Copilot.\nEinstein Copilot uses LLM technology to analyze the user’s utterance:\nUnderstands the intent.\nIdentifies the relevant data or actions needed.\nBased on the interpretation:\nCopilot might:\nAnswer directly using generative AI.\nRetrieve data from Salesforce records.\nTrigger actions (flows, Apex, external calls).\nSummarize or transform data using LLM capabilities.\nThe response itself is generated or formatted by the LLM and displayed back to the user.\nHence, Option C is correct because it describes the core process:\nEinstein Copilot analyzes the user's request and uses LLM technology to generate and display the appropriate response.\nWhy the other options are incorrect:\nOption A (Trigger a flow that uses a prompt template):\nPartly true, but incomplete.\nWhile Copilot can invoke flows as part of its actions, that’s only one possible pathway.\nThe essence of Copilot is that it directly engages LLMs to interpret and generate responses.\nNot every user question triggers a flow.\nOption B (Performs HTTP callout to an LLM provider):\nThis is technically true behind the scenes, but it’s:\n- Abstracted away from the admin/user.\n- Not the way to describe how Copilot works functionally.\nAlso, in many cases, Salesforce uses its own internal LLMs rather than performing external HTTP callouts.\nHence, the correct conceptual answer is:\nC. Einstein Copilot analyzes the user's request and LLM technology is used to generate and display the appropriate response.\n🔗 Reference\nSalesforce Help — How Einstein Copilot Works\nSalesforce Blog — Meet Einstein Copilot: Conversational AI for Every User\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột Salesforce Administrator đang tìm hiểu các khả năng của Einstein Copilot để cải thiện cách người dùng trong tổ chức tương tác với hệ thống. Họ đặc biệt quan tâm Einstein Copilot **xử lý yêu cầu của người dùng ra sao** và dùng **cơ chế nào để đưa ra câu trả lời**. Admin đang đánh giá xem Einstein Copilot có kết nối trực tiếp với một LLM để lấy và hiển thị câu trả lời, nhờ đó đáp ứng được nhiều loại yêu cầu khác nhau hay không.\nEinstein Copilot xử lý yêu cầu của người dùng trong Salesforce như thế nào?\n\n**Vì sao chọn \"Copilot phân tích yêu cầu của người dùng và dùng công nghệ LLM để tạo và hiển thị câu trả lời phù hợp\":**\n- Người dùng gõ một câu hỏi bằng ngôn ngữ tự nhiên. Copilot dùng LLM để phân tích câu nói đó: hiểu ý định và xác định dữ liệu hoặc action cần dùng.\n- Tùy cách hiểu, Copilot có thể trả lời trực tiếp bằng generative AI, lấy dữ liệu từ bản ghi Salesforce, kích hoạt action (flow, Apex, gọi ra ngoài), hoặc tóm tắt, biến đổi dữ liệu bằng LLM.\n- Câu trả lời cuối cùng được LLM tạo hoặc định dạng rồi hiển thị lại cho người dùng. Phương án này mô tả đúng quy trình cốt lõi đó.\n\n**Vì sao loại các phương án khác:**\n- \"Kích hoạt một flow dùng prompt template để tạo thông điệp\": đúng một phần nhưng chưa đủ. Copilot có thể gọi flow như một action, nhưng đó chỉ là một con đường; không phải câu hỏi nào cũng kích hoạt flow.\n- \"Thực hiện HTTP callout tới nhà cung cấp LLM\": về kỹ thuật thì phía sau có thể như vậy, nhưng phần này được ẩn đi với admin và người dùng, không phải cách mô tả Copilot hoạt động ở mức chức năng. Hơn nữa, nhiều trường hợp Salesforce dùng LLM nội bộ chứ không gọi HTTP ra ngoài.\n\n**Ví dụ dễ hiểu:** Giống hỏi một nhân viên lễ tân giỏi: họ nghe hiểu bạn cần gì, rồi tự quyết định trả lời luôn, tra sổ sách hay gọi phòng ban khác làm giúp, cuối cùng nói lại cho bạn bằng lời dễ hiểu. \"Gọi điện cho phòng ban\" chỉ là một trong nhiều cách họ xử lý.\n\n**Ghi nhớ khi thi:** chọn phương án mô tả **luồng tổng thể** (hiểu yêu cầu → dùng LLM → trả lời), không chọn phương án chỉ đúng một trường hợp hoặc chỉ là chi tiết kỹ thuật bên dưới.\n\n📚 **Tài liệu Salesforce:** [Trailhead: Explore Agentforce](https://trailhead.salesforce.com/content/learn/modules/einstein-copilot-basics/explore-einstein-copilot) · [Agentforce Guide: Reasoning, Subagents, Instructions, and Actions](https://www.salesforce.com/agentforce/legacy-guide/)\n\nNguồn: [SalesforceExams](https://www.salesforceexams.com/Agentforce-Specialist-Practice-Questions/) Q43, [FreeCram](https://www.freecram.net/torrent/Salesforce.Agentforce-Specialist.v2026-08-19.q164.html) Q52, Đề anh Lễ (file gốc: đề 2, câu 27)"
    },
    {
-    "id": 68,
-    "section": "Governance and Observability",
-    "examSection": "governance_observability",
-    "question": "How does the Einstein Trust Layer ensure that sensitive data is protected while generating useful and meaningful responses?",
-    "options": [
-     {
-      "letter": "A",
-      "text": "Masked data will be de-masked during response journey"
-     },
-     {
-      "letter": "B",
-      "text": "Masked data will be de-masked during request journey"
-     },
-     {
-      "letter": "C",
-      "text": "Responses that do not meet the relevance threshold will be automatically rejected"
-     }
-    ],
-    "answer": "A",
-    "answerText": "Masked data will be de-masked during response journey",
-    "explanation": "The Trust Layer replaces sensitive values with placeholders before the prompt goes to the LLM, then restores the real values when the response comes back. The LLM never sees the masked data, while the user still gets a relevant answer. De-masking during the request would expose the data, and relevance thresholds are not how sensitive data is protected.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nEinstein Trust Layer bảo vệ dữ liệu nhạy cảm bằng cách nào mà vẫn tạo ra **câu trả lời hữu ích và có ý nghĩa**?\n\n**Thuật ngữ trong đề:**\n- mask = che, thay dữ liệu thật bằng placeholder\n- de-mask = khôi phục dữ liệu thật\n- request / response journey = chặng gửi prompt đi / chặng nhận câu trả lời về\n\n**Vì sao chọn \"Dữ liệu đã che được khôi phục ở chặng response\":**\n- Ở **chặng request**, Trust Layer che dữ liệu nhạy cảm trước khi gửi tới LLM, nên LLM không thấy giá trị thật.\n- Ở **chặng response**, Trust Layer khôi phục giá trị thật, nên người dùng vẫn nhận được câu trả lời đầy đủ, đúng người đúng việc.\n\n**Vì sao loại các phương án khác:**\n- \"Dữ liệu đã che được khôi phục ở chặng request\": Khôi phục ngay ở chặng request thì LLM sẽ **thấy dữ liệu thật**, mất ý nghĩa của việc che.\n- \"Câu trả lời không đạt ngưỡng liên quan sẽ tự động bị từ chối\": Đây không phải cơ chế bảo vệ dữ liệu nhạy cảm. Trên chặng response, Trust Layer **chấm điểm độc hại (toxicity)**, là việc khác.\n\n**Ví dụ dễ hiểu:** Gửi bản thảo đi dịch với tên khách thay bằng \"Khách A\"; nhận bản dịch về thì điền lại tên thật.\n\n**Ghi nhớ khi thi:** **che lúc đi (request), khôi phục lúc về (response)**.\n\n📚 **Tài liệu Salesforce:** [Trailhead: Follow the Response Journey (Trust Layer)](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-response-journey) · [Trailhead: Follow the Prompt Journey (Trust Layer)](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-prompt-journey)\n\nNguồn: Đề anh Lễ (file gốc: đề 2, câu 28)"
-   },
-   {
     "id": 69,
     "section": "Prompt Engineering",
     "examSection": "prompt_engineering",
@@ -29110,29 +29156,6 @@
     "answer": "A",
     "answerText": "Execute tasks based on available actions, answering questions using information from accessible Knowledge articles.",
     "explanation": "The agent helps by executing available actions and answering questions from the Knowledge articles it can access (Answer Questions with Knowledge). The need is to read existing Knowledge about cancelling and rebooking flights, not to create new Knowledge articles (B, C).\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:** Một nhân viên service đang xem bản ghi của một custom object lưu thông tin chuyến đi. Vừa có cảnh báo thời tiết, nên họ cần hủy chuyến bay cho các khách liên quan tới lịch trình này, và cần **xem các bài Knowledge** về cách hủy và đặt lại chuyến bay. Khả năng nào của agent giúp được họ?\n\n**Vì sao chọn \"thực hiện tác vụ bằng các action có sẵn, và trả lời câu hỏi bằng thông tin từ các bài Knowledge mà agent truy cập được\":**\n- Agent hỗ trợ nhân viên theo hai cách: chạy các **action** có sẵn, và **trả lời câu hỏi** dựa trên các bài Knowledge nó truy cập được (action Answer Questions with Knowledge).\n- Nhu cầu ở đây là **đọc nội dung Knowledge đã có** về quy trình hủy và đặt lại chuyến bay, đúng với khả năng này.\n\n**Vì sao loại các phương án khác:**\n- \"Gọi một flow lấy dữ liệu bên ngoài để tạo bài Knowledge\": nhu cầu là đọc bài có sẵn, không phải tạo bài mới. Từ khóa trong đề là **\"review the Knowledge articles\"** (xem lại bài đã có).\n- \"Tạo bài Knowledge từ prompt nhân viên nhập để có các bước hủy chuyến\": cũng là tạo bài mới, trong khi nhân viên cần quy trình chính thức đã có. Để AI tự viết quy trình hủy chuyến còn **rủi ro sai chính sách** của hãng.\n\n**Ví dụ dễ hiểu:** Giống nhân viên quầy vé gặp bão, hỏi trưởng ca \"quy trình đổi vé khi hoãn chuyến là gì?\". Trưởng ca mở sổ quy trình có sẵn ra đọc và giúp làm luôn các bước, chứ không ngồi viết một quy trình mới.\n\n**Ghi nhớ khi thi:** agent = **chạy action + trả lời từ Knowledge có sẵn**; đề cần \"xem/đọc\" Knowledge thì loại các phương án \"tạo bài Knowledge\".\n\n📚 **Tài liệu Salesforce:** [Help: Standard Agent Action Reference](https://help.salesforce.com/s/articleView?language=en_US&id=sf.copilot_actions_ref.htm&type=5) · [Help: Set Up & Troubleshoot Data Libraries and Answer Questions with Knowledge](https://help.salesforce.com/s/articleView?id=004333412&language=en_US&type=1)\n\n✅ **Đã sửa đáp án** (tin cậy: Cao): Bản gốc ghi đáp án C – sai; giải thích gốc thực ra mô tả phương án A.\n\nNguồn: [DumpsPedia](https://www.dumpspedia.com/agentforce-specialist-salesforce-certified-agentforce-specialist-ai-201-dumps.html) Q48 (ghi sai đáp án), [FreeCram](https://www.freecram.net/torrent/Salesforce.AI-201.v2026-06-30.q147.html) Q16, Đề anh Lễ (file gốc: đề 2, câu 30)"
-   },
-   {
-    "id": 71,
-    "section": "Testing, Deployment, and Maintenance",
-    "examSection": "testing_deployment",
-    "question": "An Agentforce Specialist has created a copilot custom action using flow as the reference action type. However, it is not delivering the expected results to the conversation preview, and therefore needs troubleshooting.\nWhat should the Agentforce Specialist do to identify the root cause of the problem?",
-    "options": [
-     {
-      "letter": "A",
-      "text": "In Copilot Builder within the Dynamic Panel, turn on dynamic debugging to show the inputs and outputs"
-     },
-     {
-      "letter": "B",
-      "text": "In Copilot Builder within the Dynamic Panel, confirm selected action and observe the values in Input and Output sections"
-     },
-     {
-      "letter": "C",
-      "text": "In Copilot Builder, verify the utterance entered by the user and review session event logs for debug information"
-     }
-    ],
-    "answer": "B",
-    "answerText": "In Copilot Builder within the Dynamic Panel, confirm selected action and observe the values in Input and Output sections",
-    "explanation": "To find the cause, confirm that the expected action was selected, then compare the values it received with the values it returned. That separates a problem in how the agent filled the inputs from a problem in the flow itself. The question uses the old Copilot Builder names; current troubleshooting guidance follows the same approach of inspecting each step's inputs and outputs.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột Agentforce Specialist đã tạo custom action cho copilot, dùng **flow** làm loại action tham chiếu. Tuy nhiên action **không cho kết quả như mong đợi trong phần xem trước hội thoại**, nên cần tìm lỗi.\nAgentforce Specialist nên làm gì để xác định **nguyên nhân gốc**?\n\n**Nói ngắn gọn:** Custom action chạy sai trong preview thì xem ở đâu để tìm nguyên nhân?\n\n**Thuật ngữ trong đề:**\n- Copilot Builder = tên cũ của trình dựng agent\n- Dynamic Panel = khung hiện các bước agent đã làm\n- root cause = nguyên nhân gốc\n\n**Vì sao chọn \"Trong Dynamic Panel của Copilot Builder, xác nhận action được chọn và xem giá trị ở phần Input và Output\":**\n- Cần trả lời hai câu: agent có **chọn đúng action** không, và action **nhận gì, trả về gì**. Phương án này xem đúng cả hai.\n- Input sai thì lỗi ở cách agent điền dữ liệu. Input đúng mà output sai thì lỗi ở **flow**.\n\n**Vì sao loại các phương án khác:**\n- \"Trong Dynamic Panel của Copilot Builder, bật dynamic debugging để hiện input và output\": Input và output có sẵn trong phần chi tiết của bước chạy; không tìm thấy tài liệu nào nói phải bật chế độ tên \"dynamic debugging\".\n- \"Trong Copilot Builder, kiểm tra câu người dùng nhập và xem session event log để lấy thông tin debug\": Event log hợp để xem lại **phiên đã diễn ra**. Đang thử trong preview thì xem thẳng từng bước sẽ nhanh và rõ hơn.\n\n**Ví dụ dễ hiểu:** Máy pha cà phê ra nước lã: kiểm tra xem đã bấm đúng nút chưa, cho gì vào và cái gì chảy ra.\n\n**Ghi nhớ khi thi:** action chạy sai → xem **action được chọn + Input + Output**.\n\n**Lưu ý:** Câu này dùng tên cũ (Copilot Builder, Dynamic Panel) và tài liệu hiện tại không còn nhắc tới. Đáp án theo bộ đề; Trailhead bản mới vẫn dạy cùng một cách: mở từng bước để xem input và output của action.\n\n📚 **Tài liệu Salesforce:** [Trailhead: Get Started with Agentforce Troubleshooting](https://trailhead.salesforce.com/content/learn/modules/agent-behavior-troubleshooting-in-agentforce/get-started-with-agentforce-troubleshooting)\n\nNguồn: Đề anh Lễ (file gốc: đề 2, câu 31)"
    },
    {
     "id": 72,
@@ -29225,29 +29248,6 @@
     "answer": "C",
     "answerText": "Streamlining workflows and automating repetitive tasks",
     "explanation": "The stated goal is better operational efficiency across UC's processes. Agent can streamline workflows by handling repetitive tasks, reducing the routine work users must perform during those workflows. Data cleansing is a narrower activity, and the requirement does not call for every task to run without user interaction.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nUniversal Containers (UC) muốn **nâng cao hiệu quả vận hành**. UC vừa áp dụng Salesforce và đang cân nhắc triển khai agent để cải thiện quy trình.\n**Lý do chính** để triển khai agent là gì?\n\n**Nói ngắn gọn:** Lý do chính để dùng agent là gì?\n\n**Thuật ngữ trong đề:**\n- operational efficiency = hiệu quả vận hành\n- streamline = tinh gọn\n- repetitive tasks = việc lặp đi lặp lại\n\n**Vì sao chọn \"**Tinh gọn quy trình** và **tự động hóa các tác vụ lặp lại**\":**\n- Agent đảm nhận các **việc lặp lại** như tra cứu, cập nhật bản ghi, tóm tắt, trả lời câu hỏi thường gặp.\n- Nhờ vậy quy trình **gọn hơn** và người dùng tập trung vào việc giá trị cao, đúng mục tiêu **hiệu quả vận hành** của đề.\n\n**Vì sao loại các phương án khác:**\n- \"Cải thiện **nhập liệu** và **làm sạch dữ liệu**\": Đây chỉ là **một việc hẹp**, không phải lý do chính. Chọn khi đề hỏi riêng về chất lượng dữ liệu.\n- \"Cho AI **thực hiện tác vụ mà không cần người dùng tương tác**\": Nhiều agent **làm việc cùng người dùng**, và sự giám sát của con người vẫn quan trọng. Đề không yêu cầu mọi việc chạy không có người.\n\n**Ví dụ dễ hiểu:** Thuê trợ lý để lo các việc giấy tờ lặp lại hằng ngày, chứ không phải để trợ lý tự điều hành công ty.\n\n**Ghi nhớ khi thi:** giá trị cốt lõi của agent = **tự động hóa việc lặp lại, tinh gọn quy trình**.\n\n**Lưu ý (Đề anh Lễ):** File gốc chọn \"Allowing AI to perform tasks without user interaction\". Giữ đáp án của app vì đề nhấn vào **hiệu quả vận hành**.\n\n📚 **Tài liệu Salesforce:** [Trailhead: Explore Agentforce Agents](https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents)\n\nNguồn: [VCEHome](https://www.vcehome.com/exam/agentforce-specialist.html) Q61, Đề anh Lễ (file gốc: đề 2, câu 35)"
-   },
-   {
-    "id": 76,
-    "section": "Governance and Observability",
-    "examSection": "governance_observability",
-    "question": "Northern Trail Outfitters (NTO) wants to configure Einstein Trust Layer in its production org but is unable to see the option on the Setup page.\nAfter provisioning Data Cloud, which step must an AI Specialist take to make this option available to NTO?",
-    "options": [
-     {
-      "letter": "A",
-      "text": "Turn on Agent"
-     },
-     {
-      "letter": "B",
-      "text": "Turn on Einstein Generative AI"
-     },
-     {
-      "letter": "C",
-      "text": "Turn on Prompt Builder"
-     }
-    ],
-    "answer": "B",
-    "answerText": "Turn on Einstein Generative AI",
-    "explanation": "Salesforce's setup guide says that Data 360 must be configured and Einstein Generative AI enabled before the Einstein Trust Layer can be set up. Data Cloud is already provisioned here, so the missing step is turning on Einstein. Agents and Prompt Builder rely on Einstein Generative AI and do not make the Trust Layer setting available.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nNorthern Trail Outfitters (NTO) muốn cấu hình **Einstein Trust Layer** trong org production nhưng **không thấy tùy chọn này trong Setup**.\nSau khi đã provision Data Cloud, AI Specialist phải làm bước nào để tùy chọn này xuất hiện?\n\n**Nói ngắn gọn:** Đã có Data Cloud mà chưa thấy Trust Layer trong Setup thì bật gì?\n\n**Thuật ngữ trong đề:**\n- provision = cấp phát, kích hoạt dịch vụ cho org\n- Data Cloud = tên cũ của Data 360\n\n**Vì sao chọn \"Bật Einstein Generative AI\":**\n- Tài liệu Salesforce nêu rõ: trước khi thiết lập Trust Layer phải **cấu hình Data 360** và **bật Einstein Generative AI**.\n- NTO đã xong bước Data Cloud, nên bước còn thiếu là vào **Einstein Setup** và bật Einstein.\n\n**Vì sao loại các phương án khác:**\n- \"Bật Agent\": Agent là tính năng dùng sau, chỉ cần khi triển khai agent. Nó không phải điều kiện để có Trust Layer.\n- \"Bật Prompt Builder\": Prompt Builder là công cụ **chạy trên** nền Einstein Generative AI, không phải công tắc mở Trust Layer.\n\n**Ví dụ dễ hiểu:** Phải có điện vào nhà rồi bật cầu dao tổng thì mới chỉnh được hệ thống báo động.\n\n**Ghi nhớ khi thi:** thứ tự: **Data 360 → bật Einstein Generative AI → Trust Layer** → agent.\n\n📚 **Tài liệu Salesforce:** [Developer Guide: Set Up Einstein Generative AI and Agentforce](https://developer.salesforce.com/docs/einstein/genai/guide/org-setup.html) · [Help: Einstein Trust Layer](https://help.salesforce.com/s/articleView?language=en_US&id=ai.generative_ai_trust_layer.htm&type=5)\n\nNguồn: Đề anh Lễ (file gốc: đề 2, câu 36)"
    },
    {
     "id": 77,

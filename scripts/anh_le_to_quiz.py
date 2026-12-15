@@ -7,8 +7,9 @@
 Then run build_quiz_data.py and seed_questions.py. The file holds two tests of 40 questions, which
 become questions 1-80. A question another deck already has is copied from there (its answer and
 explanation are reviewed); the others take their explanation from anh_le_explanations.txt, and
-exam_meta.json lists them under "newQuestions", so the app can mark them. Study history is stored
-per question number: do not change the order.
+exam_meta.json lists them under "newQuestions", so the app can mark them. The new questions come
+first in the deck. Study history is stored per question id, which stays the number in the file: the
+order may change, the ids may not.
 """
 import json
 import re
@@ -116,6 +117,7 @@ def main():
                 q["explanation"] = add_note(q["explanation"], DIFFERS[n])
             q["explanation"] += (", " if "\nNguồn: " in q["explanation"] else "\n\nNguồn: ") + where
         questions.append(q)
+    questions.sort(key=lambda q: q["id"] not in NEW)  # the new ones first, both parts in file order
 
     print(f"{len(questions)} questions: {len(NEW)} new, {len(KNOWN)} already in the app, {len(DIFFERS)} with another answer in the file")
     if "--write" in sys.argv:

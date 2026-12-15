@@ -184,6 +184,7 @@
     runKind: "", // "" (normal) | "review" (wrong-answer bank) | "retry" (retry wrong answers of a result) | "weak" (every question ever missed)
     slotKey: null, // where this run's unfinished state is saved: examKey:deckKey[:runKind]
     runId: null, // tells this run apart from an earlier run of the same set in the same slot
+    navOpen: false, // small screens: the question list of the quiz is unfolded
     heatSel: null, // heatmap: { deck, qid } of the question whose details are open
   };
 
@@ -511,6 +512,7 @@
     state.answers = snap.answers || {};
     state.locked = snap.locked || {};
     state.screen = "quiz";
+    state.navOpen = false;
     startTimer(snap.elapsedMs || 0);
     render();
   }
@@ -2324,6 +2326,7 @@
     state.answers = {};
     state.locked = {};
     state.screen = "quiz";
+    state.navOpen = false;
     startTimer();
     render();
   }
@@ -2337,10 +2340,7 @@
 
     var progressWrap = el("div", { class: "progress-wrap" }, [
       el("button", { class: "exit-btn", title: "Exit and save progress", onclick: exitAndSaveQuiz }, ["✕ Exit"]),
-      el("div", { class: "progress-bar" }, [
-        el("div", { style: "width:" + Math.round(((idx) / total) * 100) + "%" }),
-      ]),
-      el("div", { class: "progress-text" }, [(idx + 1) + " / " + total]),
+      el("div", { class: "progress-text" }, ["Question " + (idx + 1) + " / " + total]),
       el("div", {
         class: "timer" + (state.timerRunStart === null ? " stopped" : ""),
         id: "quiz-timer",
@@ -2411,8 +2411,6 @@
       card.appendChild(el("div", { class: "explanation" }, explanationChildren));
     }
 
-    root.appendChild(card);
-
     var nav = el("div", { class: "nav-row" }, [
       el(
         "button",
@@ -2426,7 +2424,84 @@
       el("div", { class: "spacer" }),
       nextButton(idx, total, q),
     ]);
-    root.appendChild(nav);
+    root.appendChild(el("div", { class: "quiz-layout" }, [
+      el("div", { class: "quiz-main" }, [card, nav]),
+      renderQuestionNav(),
+    ]));
+    placeQuestionNav();
+  }
+
+  function isAnswered(idx) { return !!state.answers[idx]; }
+
+  // Exam mode only tells whether a question has an answer, never whether it is right.
+  function questionStatus(idx) {
+    if (!isAnswered(idx)) return { cls: "h-none", label: "Not answered" };
+    if (state.mode !== "practice") return { cls: "q-done", label: "Answered" };
+    return state.answers[idx] === state.questions[idx].answer
+      ? { cls: "h-good", label: "Correct" }
+      : { cls: "h-3", label: "Wrong" };
+  }
+
+  // The question list of the running quiz: one square per question, click to go there.
+  function renderQuestionNav() {
+    var total = state.questions.length;
+    var counts = {}, order = state.mode === "practice"
+      ? [["h-good", "Correct"], ["h-3", "Wrong"], ["h-none", "Not answered"]]
+      : [["q-done", "Answered"], ["h-none", "Not answered"]];
+    var grid = el("div", { class: "heat-grid q-nav-grid" }, state.questions.map(function (q, i) {
+      var st = questionStatus(i), isCurrent = i === state.current;
+      counts[st.cls] = (counts[st.cls] || 0) + 1;
+      var label = "Question " + (i + 1) + ": " + st.label;
+      return el("button", {
+        class: "heat-cell " + st.cls + (isCurrent ? " selected" : ""),
+        title: label,
+        "aria-label": label,
+        "aria-current": isCurrent ? "true" : null,
+        onclick: function () { goToQuestion(i); },
+      }, [String(i + 1)]);
+    }));
+    return el("div", { class: "card q-nav" + (state.navOpen ? " open" : "") }, [
+      el("button", {
+        class: "q-nav-toggle",
+        "aria-expanded": state.navOpen ? "true" : "false",
+        onclick: function () { state.navOpen = !state.navOpen; render(); },
+      }, [
+        el("span", {}, ["Questions"]),
+        el("span", { class: "q-nav-count" }, [(total - (counts["h-none"] || 0)) + " / " + total + " answered"]),
+      ]),
+      el("div", { class: "heat-legend" }, order.map(function (it) {
+        return el("span", { class: "heat-legend-item" }, [
+          el("span", { class: "heat-swatch " + it[0] }), it[1] + ": " + (counts[it[0]] || 0),
+        ]);
+      })),
+      grid,
+    ]);
+  }
+
+  // Every render builds a new list: put its scroll position back, and after a move to another
+  // question scroll just enough to show that question.
+  var navView = { runId: null, idx: -1, top: 0 };
+  function placeQuestionNav() {
+    var grid = root.querySelector(".q-nav-grid"), cell = grid.querySelector(".selected");
+    if (navView.runId !== state.runId) navView = { runId: state.runId, idx: -1, top: 0 };
+    grid.scrollTop = navView.top;
+    if (cell.offsetParent && navView.idx !== state.current) {
+      var box = grid.getBoundingClientRect(), at = cell.getBoundingClientRect(), margin = 8;
+      if (at.top < box.top + margin) grid.scrollTop -= box.top + margin - at.top;
+      else if (at.bottom > box.bottom - margin) grid.scrollTop += at.bottom - box.bottom + margin;
+      navView.idx = state.current;
+      navView.top = grid.scrollTop;
+    }
+    grid.addEventListener("scroll", function () { if (grid.isConnected) navView.top = grid.scrollTop; });
+  }
+
+  function goToQuestion(idx) {
+    state.current = idx;
+    state.navOpen = false;
+    render();
+    window.scrollTo(0, 0);
+    var cell = root.querySelector(".q-nav-grid .selected");
+    if (cell) cell.focus({ preventScroll: true }); // keyboard users keep their place in the list
   }
 
   function canGoNext(idx) {
@@ -2444,7 +2519,7 @@
     var idx = state.current;
     var total = state.questions.length;
     if (!canGoNext(idx)) return;
-    if (idx === total - 1) finishQuiz();
+    if (idx === total - 1) submitQuiz();
     else { state.current += 1; render(); }
   }
 
@@ -2469,6 +2544,14 @@
     state.answers[idx] = letter;
     if (state.mode === "practice") state.locked[idx] = true;
     render();
+  }
+
+  // Questions can be skipped from the list, and a blank one is recorded as wrong: ask first.
+  function submitQuiz() {
+    var blank = state.questions.filter(function (q, i) { return !isAnswered(i); }).length;
+    if (blank && !confirm(blank + (blank === 1 ? " question is" : " questions are") +
+      " not answered and will count as wrong. Submit anyway?")) return;
+    finishQuiz();
   }
 
   function finishQuiz() {
@@ -2688,6 +2771,7 @@
     state.answers = {};
     state.locked = {};
     state.screen = "quiz";
+    state.navOpen = false;
     startTimer();
     render();
   }

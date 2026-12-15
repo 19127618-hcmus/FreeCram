@@ -54,7 +54,7 @@ html, body {
 }
 
 #app {
-  max-width: 1180px;
+  max-width: 2200px;
   margin: 0 auto;
   padding: 24px 32px 64px;
 }
@@ -268,29 +268,7 @@ button.ghost {
   flex-wrap: wrap;
 }
 
-@media (max-width: 480px) {
-  .progress-wrap {
-    row-gap: 8px;
-  }
-  .progress-wrap .exit-btn { order: 1; }
-  .progress-wrap .timer { order: 2; margin-left: auto; }
-  .progress-wrap .progress-bar { order: 3; flex-basis: 100%; }
-  .progress-wrap .progress-text { order: 4; }
-}
-
-.progress-bar {
-  flex: 1;
-  height: 8px;
-  background: var(--panel-2);
-  border-radius: 99px;
-  overflow: hidden;
-}
-
-.progress-bar > div {
-  height: 100%;
-  background: var(--accent);
-  transition: width .2s ease;
-}
+.progress-wrap .timer { margin-left: auto; }
 
 .progress-text {
   font-size: 0.8rem;
@@ -950,6 +928,46 @@ footer.hint {
   .heat-grid { grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); gap: 4px; }
   .heat-actions { width: 100%; }
   .heat-actions button { flex: 1; }
+}
+
+/* ---- Question list of the running quiz: beside the question, or folded above it on small screens ---- */
+.q-done { background: var(--accent); color: #fff; }
+.q-nav .heat-cell.selected { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--text); }
+.quiz-main { min-width: 0; }
+.q-nav-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+.q-nav-count { font-size: 0.8rem; font-weight: 400; color: var(--text-dim); }
+.q-nav .heat-legend { gap: 6px 12px; }
+/* The padding leaves room for the ring of the current question, which the scroll box would cut off. */
+.q-nav-grid { overflow-y: auto; margin: 8px -14px -6px -6px; padding: 6px 14px 6px 6px; }
+@media (min-width: 901px) {
+  .quiz-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 22vw, 480px); gap: 16px; align-items: start; }
+  .q-nav { position: sticky; top: 16px; display: flex; flex-direction: column; max-height: calc(100vh - 32px); margin-bottom: 0; }
+  .q-nav-toggle { pointer-events: none; }
+  .q-nav-grid { min-height: 0; }
+}
+@media (max-width: 900px) {
+  .quiz-layout { display: flex; flex-direction: column; }
+  .q-nav { order: -1; padding: 0 14px; }
+  .q-nav-toggle { min-height: 44px; cursor: pointer; }
+  .q-nav-count::after { content: " ▾"; }
+  .q-nav.open { padding-bottom: 14px; }
+  .q-nav.open .q-nav-count::after { content: " ▴"; }
+  .q-nav.open .heat-legend { margin-top: 2px; }
+  .q-nav:not(.open) .heat-legend, .q-nav:not(.open) .q-nav-grid { display: none; }
+  .q-nav-grid { max-height: 45vh; }
 }
 
 .timer.stopped {

@@ -22,6 +22,8 @@
   var setMode = "full"; // full | quick
   try { if (localStorage.getItem(SET_MODE_STORAGE_KEY) === "quick") setMode = "quick"; } catch (e) { /* ignore */ }
 
+  var NEW_TITLE = "This question is not in any other set";
+
   function isQuickKey(deckKey) { return String(deckKey).indexOf(QUICK_PREFIX) === 0; }
   // Speed sets of a size no longer in use (the first version had 10 questions) belong to neither mode.
   function isRetiredKey(deckKey) { return /^q\d+_/.test(deckKey) && !isQuickKey(deckKey); }
@@ -52,7 +54,8 @@
 
   function buildQuickDecks(examKey, decks) {
     function isFree(key) { return /^freecram/.test(key); }
-    var keys = Object.keys(decks);
+    // Left out: it repeats other decks, and adding it would reshuffle the mixed sets people have done.
+    var keys = Object.keys(decks).filter(function (k) { return k !== "anh_le"; });
     var ordered = keys.filter(isFree).concat(keys.filter(function (k) { return !isFree(k); }));
     var seen = {}, free = [], other = [], leftovers = [], out = {};
 
@@ -106,6 +109,12 @@
 
   Object.keys(EXAMS).forEach(function (examKey) {
     var exam = EXAMS[examKey];
+    // meta.newQuestions: { deckKey: [ids of the questions no other deck has] }
+    var added = (exam.meta && exam.meta.newQuestions) || {};
+    Object.keys(added).forEach(function (key) {
+      var deck = (exam.decks || {})[key];
+      if (deck) deck.questions.forEach(function (q) { q.isNew = added[key].indexOf(q.id) >= 0; });
+    });
     exam.decks = Object.assign({}, exam.decks, buildQuickDecks(examKey, exam.decks || {}));
   });
 
@@ -1532,6 +1541,11 @@
     return Object.keys(stats).filter(function (qid) { return stats[qid].w > 0; }).map(Number);
   }
 
+  function isNewQuestion(q) { return !!q.isNew; }
+  function newLegendItem() {
+    return el("span", { class: "heat-legend-item", title: NEW_TITLE }, [el("span", { class: "heat-swatch h-none is-new" }), "Bar: new question"]);
+  }
+
   function renderHeatLegend() {
     var items = [
       ["h-none", "Not done yet"], ["h-good", "Never wrong"], ["h-1", "Wrong ≤ 1/3 of the time"],
@@ -1543,6 +1557,7 @@
     legend.appendChild(el("span", { class: "heat-legend-item" }, [
       el("span", { class: "heat-swatch h-good last-wrong" }), "Dot: wrong last time",
     ]));
+    if (deckKeys().some(function (key) { return DECKS[key].questions.some(isNewQuestion); })) legend.appendChild(newLegendItem());
     return legend;
   }
 
@@ -1640,8 +1655,8 @@
         var isSel = state.heatSel && state.heatSel.deck === key && state.heatSel.qid === q.id;
         if (isSel) sel = { q: q, num: i + 1, st: st };
         grid.appendChild(el("button", {
-          class: "heat-cell " + heatLevel(st) + (lastWasWrong(st) ? " last-wrong" : "") + (isSel ? " selected" : ""),
-          title: "Q" + (i + 1) + (st && st.n ? " · wrong " + st.w + "/" + st.n : " · not done yet"),
+          class: "heat-cell " + heatLevel(st) + (lastWasWrong(st) ? " last-wrong" : "") + (q.isNew ? " is-new" : "") + (isSel ? " selected" : ""),
+          title: "Q" + (i + 1) + (q.isNew ? " · new question" : "") + (st && st.n ? " · wrong " + st.w + "/" + st.n : " · not done yet"),
           onclick: function () {
             state.heatSel = isSel ? null : { deck: key, qid: q.id };
             render();
@@ -2087,6 +2102,8 @@
     var wrong = wrongCountForDeck(key);
     var info = [];
     if (!quick || total !== QUICK_SIZE) info.push(total + " questions");
+    var added = deck.questions.filter(isNewQuestion).length;
+    if (added) info.push(added + " new");
     if (wrong) info.push(wrong + " to review");
     var selected = !quick && state.selectedDeck === key;
     return el("button", {
@@ -2308,6 +2325,7 @@
       id: q.id,
       section: q.section,
       source: q.source, // speed sets only: which full set the question comes from
+      isNew: !!q.isNew,
       examSection: q.examSection,
       question: q.question,
       explanation: q.explanation,
@@ -2369,6 +2387,7 @@
       card.appendChild(el("span", { class: "tag" }, [q.section]));
     }
     if (q.source) card.appendChild(el("span", { class: "tag source" }, ["📚 " + q.source]));
+    if (q.isNew) card.appendChild(el("span", { class: "tag new", title: NEW_TITLE }, ["🆕 New question"]));
 
     card.appendChild(el("div", { class: "question-text", html: renderMd(q.question) }));
 
@@ -2469,9 +2488,9 @@
     var grid = el("div", { class: "heat-grid q-nav-grid" }, state.questions.map(function (q, i) {
       var st = questionStatus(i), isCurrent = i === state.current;
       counts[st.cls] = (counts[st.cls] || 0) + 1;
-      var label = "Question " + (i + 1) + ": " + st.label;
+      var label = "Question " + (i + 1) + ": " + st.label + (q.isNew ? " · new question" : "");
       return el("button", {
-        class: "heat-cell " + st.cls + (isCurrent ? " selected" : ""),
+        class: "heat-cell " + st.cls + (q.isNew ? " is-new" : "") + (isCurrent ? " selected" : ""),
         title: label,
         "aria-label": label,
         "aria-current": isCurrent ? "true" : null,
@@ -2491,7 +2510,7 @@
         return el("span", { class: "heat-legend-item" }, [
           el("span", { class: "heat-swatch " + it[0] }), it[1] + ": " + (counts[it[0]] || 0),
         ]);
-      })),
+      }).concat(state.questions.some(isNewQuestion) ? [newLegendItem()] : [])),
       grid,
     ]);
   }
@@ -2752,6 +2771,7 @@
               isCorrect ? "Correct" : "Incorrect",
             ]),
             "Question " + (idx + 1) + (q.source ? " · " + q.source : ""),
+            q.isNew ? el("span", { class: "tag-mini new", title: NEW_TITLE }, ["New"]) : null,
           ])
         );
         item.appendChild(el("div", { class: "question-text", html: renderMd(q.question) }));

@@ -107,9 +107,9 @@ def from_explanation(q):
 
 
 def load_bank():
-    """The reviewed decks, without the decks freecram_merge_to_quiz.py builds from these same files."""
+    """The reviewed decks, without the decks other scripts build from them (freecram*, anh_le)."""
     decks = json.loads(DECKS.read_text(encoding="utf-8"))
-    return [q for key, deck in decks.items() if not key.startswith("freecram") for q in deck["questions"]]
+    return [q for key, deck in decks.items() if not key.startswith(("freecram", "anh_le")) for q in deck["questions"]]
 
 
 def from_bank(q, bank):

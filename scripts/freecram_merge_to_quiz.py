@@ -70,9 +70,9 @@ def clean(s):
     return re.sub(r"\n{2,}", "\n", s)
 
 
-def read_texts():
+def read_texts(path=TEXTS):
     out = {}
-    for block in re.split(r"^## ", TEXTS.read_text(encoding="utf-8"), flags=re.M)[1:]:
+    for block in re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.M)[1:]:
         head, *lines = block.strip().split("\n")
         qid, section = head.split()
         entry = out[qid] = {"section": section}

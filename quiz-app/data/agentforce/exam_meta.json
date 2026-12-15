@@ -36,5 +36,18 @@
   "unscoredQuestions": 5,
   "durationMinutes": 105,
   "passingScorePct": 72
+ },
+ "newQuestions": {
+  "anh_le": [
+   7,
+   9,
+   14,
+   34,
+   40,
+   56,
+   68,
+   71,
+   76
+  ]
  }
 }

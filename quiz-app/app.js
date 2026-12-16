@@ -2549,7 +2549,7 @@
         ["← Previous"]
       ),
       el("div", { class: "spacer" }),
-      nextButton(idx, total, q),
+      nextButton(idx, total),
     ]);
     root.appendChild(el("div", { class: "quiz-layout" + (state.navOpen ? " open" : "") }, [
       el("div", { class: "quiz-main" }, [card, nav]),
@@ -2651,11 +2651,6 @@
     if (cell) cell.focus({ preventScroll: true }); // keyboard users keep their place in the list
   }
 
-  function canGoNext(idx) {
-    if (state.mode === "practice" && !state.locked[idx]) return false;
-    return true;
-  }
-
   function goPrev() {
     if (state.current === 0) return;
     state.current -= 1;
@@ -2665,21 +2660,18 @@
   function goNext() {
     var idx = state.current;
     var total = state.questions.length;
-    if (!canGoNext(idx)) return;
     if (idx === total - 1) submitQuiz();
     else { state.current += 1; render(); }
   }
 
-  function nextButton(idx, total, q) {
+  function nextButton(idx, total) {
     var isLast = idx === total - 1;
     var label = isLast ? "Submit" : "Next →";
-    var disabled = !canGoNext(idx);
     return el(
       "button",
       {
         class: "primary",
         style: "width:auto;margin-top:0;padding:12px 22px;",
-        disabled: disabled ? "disabled" : null,
         onclick: goNext,
       },
       [label]

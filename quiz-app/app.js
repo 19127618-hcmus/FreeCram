@@ -70,6 +70,7 @@
         var copy = Object.assign({}, q);
         copy.id = quickId(key, q.id);
         copy.source = source + " · Q" + (i + 1);
+        copy.origin = { deck: key, id: q.id };
         fresh.push({ q: copy, source: source, free: isFree(key) });
       });
       var parts = Math.floor(fresh.length / QUICK_SIZE);
@@ -171,6 +172,7 @@
   var STATE_TS_STORAGE_KEY = "mcquiz_state_ts_v1"; // no longer used, only removed on sign-out
   var BASE_STORAGE_KEY = "mcquiz_sync_base_v1"; // the cloud state this browser last synced with
   var PENDING_STORAGE_KEY = "mcquiz_pending_attempts_v1"; // history ids not yet uploaded
+  var MARKS_STORAGE_KEY = "mcquiz_marks_v1"; // "examKey:deckKey" -> qid -> true, questions the user marked
   var CLEARED_STORAGE_KEY = "mcquiz_cleared_v1"; // "examKey:deckKey" -> history cleared up to this time
 
   var state = {
@@ -190,7 +192,7 @@
     paused: false, // true after IDLE_PAUSE_MS without any input (practice mode)
     finishedMs: null, // elapsed ms captured when the quiz was submitted
     isWrongReview: false, // true when this run was started from the "Wrong-Answer Review" bank
-    runKind: "", // "" (normal) | "review" (wrong-answer bank) | "retry" (retry wrong answers of a result) | "weak" (every question ever missed)
+    runKind: "", // "" (normal) | "review" (wrong-answer bank) | "retry" (retry wrong answers of a result) | "weak" (every question ever missed) | "marked" (marked questions)
     slotKey: null, // where this run's unfinished state is saved: examKey:deckKey[:runKind]
     runId: null, // tells this run apart from an earlier run of the same set in the same slot
     navOpen: false, // the question list of the quiz is unfolded
@@ -246,6 +248,68 @@
     delete store[deckKey];
     saveWrongStore(store);
   }
+
+  // ---- Questions the user marked ----
+  // A speed-set question is stored under the full set it comes from, so both modes share the mark.
+  function markRef(deckKey, q) {
+    return { key: currentExam + ":" + (q.origin ? q.origin.deck : deckKey), id: q.origin ? q.origin.id : q.id };
+  }
+
+  function loadMarks() { return loadJson(MARKS_STORAGE_KEY, {}); }
+
+  function saveMarks(store) {
+    saveJson(MARKS_STORAGE_KEY, store);
+    touchState();
+  }
+
+  function isMarked(deckKey, q, store) {
+    var ref = markRef(deckKey, q);
+    return !!((store || loadMarks())[ref.key] || {})[ref.id];
+  }
+
+  function setMarked(deckKey, questions, on) {
+    var store = loadMarks();
+    questions.forEach(function (q) {
+      var ref = markRef(deckKey, q);
+      if (on) {
+        (store[ref.key] = store[ref.key] || {})[ref.id] = true;
+      } else if (store[ref.key]) {
+        delete store[ref.key][ref.id];
+        if (Object.keys(store[ref.key]).length === 0) delete store[ref.key];
+      }
+    });
+    saveMarks(store);
+  }
+
+  function markedQuestions(deckKey) {
+    var store = loadMarks();
+    return DECKS[deckKey].questions.filter(function (q) { return isMarked(deckKey, q, store); });
+  }
+
+  // Updates itself when clicked; onToggle is for whatever else on the page shows the mark.
+  function markButton(deckKey, q, onToggle) {
+    var btn = el("button", {
+      class: "mark-btn",
+      onclick: function () {
+        setMarked(deckKey, [q], !isMarked(deckKey, q));
+        show();
+        if (onToggle) onToggle();
+      },
+    });
+    function show() {
+      var on = isMarked(deckKey, q);
+      btn.textContent = on ? "★" : "☆";
+      btn.appendChild(el("span", {}, [on ? " Marked" : " Mark"])); // hidden in the quiz on phones
+      btn.setAttribute("aria-label", on ? "Marked" : "Mark this question");
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.title = on ? "Remove the mark" : "Mark this question to find it again later (in a quiz: M key)";
+    }
+    show();
+    return btn;
+  }
+
+  function cellStar() { return el("span", { class: "cell-star", "aria-hidden": "true" }, ["★"]); }
 
   function recordQuizResults() {
     if (!state.selectedDeck) return;
@@ -791,6 +855,7 @@
       wrong: loadWrongStore(),
       topicStats: loadTopicStats(),
       qstats: loadQStats(),
+      marks: loadMarks(),
       saves: compactSaves(loadSaves()),
       cleared: loadJson(CLEARED_STORAGE_KEY, {}),
     };
@@ -803,6 +868,7 @@
       saveWrongStore(remote.wrong || {});
       saveTopicStats(remote.topicStats || {});
       saveQStats(remote.qstats || {});
+      saveMarks(remote.marks || {});
       writeSaves(cleanupSaves(expandSaves(remoteSaves(remote)), Date.now()));
       saveJson(CLEARED_STORAGE_KEY, remote.cleared || {});
       saveHistory(filterCleared(loadHistory(), remote.cleared || {}));
@@ -814,13 +880,14 @@
   // First sign-in on a browser: combine what it has locally with what the account already has.
   function mergeStates(a, b) {
     b = b || {};
-    var wrong = {};
-    [a.wrong, b.wrong].forEach(function (w) {
-      Object.keys(w || {}).forEach(function (d) {
-        wrong[d] = wrong[d] || {};
-        Object.keys(w[d] || {}).forEach(function (qid) { wrong[d][qid] = true; });
+    // { deck: { qid: true } } maps: everything that is in either one
+    function union(x, y) {
+      var out = {};
+      [x, y].forEach(function (m) {
+        Object.keys(m || {}).forEach(function (d) { out[d] = Object.assign(out[d] || {}, m[d]); });
       });
-    });
+      return out;
+    }
     var topicStats = {};
     [a.topicStats, b.topicStats].forEach(function (t) {
       Object.keys(t || {}).forEach(function (d) {
@@ -842,7 +909,8 @@
         if (!saves[slot] || (m[slot].savedAt || 0) > (saves[slot].savedAt || 0)) saves[slot] = m[slot];
       });
     });
-    return { wrong: wrong, topicStats: topicStats, qstats: mergeQStats(a.qstats, b.qstats), saves: saves, cleared: cleared };
+    return { wrong: union(a.wrong, b.wrong), topicStats: topicStats, qstats: mergeQStats(a.qstats, b.qstats),
+             marks: union(a.marks, b.marks), saves: saves, cleared: cleared };
   }
 
   // JSON with sorted keys (the database does not keep key order), to compare two values.
@@ -870,6 +938,7 @@
     return out;
   }
 
+  // Also used for the marked questions, which have the same shape.
   function mergeWrongDeck(b, l, r) {
     var out = merge3(b, l, r, function (x, y) { return y; });
     return Object.keys(out).length ? out : undefined;
@@ -963,8 +1032,9 @@
     return {
       wrong: merge3(base.wrong, local.wrong, remote.wrong, mergeWrongDeck),
       topicStats: merge3(base.topicStats, local.topicStats, remote.topicStats, mergeTopicDeck),
-      // a device still running an older version may save no qstats: keep the ones we know
+      // a device still running an older version may save no qstats or marks: keep the ones we know
       qstats: merge3(base.qstats, local.qstats, remote.qstats || base.qstats, mergeQStatsDeck),
+      marks: merge3(base.marks, local.marks, remote.marks || base.marks, mergeWrongDeck),
       saves: keepRunAnswers(merge3(base.saves, local.saves, remoteSaves(remote), mergeSave), local.saves || {}, remoteSaves(remote)),
       cleared: merge3(base.cleared, local.cleared, remote.cleared, function (b, l, r) { return Math.max(l || 0, r || 0); }),
     };
@@ -1116,7 +1186,7 @@
       var unsynced = syncStatus.kind !== "ok" || loadJson(PENDING_STORAGE_KEY, []).length > 0;
       if (unsynced && !confirm("Could not sync the latest changes. Sign out anyway? They will be lost from this browser.")) return;
       // The data lives in the cloud now: clear this browser so another username starts clean.
-      [HISTORY_STORAGE_KEY, WRONG_STORAGE_KEY, TOPIC_STATS_STORAGE_KEY, QSTATS_STORAGE_KEY, INPROGRESS_STORAGE_KEY, SAVES_STORAGE_KEY,
+      [HISTORY_STORAGE_KEY, WRONG_STORAGE_KEY, TOPIC_STATS_STORAGE_KEY, QSTATS_STORAGE_KEY, MARKS_STORAGE_KEY, INPROGRESS_STORAGE_KEY, SAVES_STORAGE_KEY,
         CLEARED_STORAGE_KEY, PENDING_STORAGE_KEY, STATE_TS_STORAGE_KEY, BASE_STORAGE_KEY, LINKED_STORAGE_KEY, USER_STORAGE_KEY]
         .forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } });
       syncStatus = { kind: "idle", at: null, message: "" };
@@ -1557,6 +1627,7 @@
     legend.appendChild(el("span", { class: "heat-legend-item" }, [
       el("span", { class: "heat-swatch h-good last-wrong" }), "Dot: wrong last time",
     ]));
+    legend.appendChild(el("span", { class: "heat-legend-item" }, [el("span", { class: "legend-star" }, ["★"]), "Marked"]));
     if (deckKeys().some(function (key) { return DECKS[key].questions.some(isNewQuestion); })) legend.appendChild(newLegendItem());
     return legend;
   }
@@ -1565,6 +1636,7 @@
     var box = el("div", { class: "heat-detail" });
     box.appendChild(el("div", { class: "heat-detail-head" }, [
       el("strong", {}, ["Question " + num]),
+      markButton(deckKey, q, render),
       el("button", { class: "ghost", onclick: function () { state.heatSel = null; render(); } }, ["Close"]),
     ]));
     if (st && st.n) {
@@ -1626,6 +1698,7 @@
         return deck.questions.some(function (q) { return q.id === id; });
       }).length;
       var toReview = wrongCountForDeck(key);
+      var marks = loadMarks(), marked = markedQuestions(key).length;
 
       var card = el("div", { class: "card heat-card" });
       card.appendChild(el("div", { class: "heat-head" }, [
@@ -1645,6 +1718,10 @@
             class: "secondary", disabled: everMissed ? null : "disabled",
             onclick: function () { startWeakReview(key); },
           }, ["Review all ever missed (" + everMissed + ")"]),
+          el("button", {
+            class: "secondary", disabled: marked ? null : "disabled",
+            onclick: function () { startMarkedReview(key); },
+          }, ["★ Review marked (" + marked + ")"]),
         ]),
       ]));
 
@@ -1652,16 +1729,17 @@
       var sel = null;
       deck.questions.forEach(function (q, i) {
         var st = stats[q.id];
+        var starred = isMarked(key, q, marks);
         var isSel = state.heatSel && state.heatSel.deck === key && state.heatSel.qid === q.id;
         if (isSel) sel = { q: q, num: i + 1, st: st };
         grid.appendChild(el("button", {
           class: "heat-cell " + heatLevel(st) + (lastWasWrong(st) ? " last-wrong" : "") + (q.isNew ? " is-new" : "") + (isSel ? " selected" : ""),
-          title: "Q" + (i + 1) + (q.isNew ? " · new question" : "") + (st && st.n ? " · wrong " + st.w + "/" + st.n : " · not done yet"),
+          title: "Q" + (i + 1) + (q.isNew ? " · new question" : "") + (st && st.n ? " · wrong " + st.w + "/" + st.n : " · not done yet") + (starred ? " · marked" : ""),
           onclick: function () {
             state.heatSel = isSel ? null : { deck: key, qid: q.id };
             render();
           },
-        }, [String(i + 1)]));
+        }, [String(i + 1), starred ? cellStar() : null]));
       });
       card.appendChild(grid);
       if (sel) card.appendChild(renderHeatDetail(key, sel.q, sel.num, sel.st));
@@ -1906,7 +1984,7 @@
       list.appendChild(el("div", { class: "attempt-row" }, [
         el("div", { class: "attempt-head" }, [
           el("span", { class: "pct " + scoreClass(r.pct) }, [r.pct + "%"]),
-          el("span", { class: "name" }, [(deck ? deck.label : r.deckKey) + runKindLabel(r.isWrongReview ? "review" : "")]),
+          el("span", { class: "name" }, [(deck ? deck.label : r.deckKey) + (r.isWrongReview ? " · Review" : "")]),
           el("span", { class: "count" }, [
             r.correct + "/" + r.total + " · " + (r.mode === "exam" ? "Exam" : "Practice") + " · " +
               formatTime(r.elapsedMs || 0) + " · " + formatDate(r.finishedAt),
@@ -2016,7 +2094,7 @@
 
   function runKindLabel(kind) {
     return kind === "review" ? " · Wrong-Answer Review" : kind === "retry" ? " · Retry wrong answers" :
-      kind === "weak" ? " · Every question ever missed" : "";
+      kind === "weak" ? " · Every question ever missed" : kind === "marked" ? " · Marked questions" : "";
   }
 
   function renderSavesCard() {
@@ -2180,29 +2258,40 @@
     ]);
   }
 
-  function renderWrongCard() {
-    var wrongDecks = deckKeys().filter(function (key) { return wrongCountForDeck(key) > 0; });
-    if (wrongDecks.length === 0) return null;
+  // One chip per set that has questions to review: click to start, ✕ to empty the list.
+  function renderReviewCard(title, what, countOf, start, clear) {
+    var keys = deckKeys().filter(function (key) { return countOf(key) > 0; });
+    if (keys.length === 0) return null;
     return el("div", { class: "card" }, [
-      el("h2", { class: "section-title" }, ["Wrong-Answer Review"]),
-      el("div", { class: "review-chips" }, wrongDecks.map(function (key) {
+      el("h2", { class: "section-title" }, [title]),
+      el("div", { class: "review-chips" }, keys.map(function (key) {
         var label = DECKS[key].label;
         var name = isQuickKey(key) ? label.split(" · ")[0] : shortDeckLabel(label);
         return el("div", { class: "review-chip" }, [
-          el("button", { title: "Review the wrong answers of " + label, onclick: function () { startWrongReview(key); window.scrollTo(0, 0); } }, [
-            name, el("strong", {}, [String(wrongCountForDeck(key))]),
+          el("button", { title: "Review the " + what + " of " + label, onclick: function () { start(key); window.scrollTo(0, 0); } }, [
+            name, el("strong", {}, [String(countOf(key))]),
           ]),
           el("button", {
             class: "chip-clear",
-            "aria-label": "Clear the wrong answers of " + label,
+            "aria-label": "Clear the " + what + " of " + label,
             title: "Clear",
             onclick: function () {
-              if (confirm("Clear the wrong-answer list of " + label + "?")) { clearWrongForDeck(key); render(); }
+              if (confirm("Clear the " + what + " of " + label + "?")) { clear(key); render(); }
             },
           }, ["✕"]),
         ]);
       })),
     ]);
+  }
+
+  function renderWrongCard() {
+    return renderReviewCard("Wrong-Answer Review", "wrong answers", wrongCountForDeck, startWrongReview, clearWrongForDeck);
+  }
+
+  function renderMarkedCard() {
+    return renderReviewCard("★ Marked Questions", "marked questions",
+      function (key) { return markedQuestions(key).length; }, startMarkedReview,
+      function (key) { setMarked(key, markedQuestions(key), false); });
   }
 
   function renderHome() {
@@ -2224,8 +2313,7 @@
     });
     root.appendChild(card);
 
-    var wrongCard = renderWrongCard();
-    if (wrongCard) root.appendChild(wrongCard);
+    [renderMarkedCard(), renderWrongCard()].forEach(function (c) { if (c) root.appendChild(c); });
 
     var info = EXAM_META.examInfo || {};
     if (info.totalQuestions) {
@@ -2320,11 +2408,25 @@
     buildQuizFromPool(pool, "weak");
   }
 
+  function startMarkedReview(deckKey) {
+    var pool = DECKS[deckKey] ? markedQuestions(deckKey) : [];
+    if (pool.length === 0) return;
+    if (state.shuffleQuestions) pool = shuffle(pool);
+    var existing = loadInProgress(slotKeyFor(currentExam, deckKey, "marked"));
+    if (existing && answeredCount(existing) > 0 &&
+        !confirm("You have an unfinished review of the marked questions (" + answeredCount(existing) + "/" +
+          existing.questions.length + " answered). Start over and discard it?")) return;
+    state.selectedDeck = deckKey;
+    state.isWrongReview = true; // only some questions: must not count as a score for the whole set
+    buildQuizFromPool(pool, "marked");
+  }
+
   function quizQuestion(q, options) {
     return {
       id: q.id,
       section: q.section,
       source: q.source, // speed sets only: which full set the question comes from
+      origin: q.origin, // speed sets only: { deck, id } of the question in that full set
       isNew: !!q.isNew,
       examSection: q.examSection,
       question: q.question,
@@ -2361,6 +2463,10 @@
     var progressWrap = el("div", { class: "progress-wrap" }, [
       el("button", { class: "exit-btn", title: "Exit and save progress", onclick: exitAndSaveQuiz }, ["✕ Exit"]),
       el("div", { class: "progress-text" }, ["Question " + (idx + 1) + " / " + total]),
+      state.paused ? null : markButton(state.selectedDeck, q, function () {
+        render();
+        root.querySelector(".mark-btn").focus({ preventScroll: true });
+      }),
       el("div", {
         class: "timer" + (state.timerRunStart === null ? " stopped" : ""),
         id: "quiz-timer",
@@ -2381,7 +2487,7 @@
     }
 
     if (state.isWrongReview) {
-      card.appendChild(el("span", { class: "tag warn" }, ["🔁 Wrong-Answer Review"]));
+      card.appendChild(el("span", { class: "tag warn" }, [state.runKind === "marked" ? "★ Marked Questions" : "🔁 Wrong-Answer Review"]));
     }
     if (q.section) {
       card.appendChild(el("span", { class: "tag" }, [q.section]));
@@ -2482,20 +2588,23 @@
   // The question list of the running quiz: one square per question, click to go there.
   function renderQuestionNav() {
     var total = state.questions.length;
+    var marks = loadMarks(), markedCount = 0;
     var counts = {}, order = state.mode === "practice"
       ? [["h-good", "Correct"], ["h-3", "Wrong"], ["h-none", "Not answered"]]
       : [["q-done", "Answered"], ["h-none", "Not answered"]];
     var grid = el("div", { class: "heat-grid q-nav-grid" }, state.questions.map(function (q, i) {
       var st = questionStatus(i), isCurrent = i === state.current;
       counts[st.cls] = (counts[st.cls] || 0) + 1;
-      var label = "Question " + (i + 1) + ": " + st.label + (q.isNew ? " · new question" : "");
+      var starred = isMarked(state.selectedDeck, q, marks);
+      if (starred) markedCount++;
+      var label = "Question " + (i + 1) + ": " + st.label + (q.isNew ? " · new question" : "") + (starred ? " · marked" : "");
       return el("button", {
         class: "heat-cell " + st.cls + (q.isNew ? " is-new" : "") + (isCurrent ? " selected" : ""),
         title: label,
         "aria-label": label,
         "aria-current": isCurrent ? "true" : null,
         onclick: function () { goToQuestion(i); },
-      }, [String(i + 1)]);
+      }, [String(i + 1), starred ? cellStar() : null]);
     }));
     return el("div", { class: "card q-nav" + (state.navOpen ? " open" : "") }, [
       el("button", {
@@ -2510,7 +2619,8 @@
         return el("span", { class: "heat-legend-item" }, [
           el("span", { class: "heat-swatch " + it[0] }), it[1] + ": " + (counts[it[0]] || 0),
         ]);
-      }).concat(state.questions.some(isNewQuestion) ? [newLegendItem()] : [])),
+      }).concat(state.questions.some(isNewQuestion) ? [newLegendItem()] : []).concat(markedCount
+        ? [el("span", { class: "heat-legend-item" }, [el("span", { class: "legend-star" }, ["★"]), "Marked: " + markedCount])] : [])),
       grid,
     ]);
   }
@@ -2772,6 +2882,7 @@
             ]),
             "Question " + (idx + 1) + (q.source ? " · " + q.source : ""),
             q.isNew ? el("span", { class: "tag-mini new", title: NEW_TITLE }, ["New"]) : null,
+            markButton(state.selectedDeck, q),
           ])
         );
         item.appendChild(el("div", { class: "question-text", html: renderMd(q.question) }));
@@ -2828,6 +2939,9 @@
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
       goPrev();
+    } else if (e.key.toLowerCase() === "m" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) {
+      e.preventDefault();
+      root.querySelector(".mark-btn").click();
     } else if (e.key >= "1" && e.key <= "4") {
       var idx = state.current;
       var q = state.questions[idx];

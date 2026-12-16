@@ -290,6 +290,37 @@ button.ghost {
 
 .exit-btn:hover { border-color: var(--bad); color: var(--bad); }
 
+/* ---- Marked questions ---- */
+.mark-btn {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mark-btn:hover, .mark-btn.on { border-color: var(--warn); color: var(--warn); }
+.mark-btn.on { background: rgba(242,184,75,0.12); font-weight: 600; }
+.qhead .mark-btn, .heat-detail-head .mark-btn { margin-left: auto; }
+@media (max-width: 480px) {
+  .progress-wrap .mark-btn { min-width: 40px; font-size: 1rem; padding: 4px 8px; }
+  .progress-wrap .mark-btn span { display: none; }
+}
+.legend-star { color: var(--warn); }
+.cell-star {
+  position: absolute;
+  top: -5px;
+  left: -4px;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--warn);
+  -webkit-text-stroke: 3px var(--panel);
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+
 .timer {
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;

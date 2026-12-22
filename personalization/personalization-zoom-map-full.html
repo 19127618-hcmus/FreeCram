@@ -297,10 +297,11 @@ li>ul{margin:2px 0 4px}li.p>.x{font-weight:600}
 #book .fall{background:light-dark(#1d253840,#0008)}
 #book .cast{right:auto;width:240px;background:linear-gradient(90deg,light-dark(#1d253866,#000c),light-dark(#1d253826,#0005) 35%,#0000)}
 /* on touch screens: the page itself is folded over, no copies of it (see foldPage) */
-.fold{position:absolute;pointer-events:none;z-index:1}.fold.turned{z-index:3;transform-origin:0 0;background:light-dark(#f8f6f1,#262d39);will-change:transform}
+.fold{position:absolute;pointer-events:none;z-index:1}.fold.turned{z-index:3;transform-origin:0 0;will-change:transform}.fold .sheet{position:absolute;inset:0;overflow:hidden;background:light-dark(#f8f6f1,#262d39)}
 .fold i{position:absolute;left:0;will-change:transform}
 .fold .cast{width:150px;background:linear-gradient(90deg,light-dark(#1d253866,#000c),light-dark(#1d253826,#0005) 35%,#0000)}
-.fold .curl{width:120px;background:linear-gradient(90deg,light-dark(#1d253859,#05070c99),light-dark(#fff,#ffffff26) 24%,light-dark(#1d253824,#0005) 58%,#0000)}
+/* one soft bend: the light only fades towards the flat paper, a second dark band would look like a second sheet */
+.fold .curl{width:200px;background:linear-gradient(90deg,light-dark(#1d25384d,#05070c80),light-dark(#1d253814,#05070c1f) 9%,light-dark(#fff,#ffffff1c) 24%,light-dark(#fff9,#ffffff0f) 55%,#fff0)}
 .fold .rim{left:100%;top:0;height:100%;width:26px;background:linear-gradient(90deg,light-dark(#1d253840,#0009),#0000)}
 /* another book: a paperback with a printed cover */
 #book.change{background:radial-gradient(75% 65% at 50% 42%,light-dark(#fff,#2b3445),light-dark(#cdd4e0,#090b10))}
@@ -4951,10 +4952,10 @@ addEventListener('load', () => setTimeout(() => ['Playfair Display', 'Oswald'].f
 // strip; that took over 1 GB on an iPhone, which then closed the page.
 const touch = matchMedia('(pointer:coarse)');
 function foldPage(old, v, fwd){
-  const W = v.offsetWidth, H = v.offsetHeight, A = fwd ? old : v, a = .2, c = Math.cos(a), s = Math.sin(a), M = 2 * (W + H), far = W * c + H * s, px = x => x + 'px';
+  const W = v.offsetWidth, H = v.offsetHeight, A = fwd ? old : v, a = .11, c = Math.cos(a), s = Math.sin(a), M = 2 * (W + H), far = W * c + H * s, px = x => x + 'px';
   const box = {left:px(v.offsetLeft), top:px(v.offsetTop), width:px(W), height:px(H)}, rod = cls => { const e = document.createElement('i'), up = W * s + 20; e.className = cls; Object.assign(e.style, {top:px(-up), height:px(up + H * c + 20), transformOrigin:`0 ${px(up)}`}); return e; };
   const cast = rod('cast'), curl = rod('curl'), rim = document.createElement('i'); rim.className = 'rim';
-  const under = div('fold', {...box, overflow:'hidden'}, cast), back = div('fold turned', box, curl, rim);
+  const under = div('fold', {...box, overflow:'hidden'}, cast), back = div('fold turned', box, div('sheet', {}, curl), rim);
   // the fold is the line x * c + y * s = d; a page is kept on one side of it, its back shows the other side
   const side = (d, k) => `polygon(${[[d, M], [d, -M], [d + k * M, -M], [d + k * M, M]].map(([u, w]) => `${px(u * c - w * s)} ${px(u * s + w * c)}`).join()})`;
   const rot = d => `translate(${px(d * c)},${px(d * s)}) rotate(${a}rad)`, ms = 850, ease = x => x < .5 ? 4 * x * x * x : 1 - (2 - 2 * x) ** 3 / 2;

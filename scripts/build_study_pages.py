@@ -37,8 +37,8 @@ HEAD = """<meta name="theme-color" content="#0c0f15">
 """
 LINK = """
  <a id="all-lessons" href="../index.html" aria-label="All lessons"><img src="../icons/icon.svg" alt="" width="36" height="36"><span>All lessons</span></a>"""
-FOOT = """<script src="../ui.js?v=2"></script>
-<script src="learn.js?v=3"></script>
+FOOT = """<script src="../ui.js?v=3"></script>
+<script src="learn.js?v=4"></script>
 <script src="../pwa.js"></script>
 """
 

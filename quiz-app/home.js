@@ -45,14 +45,7 @@
 
   // The light on the card borders follows the mouse. Adapted from Lucian UX/UI Prompt #228,
   // MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#228
-  list.addEventListener("pointermove", function (e) {
-    if (e.pointerType !== "mouse") return;
-    list.querySelectorAll(".lesson-card").forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      c.style.setProperty("--cx", e.clientX - r.left + "px");
-      c.style.setProperty("--cy", e.clientY - r.top + "px");
-    });
-  });
+  window.UI.followMouse(list, ".lesson-card");
 
   root.appendChild(window.UI.renderHeader("", false));
   root.appendChild(el("div", { class: "hero" }, [

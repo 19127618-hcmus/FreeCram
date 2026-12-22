@@ -34,6 +34,10 @@
     getExams: function () {
       return rpc("fc_get_exams", {});
     },
+    // { version, exams } with every question once (see boot.js), or { version } if it is the one sent
+    getBank: function (version) {
+      return rpc("fc_get_bank", { p_version: version || null });
+    },
     // [{ key, kind, title, label, description, pageUrl }] for the start page
     getLessons: function () {
       return rpc("fc_get_lessons", {});

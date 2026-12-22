@@ -4,6 +4,7 @@
 "use strict";
 
 var CACHE = "passforce-v1";
+var BANK = "passforce-bank-v1"; // the questions, kept by boot.js
 var FONTS = "passforce-fonts-v1";
 var SLOW_MS = 5000;
 var REFRESH_MS = 12 * 60 * 60 * 1000;
@@ -87,7 +88,7 @@ self.addEventListener("install", function (e) {
 
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (names) {
-    return Promise.all(names.filter(function (n) { return n.indexOf("passforce-") === 0 && n !== CACHE && n !== FONTS; })
+    return Promise.all(names.filter(function (n) { return n.indexOf("passforce-") === 0 && n !== CACHE && n !== FONTS && n !== BANK; })
       .map(function (n) { return caches.delete(n); }));
   }).then(function () { return self.clients.claim(); }));
 });

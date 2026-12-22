@@ -225,22 +225,6 @@
     touchState();
   }
 
-  function markWrong(deckKey, qid) {
-    var store = loadWrongStore();
-    if (!store[deckKey]) store[deckKey] = {};
-    store[deckKey][qid] = true;
-    saveWrongStore(store);
-  }
-
-  function markCorrect(deckKey, qid) {
-    var store = loadWrongStore();
-    if (store[deckKey] && store[deckKey][qid]) {
-      delete store[deckKey][qid];
-      if (Object.keys(store[deckKey]).length === 0) delete store[deckKey];
-      saveWrongStore(store);
-    }
-  }
-
   function wrongIdsForDeck(deckKey) {
     var store = loadWrongStore();
     return store[deckKey] ? Object.keys(store[deckKey]).map(Number) : [];
@@ -322,11 +306,14 @@
   function recordQuizResults() {
     if (!state.selectedDeck) return;
     var deckKey = state.selectedDeck;
+    var store = loadWrongStore(), wrong = store[deckKey] || {};
     state.questions.forEach(function (q, idx) {
-      var isCorrect = state.answers[idx] === q.answer;
-      if (isCorrect) markCorrect(deckKey, q.id);
-      else markWrong(deckKey, q.id);
+      if (state.answers[idx] === q.answer) delete wrong[q.id];
+      else wrong[q.id] = true;
     });
+    if (Object.keys(wrong).length) store[deckKey] = wrong;
+    else delete store[deckKey];
+    saveWrongStore(store);
   }
 
   // ---- Cumulative score distribution per topic (exam section), across ALL attempts ever made ----
@@ -498,18 +485,27 @@
     return map;
   }
 
+  // Only the id and the option order of each question: the texts are in the loaded decks (see
+  // refreshQuestions). With them, 20 saves could fill the browser's storage and saving would stop.
   function writeSaves(map) {
-    saveJson(SAVES_STORAGE_KEY, map);
+    var out = {};
+    Object.keys(map).forEach(function (slot) {
+      out[slot] = Object.assign({}, map[slot], { questions: (map[slot].questions || []).map(function (q) {
+        return { id: q.id, options: (q.options || []).map(function (o) { return { letter: o.letter }; }) };
+      }) });
+    });
+    saveJson(SAVES_STORAGE_KEY, out);
   }
 
   // Runs at start-up and after cloud data arrives.
   function runSavesCleanup() {
     var map = loadSaves();
     var cleaned = cleanupSaves(map, Date.now());
-    if (Object.keys(cleaned).length !== Object.keys(map).length) {
-      writeSaves(cleaned);
-      touchState();
-    }
+    var removed = Object.keys(cleaned).length !== Object.keys(map).length;
+    // Saves written by an older version still hold the texts.
+    var full = Object.keys(cleaned).some(function (slot) { return cleaned[slot].questions[0].question !== undefined; });
+    if (removed || full) writeSaves(cleaned);
+    if (removed) touchState();
   }
 
   function savesList() {
@@ -562,14 +558,14 @@
     touchState();
   }
 
-  // A saved run keeps its own copy of each question. Swap in the current text (question,
-  // explanation, answer…) from the loaded deck so edits show up, keeping the saved option order.
+  // Puts the texts of the loaded deck into the questions of a saved run, keeping the saved option
+  // order. Null if the deck no longer has one of them.
   function refreshQuestions(saved, deck) {
     var byId = {};
     deck.questions.forEach(function (q) { byId[q.id] = q; });
+    if (!saved.every(function (sq) { return byId[sq.id]; })) return null;
     return saved.map(function (sq) {
       var q = byId[sq.id];
-      if (!q) return sq;
       var byLetter = {};
       q.options.forEach(function (o) { byLetter[o.letter] = o; });
       var options = (sq.options || []).map(function (o) { return byLetter[o.letter]; }).filter(Boolean);
@@ -581,14 +577,15 @@
   function resumeInProgress(slot) {
     var snap = loadInProgress(slot);
     if (snap && snap.examKey && EXAMS[snap.examKey]) setExam(snap.examKey);
-    if (!snap || !DECKS[snap.deckKey]) { clearInProgress(slot); render(); return; }
+    var questions = snap && DECKS[snap.deckKey] ? refreshQuestions(snap.questions, DECKS[snap.deckKey]) : null;
+    if (!questions) { clearInProgress(slot); render(); return; }
     state.selectedDeck = snap.deckKey;
     state.mode = snap.mode || "practice";
     state.isWrongReview = !!snap.isWrongReview;
     state.runKind = snap.runKind || (snap.isWrongReview ? "review" : "");
     state.slotKey = slot;
     state.runId = snap.runId || null;
-    state.questions = refreshQuestions(snap.questions, DECKS[snap.deckKey]);
+    state.questions = questions;
     state.current = snap.current || 0;
     state.answers = snap.answers || {};
     state.locked = snap.locked || {};

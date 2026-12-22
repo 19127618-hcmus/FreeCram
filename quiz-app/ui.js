@@ -66,9 +66,10 @@
       thumb.style.right = at.right + "px";
     }
     // Fires once when the group gets its size, before it is painted, then on every resize.
-    new ResizeObserver(function () {
+    new ResizeObserver(function (_, observer) {
+      if (!group.isConnected) { observer.disconnect(); return; } // replaced by the next render
       var active = group.querySelector("button.active");
-      if (!active || !group.isConnected) return;
+      if (!active) return;
       var at = { left: active.offsetLeft, right: group.clientWidth - active.offsetLeft - active.offsetWidth };
       var from = thumbAt[key];
       thumb.style.transition = "none";
@@ -84,6 +85,27 @@
       thumbAt[key] = at;
     }).observe(group);
     return group;
+  }
+
+  // The light that follows the mouse: sets its place on every element of root that matches selector.
+  // At most once per frame, and all positions are read before any is written (one layout, not one each).
+  function followMouse(root, selector) {
+    var x, y, waiting = false;
+    root.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      x = e.clientX; y = e.clientY;
+      if (waiting) return;
+      waiting = true;
+      requestAnimationFrame(function () {
+        waiting = false;
+        var all = Array.from(root.querySelectorAll(selector));
+        var at = all.map(function (t) { return t.getBoundingClientRect(); });
+        all.forEach(function (t, i) {
+          t.style.setProperty("--cx", x - at[i].left + "px");
+          t.style.setProperty("--cy", y - at[i].top + "px");
+        });
+      });
+    });
   }
 
   // A score as a ring; cls is good | warn | bad.
@@ -167,5 +189,5 @@
     return el("header", { class: "top" }, [el("div", { class: "brand-row" }, brand)].concat(extra || [], [renderThemeSwitch()]));
   }
 
-  window.UI = { el: el, icon: icon, ring: ring, slidingThumb: slidingThumb, renderHeader: renderHeader, renderThemeSwitch: renderThemeSwitch };
+  window.UI = { el: el, icon: icon, ring: ring, slidingThumb: slidingThumb, followMouse: followMouse, renderHeader: renderHeader, renderThemeSwitch: renderThemeSwitch };
 })();

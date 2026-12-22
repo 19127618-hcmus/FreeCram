@@ -8,7 +8,7 @@ can't be reached. The data they are made from is described in quiz_data.py.
 """
 import json
 
-from quiz_data import DATA, ROOT, load_decks, load_lessons, read
+from quiz_data import DATA, FIELDS, ROOT, load_lessons, load_questions, read
 
 OUT = ROOT / "quiz-app"
 
@@ -26,14 +26,16 @@ def main():
     for x in lessons:
         if x["kind"] != "exam":
             continue
-        decks = load_decks(x["key"])
-        for d in decks.values():
-            for q in d["questions"]:
-                del q["qid"]
-        exams[x["key"]] = {"title": x["title"], "label": x["label"], "decks": decks,
-                           "meta": read(DATA / x["key"] / "exam_meta.json")}
+        # Every question once, in the shape of fc_get_bank() (schema.sql); boot.js writes out the decks.
+        bank = load_questions(x["key"])
+        decks = {k: {"label": d["label"], "questions": [[q["id"], q["q"]] for q in d["questions"]]}
+                 for k, d in read(DATA / x["key"] / "decks.json").items()}
+        used = sorted({i for d in decks.values() for _, i in d["questions"]})
+        exams[x["key"]] = {"title": x["title"], "label": x["label"],
+                           "meta": read(DATA / x["key"] / "exam_meta.json"),
+                           "questions": {i: {f: bank[i][f] for f in FIELDS} for i in used}, "decks": decks}
         print(f"{x['key']}: {len(decks)} decks, {sum(len(d['questions']) for d in decks.values())} questions")
-    write_js("data.js", "EXAMS", exams)
+    write_js("data.js", "EXAMS", exams, separators=(",", ":"))
     write_js("lessons.js", "LESSONS", lessons, indent=1)
 
 

@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A zoomable knowledge map (mind map) of Salesforce Personalization in Marketing Cloud Next. Sixteen topics sit in five colored rows, from understanding the product to measuring results. Click a tile to zoom into a topic, then a section; a small map always marks the current position. Includes search, on-screen arrows for previous and next, and sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&family=Oswald:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eceef2);--mut:light-dark(#545b69,#a7aebb);--line:light-dark(#d9dce2,#2d333d);--soft:light-dark(#f3f4f6,#191e26);
 --mix:light-dark(#000,#fff);--side:248px;--disp:"Red Hat Display",system-ui,sans-serif}
@@ -125,6 +125,34 @@ li>ul{margin:2px 0 4px}li.p>.x{font-weight:600}
 }
 @media(max-width:560px){.row div{grid-auto-flow:row;grid-template-columns:1fr 1fr}.tile{min-height:74px}.tile span{display:none}#lv{width:78px}}
 #vs{position:relative;height:100%;overflow:hidden}
+
+/* moving between sections: the whole page turns; into another topic: another book. Only there while it moves. */
+#book{position:absolute;z-index:1;overflow:hidden;pointer-events:none;background:var(--bg)}
+#book .d3{position:absolute;top:0;left:0;height:100%;transform-style:preserve-3d;will-change:transform}
+#book .piece{position:absolute;top:0;height:100%;overflow:hidden;contain:strict;background:var(--bg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#book .piece>.v{inset:0 auto auto 0}
+#book .blank{background:light-dark(#f8f6f1,#262d39)}
+#book .light,#book .fall,#book .cast{position:absolute;inset:0;opacity:0}
+#book .light{--l:light-dark(#1d253859,#05070c99);background:linear-gradient(90deg,var(--l) 4px,#0000 calc(100% - 4px))}
+#book .light.o{background:linear-gradient(270deg,var(--l) 4px,#0000 calc(100% - 4px))}
+#book .fall{background:light-dark(#1d253840,#0008)}
+#book .cast{right:auto;width:240px;background:linear-gradient(90deg,light-dark(#1d253866,#000c),light-dark(#1d253826,#0005) 35%,#0000)}
+/* another book: a paperback with a printed cover */
+#book.change{background:radial-gradient(75% 65% at 50% 42%,light-dark(#fff,#2b3445),light-dark(#cdd4e0,#090b10))}
+#book .paper{position:absolute;top:0;left:0;height:100%;background:#efe8d8;box-shadow:0 30px 60px 6px #0007,0 8px 18px #0005}
+#book .edge{position:absolute;top:0;height:100%;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#0003,#0000 30%),repeating-linear-gradient(90deg,#f6f0e2 0 2px,#d3cab6 2px 3px)}
+#book .inside{background:var(--a);transform:rotateY(180deg)}
+.cover{container-type:inline-size;border-radius:1px 4px 4px 1px;background:var(--p)!important;color:var(--k)}
+.cover>svg{position:absolute;inset:0;width:100%;height:100%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0004,#fff3 1.2%,#0000 3%,#0000 4.6%,#0003 5.4%,#fff2 6.4%,#0000 9%),linear-gradient(115deg,#fff0 30%,#fff2 46%,#fff0 60%),linear-gradient(90deg,#0000 97%,#0002)}
+.print{position:absolute;inset:6cqw 8cqw 7cqw 11cqw;display:flex;flex-direction:column;text-align:center;align-items:center}
+.print.b{justify-content:flex-end}
+.print small{font:600 3.3cqw/1.3 var(--disp);letter-spacing:.16em;text-transform:uppercase}
+.print b{margin:3cqw 0 2.6cqw;font-weight:700;line-height:1.08;text-wrap:balance}
+.print span{font:500 3.9cqw/1.35 var(--disp);max-width:74cqw;text-wrap:balance}
+.fs b{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.01em}
+.fc b{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;line-height:1.16}
+.fd b{font-family:var(--disp);letter-spacing:-.04em}
 </style>
 </head>
 <body>
@@ -3082,7 +3110,7 @@ $('lang').onclick = () => {
   v.innerHTML = viewHTML(cur); where(cur); v.scrollTop = at * v.scrollHeight;
 };
 function show(n){
-  const from = cur, vs = $('vs'), olds = [...vs.children]; olds.slice(0, -1).forEach(e => e.remove());
+  const from = cur, vs = $('vs'); $('book')?.remove(); const olds = [...vs.children]; olds.slice(0, -1).forEach(e => e.remove());
   const old = olds.at(-1);
   if (n === from && !hit) return;
   // the old tile's place, measured before the layout changes
@@ -3100,6 +3128,7 @@ function show(n){
   if (hit) { const e = v.querySelector(`[data-n="${hit.i}"]`); if (e) { e.classList.add('hit'); e.scrollIntoView({block:'center'}); } hit = null; }
   if (!old) return;
   if (still.matches || !v.animate) return old.remove();
+  if (from.d && n.d && from !== n && (n.d === from.d || topicOf(n) !== topicOf(from))) return turn(old, v, from, n);
   const nb = v.getBoundingClientRect(), o = {duration:420, easing:'cubic-bezier(.3,.7,.2,1)', fill:'both'};
   old.inert = true;
   let A1, A2;
@@ -3110,10 +3139,125 @@ function show(n){
     else { vs.append(old); A1 = [{transform:'none', opacity:1}, {opacity:.9, offset:.4}, {transform:small, opacity:0}]; A2 = [{transform:wide, opacity:0}, {transform:'none', opacity:1}]; }
     // keep the outgoing view at its old size while the small map appears or leaves
     const p = vs.getBoundingClientRect(); Object.assign(old.style, {left:ob.left - p.left + 'px', top:ob.top - p.top + 'px', right:'auto', bottom:'auto', width:ob.width + 'px', height:ob.height + 'px'});
-  } else { const s = topics.concat(secs), w = (n.d === from.d && s.indexOf(n) < s.indexOf(from)) ? -60 : 60;
-    A1 = [{opacity:1}, {opacity:0, transform:`translateX(${-w}px)`}]; A2 = [{opacity:0, transform:`translateX(${w}px)`}, {opacity:1, transform:'none'}]; }
+  } else { A1 = [{opacity:1}, {opacity:0}]; A2 = [{opacity:0}, {opacity:1}]; }
   const a2 = v.animate(A2, o); a2.onfinish = () => a2.cancel();
   old.animate(A1, o).onfinish = () => old.remove(); setTimeout(() => old.remove(), 600);
+}
+/* ---- the covers: one drawing for each topic, in map order, 400 x 588 ---- */
+const rep = (n, f) => Array.from({length:n}, (_, i) => f(i)).join('');
+const P = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`, O = (x, y, r, f, z = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${z}/>`;
+const line = (c, w, x = '') => `stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}`;
+const STAR = 'M0-10 2.9-3.6 9.8-3 4.6 1.6 6.1 8.4 0 4.8-6.1 8.4-4.6 1.6-9.8-3-2.9-3.6Z', HEART = 'M0 34C-62-8-46-52-20-52-7-52 0-42 0-35 0-42 7-52 20-52 46-52 62-8 0 34Z';
+// paper, ink, second colour (also the inside of the cover), typeface, title at the top or bottom, drawing
+const COVERS = [
+  ['#f4ead7','#1c2b4a','#e2492f','s','t', () => rep(5, r => rep(8, c => { const x = c * 60 - 10 + r % 2 * 30, y = 292 + r * 62, on = r === 2 && c === 3, f = on ? '#e2492f' : ['#b9c0c4','#9ca8b1','#7f8f9d','#5f7388','#3f5570'][r];
+    return P(`M${x - 27} ${y + 84}v-32a27 27 0 0 1 54 0v32z`, f, line('#f4ead7', 3)) + O(x, y, 17, f, line('#f4ead7', 3)); }))],
+  ['#b3202a','#fdf1dc','#f2b544','c','t', () => [['#7d121b','#5f0c14','#94202a'],['#d98f2b','#b8741d','#f2b544'],['#e3d3b4','#c9b691','#fdf1dc']].map(([l, r, t], i) => { const y = 470 - i * 78;
+    return P(`M60 ${y}l140 70v34l-140-70z`, l) + P(`M340 ${y}l-140 70v34l140-70z`, r) + P(`M200 ${y - 70}l140 70-140 70-140-70z`, t); }).join('') + O(200, 314, 17, '#b3202a')],
+  ['#14284b','#f3f7ff','#7fb2e5','s','t', () => O(318, 276, 34, '#f8edc9') + O(318, 276, 50, '#f8edc922') + P('M0 470 95 330 165 420 245 300 400 480V588H0z', '#3c5f94') + P('M95 330l-34 50 18-6 14 16 16-14 18 10zM245 300l-40 60 20-8 16 20 20-16 26 10z', '#f3f7ff') + P('M0 520Q110 450 220 505T400 480V588H0z', '#dfeafa') +
+    [[52,520,1],[92,535,1.3],[318,512,1.2],[356,528,1.6]].map(([x, y, s]) => P('M0-62 17-32H9L24-8H14L30 20H-30L-14-8H-24L-9-32H-17Z', '#0d1c37', `transform="translate(${x} ${y})scale(${s})"`)).join('') + rep(46, i => O(i * 97 % 400, 235 + i * 61 % 300, 1.4 + i % 3, '#fff', 'opacity=".8"'))],
+  ['#f0b92d','#231a08','#c4452c','c','b', () => '<g transform="translate(20 4)scale(.9)">' + O(200, 190, 150, '#f7d061') + [[92,3],[200,6],[308,9]].map(([x, n]) => rep(n, i => { const y = 322 - i * 23; return P(`M${x - 46} ${y - 13}v13a46 15 0 0 0 92 0v-13z`, '#a5342060') + P(`M${x - 46} ${y - 13}v13a46 15 0 0 0 92 0v-13z`, i % 2 ? '#c4452c' : '#d9573a') + `<ellipse cx="${x}" cy="${y - 13}" rx="46" ry="15" fill="#fbe8b2" ${line('#231a08', 2.5)}/>`; })).join('') + P(STAR, '#231a08', 'transform="translate(308 78)scale(2.6)"') + P('M30 338H370', 'none', line('#231a08', 5)) + '</g>'],
+  ['#0d1013','#eef6f4','#25c2a0','d','t', () => rep(10, i => `<ellipse cx="200" cy="${405 - i * 1.5}" rx="${12 + i * 13}" ry="${16 + i * 15.5}" fill="none" ${line(i % 3 === 1 ? '#25c2a0' : '#8be3cf', 5, `stroke-dasharray="${60 + i * 37} ${14 + i % 4 * 9} ${30 + i * 23} 16" transform="rotate(${i * 47 - 90} 200 400)"`)}/>`) +
+    P('M200 400 262 352 318 420 246 492zM262 352 292 282M246 492 170 530M200 400 128 356', 'none', line('#ffcf5c', 2.5)) + [[200,400,9],[262,352,7],[318,420,9],[246,492,7],[292,282,6],[170,530,6],[128,356,7]].map(([x, y, r]) => O(x, y, r, '#ffcf5c', line('#0d1013', 3))).join('')],
+  ['#e9e3cf','#123c33','#d8492b','s','b', () => `<rect width="400" height="352" fill="#1d5b4c"/>` + [[95,90,'#2a7462'],[300,235,'#2a7462']].map(([x, y, c]) => rep(6, i => P('M-60-8C-54-58 6-62 40-40S74 22 40 46-66 42-60-8Z', i % 2 ? '#1d5b4c' : c, `transform="translate(${x} ${y})rotate(${i * 5})scale(${2.5 - i * .4})"`))).join('') +
+    P('M-10 300C80 330 95 230 160 220S210 120 290 112', 'none', line('#f4e9c6', 6, 'stroke-dasharray="2 14"')) + P('M290 116C262 78 254 66 254 46A36 36 0 0 1 326 46C326 66 318 78 290 116Z', '#d8492b') + O(290, 47, 14, '#f4e9c6')],
+  ['#f26a2e','#fff6e6','#1f2a44','d','t', () => P('M-20 540C120 600 150 470 90 430S60 320 170 350', 'none', line('#1f2a44', 15)) + `<g transform="translate(196 357)rotate(15)"><rect x="-32" y="-27" width="66" height="54" rx="12" fill="#1f2a44"/><rect x="34" y="-19" width="30" height="9" rx="3" fill="#fff6e6"/><rect x="34" y="10" width="30" height="9" rx="3" fill="#fff6e6"/></g>` +
+    `<rect x="286" y="318" width="150" height="150" rx="26" fill="#fff6e6"/>` + O(352, 393, 46, '#f5d9bb') + `<rect x="330" y="372" width="11" height="26" rx="5" fill="#1f2a44"/><rect x="362" y="372" width="11" height="26" rx="5" fill="#1f2a44"/>` + P('M268 330l-20-22M256 352l-26-2M282 312l-6-28', 'none', line('#ffd35c', 7))],
+  ['#fbeee6','#7c1028','#d81e46','s','t', () => rep(9, i => P(HEART, ['#d81e46','#fbeee6','#f0849a'][i % 3], `transform="translate(200 ${425 - i * 1.5})scale(${3.3 - i * .36})"`)) + P('M-5 425H108l16-30 24 78 28-128 26 116 16-36H405', 'none', line('#7c1028', 6))],
+  ['#2b1038','#fbe9c6','#e9a93a','s','t', () => rep(24, i => P(`M200 440 ${200 + 520 * Math.cos(i * .2618)} ${440 + 520 * Math.sin(i * .2618)} ${200 + 520 * Math.cos(i * .2618 + .1309)} ${440 + 520 * Math.sin(i * .2618 + .1309)}z`, '#3d1a4e')) + [-34,34,-17,17,0].map((a, i) => `<g transform="rotate(${a} 200 640)"><rect x="138" y="${i === 4 ? 292 : 322}" width="124" height="186" rx="12" fill="${['#8d3f6d','#8d3f6d','#c9617c','#c9617c','#fbe9c6'][i]}" ${line('#2b1038', 4)}/>${i === 4 ? P(STAR, '#e9a93a', 'transform="translate(200 385)scale(4.4)"') : O(200, 392, 24, '#2b103855')}</g>`).join('')],
+  ['#f6f1e4','#16181d','#e0321c','c','b', () => '<g transform="translate(40 12)scale(.8)">' + rep(7, i => { const r = 24 + i * 21; return O(200, 178, r, 'none', `stroke="#16181d" stroke-width="9" stroke-dasharray="${6.283 * r - 30} 30" transform="rotate(${i * 137} 200 178)"`); }) + rep(6, i => { const a = i * 2.2 + .6, r = 24 + i * 21; return P(`M${200 + r * Math.cos(a)} ${178 + r * Math.sin(a)}L${200 + (r + 21) * Math.cos(a)} ${178 + (r + 21) * Math.sin(a)}`, 'none', 'stroke="#16181d" stroke-width="9"'); }) + O(200, 178, 12, '#e0321c') + '</g>'],
+  ['#f7c9a0','#4a1c2c','#c93f3a','d','t', () => `<rect x="42" y="272" width="316" height="262" rx="16" fill="#4a1c2c"/><clipPath id="cw"><path d="M52 308H348V516a8 8 0 0 1-8 8H60a8 8 0 0 1-8-8z"/></clipPath><g clip-path="url(#cw)"><rect x="52" y="308" width="296" height="216" fill="#ffb26b"/>${O(200, 430, 92, '#ffcf87')}${O(200, 430, 62, '#fff0c4')}${P('M40 440 120 372 180 430 262 356 360 446V530H40z', '#e2654a')}${P('M40 470Q130 430 210 470T360 458V530H40z', '#a83246')}${P('M40 505Q140 470 230 502T360 494V530H40z', '#6d2140')}</g>` + O(64, 290, 6, '#ff7a66') + O(84, 290, 6, '#ffcf5c') + O(104, 290, 6, '#7fd0a8') + `<rect x="126" y="282" width="212" height="16" rx="8" fill="#6d3a48"/>` + P('M300 470l0 62 15-14 11 25 14-6-11-25 21-2z', '#fff', line('#4a1c2c', 4))],
+  ['#bfe0ea','#12385a','#f05a3c','s','t', () => O(80, 330, 26, '#fff') + O(112, 318, 36, '#fff') + O(150, 332, 26, '#fff') + O(300, 500, 26, '#fff') + O(334, 486, 36, '#fff') + O(370, 502, 26, '#fff') + P('M-10 560C120 560 60 440 160 470S190 560 130 540 150 420 214 418', 'none', line('#12385a', 3.5, 'stroke-dasharray="3 11"')) +
+    P('M196 400 366 290 262 436z', '#fff') + P('M196 400 366 290 232 418 236 462z', '#f05a3c') + P('M236 462 232 418 256 432z', '#b93a22') + P('M232 418 366 290 262 436z', '#f7f3ea') + P('M44 440 104 414 74 462z', '#12385a') + P('M66 448 104 414 74 462z', '#2d6590')],
+  ['#0f4c5c','#fdf3df','#ff8a5b','d','t', () => O(200, 430, 172, '#14606f') + P('M200 330V296', 'none', line('#fdf3df', 7)) + O(200, 288, 13, '#ff8a5b') + `<rect x="68" y="392" width="264" height="66" rx="24" fill="#ff8a5b"/><rect x="88" y="328" width="224" height="186" rx="62" fill="#fdf3df"/><rect x="112" y="360" width="176" height="104" rx="46" fill="#0b2f3a"/>` + O(162, 408, 17, '#7ff0d8') + O(238, 408, 17, '#7ff0d8') + O(168, 402, 5, '#fff') + O(244, 402, 5, '#fff') + P('M182 436q18 14 36 0', 'none', line('#7ff0d8', 5)) + P('M112 588c0-50 36-62 88-62s88 12 88 62z', '#fdf3df') + P(HEART, '#ff8a5b', 'transform="translate(200 566)scale(.3)"')],
+  ['#efe9dc','#22252e','#2c6fbb','s','b', () => [[118,'#2c6fbb','A',188],[282,'#e0533d','B',142]].map(([x, c, s, y]) => { const w = 14 + (y - 120) * .36, q = 14 + (300 - 120) * .36; return P(`M${x - w} ${y}q${w / 2}-12 ${w} 0t${w} 0L${x + q} 300q4 14-12 14H${x - q + 12}q-16 0-12-14z`, c) + P(`M${x - 14} 56V120L${x - q} 300q-4 14 12 14H${x + q - 12}q16 0 12-14L${x + 14} 120V56M${x - 22} 54H${x + 22}`, 'none', line('#22252e', 6)) + O(x - 12, y + 34, 7, '#fff8') + O(x + 14, y + 58, 5, '#fff8') + O(x + 2, y - 30, 5, c) + O(x - 5, y - 62, 3.5, c) + `<text x="${x}" y="292" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="46" fill="#fff">${s}</text>`; }).join('')],
+  ['#22265c','#fff4d2','#ffc93c','c','t', () => rep(14, i => P('M0-128V-164', 'none', line('#ffc93c', i % 2 ? 5 : 9, `transform="translate(200 402)rotate(${i * 25.7})"`))) + O(200, 402, 104, '#ffc93c22') + P('M168 484C168 452 124 440 124 392A76 76 0 0 1 276 392C276 440 232 452 232 484z', '#ffc93c') + P('M182 484V420l-16-22M218 484V420l16-22M182 420H218', 'none', line('#22265c', 5)) + `<rect x="166" y="488" width="68" height="13" rx="6" fill="#fff4d2"/><rect x="170" y="506" width="60" height="13" rx="6" fill="#fff4d2"/><rect x="182" y="524" width="36" height="12" rx="6" fill="#fff4d2"/>`],
+  ['#f3e3c0','#233a37','#d9572f','s','b', () => `<rect width="400" height="350" fill="#f7cf86"/>` + O(200, 138, 104, '#fbe0a4') + O(200, 138, 68, '#d9572f') + P('M0 226 80 130 140 196 232 96 330 200 400 150V350H0z', '#5d8a80') + P('M232 96 206 124 222 132 236 122 250 136 262 128z', '#fff6df') + P('M0 250Q110 190 220 226T400 214V350H0z', '#3a665d') + P('M0 300Q150 236 400 268V350H0z', '#233a37') + P('M150 350C190 314 312 316 286 288S204 268 232 246L238 247C226 266 328 268 336 296S262 326 262 350z', '#f7e7c0')],
+];
+function coverOf(t){
+  const i = topics.indexOf(t), [p, k, a, face, at, art] = COVERS[i], e = document.createElement('div');
+  // as large as the length of the title and its longest word allow
+  const size = Math.min(13.5, 64 / Math.sqrt(t.t.length + 4) * (face === 'c' ? 1.1 : 1), 76 / Math.max(...t.t.split(' ').map(w => w.length)) / .62);
+  e.className = 'piece cover f' + face; e.style.cssText = `--p:${p};--k:${k};--a:${a}`;
+  e.innerHTML = `<svg viewBox="0 0 400 588" preserveAspectRatio="none" aria-hidden="true">${art()}</svg><div class="print ${at}"><small>${stage(t.g)} · ${i + 1}</small><b style="font-size:${size.toFixed(1)}cqw">${esc(t.t)}</b><span>${esc(t.s)}</span></div>`;
+  return e;
+}
+/* ---- the book: copies of both pages move on top of the new page, which is already in place and usable ---- */
+const topicOf = n => n.d === 2 ? n.p : n;
+const placeOf = n => topics.indexOf(topicOf(n)) * 100 + (n.d === 2 ? n.p.c.indexOf(n) + 1 : 0);
+const div = (cls, style, ...kids) => { const e = document.createElement('div'); e.className = cls; Object.assign(e.style, style); e.append(...kids); return e; };
+// the typefaces of the covers are fetched while nothing else happens, so the first cover already has them
+addEventListener('load', () => setTimeout(() => ['Playfair Display', 'Oswald'].forEach(f => document.fonts?.load(`700 20px "${f}"`, 'Aạ').catch(() => {})), 800));
+function turn(old, v, from, n){
+  const W = v.offsetWidth, H = v.offsetHeight, fwd = placeOf(n) > placeOf(from), change = topicOf(n) !== topicOf(from), px = x => x + 'px', scrolls = [];
+  // the part of a page from x on, w wide; no page: blank paper
+  const piece = (page, x, w) => {
+    const e = div('piece' + (page ? '' : ' blank'), {left:0, width:px(w)});
+    if (page) { const c = page.cloneNode(true); c.querySelector('#tag')?.removeAttribute('id'); Object.assign(c.style, {left:px(-x), width:px(W), height:px(H)}); e.append(c); scrolls.push([c, page.scrollTop]); }
+    return e;
+  };
+  const put = (e, cls) => { const l = div(cls, {}); e.append(l); return l; };
+  const plays = [], run = (e, frames, o) => plays.push(() => e.animate(frames, {fill:'both', ...o}));
+  const eye = Math.max(1800, W * 2.6), ms = change ? 2100 : W > 620 ? 1100 : 900;
+  const b = div(change ? 'change' : '', {left:px(v.offsetLeft), top:px(v.offsetTop), width:px(W), height:px(H), perspective:px(eye)});
+  b.id = 'book'; b.inert = true; b.setAttribute('aria-hidden', 'true');
+  (change ? changeBook : turnPage)();
+  old.remove(); $('vs').prepend(b); // the new page stays the last one
+  scrolls.forEach(([c, y]) => { c.scrollTop = y; });
+  // Everything is painted at the first position before it starts to move, or a slow phone would skip the start.
+  const moves = plays.map(f => { const m = f(); m.pause(); return m; });
+  requestAnimationFrame(() => requestAnimationFrame(() => { moves.forEach(m => m.play()); setTimeout(() => b.remove(), ms + 30); }));
+
+  // The whole page is one leaf, bound at its left edge. It is cut into narrow strips, each hanging on the one before;
+  // the free edge starts first and the bend runs to the binding, so it rolls over like soft paper.
+  function turnPage(){
+    const [A, B] = fwd ? [old, v] : [v, old], N = Math.max(14, Math.min(26, Math.round(W / 38))), at = k => Math.round(k * W / N), T = 32, rad = Math.PI / 180;
+    const LEAD = .5, END = .79, tilt = k => 11 * k / N, off = k => H / 2 * Math.tan(tilt(k) * rad); // END: from here on the leaf is out of view. tilt: the lower corner comes up first
+    const o = {duration:ms, easing:'linear'}, wave = f => Array.from({length:T + 1}, (_, i) => f((fwd ? i / T : 1 - i / T) * END)); // going back is the same film, backwards
+    const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
+    const angle = (k, t) => 180 * ease((t - LEAD * (1 - k / (N - 1))) / (1 - LEAD));
+    // how far right the leaf reaches, as seen on the screen: its shadow falls there
+    const reach = t => { let x = 0, z = 0, m = 0; for (let k = 0; k < N; k++) { const a = angle(k, t) * rad; x += Math.cos(a) * W / N; z += Math.sin(a) * W / N; m = Math.max(m, W / 2 + (x - W / 2) * eye / (eye - z)); } return m; };
+    const under = piece(B, 0, W); b.append(under);
+    run(put(under, 'fall'), wave(t => ({opacity:1 - t / END})), o);
+    run(put(under, 'cast'), wave(t => ({opacity:Math.min(1, t * 6), transform:`translateX(${reach(t) - 12}px) skewX(-7deg)`})), o);
+    let on = b;
+    for (let k = 0; k < N; k++) {
+      // strip k lies between the slanted lines k and k + 1; it turns about line k, so the paper stays in one piece
+      const l = k ? off(k) : 0, r = k < N - 1 ? off(k + 1) : 0, m = Math.ceil(Math.max(l, r)) + 4, x = at(k) - m, w = at(k + 1) - at(k), full = w + 2 * m, more = k < N - 1 ? 1.5 : 0;
+      const s = div('d3', {width:px(W), transformOrigin:`${at(k)}px 50%`}), front = piece(A, x, full), back = piece(null, 0, full);
+      const cutOut = f => `polygon(${[[m + l, 0], [m + w + r + more, 0], [m + w - r + more, H], [m - l, H]].map(([a, y]) => `${f(a)}px ${y}px`).join()})`;
+      front.style.clipPath = cutOut(a => a); back.style.clipPath = cutOut(a => full - a);
+      front.style.left = back.style.left = px(x); back.style.transform = 'rotateY(180deg)'; s.append(front, back); on.append(s); on = s;
+      run(s, wave(t => ({transform:`rotate(${k ? tilt(k) : 0}deg) rotateY(${-(angle(k, t) - (k ? angle(k - 1, t) : 0))}deg) rotate(${k ? -tilt(k) : 0}deg)`})), o);
+      // the light at a joint is the same on both strips, so it runs over the bend without steps
+      const joint = j => wave(t => { const a = j <= 0 ? angle(0, t) : j >= N ? angle(N - 1, t) : (angle(j - 1, t) + angle(j, t)) / 2; return {opacity:Math.sin(a * rad) ** 1.4}; });
+      const lit = (f, cls, j, lean) => { const e = put(f, cls); Object.assign(e.style, {left:px(m - 4), width:px(w + 8), transform:`skewX(${lean}deg)`}); run(e, joint(j), o); };
+      [[front, k, k + 1, -tilt(k + .5)], [back, k + 1, k, tilt(k + .5)]].forEach(([f, a, z, lean]) => { lit(f, 'light', a, lean); lit(f, 'light o', z, lean); });
+    }
+  }
+
+  // The old book closes and leaves, the new one comes in, shows its cover and opens at the new page.
+  function changeBook(){
+    const s = fwd ? 1 : -1, phone = W <= 620, shape = phone ? .73 : .68, face = phone ? -10 : -20, C = Math.min(W, Math.round(H * shape)), K = Math.min(H, Math.round(C / shape)), S = Math.min(.8, W * .72 / C), D = 46;
+    const pose = (x, y, ry, rz, k, mid, half = K / 2) => `translate(${W / 2 + x}px,${H / 2 + y}px) rotateY(${ry}deg) rotate(${rz}deg) scale(${k}) translate(${-mid}px,${-half}px)`;
+    const open = pose(0, 0, 0, 0, 1, W / 2, H / 2), shut = pose(0, 0, face, 0, S, C / 2), rest = pose(0, 0, face * .65, 0, S * 1.02, C / 2), away = k => pose(k * (W / 2 + C * S), H * .04, face - k * 18, k * 7, S * .94, C / 2);
+    const make = (page, x) => {
+      const cover = coverOf(topicOf(x)), inside = div('piece inside', {left:0, width:px(C), height:px(K)}), leaf = piece(page, 0, W);
+      Object.assign(cover.style, {left:0, width:px(C), height:px(K)}); inside.style.setProperty('--a', cover.style.getPropertyValue('--a'));
+      const board = div('d3', {width:px(C), transformOrigin:'0 50%'}, cover, inside);
+      const whole = div('d3', {width:px(W), transformOrigin:'0 0'}, div('paper', {width:px(C), height:px(K)}), div('edge', {left:px(C), width:px(D), height:px(K)}), leaf, board);
+      return {whole, board, leaf, shade:put(leaf, 'fall')};
+    };
+    const a = make(old, from), z = make(v, n), IN = 'cubic-bezier(.5,0,.8,.5)', OUT = 'cubic-bezier(.15,.7,.2,1)', BOTH = 'cubic-bezier(.6,0,.2,1)';
+    const up = 'translateZ(1px) rotateY(-180deg)', down = 'translateZ(1px) rotateY(0deg)', full = 'inset(0 0 0 0)', cut = `inset(0 ${W - C}px ${H - K}px 0)`; // a page of another shape is cut to the size of the book under the cover
+    b.append(a.whole, z.whole);
+    const close = {duration:680, easing:BOTH}, reopen = {duration:760, delay:ms - 760, easing:BOTH};
+    run(a.board, [{transform:up}, {transform:down}], close); run(a.shade, [{opacity:0}, {opacity:1}], close); run(a.leaf, [{clipPath:full}, {clipPath:cut}], {duration:400, easing:'cubic-bezier(.5,0,.3,1)'});
+    run(a.whole, [{transform:open, easing:BOTH}, {transform:shut, offset:.6, easing:IN}, {transform:away(-s)}], {duration:1130});
+    run(z.whole, [{transform:away(s), easing:OUT}, {transform:shut, offset:.36, easing:'ease-in-out'}, {transform:rest, offset:1 - 760 / (ms - 700), easing:BOTH}, {transform:open}], {duration:ms - 700, delay:700});
+    run(z.board, [{transform:down}, {transform:up}], reopen); run(z.shade, [{opacity:1}, {opacity:0}], reopen); run(z.leaf, [{clipPath:cut}, {clipPath:full}], phone ? {duration:380, delay:ms - 380, easing:'ease-in-out'} : reopen); // on a phone the page gets longer, so only once the cover is out of the way
+  }
 }
 const zoomOut = () => { if (cur.d) go(cur.d === 2 ? cur.p.id : 'map'); };
 const zoomIn = el => { if (cur.d === 2) return; const b = el?.closest?.('.tile,.sec') || document.querySelector('#vs .v:last-child :is(.tile,.sec):hover'); go(b ? b.dataset.go : last[cur.id] || (cur.d ? cur.c[0] : topics[0]).id); };

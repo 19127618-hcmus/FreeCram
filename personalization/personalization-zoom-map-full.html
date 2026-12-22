@@ -41,6 +41,8 @@ code{font:500 .9em ui-monospace,Menlo,monospace;background:var(--soft);padding:1
 #zoom{flex:none;display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;height:44px}
 #zoom>button{width:42px;height:42px;text-align:center;font-size:22px;line-height:1;border-radius:7px}
 #zoom button:hover:not(:disabled){background:var(--soft)}#zoom button:disabled{opacity:.3;cursor:default}
+#lang{flex:none;display:flex;align-items:center;height:44px;padding:0 4px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:600;color:var(--mut)}
+#lang span{padding:7px 8px;border-radius:6px;line-height:1.2}#lang .on{background:var(--ink);color:var(--bg)}
 #lv{width:104px;text-align:center;font-size:13px;line-height:1.2;color:var(--mut)}#lv b{display:block;color:var(--ink);font-size:14px}
 
 /* views */
@@ -107,6 +109,7 @@ li>ul{margin:2px 0 4px}li.p>.x{font-weight:600}
 #pad button{height:48px;min-width:56px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;padding:0 14px;white-space:nowrap}
 #pad button:hover:not(:disabled){background:color-mix(in srgb,var(--bg) 20%,transparent)}#pad button:disabled{opacity:.3;cursor:default}
 #pad :focus-visible{outline-color:var(--bg);outline-offset:-3px}
+#po .at{display:none}
 #pad svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .z .v{padding-bottom:96px}
 @media(max-width:860px){
@@ -129,6 +132,7 @@ li>ul{margin:2px 0 4px}li.p>.x{font-weight:600}
  <nav id="crumbs" aria-label="Your position"></nav>
  <div id="find"><input id="q" type="search" placeholder="Search the map" aria-label="Search the map" autocomplete="off"><div id="res" hidden></div></div>
  <div id="zoom" role="group" aria-label="Zoom"><button id="zo" aria-label="Zoom out" title="Zoom out (Esc)">−</button><div id="lv" aria-live="polite"></div><button id="zi" aria-label="Zoom in" title="Zoom in (+)">+</button></div>
+ <button id="lang"><span lang="en">EN</span><span lang="vi">VI</span></button>
 </header>
 <main id="main">
  <aside id="side" aria-label="You are here" hidden><div id="mini"></div><p id="here"></p><div id="sw"><h2 id="sh"></h2><div id="sib"></div></div></aside>
@@ -1654,6 +1658,1230 @@ Learning path and sources :: Reading order and every source
     Connector is #367, not #363 {367}
     Web SDK is #369, not #364 {369}
 </script>
+<!-- Vietnamese: "English line => Vietnamese line", without the {sources}. Salesforce terms stay in English.
+     A line that is not here is shown in English, so change the left side too when its English changes. -->
+<script type="text/plain" id="data-vi">
+What Personalization can do :: Capabilities, supported channels and limits => Personalization làm được gì :: Tính năng, các kênh hỗ trợ và giới hạn
+What is Personalization? => Personalization là gì?
+Picks the right content or product for each person and delivers it on the right channel => Chọn đúng content hoặc sản phẩm cho từng người và đưa ra trên đúng kênh
+Runs on Data 360 => Chạy trên Data 360
+Data Spaces separate areas of data => Data Space tách riêng các vùng dữ liệu
+Data Graphs hold precomputed data for fast reads => Data Graph chứa dữ liệu tính sẵn để đọc nhanh
+Delivered in two forms => Có hai dạng
+An app that centralizes personalized experiences across clouds => Một app quản lý tập trung các trải nghiệm cá nhân hóa trên nhiều cloud
+A real-time service that channels call => Một dịch vụ real-time để các kênh gọi tới
+Three ways to choose content => Ba cách chọn content
+By objective, using machine learning => Theo objective, dùng machine learning
+By rules the business sets => Theo rule do doanh nghiệp đặt ra
+By conditions that return specific content => Theo điều kiện, trả về content cụ thể
+Recognize and understand customers => Nhận diện và hiểu khách hàng
+Unified CRM and web profile => Hợp nhất profile từ CRM và web
+React to behavior within the session => Phản ứng với hành vi ngay trong session
+Real-time segments => Real-time segment
+Customers who view certain products join the segment right away => Khách xem một số sản phẩm nhất định sẽ vào segment ngay
+Use that segment to choose content => Dùng segment đó để chọn content
+Does not run if the graph contains both Account and Individual => Không chạy nếu graph chứa cả Account và Individual
+Segments by interest => Segment theo sở thích
+Standard segments based on affinity scores for style or color => Segment thường, dựa trên affinity score về phong cách hoặc màu sắc
+Affinity scores => Affinity score
+Einstein Studio predictions => Dự đoán từ Einstein Studio
+Example: likelihood to buy => Ví dụ: khả năng mua hàng
+Use the result in a Targeting Rule to decide who gets a discount => Dùng kết quả trong Targeting Rule để quyết định ai được giảm giá
+The model must be created in Model Builder => Model phải được tạo trong Model Builder
+Attach the model to a real-time Data Graph => Gắn model vào real-time Data Graph
+Smart recommendations => Gợi ý thông minh
+Products and content => Sản phẩm và content
+An item can be a product, article, property, course or service => Item có thể là sản phẩm, bài viết, bất động sản, khóa học hoặc dịch vụ
+Learns from three groups of behavior => Học từ ba nhóm hành vi
+Discovery: views, category browsing => Discovery: lượt xem, duyệt danh mục
+Consideration: clicks, add to cart, save, share => Consideration: click, add to cart, lưu, chia sẻ
+Conversion: purchase, sign-up, booking => Conversion: mua hàng, đăng ký, đặt chỗ
+The default setup for web, email and Agentforce => Cấu hình mặc định cho web, email và Agentforce
+Promotions and offers => Promotion và offer
+Ranks offers by fit and by business objective => Xếp hạng offer theo mức độ phù hợp và objective kinh doanh
+Learns from interactions with offers and with the products they apply to => Học từ tương tác với offer và với các sản phẩm được áp dụng offer
+Data is usually sparse, so it often relies on the offer description => Dữ liệu thường thưa, nên hay phải dựa vào phần mô tả offer
+By intent in a conversation => Theo intent trong cuộc hội thoại
+Agentforce extracts intent from what the customer says => Agentforce rút ra intent từ lời khách nói
+Current intent takes priority over history => Intent hiện tại được ưu tiên hơn lịch sử
+Buying a gift, for example: the buyer's own tastes are not used => Ví dụ mua quà tặng: không dùng sở thích của chính người mua
+Supports translation across languages => Hỗ trợ dịch giữa các ngôn ngữ
+When there is no data yet: cold start => Khi chưa có dữ liệu: cold start
+New site: finds products with similar meaning from their descriptions => Site mới: tìm sản phẩm có nghĩa gần nhau dựa trên mô tả
+New product: can be recommended immediately => Sản phẩm mới: có thể được gợi ý ngay
+Switches to full personalization once there is enough data => Chuyển sang cá nhân hóa đầy đủ khi đủ dữ liệu
+The fuller the product description, the better the recommendations => Mô tả sản phẩm càng đầy đủ, gợi ý càng tốt
+Supported channels => Các kênh hỗ trợ
+Create, preview and manage with WPM => Tạo, preview và quản lý bằng WPM
+Position, layout and display timing can all be set => Chỉnh được vị trí, bố cục và thời điểm hiển thị
+Hands-on examples: banner, recommendations, popup, carousel => Ví dụ thực hành: banner, gợi ý sản phẩm, popup, carousel
+Developers build components and content zones once => Developer xây component và content zone một lần
+Marketers create and publish without code => Marketer tạo và publish mà không cần code
+Rendered with the native interface => Hiển thị bằng giao diện native
+Preview with a QR code => Preview bằng mã QR
+Supports iOS, Android, React Native and Flutter => Hỗ trợ iOS, Android, React Native và Flutter
+Loop through a product list with Repeater => Lặp qua danh sách sản phẩm bằng Repeater
+Recommend with a Recommender => Gợi ý bằng Recommender
+Product recommendations in a conversation => Gợi ý sản phẩm trong cuộc hội thoại
+Product cards in chat => Product card trong chat
+The site changes its content as the conversation goes on => Site thay đổi content theo diễn biến cuộc hội thoại
+Starts from a search box or a chat bubble => Bắt đầu từ ô tìm kiếm hoặc bong bóng chat
+Results appear in the Chat Window and Content Zones => Kết quả hiện trong Chat Window và Content Zone
+Brings suggestions and insights to teams inside Salesforce apps => Đưa gợi ý và insight cho các team ngay trong app Salesforce
+Other channels through the Decisioning API => Các kênh khác qua Decisioning API
+Processing in bulk: Batch Personalization => Xử lý hàng loạt: Batch Personalization
+Creates decisions for a whole segment => Tạo decision cho cả một segment
+The segment is based on Individual or Unified Individual => Segment dựa trên Individual hoặc Unified Individual
+Filters to people who can be contacted by email or SMS => Lọc ra những người có thể liên hệ qua email hoặc SMS
+Schedule => Lịch chạy
+Follows the segment schedule: every 1, 4, 12 or 24 hours => Theo lịch của segment: mỗi 1, 4, 12 hoặc 24 giờ
+Full: regenerates for everyone => Full: tạo lại cho tất cả mọi người
+Incremental: only people new to the segment => Incremental: chỉ cho người mới vào segment
+Where do the results go? => Kết quả đi đâu?
+Kept in an output DMO for 30 days => Lưu trong output DMO 30 ngày
+Sent to MCE, Azure, SFTP, GCP or S3 through DMO Activation => Gửi sang MCE, Azure, SFTP, GCP hoặc S3 qua DMO Activation
+You must create the DMO Activation yourself => Bạn phải tự tạo DMO Activation
+Multiple languages: Localization => Nhiều ngôn ngữ: Localization
+Translate only the fields that need it; price and SKU are shared => Chỉ dịch những field cần dịch; giá và SKU dùng chung
+How the language is chosen, in order => Thứ tự chọn ngôn ngữ
+1. Locale in the request, configured in the sitemap => 1. Locale trong request, cấu hình ở sitemap
+2. Locale in the customer profile => 2. Locale trong profile khách hàng
+3. Default value => 3. Giá trị mặc định
+When a translation is missing => Khi thiếu bản dịch
+Field not in the schema: the default version is used => Field không có trong schema: dùng bản mặc định
+Field present but empty: it stays empty => Field có nhưng để trống: vẫn trống
+Testing and measurement => Thử nghiệm và đo lường
+Compare Recommenders with each other => So sánh các Recommender với nhau
+Compare dynamic content => So sánh dynamic content
+Compare experiences with an agent => So sánh các trải nghiệm có agent
+Choose the metrics, eligibility conditions and control group => Chọn metric, điều kiện tham gia và control group
+Number of requests, decisions and unique customers => Số request, decision và khách hàng unique
+Used for operational monitoring => Dùng để theo dõi vận hành
+Revenue and orders tied to each Point => Doanh thu và đơn hàng gắn với từng Point
+Use a ready-made model or create your own => Dùng model có sẵn hoặc tự tạo
+Quick start with built-in Use Cases => Bắt đầu nhanh với Use Case có sẵn
+Maximize Revenue for products => Maximize Revenue cho sản phẩm
+Creates the Data Graphs, Content Schema, Recommender and Point => Tạo sẵn Data Graph, Content Schema, Recommender và Point
+Includes the Top Sellers Calculated Insight => Có kèm Calculated Insight Top Sellers
+Maximize Clicks for articles => Maximize Clicks cho bài viết
+Licenses and editions => License và edition
+Editions: Developer, Professional, Enterprise, Unlimited => Edition: Developer, Professional, Enterprise, Unlimited
+A Data 360 license is required => Bắt buộc có license Data 360
+Full version, for high-volume web and mobile apps => Bản đầy đủ, cho web và mobile app có lưu lượng lớn
+Includes 50 million credits => Gồm 50 triệu credit
+20 attribution models => 20 attribution model
+For email, Agentforce, Sales, Service and Loyalty => Cho email, Agentforce, Sales, Service và Loyalty
+Includes 1 million credits => Gồm 1 triệu credit
+2 attribution models => 2 attribution model
+Real-Time add-on: priced by unique customers and interactions => Real-Time add-on: tính giá theo số khách hàng unique và số tương tác
+Limits to know => Các giới hạn cần biết
+10 Recommenders per org => 10 Recommender mỗi org
+MCA or MCE+: 3 objective-based => MCA hoặc MCE+: 3 objective-based
+Returns at most 24 recommendations at a time => Trả về tối đa 24 gợi ý mỗi lần
+60,000 requests per minute => 60.000 request mỗi phút
+Data is fully refreshed every day => Dữ liệu được làm mới toàn bộ mỗi ngày
+25 conditions per filter => 25 điều kiện mỗi filter
+25 Decisions per Point => 25 Decision mỗi Point
+50 conditions per Decision or Experiment => 50 điều kiện mỗi Decision hoặc Experiment
+10 merge fields per Decision => 10 merge field mỗi Decision
+Measurement => Đo lường
+100 Engagement Signals per org => 100 Engagement Signal mỗi org
+25 signals to train each Recommender => 25 signal để train mỗi Recommender
+20 attribution models per org, 10 per Data Space => 20 attribution model mỗi org, 10 mỗi Data Space
+Batch: 20 active jobs per org => Batch: 20 job active mỗi org
+Foundations and concepts :: Three-layer architecture, terms and product differences => Nền tảng và khái niệm :: Kiến trúc ba lớp, thuật ngữ và khác biệt giữa các sản phẩm
+Telling the products apart :: Similar names, different architectures => Phân biệt các sản phẩm :: Tên giống nhau, kiến trúc khác nhau
+A separate app that runs on Data 360 => App riêng, chạy trên Data 360
+Uses Data Graphs, Points, Decisions, Recommenders and WPM => Dùng Data Graph, Point, Decision, Recommender và WPM
+Serves web, email, mobile app, Agentforce and API => Phục vụ web, email, mobile app, Agentforce và API
+The legacy product, formerly Interaction Studio => Sản phẩm đời cũ, trước đây là Interaction Studio
+Has its own Unified Customer Profile and campaign mechanism => Có Unified Customer Profile và cơ chế campaign riêng
+Does not share an architecture with Salesforce Personalization => Không chung kiến trúc với Salesforce Personalization
+Content Personalization in MCN => Content Personalization trong MCN
+The content features built into Marketing Cloud Next => Các tính năng content có sẵn trong Marketing Cloud Next
+Includes merge fields, expressions, dynamic content and repeater => Gồm merge field, expression, dynamic content và repeater
+Dynamic content runs on Salesforce Personalization's Points, Decisions and Targeting Rules => Dynamic content chạy trên Point, Decision và Targeting Rule của Salesforce Personalization
+Three-layer architecture :: Prepare data → Choose content → Display => Kiến trúc ba lớp :: Chuẩn bị dữ liệu → Chọn content → Hiển thị
+1. Data: prepare the data => 1. Data: chuẩn bị dữ liệu
+Profile Data Graph: who the customer is and what they have done => Profile Data Graph: khách là ai và đã làm gì
+Item Data Graph: which products or articles can be recommended => Item Data Graph: sản phẩm hoặc bài viết nào có thể được gợi ý
+Calculated Insight: precomputed figures such as sales and views => Calculated Insight: số liệu tính sẵn như doanh số và lượt xem
+2. Selection: choose what to return => 2. Selection: chọn thứ sẽ trả về
+The Point receives the personalization request => Point nhận request cá nhân hóa
+The Decision checks conditions and chooses content => Decision kiểm tra điều kiện và chọn content
+The Recommender selects and ranks products => Recommender chọn và xếp hạng sản phẩm
+3. Display: show it => 3. Display: hiển thị
+The Experience Template generates the HTML => Experience Template tạo ra HTML
+WPM ties the Point and Template to a place on the page => WPM gắn Point và Template vào một vị trí trên trang
+Or call the Decisioning API yourself and render with JavaScript => Hoặc tự gọi Decisioning API rồi render bằng JavaScript
+Why separate the layers? => Vì sao phải tách lớp?
+Change the design without touching product selection logic => Đổi thiết kế mà không đụng tới logic chọn sản phẩm
+One Point can be reused for web, chat and email => Một Point dùng lại được cho web, chat và email
+Easier to isolate faults: wrong data, wrong condition or wrong display => Dễ khoanh vùng lỗi: sai dữ liệu, sai điều kiện hay sai hiển thị
+What happens when a customer opens the page? :: The real-time flow => Điều gì xảy ra khi khách mở trang? :: Luồng real-time
+1. The Web SDK sends behavior and the device ID to Data 360 => 1. Web SDK gửi hành vi và device ID về Data 360
+2. The page sends a decision request to the Personalization Point => 2. Trang gửi decision request tới Personalization Point
+3. Personalization reads that person's Profile Data Graph => 3. Personalization đọc Profile Data Graph của người đó
+4. The matching Decision with the highest priority is chosen => 4. Decision khớp điều kiện và có priority cao nhất được chọn
+5. The Recommender takes products from the Item Data Graph => 5. Recommender lấy sản phẩm từ Item Data Graph
+6. The response follows the Content Schema structure => 6. Response theo cấu trúc của Content Schema
+7. A Template or JavaScript displays the result => 7. Template hoặc JavaScript hiển thị kết quả
+Example: two customers open the same page => Ví dụ: hai khách mở cùng một trang
+A returning customer who browses trail shoes sees best-selling trail shoes => Khách cũ hay xem giày trail sẽ thấy giày trail bán chạy
+A new customer with no history sees overall best sellers => Khách mới chưa có lịch sử sẽ thấy hàng bán chạy nhất nói chung
+Map of terms in the Personalization app => Bản đồ thuật ngữ trong app Personalization
+Recommenders: logic for recommending products and content => Recommenders: logic gợi ý sản phẩm và content
+Personalization Points: where requests come in => Personalization Points: nơi nhận request
+Content Schema: the shape of the returned data, formerly Response Template => Content Schema: hình dạng dữ liệu trả về, trước đây là Response Template
+Experience Templates: display templates for web and mobile => Experience Templates: mẫu hiển thị cho web và mobile
+Data Graphs: Profile and Item => Data Graphs: Profile và Item
+Engagement Signal: behavior used for learning and measurement => Engagement Signal: hành vi dùng để học và đo lường
+Calculated Affinities: interest scores by category => Calculated Affinities: điểm sở thích theo category
+Operations => Vận hành
+Personalization Campaigns: guided configuration flow => Personalization Campaigns: luồng cấu hình có hướng dẫn từng bước
+Batch Personalizations: bulk decisions for a segment => Batch Personalizations: tạo decision hàng loạt cho một segment
+Experiments: A/B tests on a Point => Experiments: A/B test trên một Point
+Attributions and Personalization Intelligence: measure impact => Attributions và Personalization Intelligence: đo hiệu quả
+Pairs that are easy to confuse => Các cặp dễ nhầm
+Profile Data Graph and Item Data Graph => Profile Data Graph và Item Data Graph
+Profile answers "recommend to whom" => Profile trả lời "gợi ý cho ai"
+Item answers "recommend what" => Item trả lời "gợi ý cái gì"
+Content Schema and Experience Template => Content Schema và Experience Template
+The schema defines which fields are returned => Schema định nghĩa field nào được trả về
+The template defines how they look => Template định nghĩa chúng trông như thế nào
+Content Schema and Schema.json => Content Schema và Schema.json
+Schema.json describes the events sent from the website => Schema.json mô tả các event gửi từ website
+Content Schema describes the data a Decision returns => Content Schema mô tả dữ liệu mà Decision trả về
+Web event and Engagement Signal => Web event và Engagement Signal
+Event: what the website sends => Event: thứ website gửi đi
+Signal: the part of the ingested data Personalization chooses to use => Signal: phần dữ liệu đã ingest mà Personalization chọn dùng
+Affinity and Recommender => Affinity và Recommender
+Affinity calculates the level of interest => Affinity tính mức độ quan tâm
+The Recommender uses that level to choose products => Recommender dùng mức độ đó để chọn sản phẩm
+Data source and Repeater source => Data source và Repeater source
+Data source: data available to the email => Data source: dữ liệu mà email dùng được
+Repeater source: the data looped in that block => Repeater source: dữ liệu được lặp trong block đó
+Which edition can use what? :: Based on the author's table in #177 => Edition nào dùng được gì? :: Theo bảng của tác giả ở bài #177
+Growth and Advanced => Growth và Advanced
+Unified Individual: yes => Unified Individual: có
+Data Graph: yes => Data Graph: có
+Event Data: yes => Event Data: có
+Advanced only => Chỉ Advanced
+Personalization Recommender in email => Personalization Recommender trong email
+Starter and Pro => Starter và Pro
+Event Data is available => Có Event Data
+No Data Graph => Không có Data Graph
+Always check the org's actual edition and add-ons => Luôn kiểm tra edition và add-on thực tế của org
+Setup and cost :: Permissions, foundational data, dashboards and credits => Cài đặt và chi phí :: Quyền, Foundational Data, dashboard và credit
+Initial Personalization setup => Cài đặt Personalization ban đầu
+1. Check the org => 1. Kiểm tra org
+The Personalization app and a suitable license are present => Có app Personalization và license phù hợp
+SDO demo orgs limit the number of Data Graphs => Org demo SDO giới hạn số Data Graph
+2. Assign permissions => 2. Gán quyền
+Personalization Admin: full configuration => Personalization Admin: cấu hình toàn bộ
+Personalization User: use the app => Personalization User: sử dụng app
+Personalization Intelligence User: view analytics => Personalization Intelligence User: xem analytics
+Clone the permission set if you need to customize it => Clone permission set nếu cần tùy chỉnh
+Turn on Access Personalization Platform => Bật Access Personalization Platform
+Grant read access to the objects you need => Cấp quyền Read cho các object bạn cần
+Go to Personalization Setup → Foundational Setup => Vào Personalization Setup → Foundational Setup
+Deploy to each Data Space you will use => Deploy vào từng Data Space sẽ dùng
+DMOs created => Các DMO được tạo
+Calculated Insights created => Các Calculated Insight được tạo
+Daily Personalization Requests: number of requests used => Daily Personalization Requests: số request đã dùng
+Daily Personalization Uniques: unique Individuals per day => Daily Personalization Uniques: số Individual unique mỗi ngày
+You must schedule them yourself => Bạn phải tự đặt schedule cho chúng
+4. Pipeline Intelligence Dashboard (optional) => 4. Pipeline Intelligence Dashboard (tùy chọn)
+Requires CRM Analytics to be on => Cần bật CRM Analytics
+Tracks request volume and usage for each Point => Theo dõi lượng request và mức sử dụng của từng Point
+5. Attribution Intelligence (optional) => 5. Attribution Intelligence (tùy chọn)
+Uses the Product Browse, Shopping Cart and Product Order Engagement DMOs => Dùng các DMO Product Browse, Shopping Cart và Product Order Engagement
+Includes first-touch and last-touch models => Có sẵn model first-touch và last-touch
+Does not collect web events by itself => Không tự thu thập web event
+If it reports a mapping error, add the mapping, such as deviceId → Individual => Nếu báo lỗi mapping thì bổ sung mapping, ví dụ deviceId → Individual
+6. Authentication Required on the Point => 6. Authentication Required trên Point
+Turn on when an authenticated server calls the Decisioning API => Bật khi server đã xác thực gọi Decisioning API
+The public web demos in the series all leave it off => Các demo web công khai trong series đều để tắt
+Recommended implementation order => Thứ tự triển khai nên theo
+2. Data mapping to DMOs => 2. Data mapping vào DMO
+3. Identity Resolution and Profile Data Graph => 3. Identity Resolution và Profile Data Graph
+4. Product data and Item Data Graph => 4. Dữ liệu sản phẩm và Item Data Graph
+7. Experience Template with WPM, or the API => 7. Experience Template với WPM, hoặc API
+Cost and credits => Chi phí và credit
+Track in Digital Wallet => Theo dõi trong Digital Wallet
+Charged by the number of decisions => Tính phí theo số decision
+Depending on the contract: Personalization Credits or Flex Credits => Tùy hợp đồng: Personalization Credits hoặc Flex Credits
+Profile Data decisions do not use Personalization credits => Decision loại Profile Data không tốn Personalization credit
+Real-Time Data Graphs have their own allowance => Real-Time Data Graph có hạn mức riêng
+Record Caching is counted by monthly active customers => Record Caching tính theo số khách active hằng tháng
+A popup that does not appear can still generate requests => Popup không hiện ra vẫn có thể phát sinh request
+The 24-hour cap only blocks display; WPM still calls the Decision => Giới hạn 24 giờ chỉ chặn hiển thị; WPM vẫn gọi Decision
+Multiple Identity Resolution rulesets cost more => Nhiều Identity Resolution ruleset sẽ tốn thêm chi phí
+Anonymous profiles still affect the billable profile count => Anonymous profile vẫn ảnh hưởng số profile tính phí
+Setup on the Marketing Cloud Next side => Cài đặt phía Marketing Cloud Next
+A Data Graph based on Unified Individual is required => Cần có Data Graph dựa trên Unified Individual
+Choose the default Data Graph => Chọn Data Graph mặc định
+Open Configure Basic Personalization and choose the graph => Mở Configure Basic Personalization và chọn graph
+The email builder then assigns this graph automatically => Sau đó email builder tự gán graph này
+Winter '27: setup moves into Salesforce Go => Winter '27: phần cài đặt chuyển vào Salesforce Go
+Data Graphs and identity :: Profile, Item, Real-Time, unifying CRM and web => Data Graph và định danh :: Profile, Item, Real-Time, hợp nhất CRM và web
+What the two Data Graphs do => Vai trò của hai loại Data Graph
+What they are => Chúng là gì
+Combine several DMOs into one flat, read-only record => Gộp nhiều DMO thành một record phẳng, chỉ đọc
+Decisions, filters and content selection all read from this record => Decision, filter và việc chọn content đều đọc từ record này
+Salesforce documentation requires real-time for millisecond responses => Tài liệu Salesforce yêu cầu real-time để phản hồi trong mili giây
+Related objects, segments and insights can be added => Thêm được related object, segment và insight
+Holds products, articles, offers, hotels and so on => Chứa sản phẩm, bài viết, offer, khách sạn, v.v.
+The standard type (near real-time) is enough => Loại Standard (near real-time) là đủ
+Add Calculated Insights for rule-based recommendations => Thêm Calculated Insight để gợi ý kiểu rule-based
+Configure a standard Data Graph => Cấu hình standard Data Graph
+Limits to remember => Giới hạn cần nhớ
+At most 25 DMOs and 200 fields per graph => Tối đa 25 DMO và 200 field mỗi graph
+Relationships go at most 6 levels from the root DMO => Quan hệ sâu tối đa 6 cấp tính từ root DMO
+25 graphs per org (10 before April 14, 2026) => 25 graph mỗi org (trước 14/04/2026 là 10)
+An SDO has only 3 graphs => SDO chỉ có 3 graph
+Objects and fields cannot be removed after Save & Build => Không gỡ được object và field sau khi Save & Build
+Steps to create one => Các bước tạo
+If it is missing, Identity Resolution has not been run => Nếu không thấy, nghĩa là chưa chạy Identity Resolution
+Connect Unified Individual → Unified Link Individual → Individual => Nối Unified Individual → Unified Link Individual → Individual
+Select only the fields you need => Chỉ chọn những field cần dùng
+Save & Build, then choose a refresh schedule => Save & Build, rồi chọn lịch refresh
+Refresh schedule => Lịch refresh
+30 minutes, 1 hour, 4 hours => 30 phút, 1 giờ, 4 giờ
+Daily, weekly, monthly => Hằng ngày, hằng tuần, hằng tháng
+Email uses the data from the latest refresh => Email dùng dữ liệu của lần refresh gần nhất
+Align the refresh schedule with when the flow runs => Canh lịch refresh khớp với giờ flow chạy
+Filters in the graph (since October 2025) => Filter trong graph (từ tháng 10/2025)
+Sort, limit the number of records, set conditions => Sắp xếp, giới hạn số record, đặt điều kiện
+Engagement DMOs: 10 records by default, up to 100 => Engagement DMO: mặc định 10 record, tối đa 100
+Time range: 7 days by default, up to 30 days => Khoảng thời gian: mặc định 7 ngày, tối đa 30 ngày
+Maintenance => Bảo trì
+New DMO fields must be added to the graph by hand => Field mới của DMO phải tự thêm vào graph
+Refresh history is available (since June 2026) => Có lịch sử refresh (từ tháng 6/2026)
+To delete a graph => Muốn xóa graph
+Remove dependencies first: flow versions, Points, email content => Gỡ các phụ thuộc trước: flow version, Point, email content
+Use the Content Key in Query Editor to find the email name => Dùng Content Key trong Query Editor để tìm tên email
+Deleted content can take up to 48 hours to update => Content đã xóa có thể mất tới 48 giờ mới cập nhật
+Add Contact Point Email → Email Send Time Optimization => Thêm Contact Point Email → Email Send Time Optimization
+Choose Hourly Scores By Week => Chọn Hourly Scores By Week
+Import products and create an Item Data Graph => Import sản phẩm và tạo Item Data Graph
+Sample data => Dữ liệu mẫu
+TrailNest demo shop: 30 products, 6 categories => Shop demo TrailNest: 30 sản phẩm, 6 category
+Create a Data Stream from CSV => Tạo Data Stream từ CSV
+unitPrice is Number; the other columns are Text => unitPrice là Number; các cột còn lại là Text
+Keep isSellable as Text because the standard field is Text => Để isSellable là Text vì field chuẩn là Text
+Map to Goods Product => Map vào Goods Product
+Standard fields => Field chuẩn
+Fields you must create => Field phải tự tạo
+Create the Item Data Graph => Tạo Item Data Graph
+Standard type, root DMO Goods Product => Loại Standard, root DMO là Goods Product
+Select SKU, name, description, price, category, image, link and Is Sellable => Chọn SKU, tên, mô tả, giá, category, ảnh, link và Is Sellable
+Add the best-seller insight once the recommendation type is settled => Thêm insight bán chạy sau khi đã chốt loại gợi ý
+The demo uses Monthly because the CSV is updated by hand => Demo dùng Monthly vì CSV được cập nhật thủ công
+In practice, match how often price and stock change => Thực tế nên đặt theo tần suất thay đổi giá và tồn kho
+Notes => Lưu ý
+Naming the graph does not limit which products it covers => Đặt tên graph không giới hạn được nó chứa sản phẩm nào
+If the org holds products from other projects, filter by ID prefix, such as TN- => Nếu org có sản phẩm của dự án khác, hãy lọc theo tiền tố ID, ví dụ TN-
+With the graph in place you still need a Recommender and a display layer => Có graph rồi vẫn cần Recommender và lớp hiển thị
+Unify CRM and web profiles => Hợp nhất profile CRM và web
+The problem => Vấn đề
+Web creates an Individual from deviceId => Web tạo Individual từ deviceId
+CRM creates an Individual from Contact ID => CRM tạo Individual từ Contact ID
+Customer ID is the bridge between them => Customer ID là cầu nối giữa hai bên
+Prepare the CRM side => Chuẩn bị phía CRM
+Create formula fields for the identifier type and name => Tạo formula field cho type và name của identifier
+Contact ID → Party and Party Identification ID => Contact ID → Party và Party Identification ID
+Identification Number matches Exact => Identification Number khớp kiểu Exact
+Type and Name must be the same in both sources => Type và Name phải giống nhau ở cả hai nguồn
+Case Sensitive is off by default => Case Sensitive mặc định là tắt
+Use Source Priority, with the Contact source first => Dùng Source Priority, đặt nguồn Contact lên đầu
+Do not confuse => Đừng nhầm
+Anonymous/known status is not Identity Resolution => Trạng thái anonymous/known không phải là Identity Resolution
+A unified profile with one known source counts as known => Unified profile chỉ cần có một nguồn known là được tính là known
+Standard IR and real-time IR run side by side => Standard IR và real-time IR chạy song song
+Check by querying Unified Link Individual => Kiểm tra bằng cách query Unified Link Individual
+Create a Real-Time Profile Data Graph => Tạo Real-Time Profile Data Graph
+Main settings => Cài đặt chính
+Root DMO: Unified Individual from the correct ruleset => Root DMO: Unified Individual của đúng ruleset
+Session End: 30 minutes => Session End: 30 phút
+No refresh schedule to choose => Không có lịch refresh để chọn
+On: faster responses, counts toward the allowance => Bật: phản hồi nhanh hơn, có tính vào hạn mức
+Off: the first page may be slow => Tắt: trang đầu tiên có thể chậm
+Data relationships => Quan hệ dữ liệu
+From Individual => Từ Individual
+Filters in the demo => Filter trong demo
+Each Engagement DMO: last 7 days => Mỗi Engagement DMO: 7 ngày gần nhất
+At most the 20 newest records => Tối đa 20 record mới nhất
+Verify real-time Identity Resolution => Kiểm chứng real-time Identity Resolution
+Why check? => Vì sao phải kiểm tra?
+Creating the graph does not prove that identities match => Tạo được graph chưa chứng minh là định danh đã khớp
+How to check => Cách kiểm tra
+Data Explorer → Data Graphs → search by Unified Individual ID => Data Explorer → Data Graphs → tìm theo Unified Individual ID
+Turn on Real-time View => Bật Real-time View
+Open a new incognito window and enter the same Customer ID => Mở cửa sổ ẩn danh mới và nhập cùng Customer ID
+Correct result => Kết quả đúng
+The JSON has both the CRM ID and the new deviceId => JSON có cả CRM ID và deviceId mới
+Behavior on the new device sits in the same profile => Hành vi trên thiết bị mới nằm trong cùng profile
+The result appears only in the real-time graph => Kết quả chỉ hiện trong real-time graph
+The DMO changes only after the next standard IR run => DMO chỉ thay đổi sau lần chạy standard IR kế tiếp
+Sitemap Builder :: Turn the website into behavioral data => Sitemap Builder :: Biến website thành dữ liệu hành vi
+Getting started with Sitemap Builder => Bắt đầu với Sitemap Builder
+What is a sitemap? => Sitemap là gì?
+A set of rules for understanding pages, products, actions and content zones => Bộ rule để hiểu trang, sản phẩm, hành động và content zone
+Not the sitemap used for SEO => Không phải sitemap dùng cho SEO
+The tool => Công cụ
+A Chrome extension, available since Spring '26 => Một Chrome extension, có từ Spring '26
+Configuration needs little or no code => Cấu hình ít hoặc không cần code
+Create the Website Connector first => Tạo Website Connector trước
+Enter the name, Alias, Custom Website type and Base URL => Nhập name, Alias, loại Custom Website và Base URL
+The Alias becomes part of the data stream and DLO names, so avoid duplicates => Alias trở thành một phần của tên data stream và DLO, nên tránh trùng
+Copy the CDN URL of the Web SDK => Copy CDN URL của Web SDK
+Loads the SDK temporarily into the open page => Nạp SDK tạm thời vào trang đang mở
+While building, turn off Use SDK-embedded sitemap => Khi đang xây, tắt Use SDK-embedded sitemap
+It worked when you see SDK Loaded ✓ => Thành công khi thấy SDK Loaded ✓
+Three ways to start => Ba cách bắt đầu
+Switching between them erases the current configuration => Chuyển qua lại giữa các cách sẽ xóa cấu hình hiện tại
+Settings tab => Tab Settings
+Logging: Debug while testing => Logging: Debug khi đang test
+SPA support: off if the site is not an SPA => SPA support: tắt nếu site không phải SPA
+Opt In, Opt Out or Advanced mode => Chế độ Opt In, Opt Out hoặc Advanced
+Nothing is tracked before consent => Chưa có consent thì không track gì cả
+The CMP status must be read on every page load => Phải đọc trạng thái CMP mỗi lần tải trang
+Update with `updateConsents()` => Cập nhật bằng `updateConsents()`
+Startup order => Thứ tự khởi động
+Load the SDK => Nạp SDK
+`init()`, which requires consents and returns a Promise => `init()`, bắt buộc có consents và trả về một Promise
+Initialize the sitemap => Khởi tạo sitemap
+Page Types: what page is this? => Page Types: đây là trang gì?
+Six page types in the demo => Sáu page type trong demo
+Ways to identify a page => Các cách nhận diện trang
+Exact path: exact match => Exact path: khớp chính xác
+Includes: contains a string => Includes: có chứa một chuỗi
+Regex: matches a pattern => Regex: khớp theo mẫu
+Custom JavaScript: by query string or DOM => Custom JavaScript: theo query string hoặc DOM
+The first three only look at the pathname => Ba cách đầu chỉ xét pathname
+Settings for each page type => Cài đặt cho mỗi page type
+Resolvers: what is on the page? => Resolvers: trên trang có gì?
+Concept => Khái niệm
+A reusable way to get a value => Cách lấy một giá trị, dùng lại được nhiều lần
+Reads from the DOM, URL, Storage or JavaScript => Đọc từ DOM, URL, Storage hoặc JavaScript
+Configuration fields => Các mục cấu hình
+Name and Kind (Built-in or Custom JavaScript) => Name và Kind (Built-in hoặc Custom JavaScript)
+Selector: choose it on the page with Pick => Selector: chọn ngay trên trang bằng Pick
+Resolvers created => Các resolver đã tạo
+Product: ID, name, price, quantity => Product: ID, tên, giá, số lượng
+Order: order ID, total => Order: order ID, tổng tiền
+Line item: ID, quantity, price, using `$item` => Line item: ID, số lượng, giá, dùng `$item`
+Do and don't => Nên và không nên
+Prefer `data-*` attributes or stable IDs => Ưu tiên thuộc tính `data-*` hoặc ID ổn định
+Avoid `nth-child`; it breaks easily when the design changes => Tránh `nth-child`; dễ hỏng khi đổi thiết kế
+A real site can read the dataLayer or commerce data => Site thật có thể đọc dataLayer hoặc commerce data
+Profile Attributes: who is the customer? => Profile Attributes: khách là ai?
+Default identity => Định danh mặc định
+anonymousId is stored in the site's cookie => anonymousId được lưu trong cookie của site
+The SDK sends a minimal Identity event by itself => SDK tự gửi một Identity event tối thiểu
+Three profile event types => Ba loại profile event
+contactPointEmail: email address => contactPointEmail: địa chỉ email
+partyIdentification: Customer ID with identifier type and name => partyIdentification: Customer ID kèm type và name của identifier
+identity: first and last name (not needed if CRM has them) => identity: họ và tên (không cần nếu CRM đã có)
+When to send? => Gửi khi nào?
+When first known or when it changes => Khi vừa biết được hoặc khi có thay đổi
+For example at login, sign-up or form submission => Ví dụ lúc login, đăng ký hoặc submit form
+Where values come from => Giá trị lấy từ đâu
+Fixed values: String, Number, Boolean => Giá trị cố định: String, Number, Boolean
+Sending an ID or email does not unify profiles by itself => Chỉ gửi ID hoặc email thì profile chưa tự hợp nhất
+Mapping and Identity Resolution are still needed => Vẫn cần mapping và Identity Resolution
+Resolver settings are sometimes lost; check them in Preview => Cài đặt Resolver đôi khi bị mất; kiểm tra lại trong Preview
+Events: what does the customer do? => Events: khách làm gì?
+Two groups => Hai nhóm
+Standard: Catalog, Cart, Order (eventType built in) => Standard: Catalog, Cart, Order (có sẵn eventType)
+Custom: for example Page View as userEngagement => Custom: ví dụ Page View dạng userEngagement
+Five events in the demo => Năm event trong demo
+Product View: View Catalog Object, with price and name => Product View: View Catalog Object, kèm giá và tên
+Add to Cart: one product, Cart ID optional => Add to Cart: một sản phẩm, Cart ID không bắt buộc
+Customer Identification: custom event with profile data => Customer Identification: custom event kèm dữ liệu profile
+Purchase: order ID, total, line items => Purchase: order ID, tổng tiền, line item
+Parts to configure => Các phần cần cấu hình
+Category and Interaction => Category và Interaction
+Interaction Attributes and Profile Attributes => Interaction Attributes và Profile Attributes
+Defining an event does not mean it has been sent => Định nghĩa event chưa có nghĩa là event đã được gửi
+Link Events: when to send? => Link Events: gửi khi nào?
+Click `#confirm-customer` → sends two events => Click `#confirm-customer` → gửi hai event
+Risks => Rủi ro
+A button click does not prove the action succeeded => Click nút chưa chứng minh hành động đã thành công
+Use an Application Event or the Data Layer instead => Nên dùng Application Event hoặc Data Layer
+Reloading the confirmation page sends Purchase again => Reload trang xác nhận sẽ gửi Purchase lần nữa
+Deduplicate by order ID => Chống trùng theo order ID
+sourcePageType tells views of each page type apart => sourcePageType giúp phân biệt lượt xem của từng page type
+Schema: structure of the data sent => Schema: cấu trúc dữ liệu gửi đi
+Generated from the existing configuration => Được sinh ra từ cấu hình hiện có
+Set the data type and Required for each field => Đặt data type và Required cho từng field
+Ten schemas => Mười schema
+Parent-child links => Liên kết cha-con
+Order Item joins Order through orderEventId => Order Item nối với Order qua orderEventId
+Common fields added automatically => Các field chung được tự thêm
+Debug: are events really sent? => Debug: event có thật sự được gửi không?
+Start Monitoring, then interact with the page => Bấm Start Monitoring, rồi thao tác trên trang
+No log: check `getConsents()` and JavaScript errors => Không có log: kiểm tra `getConsents()` và lỗi JavaScript
+View Decision API requests => Xem các request Decision API
+One request can hold both profile and behavior data => Một request có thể chứa cả dữ liệu profile lẫn hành vi
+The Confirm button in the demo is not authentication => Nút Confirm trong demo không phải là xác thực
+Test again on the real site, because load timing differs => Test lại trên site thật, vì thời điểm tải khác nhau
+Tools to cross-check => Công cụ kiểm tra chéo
+Download the sitemap and schema => Tải sitemap và schema
+Go to Review & Download => Vào Review & Download
+Three files => Ba file
+Sitemap.js: collection logic => Sitemap.js: logic thu thập
+Schema.json: event structure => Schema.json: cấu trúc event
+Sitemap Builder Config: for backup and re-import => Sitemap Builder Config: để backup và import lại
+You can leave out schemas before exporting => Có thể bỏ bớt schema trước khi export
+Next steps => Bước tiếp theo
+Upload the schema and sitemap to the Connector => Upload schema và sitemap lên Connector
+Create the data streams, then map them => Tạo data stream, rồi map chúng
+Connector and Web SDK :: Send events to the right DMO, install the SDK => Connector và Web SDK :: Đưa event vào đúng DMO, cài SDK
+Website Connector and data mapping => Website Connector và data mapping
+Two data paths => Hai đường dữ liệu
+Engagement: about 15 minutes => Engagement: khoảng 15 phút
+Profile: about every hour => Profile: khoảng mỗi giờ
+The author reports typically 95% within about 500 ms => Tác giả ghi nhận thường 95% trong khoảng 500 ms
+Refresh mode for Profile => Refresh mode cho Profile
+Partial: keeps values of fields not sent (recommended) => Partial: giữ giá trị của field không được gửi (nên dùng)
+Incremental: may blank fields not sent => Incremental: có thể làm trống field không được gửi
+Profile mapping => Mapping profile
+identity → Individual, with deviceId as Individual ID => identity → Individual, với deviceId làm Individual ID
+Behavior mapping => Mapping hành vi
+Order total → Total Product Amount => Tổng tiền đơn hàng → Total Product Amount
+orderEventId → parent order => orderEventId → order cha
+Consent Log → Privacy Consent Log (record only) => Consent Log → Privacy Consent Log (chỉ để ghi nhận)
+Common fields => Các field chung
+dateTime → Engagement Date and Created Date => dateTime → Engagement Date và Created Date
+Remove wrong automappings before saving => Gỡ các automapping sai trước khi lưu
+Uploading a sitemap does not set the target DMO => Upload sitemap không tự chọn DMO đích
+Clearing cookies or switching browsers creates a new deviceId => Xóa cookie hoặc đổi trình duyệt sẽ tạo deviceId mới
+Install the Web SDK on CloudPages => Cài Web SDK trên CloudPages
+How to install => Cách cài
+One `defer` script tag in the head, pointing to the CDN => Một thẻ script `defer` trong head, trỏ tới CDN
+Do not paste the sitemap or `init()` as well; the CDN includes them => Đừng dán thêm sitemap hay `init()`; CDN đã có sẵn
+Stop using Inject so it does not run twice => Ngừng dùng Inject để SDK không chạy hai lần
+The test version always sets OptIn => Bản test luôn đặt OptIn
+A real site must connect to its consent management tool => Site thật phải nối với công cụ quản lý consent
+Check in the browser => Kiểm tra trên trình duyệt
+Look at Network and Console => Xem Network và Console
+The payload is Base64 encoded => Payload được mã hóa Base64
+Place a test order => Đặt thử một đơn hàng
+Check in Data 360 => Kiểm tra trong Data 360
+Look at the DLO first, then the DMO => Xem DLO trước, rồi tới DMO
+Product Order Engagement: correct Correlation ID => Product Order Engagement: đúng Correlation ID
+Sales Order Product Engagement: correct parent order ID => Sales Order Product Engagement: đúng ID của order cha
+Contact Point Email and Party Identification: Party is the deviceId => Contact Point Email và Party Identification: Party là deviceId
+From Salesforce: create a connector quickly => Từ Salesforce: tạo connector nhanh
+Choose A Custom Website => Chọn A Custom Website
+The script URL is at the bottom of the connector detail page => Script URL nằm ở cuối trang chi tiết connector
+When the SDK has the sitemap saved in the org => Khi SDK đã có sitemap lưu trong org
+Turn on Use SDK-embedded sitemap to use the uploaded version => Bật Use SDK-embedded sitemap để dùng bản đã upload
+Signals and affinity :: Measure behavior, score interest => Signal và Affinity :: Đo hành vi, chấm điểm sở thích
+What is it? => Đây là gì?
+Defines which behaviors Personalization uses => Định nghĩa Personalization dùng những hành vi nào
+Not an event in the sitemap => Không phải event trong sitemap
+Four required identifiers => Bốn định danh bắt buộc
+User: who did it => User: ai làm
+Timestamp: when => Timestamp: khi nào
+Item: with which product => Item: với sản phẩm nào
+Event: tells each occurrence apart => Event: phân biệt từng lần xảy ra
+Three signals in the demo => Ba signal trong demo
+Filtering on the parent DMO caused an Affinity error, so it was removed => Filter trên DMO cha gây lỗi Affinity nên đã bỏ
+Counts line items, not orders => Đếm line item, không đếm đơn hàng
+How counting works => Cách đếm
+Each event is a separate signal => Mỗi event là một signal riêng
+Buying a quantity of 2 is still one action => Mua số lượng 2 vẫn là một hành động
+Returns must be excluded with a condition => Phải tự đặt điều kiện để loại hàng trả lại
+Option to use in automation flows => Tùy chọn dùng trong automation flow
+Not needed if used only on the web => Không cần nếu chỉ dùng trên web
+A count metric is created when the signal is saved => Metric đếm được tạo sẵn khi lưu signal
+Revenue metric => Metric doanh thu
+Open the Purchase signal → Related → New => Mở signal Purchase → Related → New
+As an objective for a Recommender => Làm objective cho Recommender
+Only metrics using COUNT or SELECT are supported => Chỉ hỗ trợ metric dùng COUNT hoặc SELECT
+Where else are signals used? => Signal còn được dùng ở đâu?
+Metrics for Experiments and Path Experiments => Metric cho Experiment và Path Experiment
+Stages of the Attribution model => Các stage của Attribution model
+The idea: add points for behavior, grouped by category => Ý tưởng: cộng điểm cho hành vi, gom theo category
+Points in the demo => Điểm trong demo
+View a product: Low, 1 point => Xem sản phẩm: Low, 1 điểm
+Add to cart: Medium, 3 points => Add to cart: Medium, 3 điểm
+Purchase: High, 5 points => Mua hàng: High, 5 điểm
+Positive adds points, Negative subtracts them => Positive cộng điểm, Negative trừ điểm
+Settings => Cài đặt
+Lookback: 30 days => Lookback: 30 ngày
+Decay: off in the test version => Decay: tắt trong bản test
+At most 10 signals => Tối đa 10 signal
+Two kinds of score => Hai loại điểm
+`raw_affinity_score`: original score, no upper limit => `raw_affinity_score`: điểm gốc, không có giới hạn trên
+`affinity_score`: rounded on a 0–100 scale => `affinity_score`: làm tròn theo thang 0–100
+After it is created => Sau khi tạo
+Processing takes about 5–10 minutes => Xử lý mất khoảng 5–10 phút
+A Real-Time Calculated Insight is generated => Một Real-Time Calculated Insight được sinh ra
+The insight is added to the Profile Data Graph automatically => Insight tự được thêm vào Profile Data Graph
+Troubleshooting => Xử lý sự cố
+Signal not listed: the graph is missing a field the signal uses => Không thấy signal: graph thiếu field mà signal dùng
+Deleting an affinity also deletes its insight => Xóa affinity cũng xóa luôn insight của nó
+No segment needed => Không cần segment
+Where is Affinity used in the series? => Trong series, Affinity được dùng ở đâu?
+Switching the home page hero banner => Đổi hero banner trang chủ
+Choosing the category for API recommendations => Chọn category cho gợi ý qua API
+Filtering directly in a Recommender => Filter trực tiếp trong Recommender
+Interest-based popup => Popup theo sở thích
+Banner and products in email => Banner và sản phẩm trong email
+Eligibility condition for the A/B test => Điều kiện tham gia A/B test
+Recommenders :: Select and rank products => Recommender :: Chọn và xếp hạng sản phẩm
+Two recommendation strategies => Hai chiến lược gợi ý
+Follows rules the business sets => Theo rule do doanh nghiệp đặt ra
+Fastest to launch, no training needed => Triển khai nhanh nhất, không cần train
+Sort by price, priority, recently viewed or an insight => Sắp xếp theo giá, priority, recently viewed hoặc một insight
+Results still differ by customer if there is a profile filter => Kết quả vẫn khác nhau theo từng khách nếu có filter theo profile
+A deep learning model chooses for each person => Model deep learning chọn cho từng người
+Requires a Real-Time Profile Data Graph => Cần Real-Time Profile Data Graph
+Needs at least 3 engagements for initial training => Cần ít nhất 3 engagement để train lần đầu
+Keeps optimizing over time => Liên tục tối ưu theo thời gian
+Which should you choose? => Nên chọn loại nào?
+Just starting, little data: Rule-Based => Mới bắt đầu, ít dữ liệu: Rule-Based
+Returning customers, enough behavior: Objective-Based => Khách quay lại, đủ hành vi: Objective-Based
+Both can run side by side for the two customer groups => Có thể chạy song song cả hai cho hai nhóm khách
+Objective-Based in detail => Chi tiết về Objective-Based
+Built-in objectives => Objective có sẵn
+Maximize Revenue: likely to be bought and high in value => Maximize Revenue: dễ được mua và có giá trị cao
+Maximize Clicks: likely to be clicked, suits articles => Maximize Clicks: dễ được click, hợp với bài viết
+Maximize Revenue with Promotions: the best offer for each person => Maximize Revenue with Promotions: offer tốt nhất cho từng người
+Create your own objective => Tự tạo objective
+1. Create an Engagement Signal => 1. Tạo Engagement Signal
+2. Create a Signal Metric => 2. Tạo Signal Metric
+3. Choose Maximize or Minimize => 3. Chọn Maximize hoặc Minimize
+4. Choose the metric to optimize => 4. Chọn metric cần tối ưu
+5. Add supporting signals: view, cart, purchase => 5. Thêm signal hỗ trợ: view, cart, purchase
+Data requirements => Yêu cầu dữ liệu
+All required DMOs and fields are in the Data Graph => Mọi DMO và field bắt buộc đều có trong Data Graph
+Choosing an objective does not create training data => Chọn objective không tự sinh ra dữ liệu train
+Model refresh => Refresh model
+Active recommenders refresh every 24 hours => Recommender đang active refresh mỗi 24 giờ
+Check Latest Refresh Status and Last Successful Refresh => Xem Latest Refresh Status và Last Successful Refresh
+A real-time profile does not mean the model relearns instantly => Profile real-time không có nghĩa là model học lại ngay
+Rule-Based in detail => Chi tiết về Rule-Based
+Choose the Data Space, Profile Graph and Item Graph => Chọn Data Space, Profile Graph và Item Graph
+Choose the sort criteria => Chọn tiêu chí sắp xếp
+Add Include or Exclude filters => Thêm filter Include hoặc Exclude
+Save and wait for processing to finish => Lưu và chờ xử lý xong
+Example: Top Sellers => Ví dụ: Top Sellers
+Add the Top Sellers insight to the Item Data Graph => Thêm insight Top Sellers vào Item Data Graph
+Sort by TotalSoldUnits, descending => Sắp xếp theo TotalSoldUnits, giảm dần
+Filter: more than 100 sold, or price above 10 => Filter: bán được hơn 100, hoặc giá trên 10
+Other strategies => Các chiến lược khác
+Recently Viewed: brings back products just viewed => Recently Viewed: đưa lại sản phẩm vừa xem
+Co-Buy: often bought together, suits the cart page => Co-Buy: hay được mua cùng nhau, hợp với trang cart
+Co-Browse: often viewed together, suits the product page => Co-Browse: hay được xem cùng nhau, hợp với trang sản phẩm
+Filters => Filter
+Static: compare with a fixed value => Static: so với một giá trị cố định
+For example in stock, or price under 200 USD => Ví dụ còn hàng, hoặc giá dưới 200 USD
+Accepts dynamic variables such as `{!Top_Category}` => Nhận biến động như `{!Top_Category}`
+If the variable is not passed, the filter is skipped => Nếu không truyền biến, filter bị bỏ qua
+Decision Context: compare with the product being viewed => Decision Context: so với sản phẩm đang xem
+For example same category or same author => Ví dụ cùng category hoặc cùng tác giả
+Profile Data Graph: compare with the customer profile => Profile Data Graph: so với profile khách hàng
+For example exclude products already bought => Ví dụ loại các sản phẩm đã mua
+Do not filter too tightly => Đừng filter quá chặt
+You can run short of products if there is no Fallback => Có thể thiếu sản phẩm nếu không có Fallback
+Fills in products when the main one returns too few => Bù thêm sản phẩm khi recommender chính trả về quá ít
+If 4 are needed and the category has 2, the rest come from another recommender => Cần 4 mà category chỉ có 2 thì phần còn lại lấy từ recommender khác
+Turn it off while testing filters => Tắt đi khi đang test filter
+Different from a fallback Decision => Khác với fallback Decision
+Fallback fills gaps within the same result => Fallback lấp chỗ trống trong cùng một kết quả
+A fallback Decision serves customers with no data yet => Fallback Decision phục vụ khách chưa có dữ liệu
+Simulate: try before going live => Simulate: chạy thử trước khi go live
+Choose a Sample Recipient by Unified Individual ID => Chọn Sample Recipient theo Unified Individual ID
+You can enter an Anchor Item => Có thể nhập Anchor Item
+Reveals filters that are too tight or wrong products => Giúp phát hiện filter quá chặt hoặc sai sản phẩm
+Dynamic variables cannot be passed to Simulate => Không truyền được biến động vào Simulate
+The number shown differs from the Point's maximum => Số lượng hiển thị khác với mức tối đa của Point
+Hands-on: recommend by category through the API => Thực hành: gợi ý theo category qua API
+Goal => Mục tiêu
+Customers who like Backpacks see Backpacks products => Khách thích Backpacks sẽ thấy sản phẩm Backpacks
+Including products they have never viewed => Kể cả sản phẩm họ chưa từng xem
+Who does what => Phần nào làm gì
+Affinity: scores each category => Affinity: chấm điểm từng category
+The Hero Decision: returns the top category => Hero Decision: trả về category cao điểm nhất
+Recommender: selects products in that category => Recommender: chọn sản phẩm trong category đó
+Configuration => Cấu hình
+Sort by price ascending so results are easy to check => Sắp xếp theo giá tăng dần để dễ kiểm tra kết quả
+Step 1: use a fixed `apparel` filter, then Simulate => Bước 1: dùng filter cố định `apparel`, rồi Simulate
+Step 2: change it to `{!Top_Category}` => Bước 2: đổi thành `{!Top_Category}`
+The value must be the category code, not the display name => Giá trị phải là mã category, không phải tên hiển thị
+Hands-on: popular items in the favorite category => Thực hành: sản phẩm phổ biến trong category yêu thích
+Selection logic => Logic chọn
+Category comes from the individual customer's Affinity => Category lấy từ Affinity của từng khách
+Order comes from site-wide views over 14 days => Thứ tự lấy từ lượt xem toàn site trong 14 ngày
+No AI purchase prediction is used => Không dùng AI dự đoán mua hàng
+1. Insight that counts views => 1. Insight đếm lượt xem
+Join Goods Product with Product Browse Engagement => Join Goods Product với Product Browse Engagement
+Keep only View Catalog Object and product page URLs => Chỉ giữ View Catalog Object và URL trang sản phẩm
+14 days back from run time, which is 1,209,600 seconds => Lùi 14 ngày từ lúc chạy, tức 1.209.600 giây
+Dimension: product ID. Measure: number of views => Dimension: product ID. Measure: số lượt xem
+One person viewing 3 times counts as 3 views => Một người xem 3 lần được tính 3 lượt
+2. Add the insight to the Item Data Graph => 2. Thêm insight vào Item Data Graph
+The Dimension must contain the root DMO's primary key => Dimension phải chứa primary key của root DMO
+3. Category filter => 3. Filter theo category
+Without WHERE it takes every category that has a score => Thiếu WHERE thì sẽ lấy mọi category có điểm
+4. Two Decisions on the same Point => 4. Hai Decision trên cùng một Point
+Priority 1: has Affinity => Priority 1: có Affinity
+6 conditions joined by OR, score greater than 0 => 6 điều kiện nối bằng OR, điểm lớn hơn 0
+Popular items across all categories => Sản phẩm phổ biến trong mọi category
+The Point returns at most 4 products => Point trả về tối đa 4 sản phẩm
+Points, Decisions and schemas :: The brain that decides what content to return => Point, Decision và schema :: Bộ não quyết định trả về content nào
+What it is => Đây là gì
+The unit that receives personalization requests => Đơn vị nhận request cá nhân hóa
+Not a display position on the page => Không phải vị trí hiển thị trên trang
+What it ties together => Những gì được gắn với nhau
+Configuration notes => Lưu ý khi cấu hình
+The Recommender must use the same Profile Data Graph as the Point => Recommender phải dùng cùng Profile Data Graph với Point
+Choosing a standard or real-time graph affects how it is processed => Chọn standard hay real-time graph ảnh hưởng tới cách xử lý
+WPM lists only Points that use a real-time graph in the same data space => WPM chỉ liệt kê Point dùng real-time graph trong cùng data space
+Set the maximum number of recommendations on the Point itself => Đặt số gợi ý tối đa ngay trên Point
+Formerly called Response Template => Trước đây gọi là Response Template
+What it does => Vai trò
+Defines the inputs shown when creating a Decision => Định nghĩa các ô nhập khi tạo Decision
+Defines the structure of the returned data => Định nghĩa cấu trúc dữ liệu trả về
+Independent of channel, so it can be reused => Không phụ thuộc kênh nên dùng lại được
+Three types => Ba loại
+Uses a Recommender with Profile and Item Graphs => Dùng Recommender với Profile Graph và Item Graph
+Usually takes advantage of machine learning => Thường tận dụng machine learning
+Formerly called Manual Content => Trước đây gọi là Manual Content
+Rule-based content stored on the Decision itself => Content theo rule, lưu ngay trên Decision
+Suits banners, infobars and popups => Hợp với banner, infobar và popup
+Returns merge field data only => Chỉ trả về dữ liệu merge field
+Needs real-time Data 360, not a Personalization license => Cần Data 360 real-time, không cần license Personalization
+Does not use Personalization credits => Không tốn Personalization credit
+Personalization Campaigns support only the first two types => Personalization Campaign chỉ hỗ trợ hai loại đầu
+For Recommendations => Với loại Recommendations
+Choose the returned DMO, such as Goods Product => Chọn DMO trả về, ví dụ Goods Product
+Fields must be in both the Schema and the Item Data Graph => Field phải có trong cả Schema và Item Data Graph
+Use Add Attribute for a title or accompanying text => Dùng Add Attribute để thêm tiêu đề hoặc đoạn text đi kèm
+Decisions and Targeting Rules => Decision và Targeting Rule
+Parts => Các thành phần
+Conditions for when it applies => Điều kiện áp dụng
+Content or a Recommender => Content hoặc Recommender
+Decision State: Draft or Live => Decision State: Draft hoặc Live
+When several Decisions match, the highest priority wins => Khi nhiều Decision cùng khớp, priority cao nhất thắng
+Follows creation order by default and can be changed => Mặc định theo thứ tự tạo và có thể đổi
+The Always rule => Rule Always
+Always matches, but content still differs for each customer => Luôn khớp, nhưng content vẫn khác nhau theo từng khách
+Merge fields read each person's own values => Merge field đọc giá trị riêng của từng người
+Usually placed last as the fallback => Thường đặt cuối cùng làm fallback
+Conditions you can use => Các điều kiện dùng được
+Attributes and insights in the Profile Data Graph => Attribute và insight trong Profile Data Graph
+UTM parameters => Tham số UTM
+Day of week, time and date range => Thứ trong tuần, giờ và khoảng ngày
+Two ways to build a banner => Hai cách làm banner
+Return the image and text directly => Trả về trực tiếp ảnh và text
+Return only a category code and let the Template change the design => Chỉ trả về mã category rồi để Template đổi thiết kế
+Turns returned data into HTML => Biến dữ liệu trả về thành HTML
+Handlebars type, Web channel => Loại Handlebars, kênh Web
+Start from a Global template or from scratch => Bắt đầu từ Global template hoặc tạo từ đầu
+How to read values => Cách đọc giá trị
+Interaction tracking => Theo dõi tương tác
+Impressions and clicks are recorded by default => Mặc định có ghi nhận impression và click
+Turn it off when your own code controls display => Tắt đi khi code riêng của bạn điều khiển hiển thị
+Must be saved with Save & Activate before use => Phải Save & Activate thì mới dùng được
+When to use it? => Dùng khi nào?
+You want full control over how things are displayed => Bạn muốn toàn quyền kiểm soát cách hiển thị
+Channels without WPM: apps, servers, chatbots => Các kênh không có WPM: app, server, chatbot
+Trade-off => Đánh đổi
+You must record impressions and clicks yourself => Bạn phải tự ghi nhận impression và click
+Website experiences :: WPM, banners, recommendations, popups, carousels => Trải nghiệm trên website :: WPM, banner, gợi ý sản phẩm, popup, carousel
+Open WPM => Mở WPM
+Add `?sf_personalization_wpm` to the URL => Thêm `?sf_personalization_wpm` vào URL
+If the URL already has parameters, use `&` => Nếu URL đã có tham số thì dùng `&`
+Log in to Salesforce when asked => Đăng nhập Salesforce khi được hỏi
+Requirements => Yêu cầu
+The Web SDK is installed => Đã cài Web SDK
+A Personalization Point exists => Đã có Personalization Point
+The user has the right permissions => User có đúng quyền
+Create an experience => Tạo experience
+Choose the Point, then the Template => Chọn Point, rồi chọn Template
+Without a template: select and edit an element on the page => Không có template: chọn và sửa một element trên trang
+Display options => Tùy chọn hiển thị
+Replace an Element: swaps the element => Replace an Element: thay element đó
+Add After an Element: inserts after it => Add After an Element: chèn vào sau element
+Add an Overlay: a layer on top => Add an Overlay: một lớp phủ lên trên
+Triggered on exit intent, on click or by scroll percentage => Kích hoạt khi exit intent, khi click hoặc theo % cuộn trang
+Website Engagement: banners => Website Engagement: banner
+Product Engagement: product recommendations => Product Engagement: gợi ý sản phẩm
+Choose a specific Decision => Chọn một Decision cụ thể
+Or Current User Decision with an Individual ID => Hoặc Current User Decision với một Individual ID
+Set State = Enabled, then Save => Đặt State = Enabled, rồi Save
+Disabled means not published => Disabled nghĩa là chưa publish
+Switch the hero banner by Affinity => Đổi hero banner theo Affinity
+Take the category with the highest raw_affinity_score => Lấy category có raw_affinity_score cao nhất
+Order is not guaranteed when scores tie => Khi điểm bằng nhau thì thứ tự không được đảm bảo
+Dynamic Content with one field, Top Category => Dynamic Content với một field, Top Category
+Uses the Real-Time Profile Data Graph => Dùng Real-Time Profile Data Graph
+Authentication Required: off => Authentication Required: tắt
+A merge field takes Category from the Affinity insight => Một merge field lấy Category từ Affinity insight
+Sort by raw score, descending => Sắp xếp theo raw score, giảm dần
+Handlebars reads `{{attributes.Top_Category}}` => Handlebars đọc `{{attributes.Top_Category}}`
+Each category code maps to one banner => Mỗi mã category ứng với một banner
+The value `default` shows the regular banner => Giá trị `default` hiện banner thường
+Preview with a deviceId, then set Enabled => Preview bằng một deviceId, rồi đặt Enabled
+Home page recommendations through the API => Gợi ý trên trang chủ qua API
+Processing flow => Luồng xử lý
+1. Get the browser ID with `getAnonymousId()` => 1. Lấy browser ID bằng `getAnonymousId()`
+2. Call the Hero Point to get Top_Category => 2. Gọi Hero Point để lấy Top_Category
+3. Send Top_Category in `context` to the recommendation Point => 3. Gửi Top_Category trong `context` tới Point gợi ý
+4. Draw the product cards on the page => 4. Vẽ các product card lên trang
+A Recommendations schema that returns Goods Product => Schema loại Recommendations trả về Goods Product
+At most 4 products => Tối đa 4 sản phẩm
+An Always Decision with the category-based Recommender => Một Decision Always với Recommender theo category
+Test the API => Test API
+POST to the tenant's `/personalization/decisions` => POST tới `/personalization/decisions` của tenant
+Called from the published page: 200 => Gọi từ trang đã publish: 200
+Called from an external API tool: the author got 403 => Gọi từ công cụ API bên ngoài: tác giả bị 403
+Common error => Lỗi thường gặp
+Returns every category: Top_Category is missing or misnamed => Trả về mọi category: thiếu Top_Category hoặc sai tên
+Where it appears => Hiện ở đâu
+Home page, product detail, order confirmation => Trang chủ, chi tiết sản phẩm, xác nhận đơn hàng
+Without Affinity, no cards are shown => Không có Affinity thì không hiện card
+Limitation => Hạn chế
+No automatic impression or click tracking => Không tự theo dõi impression hay click
+Product page recommendations with WPM => Gợi ý trên trang sản phẩm bằng WPM
+Prepare the page => Chuẩn bị trang
+Create a dedicated area `#product_detail_wpm_recs` => Tạo một vùng riêng `#product_detail_wpm_recs`
+Do not set `hidden`, because no code removes it => Đừng đặt `hidden`, vì không có code nào gỡ nó ra
+Take this page out of the old API code to avoid showing cards twice => Bỏ trang này khỏi code API cũ để không hiện card hai lần
+Use the Simple Recommendations template => Dùng template Simple Recommendations
+Map image, name, price and url => Map image, name, price và url
+Keep automatic interaction tracking => Giữ tính năng tự theo dõi tương tác
+Product Detail page, Replace an Element => Trang Product Detail, Replace an Element
+Check both customer groups => Kiểm tra cả hai nhóm khách
+With Affinity: the right category, sorted by views => Có Affinity: đúng category, xếp theo lượt xem
+Without Affinity: popular across all categories => Không có Affinity: sản phẩm phổ biến trong mọi category
+Refine the design => Chỉnh lại thiết kế
+The template hard-codes the $ symbol; change it to ¥ => Template viết cứng ký hiệu $; đổi thành ¥
+Changing the symbol does not convert the currency => Đổi ký hiệu không quy đổi tiền tệ
+Format numbers with `Intl.NumberFormat` => Định dạng số bằng `Intl.NumberFormat`
+Carousel: 3 cards on desktop, 2 on tablet, 1 on phone => Carousel: 3 card trên desktop, 2 trên tablet, 1 trên điện thoại
+When does the content change? => Khi nào content thay đổi?
+Category: on the next request, thanks to real-time data => Category: ngay request kế tiếp, nhờ dữ liệu real-time
+Order: after the daily insight and Item Graph runs => Thứ tự: sau khi insight và Item Graph chạy hằng ngày
+A carousel already open does not reorder itself => Carousel đang mở không tự xếp lại
+Popup by Affinity => Popup theo Affinity
+Content by category => Content theo category
+Backpacks: image banner => Backpacks: banner ảnh
+Tents: YouTube video => Tents: video YouTube
+Apparel: HTML with image, text and button => Apparel: HTML gồm ảnh, text và nút
+Other categories or no data: not shown => Category khác hoặc không có dữ liệu: không hiện
+Display rules => Quy tắc hiển thị
+Product detail pages only => Chỉ ở trang chi tiết sản phẩm
+Screens from 1,024px wide, with a mouse => Màn hình rộng từ 1.024px, có chuột
+After scrolling at least 50% => Sau khi cuộn ít nhất 50%
+At most once every 24 hours per browser => Tối đa một lần mỗi 24 giờ trên mỗi trình duyệt
+Close with ×, a click on the backdrop or Esc => Đóng bằng ×, click vào nền hoặc Esc
+Decision: returns the category code => Decision: trả về mã category
+Template: holds 3 content blocks, hidden => Template: chứa 3 khối content, đang ẩn
+WPM: inserts into `#tn_popup_slot` => WPM: chèn vào `#tn_popup_slot`
+CloudPages: checks the conditions and opens the popup => CloudPages: kiểm tra điều kiện và mở popup
+Why not use Add an Overlay? => Vì sao không dùng Add an Overlay?
+The 24-hour cap has to work across pages => Giới hạn 24 giờ phải có tác dụng trên mọi trang
+The video has to stop on close => Video phải dừng khi đóng
+Automatic tracking is off; add your own to measure it => Theo dõi tự động đang tắt; muốn đo thì tự thêm
+History is stored in the browser, not per customer => Lịch sử lưu trong trình duyệt, không theo từng khách
+When testing, clear the popup's localStorage key => Khi test, xóa key localStorage của popup
+Center-emphasized home page carousel => Carousel trang chủ, nhấn mạnh card giữa
+Recommender: popular across all categories, 14 days => Recommender: phổ biến trong mọi category, 14 ngày
+Point: at most 10 products => Point: tối đa 10 sản phẩm
+Template: card design => Template: thiết kế card
+JavaScript: arrows, swiping, enlarging the center card => JavaScript: mũi tên, vuốt, phóng to card giữa
+WPM: places it on the home page => WPM: đặt lên trang chủ
+Create new configuration => Tạo cấu hình mới
+Avoids editing shared items and affecting other pages => Tránh sửa phần dùng chung và ảnh hưởng trang khác
+Experience => Trải nghiệm
+The 10 products returned differ from the number of cards visible at once => 10 sản phẩm trả về khác với số card thấy cùng lúc
+Only the image and button are links, to avoid accidental taps while swiping => Chỉ ảnh và nút là link, để không bấm nhầm khi vuốt
+No infinite loop; buttons are disabled at the ends => Không lặp vô hạn; nút bị vô hiệu ở hai đầu
+Switch over safely => Chuyển đổi an toàn
+Add `tn_carousel_preview=1` to see the new version => Thêm `tn_carousel_preview=1` để xem bản mới
+Regular visitors still see the old one => Khách bình thường vẫn thấy bản cũ
+Set Enabled in WPM first, then change the HTML area => Đặt Enabled trong WPM trước, rồi đổi vùng HTML
+Remove the preview code and the home entry in the API code => Gỡ code preview và mục trang chủ trong code API
+Web banner from an MCN Campaign => Web banner từ Campaign trong MCN
+Winter '27 feature => Tính năng Winter '27
+Create a Personalization Campaign directly from a Campaign => Tạo Personalization Campaign ngay từ một Campaign
+Each Campaign links to only one Personalization Campaign => Mỗi Campaign chỉ gắn với một Personalization Campaign
+The Point is created automatically on completion => Point được tự tạo khi hoàn tất
+Scenario => Tình huống
+The customer arrives from an email link with UTM parameters => Khách vào từ link trong email có tham số UTM
+Weekdays and weekends show different banners => Ngày thường và cuối tuần hiện banner khác nhau
+Without UTM parameters, nothing is shown => Không có tham số UTM thì không hiện gì
+Prepare first => Chuẩn bị trước
+A Content Schema with 5 fields: eyebrow, heading, description, button text, button link => Content Schema có 5 field: eyebrow, heading, description, button text, button link
+An Experience Template that maps the 5 matching variables => Experience Template map 5 biến tương ứng
+An empty area `#tn_campaign_banner_slot` => Một vùng trống `#tn_campaign_banner_slot`
+Six guided steps => Sáu bước có hướng dẫn
+1. Data: accepts only a Real-Time Profile Graph => 1. Data: chỉ nhận Real-Time Profile Graph
+4. Template: Schema and Experience Template => 4. Template: Schema và Experience Template
+5. Decision: content and conditions => 5. Decision: content và điều kiện
+Decision conditions => Điều kiện của Decision
+Source, medium and campaign all match => Source, medium và campaign đều khớp
+Date range within November 2026 => Khoảng ngày trong tháng 11/2026
+Priority 1: Saturday and Sunday => Priority 1: thứ Bảy và Chủ nhật
+Priority 2: Monday to Friday => Priority 2: thứ Hai đến thứ Sáu
+Set the position in WPM => Đặt vị trí trong WPM
+Turn on State and save => Bật State rồi lưu
+Shows in Preview but not on the live page? => Thấy trong Preview nhưng không thấy trên trang live?
+Change Page Option to Page URL => Đổi Page Option sang Page URL
+Change it back to Current Page Type and save => Đổi lại về Current Page Type rồi lưu
+The author has not found the cause => Tác giả chưa tìm ra nguyên nhân
+Check that UTM parameters survive the email redirect => Kiểm tra tham số UTM còn giữ được sau khi email redirect
+Email, landing pages and flows :: Personalization in Marketing Cloud Next => Email, landing page và flow :: Cá nhân hóa trong Marketing Cloud Next
+Overview of the tools => Tổng quan các công cụ
+Must be added before its fields can be used => Phải thêm vào trước thì mới dùng được field của nó
+Inserts customer data into content => Chèn dữ liệu khách hàng vào content
+Saves a filter and sort to reuse across channels => Lưu filter và sort để dùng lại trên nhiều kênh
+Changes content by targeting rule => Đổi content theo targeting rule
+Loops a list from an event, graph, recommender or Point => Lặp một danh sách từ event, graph, recommender hoặc Point
+Chooses the best content at send time => Chọn content tốt nhất tại thời điểm gửi
+Structure => Cấu trúc
+Point: a reusable container for conditions => Point: khung chứa điều kiện, dùng lại được
+Variation & Decision: each condition has its own name => Variation & Decision: mỗi điều kiện có tên riêng
+Targeting Rule: combined with AND or OR => Targeting Rule: kết hợp bằng AND hoặc OR
+Priority: when several match, the higher one wins => Priority: khi nhiều điều kiện khớp, cái cao hơn thắng
+Default Content: when no condition matches => Default Content: khi không điều kiện nào khớp
+Steps => Các bước
+1. Drag in a Paragraph or Image block => 1. Kéo vào một block Paragraph hoặc Image
+2. Click New Variation => 2. Bấm New Variation
+3. Set the name and targeting rule => 3. Đặt tên và targeting rule
+4. Add the remaining variations => 4. Thêm các variation còn lại
+5. Name the Point and set the priority order => 5. Đặt tên Point và thứ tự priority
+6. Write the content of each variation => 6. Viết content cho từng variation
+7. Add the Default, then Preview => 7. Thêm Default, rồi Preview
+Reuse a Point => Dùng lại Point
+Link: keeps conditions in sync between blocks => Link: giữ điều kiện đồng bộ giữa các block
+Copy: makes a separate version => Copy: tạo một bản riêng
+Unlinking creates a new Point => Unlink sẽ tạo Point mới
+Only the conditions are reused, not the content => Chỉ dùng lại điều kiện, không dùng lại content
+Limits => Giới hạn
+25 Points per email => 25 Point mỗi email
+Linked blocks count as one Point => Các block đã Link tính là một Point
+15 variations per Point => 15 variation mỗi Point
+Landing pages => Landing page
+Available since Spring '26 => Có từ Spring '26
+For orgs created from Spring '25 onward; not in SDOs => Cho org tạo từ Spring '25 trở đi; không có trong SDO
+Tip: agree on a naming convention => Mẹo: thống nhất quy tắc đặt tên
+Duplicate names are allowed, so things get confusing quickly => Được phép trùng tên nên rất dễ rối
+Repeater and Recommender => Repeater và Recommender
+Advanced Edition only, with Personalization credits => Chỉ Advanced Edition, có Personalization credit
+In email, a Recommender works only inside a Repeater => Trong email, Recommender chỉ chạy bên trong Repeater
+The Recommender must share the email's Data Graph => Recommender phải dùng chung Data Graph với email
+It must finish training and processing before you can select it => Phải train và xử lý xong thì mới chọn được
+Prepare the data => Chuẩn bị dữ liệu
+Root item: Goods Product or Knowledge Article Version => Root item: Goods Product hoặc Knowledge Article Version
+Add price and image fields => Thêm field giá và ảnh
+Sales insight by product => Insight doanh số theo sản phẩm
+The Dimension must be Goods Product Id => Dimension phải là Goods Product Id
+Create the Recommender => Tạo Recommender
+Rule-Based, sorted by sales descending => Rule-Based, xếp theo doanh số giảm dần
+Filter genre = the customer's preference => Filter genre = sở thích của khách
+Add it to the email => Thêm vào email
+1. Add the Recommender as a data source => 1. Thêm Recommender làm data source
+2. Select it in the Repeater => 2. Chọn nó trong Repeater
+3. Place merge fields in the image, name, price and button => 3. Đặt merge field vào ảnh, tên, giá và nút
+The Repeater has no filter or sort of its own for this source => Với source này, Repeater không có filter hay sort riêng
+A data source can be replaced but not deleted => Data source thay được nhưng không xóa được
+MCN needs only the Recommender; no Point to create by hand => MCN chỉ cần Recommender; không phải tự tạo Point
+You may see errors in an SDO => Có thể gặp lỗi trong SDO
+Use web Affinity in email => Dùng Affinity từ web trong email
+The sample email has two parts => Email mẫu có hai phần
+Products: Repeater and Recommender => Sản phẩm: Repeater và Recommender
+Choose the Real-Time Data Graph => Chọn Real-Time Data Graph
+Add the Recommender for popular items by category => Thêm Recommender sản phẩm phổ biến theo category
+7 versions: the default and 6 categories => 7 phiên bản: bản default và 6 category
+Condition: the Category with the Max raw score equals the category code => Điều kiện: Category có raw score Max bằng mã category
+Think about priority when scores tie => Tính tới priority khi điểm bằng nhau
+Two key points => Hai điểm mấu chốt
+The email and Recommender share a Profile Data Graph => Email và Recommender dùng chung một Profile Data Graph
+After adding the data source you must still choose the Repeater Source => Thêm data source xong vẫn phải chọn Repeater Source
+Check in Preview with several customers => Kiểm tra trong Preview với vài khách hàng
+Ideas for use => Ý tưởng áp dụng
+Abandoned cart reminders => Nhắc giỏ hàng bỏ quên
+Follow-up after browsing => Follow-up sau khi khách xem hàng
+Regular promotional emails => Email khuyến mãi định kỳ
+What are they? => Đây là gì?
+Variables passed from a flow to content, since Summer '26 => Biến truyền từ flow sang content, có từ Summer '26
+Similar to Personalization Strings in MCE => Tương tự Personalization String trong MCE
+No Apex needed => Không cần Apex
+Example: case closed email => Ví dụ: email báo đóng case
+In the content => Trong content
+Create 5 variables: case number, subject, closed date, last name, first name => Tạo 5 biến: số case, subject, ngày đóng, họ, tên
+Insert a merge field or type `$content.` => Chèn merge field hoặc gõ `$content.`
+In the flow => Trong flow
+Event-Triggered Flow on Case, when Closed => Event-Triggered Flow trên Case, khi Closed
+Get Records to fetch the Contact => Get Records để lấy Contact
+Assign values in the send email action => Gán giá trị trong action gửi email
+Tips => Mẹo
+Keep dates as Text so you can format them yourself => Để ngày tháng dạng Text để tự định dạng
+This flow cannot read fields of related objects => Flow này không đọc được field của related object
+On-Demand Flow with Apex => On-Demand Flow với Apex
+Background => Bối cảnh
+Winter '26 added On-Demand Flows called by REST API => Winter '26 thêm On-Demand Flow, gọi bằng REST API
+Spring '26 allows any extra data to be passed => Spring '26 cho phép truyền thêm dữ liệu bất kỳ
+1. Write an Apex class with the order fields => 1. Viết Apex class chứa các field của đơn hàng
+2. Add a test class and deploy to production => 2. Thêm test class và deploy lên production
+3. Add an Apex Class Data Provider to the email => 3. Thêm Apex Class Data Provider vào email
+4. Change the email type to Transactional => 4. Đổi loại email sang Transactional
+5. Create an Apex-Defined variable in the flow => 5. Tạo biến Apex-Defined trong flow
+6. Turn on Available for input => 6. Bật Available for input
+7. Give the profile that calls the API permission to run flows => 7. Cấp quyền chạy flow cho profile gọi API
+8. Call the REST API with an access token => 8. Gọi REST API bằng access token
+Format dates and numbers in Apex, not in the email => Định dạng ngày và số trong Apex, không phải trong email
+The flow variable name must match the JSON => Tên biến trong flow phải khớp với JSON
+Good for: order, payment, shipping and booking confirmations => Hợp với: xác nhận đơn hàng, thanh toán, giao hàng và đặt chỗ
+A type of Audience Flow, since Summer '26 => Một loại Audience Flow, có từ Summer '26
+Gets recipients from CRM just before it runs => Lấy người nhận từ CRM ngay trước khi chạy
+No waiting for Data 360 to sync => Không phải chờ Data 360 sync
+Easy to get wrong about Data Graphs => Dễ nhầm về Data Graph
+Merge fields from the graph are not read; only the default value appears => Không đọc merge field từ graph; chỉ hiện giá trị mặc định
+Decisions in the flow can still use the graph => Decision trong flow vẫn dùng được graph
+To personalize content, use Content Variables => Muốn cá nhân hóa content thì dùng Content Variables
+The number of recipients is not known in advance => Không biết trước số người nhận
+Do a trial run with a Wait element first => Nên chạy thử trước với element Wait
+Agentforce :: Bring recommendations into the conversation => Agentforce :: Đưa gợi ý vào cuộc hội thoại
+Ask the agent and get the same results as in the email => Hỏi agent và nhận kết quả giống như trong email
+Customers who like Rock and Jazz get different lists => Khách thích Rock và khách thích Jazz nhận danh sách khác nhau
+Call it from Apex => Gọi từ Apex
+Pass dataspace, usually `default` => Truyền dataspace, thường là `default`
+Pass IndividualId, such as the Contact ID => Truyền IndividualId, ví dụ Contact ID
+Pass the API name of the Personalization Point => Truyền API name của Personalization Point
+Endpoint in the article: `personalization/v1/decisions` => Endpoint trong bài: `personalization/v1/decisions`
+Connection => Kết nối
+External Credential and Named Credential => External Credential và Named Credential
+A permission set for the running user and the agent user => Permission set cho running user và agent user
+Grant Apex Class Access to the agent => Cấp Apex Class Access cho agent
+Display => Hiển thị
+Adaptive Response Formats on Enhanced Chat v1 => Adaptive Response Formats trên Enhanced Chat v1
+At most 5 products; 6 or more is unstable => Tối đa 5 sản phẩm; từ 6 trở lên không ổn định
+Product cards in Enhanced Web Chat v2 => Product card trong Enhanced Web Chat v2
+The idea => Ý tưởng
+Web and chat share one Point => Web và chat dùng chung một Point
+Clicking a suggestion button starts the conversation => Bấm nút gợi ý để bắt đầu cuộc hội thoại
+At most 4 cards with image, name, price and link => Tối đa 4 card gồm ảnh, tên, giá và link
+The pieces => Các thành phần
+Point: selects products by Affinity => Point: chọn sản phẩm theo Affinity
+Apex: calls the Point and converts the data => Apex: gọi Point và chuyển đổi dữ liệu
+Custom Lightning Type: connects Apex to the interface => Custom Lightning Type: nối Apex với giao diện
+LWC: draws the product cards => LWC: vẽ product card
+Agent Script: sets when to call and which ID to pass => Agent Script: quy định khi nào gọi và truyền ID nào
+JavaScript on the page: passes the browser ID to chat => JavaScript trên trang: truyền browser ID vào chat
+Deployment => Triển khai
+Try it and run tests in a Sandbox => Thử và chạy test trong Sandbox
+Validate before deploying to production => Validate trước khi deploy lên production
+The Sandbox does not need identical Data 360 data => Sandbox không cần có dữ liệu Data 360 giống hệt
+Connection and permissions => Kết nối và quyền
+No Authentication, because authentication is off on the Point => Chọn No Authentication, vì Point đang tắt xác thực
+The URL is the tenant endpoint, without the API path => URL là tenant endpoint, không kèm API path
+Assign the permission set to both the admin and the agent user => Gán permission set cho cả admin và agent user
+Keep the ID variable External so the agent cannot change it => Để biến ID là External để agent không đổi được
+The agent does not ask for or guess the ID from the conversation => Agent không hỏi hay đoán ID từ cuộc hội thoại
+Add an advisory subagent and routing rules => Thêm subagent tư vấn và rule điều hướng
+Common errors => Lỗi thường gặp
+No recommendations: the browser ID was not passed => Không có gợi ý: chưa truyền browser ID
+Missing images: the domain is not in Trusted Sites => Thiếu ảnh: domain chưa có trong Trusted Sites
+New version not visible: Embedded Service was not republished => Không thấy bản mới: chưa publish lại Embedded Service
+On product pages, chat minimizes itself so it does not cover the content => Ở trang sản phẩm, chat tự thu nhỏ để không che content
+Another approach from Salesforce => Một cách khác từ Salesforce
+Embeds an agent directly in the website => Nhúng agent trực tiếp vào website
+Replies with a curated list of products => Trả lời bằng danh sách sản phẩm được chọn lọc
+Measurement and testing :: Experiments, Attribution, Path Experiment => Đo lường và thử nghiệm :: Experiment, Attribution, Path Experiment
+A/B test on a Personalization Point => A/B test trên Personalization Point
+The question being tested => Câu hỏi cần kiểm chứng
+A: popular across all categories, at most 10 => A: phổ biến trong mọi category, tối đa 10
+B: popular in the favorite category, at most 5 => B: phổ biến trong category yêu thích, tối đa 5
+The carousel design stays the same => Giữ nguyên thiết kế carousel
+Signal for clicks => Signal cho click
+Run a query to make sure data exists => Chạy query để chắc chắn có dữ liệu
+A silent error that is easy to make => Một lỗi "im lặng" rất dễ gặp
+Fields the signal uses must be in the Profile Data Graph => Field mà signal dùng phải có trong Profile Data Graph
+If one is missing, the metric is not listed and no error appears => Nếu thiếu, metric không xuất hiện mà cũng không báo lỗi
+Metrics => Metric
+Primary: clicks on recommendations => Primary: click vào gợi ý
+Audience => Đối tượng
+Only customers with Affinity above 0 => Chỉ khách có Affinity trên 0
+Everyone else gets the default Decision => Những người còn lại nhận Decision mặc định
+Cohorts => Cohort
+Split by person, not by view => Chia theo người, không theo lượt xem
+Each person stays in the same group for the whole test => Mỗi người ở nguyên một nhóm trong suốt đợt test
+Lifecycle => Vòng đời
+Configuration cannot be edited once it is running => Không sửa được cấu hình khi đang chạy
+Stop is not a pause; it cannot be restarted => Stop không phải tạm dừng; không khởi động lại được
+Archive to keep the results => Archive để giữ kết quả
+Reading the results => Đọc kết quả
+Look at the number of people in each group first => Xem số người của mỗi nhóm trước
+Then clicks, add to cart and purchases => Rồi tới click, add to cart và purchase
+A and B also differ in number of products => A và B còn khác nhau về số sản phẩm
+Do not credit the whole difference to Affinity => Đừng quy toàn bộ chênh lệch cho Affinity
+Foundation => Nền tảng
+Every decision is recorded in Data 360 => Mọi decision đều được ghi lại trong Data 360
+Separate from Experiment analysis => Tách biệt với phân tích của Experiment
+Create a model => Tạo model
+Choose the Identity Resolution ruleset => Chọn Identity Resolution ruleset
+First Touch: credits the first interaction => First Touch: ghi công cho tương tác đầu tiên
+Last Touch: credits the last interaction => Last Touch: ghi công cho tương tác cuối cùng
+Attribution Window: for example 7 days => Attribution Window: ví dụ 7 ngày
+Sample funnel => Funnel mẫu
+1. Click a recommendation => 1. Click vào gợi ý
+Content Match: must be the same product at every stage => Content Match: phải là cùng một sản phẩm ở mọi stage
+Results => Kết quả
+Output DMO at Point level => Output DMO ở cấp Point
+Output DMO at content level => Output DMO ở cấp content
+Dashboard in the Analytics tab => Dashboard trong tab Analytics
+Real interactions are needed before there are numbers => Phải có tương tác thật thì mới có số liệu
+Three measurement tools, three questions => Ba công cụ đo, ba câu hỏi
+Experiment: which option is better? => Experiment: phương án nào tốt hơn?
+Shows lift against control and a confidence interval => Cho biết lift so với control và confidence interval
+Attribution: how much do recommendations contribute to the journey? => Attribution: gợi ý đóng góp bao nhiêu vào hành trình?
+Pipeline Intelligence: how many requests are being used? => Pipeline Intelligence: đang dùng bao nhiêu request?
+Path Experiment in a flow => Path Experiment trong flow
+Advanced Edition only => Chỉ có ở Advanced Edition
+Manual, with Test a subset cleared => Chia thủ công, bỏ chọn Test a subset
+At most 10 paths, with percentages you set => Tối đa 10 path, tự đặt tỷ lệ %
+Percentages are statistical expectations; small samples drift easily => Tỷ lệ % là kỳ vọng thống kê; mẫu nhỏ dễ lệch
+Find the winning path automatically => Tự động tìm path thắng
+By click rate, open rate or unsubscribe rate => Theo click rate, open rate hoặc unsubscribe rate
+Or your own metric from an Engagement Signal => Hoặc metric riêng từ Engagement Signal
+When the test ends, everyone remaining goes to the winner => Khi test kết thúc, mọi người còn lại đi vào path thắng
+Find the winning path manually => Tự chọn path thắng
+If you forget to choose, the remaining people leave the flow => Nếu quên chọn, những người còn lại sẽ rời flow
+Records behind it => Các record phía sau
+Creates one Point and one Experiment named after the label => Tạo một Point và một Experiment, đặt tên theo label
+Avoid duplicate labels => Tránh trùng label
+Added in Spring '26 => Có thêm từ Spring '26
+Automatic result notifications => Tự động thông báo kết quả
+Choose a path when debugging => Chọn path khi debug
+History tab => Tab History
+Advanced Analytics tab => Tab Advanced Analytics
+What's new in Winter '27 :: Changes that affect personalization => Có gì mới ở Winter '27 :: Các thay đổi ảnh hưởng tới Personalization
+Build once, use on many channels => Tạo một lần, dùng trên nhiều kênh
+Data Sources are split into Inputs, Data and Expressions => Data Sources được tách thành Inputs, Data và Expressions
+AMPscript and Handlebars => AMPscript và Handlebars
+Extended to SMS, WhatsApp, RCS, in-app and push => Mở rộng sang SMS, WhatsApp, RCS, in-app và push
+Adds regex, MD5 and SHA512 functions, and lookup and claim of Marketing Object rows => Thêm hàm regex, MD5 và SHA512, cùng lookup và claim dòng trong Marketing Object
+The best image for each person => Ảnh tốt nhất cho từng người
+An Objective-Based Recommender picks the image at send time => Objective-Based Recommender chọn ảnh tại thời điểm gửi
+Learns from opens and clicks => Học từ open và click
+Measures clicks by content region => Đo click theo từng vùng content
+Preview with several kinds of recipient => Preview với nhiều loại người nhận
+Lists, individuals, campaign recipients => List, individual, người nhận của campaign
+A unique coupon code for each person => Mã coupon riêng cho từng người
+Machine learning chooses the path for each customer => Machine learning chọn path cho từng khách
+Standard metrics or an Engagement Signal => Metric chuẩn hoặc Engagement Signal
+Manage Marketing Objects inside the flow => Quản lý Marketing Object ngay trong flow
+Order events through the REST API => Order event qua REST API
+Processing drops from 7–10 minutes to about 3 seconds => Thời gian xử lý giảm từ 7–10 phút xuống khoảng 3 giây
+Retail triggers => Trigger cho ngành bán lẻ
+New arrivals in categories the customer cares about => Hàng mới về trong category khách quan tâm
+Filter high-intent customers by number of views => Lọc khách có intent cao theo số lượt xem
+Exclude customers who already bought => Loại khách đã mua
+Define for yourself what counts as inactive => Tự định nghĩa thế nào là không hoạt động
+AI Agents => AI Agent
+Chooses campaign, channel, content and timing for each customer => Chọn campaign, kênh, content và thời điểm cho từng khách
+Drafts content from a brief, data and brand => Soạn nháp content từ brief, dữ liệu và brand
+Available in Growth and Advanced => Có ở Growth và Advanced
+Personalization Campaign from a Campaign => Personalization Campaign từ Campaign
+A guided 6-step flow => Luồng 6 bước có hướng dẫn
+Postponed, not available yet => Bị hoãn, chưa dùng được
+AMPscript and Handlebars on landing pages => AMPscript và Handlebars trên landing page
+Custom HTML for landing pages and forms => Custom HTML cho landing page và form
+More data sources for forms and landing pages => Thêm data source cho form và landing page
+Tips and troubleshooting :: Collected from the hands-on articles => Mẹo và xử lý sự cố :: Tổng hợp từ các bài thực hành
+No web data => Không có dữ liệu web
+Check consent with `getConsents()` => Kiểm tra consent bằng `getConsents()`
+If the Page Type does not match, events attach to the wrong page => Nếu Page Type không khớp, event sẽ gắn nhầm trang
+The SDK runs twice because it is both installed and Injected => SDK chạy hai lần vì vừa cài vừa Inject
+Wrong DMO chosen or wrong automapping => Chọn sai DMO hoặc automapping sai
+Signal, metric or Recommender not listed => Không thấy Signal, metric hoặc Recommender
+The graph is missing a field the signal uses => Graph thiếu field mà signal dùng
+The Recommender uses a different Profile Data Graph => Recommender dùng Profile Data Graph khác
+The Recommender has not finished processing => Recommender chưa xử lý xong
+Wrong or missing recommendations => Gợi ý sai hoặc thiếu
+Every category is returned: the dynamic variable is missing => Trả về mọi category: thiếu biến động
+Comparing the display name instead of the category code => So sánh bằng tên hiển thị thay vì mã category
+Filters too tight with no Fallback => Filter quá chặt mà không có Fallback
+The Is Top 1 condition is missing => Thiếu điều kiện Is Top 1
+The insight or graph has no schedule => Insight hoặc graph chưa có schedule
+Visible in Preview but not on the live page => Thấy trong Preview nhưng không thấy trên trang live
+The experience is not Enabled => Experience chưa Enabled
+Choose the Location again and save => Chọn lại Location rồi lưu
+The display area is not on the published page yet => Trang đã publish chưa có vùng hiển thị
+Old or slow data => Dữ liệu cũ hoặc chậm
+A standard graph is only as fresh as its last refresh => Standard graph chỉ mới bằng lần refresh gần nhất
+Insight-based ranking updates daily => Xếp hạng theo insight cập nhật hằng ngày
+Standard IR has not run, so the DMO has not changed => Standard IR chưa chạy nên DMO chưa đổi
+Principles to follow => Nguyên tắc nên theo
+Use fixed values first, dynamic variables later => Dùng giá trị cố định trước, biến động sau
+Turn off Fallback when testing => Tắt Fallback khi test
+Always have an option for customers with no data => Luôn có phương án cho khách chưa có dữ liệu
+Create new configuration instead of editing what is live => Tạo cấu hình mới thay vì sửa cái đang live
+Start with a small Data Graph, then expand => Bắt đầu với Data Graph nhỏ, rồi mở rộng
+Name things consistently from the start => Đặt tên nhất quán ngay từ đầu
+Learning path and sources :: Reading order and every source => Lộ trình học và nguồn :: Thứ tự đọc và toàn bộ nguồn
+The official 29-article series :: In the author's own order => Series chính thức 29 bài :: Theo đúng thứ tự của tác giả
+Foundations => Nền tảng
+Basics => Kiến thức cơ bản
+Initial setup => Cài đặt ban đầu
+Getting started => Bắt đầu
+Download files => Tải file
+Connector and mapping => Connector và mapping
+Install the Web SDK => Cài Web SDK
+Unify CRM and web => Hợp nhất CRM và web
+Verify real-time IR => Kiểm chứng real-time IR
+Recommender for the API => Recommender cho API
+Recommendations through the API => Gợi ý qua API
+Recommender for WPM => Recommender cho WPM
+Recommendations with WPM => Gợi ý bằng WPM
+Cards in chat => Card trong chat
+In email => Trong email
+Articles outside the series => Các bài ngoài series
+Web banner from a Campaign => Web banner từ Campaign
+A 7-step learning path => Lộ trình học 7 bước
+1. Concepts and architecture => 1. Khái niệm và kiến trúc
+2. Setup and permissions => 2. Cài đặt và quyền
+3. Data Graphs and product data => 3. Data Graph và dữ liệu sản phẩm
+4. Sitemap, SDK, identity => 4. Sitemap, SDK, định danh
+6. Web and email display => 6. Hiển thị trên web và email
+7. Agentforce and A/B testing => 7. Agentforce và A/B test
+Salesforce documentation read => Tài liệu Salesforce đã đọc
+Product overview => Tổng quan sản phẩm
+How it works => Cách hoạt động
+Editions and licenses => Edition và license
+Item recommendations => Gợi ý item
+Promotion recommendations => Gợi ý promotion
+Conversational recommendations => Gợi ý trong hội thoại
+Types of analytics => Các loại analytics
+Built-in Use Cases => Use Case có sẵn
+Further reading :: Links only; their content is not in this map => Đọc thêm :: Chỉ có link; nội dung chưa đưa vào bản đồ này
+Personalization and Data 360 => Personalization và Data 360
+Setup in MCN => Cài đặt trong MCN
+Sitemap and data ingestion => Sitemap và data ingestion
+Spring '26 release => Bản phát hành Spring '26
+Summer '26 release => Bản phát hành Summer '26
+MCN Consultant exam prep => Ôn thi MCN Consultant
+Practice exam part 2 => Đề luyện thi phần 2
+Practice exam part 3 => Đề luyện thi phần 3
+Community guide site => Trang hướng dẫn của cộng đồng
+Article number corrections to the GPT version => Đính chính số bài so với bản GPT
+Events is #359, not #358 => Events là #359, không phải #358
+Link Events is #361, not #359 => Link Events là #361, không phải #359
+Schema is #362, not #360 => Schema là #362, không phải #360
+Debug is #363, not #361 => Debug là #363, không phải #361
+Download is #365, not #362 => Download là #365, không phải #362
+Connector is #367, not #363 => Connector là #367, không phải #363
+Web SDK is #369, not #364 => Web SDK là #369, không phải #364
+</script>
 <script>
 const M = s => 'https://medium.com/@marketingcloudtips/' + s;
 const H = id => `https://help.salesforce.com/s/articleView?id=${id}&language=en_US&type=5`;
@@ -1750,13 +2978,19 @@ const S = { // official and other sources
 };
 {
 const $ = id => document.getElementById(id);
+/* ---- language: the choice belongs to this browser ---- */
+const LANG_KEY = 'mcquiz_study_lang_v1';
+let lang = 'en'; try { if (localStorage.getItem(LANG_KEY) === 'vi') lang = 'vi'; } catch (e) { /* ignore */ }
+const L = (en, vi) => lang === 'vi' ? vi : en;
+const VI = new Map($('data-vi').textContent.split('\n').filter(Boolean).map(l => l.split(' => ')));
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 const srcOf = k => A[k] || S[k];
 // sources that are linked only; their content was not read
 const UNREAD = new Set(['218','285','327','330','331','414','setup','qs','d360','cpsetup','sitemapH','pwSite','dev','guide','ben','flutter','medium']);
 // the five rows of the map, as positions in the content above
-const STAGES = [['Understand',[0,1,13]],['Prepare the data',[2,3,4,5]],['Decide',[6,7,8]],['Deliver',[9,10,11]],['Improve',[12,14,15]]];
+const STAGES = [['Understand',[0,1,13],'Tìm hiểu'],['Prepare the data',[2,3,4,5],'Chuẩn bị dữ liệu'],['Decide',[6,7,8],'Quyết định'],['Deliver',[9,10,11],'Hiển thị'],['Improve',[12,14,15],'Cải thiện']];
+const stage = g => L(STAGES[g][0], STAGES[g][2]);
 
 /* ---- read the content into a tree ---- */
 const ROOT = {t:'Whole map', c:[], src:[], d:0}, all = [], st = [ROOT];
@@ -1764,7 +2998,7 @@ $('data').textContent.split('\n').forEach(line => {
   if (!line.trim()) return;
   const d = line.match(/^ */)[0].length / 2 + 1; let t = line.trim(), src = null;
   const m = t.match(/\s\{([\w .]+)\}$/); if (m) { src = m[1].split(' '); t = t.slice(0, m.index); }
-  const [a, b] = t.split(' :: '), p = st[d - 1], n = {t:a, s:b || '', own:!!src, src:src || p.src, c:[], p, d, i:all.length};
+  const [a, b] = t.split(' :: '), p = st[d - 1], n = {t:a, s:b || '', en:t, own:!!src, src:src || p.src, c:[], p, d, i:all.length};
   p.c.push(n); st[d] = n; all.push(n);
 });
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -1772,15 +3006,24 @@ const topics = [], byId = {map:ROOT}; ROOT.id = 'map';
 STAGES.forEach(([, ix], g) => ix.forEach(i => { const n = ROOT.c[i]; n.g = g; topics.push(n); }));
 topics.forEach(n => { n.id = slug(n.t); byId[n.id] = n; n.c.forEach((c, i) => { c.g = n.g; c.id = n.id + '-' + (i + 1); byId[c.id] = c; }); });
 const secs = topics.flatMap(n => n.c);
+// Links are made from the English titles above, so they are the same in both languages.
+function setTexts(){
+  ROOT.t = L('Whole map', 'Toàn bộ bản đồ');
+  all.forEach(n => { [n.t, n.s = ''] = L(n.en, VI.get(n.en) || n.en).split(' :: '); });
+}
+setTexts();
+// search: both languages at once, with or without Vietnamese accents
+const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+all.forEach(n => { n.find = plain(n.en + ' ' + (VI.get(n.en) || '') + ' ' + n.src.map(k => '#' + k).join(' ')); });
 const secOf = n => { while (n.d > 2) n = n.p; return n; };
 const under = n => { const s = new Set(); (function w(x){ if (x.own || !x.c.length) x.src.forEach(k => s.add(k)); x.c.forEach(w); })(n); return [...s]; };
 
 /* ---- the three views ---- */
-const mapHTML = () => `<div class="map" style="min-height:100%"><h1 tabindex="-1">Salesforce Personalization</h1><p>In Marketing Cloud Next, on Data 360. Click any tile to zoom in.</p>` +
-  STAGES.map(([t, ix], g) => `<section class="row s${g}"><h2>${t}</h2><div>${ix.map(i => ROOT.c[i]).map(n => `<button class="tile" data-go="${n.id}"><b>${esc(n.t)}</b><span>${esc(n.s)}</span></button>`).join('')}</div></section>`).join('') + '</div>';
-const topicHTML = n => `<div class="hd"><button class="up" data-go="map">${STAGES[n.g][0]}</button><h1 tabindex="-1">${esc(n.t)}</h1><p>${esc(n.s)}</p></div><div class="secs">` +
+const mapHTML = () => `<div class="map" style="min-height:100%"><h1 tabindex="-1">Salesforce Personalization</h1><p>${L('In Marketing Cloud Next, on Data 360. Click any tile to zoom in.', 'Trong Marketing Cloud Next, trên Data 360. Bấm vào một ô để xem chi tiết.')}</p>` +
+  STAGES.map(([, ix], g) => `<section class="row s${g}"><h2>${stage(g)}</h2><div>${ix.map(i => ROOT.c[i]).map(n => `<button class="tile" data-go="${n.id}"><b>${esc(n.t)}</b><span>${esc(n.s)}</span></button>`).join('')}</div></section>`).join('') + '</div>';
+const topicHTML = n => `<div class="hd"><button class="up" data-go="map">${stage(n.g)}</button><h1 tabindex="-1">${esc(n.t)}</h1><p>${esc(n.s)}</p></div><div class="secs">` +
   n.c.map(c => `<button class="sec" data-go="${c.id}"><b>${esc(c.t)}</b><span>${c.s ? fmt(c.s) : c.c.slice(0, 3).map(x => fmt(x.t.replace(/^\d+\. /, ''))).join(' · ') + (c.c.length > 3 ? ' …' : '')}</span></button>`).join('') + '</div>';
-const refs = n => { if (n.src.includes('tl')) return ' <span class="no" title="General knowledge or a summary, with no source to check against">no source</span>';
+const refs = n => { if (n.src.includes('tl')) return ' <span class="no" title="' + L('General knowledge or a summary, with no source to check against', 'Kiến thức chung hoặc phần tóm tắt, không có nguồn để đối chiếu') + '">' + L('no source', 'chưa có nguồn') + '</span>';
   return n.own ? `<span class="rf">${n.src.map(k => `<a href="${srcOf(k)[2]}" target="_blank" rel="noopener" title="${esc(srcOf(k)[1])}">${A[k] ? '#' + k : esc(srcOf(k)[1])}</a>`).join('')}</span>` : ''; };
 const li = (n, lib) => { const m = n.t.match(/^(\d+\.) (.*)$/), t = fmt(m ? m[2] : n.t), one = lib && n.own && n.src.length === 1;
   return `<li class="${m ? 'n ' : ''}${n.c.length ? 'p' : ''}">${m ? `<em>${m[1]}</em>` : ''}<span class="x" data-n="${n.i}">${one ? `<a href="${srcOf(n.src[0])[2]}" target="_blank" rel="noopener">${t}</a>` : t}</span>${one ? '' : refs(n)}${n.c.length ? `<ul>${n.c.map(c => li(c, lib)).join('')}</ul>` : ''}</li>`; };
@@ -1789,28 +3032,40 @@ const secHTML = n => { const lib = n.p === ROOT.c[15]; let h = '', run = [];
   n.c.forEach(c => { if (!c.c.length) return run.push(c); flush(); h += `<section class="g"><h3><span class="x" data-n="${c.i}">${fmt(c.t)}</span>${refs(c)}</h3><ul>${c.c.map(x => li(x, lib)).join('')}</ul></section>`; }); flush();
   const u = under(n).filter(k => k !== 'tl');
   return `<div class="hd"><button class="up" data-go="${n.p.id}">${esc(n.p.t)}</button><h1 tabindex="-1">${esc(n.t)}</h1>${n.s ? `<p>${fmt(n.s)}</p>` : ''}</div><div class="body">${h}</div>` +
-    (lib || !u.length ? '' : `<section class="src"><header><h3>Sources</h3><label for="tag"><input type="checkbox" id="tag" ${tags ? 'checked' : ''}>Show the source beside each point</label></header><ul>${u.map(k => `<li><a href="${srcOf(k)[2]}" target="_blank" rel="noopener">${esc(srcOf(k)[1])}</a>${UNREAD.has(k) ? ' (link only)' : ''}</li>`).join('')}</ul></section>`); };
+    (lib || !u.length ? '' : `<section class="src"><header><h3>${L('Sources', 'Nguồn')}</h3><label for="tag"><input type="checkbox" id="tag" ${tags ? 'checked' : ''}>${L('Show the source beside each point', 'Hiện nguồn cạnh từng ý')}</label></header><ul>${u.map(k => `<li><a href="${srcOf(k)[2]}" target="_blank" rel="noopener">${esc(srcOf(k)[1])}</a>${UNREAD.has(k) ? L(' (link only)', ' (chỉ có link)') : ''}</li>`).join('')}</ul></section>`); };
 
 /* ---- position: breadcrumb, small map, neighbors ---- */
-$('mini').innerHTML = STAGES.map(([, ix], g) => `<div class="s${g}">${ix.map(i => ROOT.c[i]).map(n => `<button data-go="${n.id}" title="${esc(n.t)}" aria-label="${esc(n.t)}"></button>`).join('')}</div>`).join('');
+const drawMini = () => $('mini').innerHTML = STAGES.map(([, ix], g) => `<div class="s${g}">${ix.map(i => ROOT.c[i]).map(n => `<button data-go="${n.id}" title="${esc(n.t)}" aria-label="${esc(n.t)}"></button>`).join('')}</div>`).join('');
+drawMini();
+function labels(){
+  document.documentElement.lang = lang;
+  const name = (id, t, title) => { $(id).setAttribute('aria-label', t); if (title) $(id).title = title; };
+  name('crumbs', L('Your position', 'Vị trí của bạn')); name('side', L('You are here', 'Bạn đang ở đây')); name('pad', L('Move around the map', 'Di chuyển trên bản đồ'));
+  name('q', $('q').placeholder = L('Search the map', 'Tìm trong bản đồ'));
+  name('zo', L('Zoom out', 'Thu nhỏ'), L('Zoom out (Esc)', 'Thu nhỏ (Esc)')); name('zi', L('Zoom in', 'Phóng to'), L('Zoom in (+)', 'Phóng to (+)'));
+  name('lang', L('Language: English. Switch to Vietnamese', 'Ngôn ngữ: Tiếng Việt. Chuyển sang tiếng Anh'), L('Chuyển sang tiếng Việt', 'Switch to English'));
+  $('lang').querySelectorAll('span').forEach(s => s.classList.toggle('on', s.lang === lang));
+}
+labels();
 function where(n){
   const T = n.d === 2 ? n.p : n.d === 1 ? n : null, path = [ROOT, T, n.d === 2 ? n : null].filter(Boolean);
   $('crumbs').innerHTML = path.map((x, i) => `${i ? '<i aria-hidden="true">›</i>' : ''}<button data-go="${x.id}" ${x === n ? 'aria-current="page"' : ''}>${esc(x.t)}</button>`).join('');
-  $('lv').innerHTML = `<b>${['Whole map','Topic','Section'][n.d]}</b>Level ${n.d + 1} of 3`;
+  $('lv').innerHTML = `<b>${[ROOT.t, L('Topic', 'Chủ đề'), L('Section', 'Mục')][n.d]}</b>${L(`Level ${n.d + 1} of 3`, `Cấp ${n.d + 1}/3`)}`;
   $('zo').disabled = !n.d; $('zi').disabled = n.d === 2;
   $('main').classList.toggle('z', !!T); $('side').hidden = !T;
-  document.title = (n.d ? n.t + ' · ' : '') + 'Personalization zoom map';
+  document.title = (n.d ? n.t + ' · ' : '') + L('Personalization zoom map', 'Bản đồ Personalization');
   $('pad').hidden = !T;
   if (!T) return;
   const seq = n.d === 2 ? secs : topics, at = seq.indexOf(n);
-  [['pp', seq[at - 1], 'Previous'], ['pf', seq[at + 1], 'Next']].forEach(([id, x, w]) => { const b = $(id); b.disabled = !x; b.title = x ? `${w}: ${x.t}` : ''; b.setAttribute('aria-label', x ? `${w}: ${x.t}` : w); });
-  $('po').textContent = n.d === 2 ? 'Back to topic' : 'Back to map';
+  [['pp', seq[at - 1], L('Previous', 'Trước')], ['pf', seq[at + 1], L('Next', 'Tiếp')]].forEach(([id, x, w]) => { const b = $(id); b.disabled = !x; b.title = x ? `${w}: ${x.t}` : ''; b.setAttribute('aria-label', x ? `${w}: ${x.t}` : w); });
+  const near = n.d === 2 ? T.c : topics; // .at replaces the small map where the screen has no room for it
+  $('po').innerHTML = (n.d === 2 ? L('Back to topic', 'Về chủ đề') : L('Back to map', 'Về bản đồ')) + `<span class="at">${near.indexOf(n) + 1}/${near.length}</span>`;
   $('side').className = 's' + n.g;
   $('mini').querySelectorAll('button').forEach(b => { const on = b.dataset.go === T.id; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
     b.innerHTML = on && n.d === 2 ? T.c.map(c => `<i class="${c === n ? 'on' : ''}"></i>`).join('') : ''; });
-  $('here').innerHTML = `You are here<b>${esc(n.t)}</b>` + (n.d === 2 ? `Section ${T.c.indexOf(n) + 1} of ${T.c.length} in ${esc(T.t)}` : `Topic ${topics.indexOf(T) + 1} of 16, in ${STAGES[n.g][0]}`);
+  $('here').innerHTML = `${L('You are here', 'Bạn đang ở đây')}<b>${esc(n.t)}</b>` + (n.d === 2 ? L(`Section ${T.c.indexOf(n) + 1} of ${T.c.length} in ${esc(T.t)}`, `Mục ${T.c.indexOf(n) + 1}/${T.c.length} trong ${esc(T.t)}`) : L(`Topic ${topics.indexOf(T) + 1} of 16, in ${stage(n.g)}`, `Chủ đề ${topics.indexOf(T) + 1}/16, phần ${stage(n.g)}`));
   const sib = n.d === 2 ? T.c : topics.filter(x => x.g === n.g);
-  $('sh').textContent = n.d === 2 ? 'In this topic' : STAGES[n.g][0];
+  $('sh').textContent = n.d === 2 ? L('In this topic', 'Trong chủ đề này') : stage(n.g);
   $('sib').innerHTML = sib.map(x => `<button data-go="${x.id}" class="${x === n ? 'on' : ''}" ${x === n ? 'aria-current="true"' : ''}>${esc(x.t)}</button>`).join('');
   $('sib').querySelector('.on').scrollIntoView({block:'nearest'});
 }
@@ -1818,6 +3073,14 @@ function where(n){
 /* ---- zooming: the clicked tile grows into the screen, and shrinks back to its place ---- */
 let cur = null, tags = false, hit = null; const last = {}, still = matchMedia('(prefers-reduced-motion:reduce)');
 const go = id => { if (location.hash.slice(1) === id || (!location.hash && id === 'map')) show(byId[id]); else location.hash = id; };
+const viewHTML = n => n.d ? n.d === 1 ? topicHTML(n) : secHTML(n) : mapHTML();
+$('lang').onclick = () => {
+  lang = L('vi', 'en'); try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+  setTexts(); labels(); drawMini(); q.value = ''; res.hidden = true;
+  // same place, same scroll position (as a share of the page: the two texts differ in length)
+  const v = $('vs').lastElementChild, at = v.scrollTop / v.scrollHeight;
+  v.innerHTML = viewHTML(cur); where(cur); v.scrollTop = at * v.scrollHeight;
+};
 function show(n){
   const from = cur, vs = $('vs'), olds = [...vs.children]; olds.slice(0, -1).forEach(e => e.remove());
   const old = olds.at(-1);
@@ -1829,7 +3092,7 @@ function show(n){
   let r = inn ? pick(old, anc(n, from.d + 1).id)?.getBoundingClientRect() : null;
   const ob = old && old.getBoundingClientRect();
   const v = document.createElement('div'); v.className = 'v' + (n.d ? ' s' + n.g : '') + (tags ? ' refs' : '');
-  v.innerHTML = n.d ? n.d === 1 ? topicHTML(n) : secHTML(n) : mapHTML();
+  v.innerHTML = viewHTML(n);
   vs.append(v); cur = n; where(n);
   if (n.d) { last.map = n.d === 1 ? n.id : n.p.id; if (n.d === 2) last[n.p.id] = n.id; }
   if (out) { const b = pick(v, anc(from, n.d + 1).id); if (b) { b.classList.add('was'); b.scrollIntoView({block:'nearest'}); r = b.getBoundingClientRect(); } }
@@ -1876,9 +3139,9 @@ $('main').addEventListener('touchmove', e => { if (e.touches.length !== 2) retur
 let hits = [], hi = 0; const q = $('q'), res = $('res');
 const open = n => { res.hidden = true; q.blur(); if (n.d < 3) return go(n.id); hit = n; go(secOf(n).id); };
 const mark = () => [...res.children].forEach((b, i) => { b.classList.toggle('on', i === hi); if (i === hi) b.scrollIntoView({block:'nearest'}); });
-q.oninput = q.onfocus = () => { const w = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean); res.hidden = !w.length; hi = 0; if (!w.length) return;
-  const f = all.filter(n => { const s = (n.t + ' ' + n.s + ' ' + n.src.map(k => '#' + k).join(' ')).toLowerCase(); return w.every(x => s.includes(x)); }).sort((a, b) => Math.min(a.d, 3) - Math.min(b.d, 3) || b.t.toLowerCase().includes(w.join(' ')) - a.t.toLowerCase().includes(w.join(' '))); hits = f.slice(0, 40);
-  res.innerHTML = hits.map((n, i) => `<button data-i="${i}" class="s${secOf(n).g}">${fmt(n.t)}<small>${n.d === 1 ? 'Topic in ' + STAGES[n.g][0] : esc(secOf(n).p.t) + (n.d > 2 ? ' › ' + esc(secOf(n).t) : '')}</small></button>`).join('') + (f.length > 40 ? `<p>Showing 40 of ${f.length}. Add a word to narrow it down.</p>` : f.length ? '' : '<p>Nothing found. Try a shorter word.</p>'); if (hits.length) mark(); };
+q.oninput = q.onfocus = () => { const w = plain(q.value).trim().split(/\s+/).filter(Boolean); res.hidden = !w.length; hi = 0; if (!w.length) return;
+  const f = all.filter(n => w.every(x => n.find.includes(x))).sort((a, b) => Math.min(a.d, 3) - Math.min(b.d, 3) || plain(b.t).includes(w.join(' ')) - plain(a.t).includes(w.join(' '))); hits = f.slice(0, 40);
+  res.innerHTML = hits.map((n, i) => `<button data-i="${i}" class="s${secOf(n).g}">${fmt(n.t)}<small>${n.d === 1 ? L('Topic in ', 'Chủ đề trong ') + stage(n.g) : esc(secOf(n).p.t) + (n.d > 2 ? ' › ' + esc(secOf(n).t) : '')}</small></button>`).join('') + (f.length > 40 ? `<p>${L(`Showing 40 of ${f.length}. Add a word to narrow it down.`, `Đang hiện 40/${f.length} kết quả. Gõ thêm từ để thu hẹp.`)}</p>` : f.length ? '' : `<p>${L('Nothing found. Try a shorter word.', 'Không tìm thấy. Thử từ ngắn hơn.')}</p>`); if (hits.length) mark(); };
 res.onclick = e => { const b = e.target.closest('[data-i]'); if (b) open(hits[b.dataset.i]); };
 q.onkeydown = e => { if (e.key === 'Escape') { q.value = ''; res.hidden = true; q.blur(); } else if (hits.length && !res.hidden) { if (e.key === 'Enter') open(hits[hi]); else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hi = (hi + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length; mark(); } } };
 

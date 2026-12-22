@@ -51,6 +51,11 @@ header.top .brand-name span { color: var(--accent); }
 .back-link:hover { color: var(--accent); }
 .back-link:hover .icon { transform: translateX(-3px); }
 
+/* ---- Install button on the start page, see pwa.js ---- */
+.install { margin-top: 18px; }
+.install[hidden] { display: none; }
+.install-steps:empty { display: none; }
+
 /* ---- Cards and titles ---- */
 .card {
   background: var(--panel);

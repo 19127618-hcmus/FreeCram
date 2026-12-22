@@ -26,7 +26,9 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 #q:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
 #res { background: var(--panel); border-radius: 14px; box-shadow: 0 14px 36px var(--shadow); }
 #res button { border-radius: 10px; }
-#zoom { border-radius: 12px; background: var(--panel-2); }
+#zoom, #lang { border-radius: 12px; background: var(--panel-2); }
+#lang span { border-radius: 9px; }
+#lang .on { background: var(--accent-fill); color: #fff; }
 #zoom > button { border-radius: 10px; }
 #lv b { font-size: 13.5px; white-space: nowrap; letter-spacing: -0.02em; }
 #zoom button:hover:not(:disabled) { background: var(--panel-3); }
@@ -86,24 +88,52 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 @media (min-width: 1700px) {
   .body { columns: 3 330px; }
 }
+@media (max-width: 1400px) {
+  #all-lessons span { display: none; } /* the room goes to the breadcrumb */
+}
 @media (max-width: 860px) {
-  #top { padding: 8px 16px; } /* the same side margin as the page below */
-  /* Logo, position and theme menu on the first row; search and zoom on the second. */
-  #all-lessons { order: -2; }
-  #all-lessons span { display: none; }
-  #crumbs { flex: 1 0 0; }
-  #top .theme-switch { order: -1; margin-right: -10px; } /* the icon, not its button, meets the margin */
-  #top::after { content: ""; order: -1; flex-basis: 100%; }
-  /* The results hang from the whole bar, not from the narrow search box, or they leave the screen.
-     Their height leaves room for the phone's keyboard. */
-  #find { position: static; }
-  #res { left: 16px; right: 16px; top: calc(100% + 6px); width: auto; max-height: min(44vh, 540px); }
-  /* Whole map › this section: the topic between them is one tap away in "Back to topic". */
-  #crumbs > :nth-child(3):not(:last-child), #crumbs > :nth-child(4) { display: none; }
-  #here b { height: 0; overflow: hidden; } /* only a line break: the title is right below */
-  .hd { margin: 0 0 16px; padding: 18px; }
+  /* Phones: one slim bar on top, the rest of the screen is for the lesson. The way back is in the bar
+     and in the buttons at the bottom, which also show the position instead of the small map. */
+  #top { flex-wrap: nowrap; gap: 4px; padding: 4px 12px; }
+  #zoom, #side, .hd .up { display: none; }
+  #all-lessons img { width: 30px; height: 30px; }
+  #crumbs { flex: 1 1 0; order: 0; }
+  #crumbs button { padding: 0 6px; font-size: 14px; }
+  /* Only the level above: the title of this one is right below. */
+  #crumbs > :not(:first-child):last-child, #crumbs > i, #crumbs > :first-child:nth-last-child(5) { display: none; }
+  #crumbs > :first-child { flex: 0 1 auto; }
+  #crumbs > :not(:last-child)::before { content: "‹ "; }
+  #lang { padding: 0 2px; border: 0; background: none; }
+  #lang span:not(.on) { display: none; }
+  #lang .on { border: 1px solid var(--border-strong); background: none; color: var(--text); }
+
+  /* Search is an icon until it is tapped, then it takes the whole bar. */
+  #find { position: static; flex: 0 0 44px; }
+  #q:not(:focus) {
+    padding: 0; border-color: transparent; color: transparent; cursor: pointer;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808a9b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") center / 22px no-repeat;
+  }
+  #q:not(:focus)::placeholder { color: transparent; }
+  #q:not(:focus)::-webkit-search-cancel-button { display: none; }
+  #top:has(#q:focus) > :not(#find) { display: none; }
+  #top:has(#q:focus) #find { flex: 1; }
+  /* The results hang from the whole bar. Their height leaves room for the phone's keyboard. */
+  #res { left: 12px; right: 12px; top: calc(100% + 6px); width: auto; max-height: min(44vh, 540px); }
+
+  .v { padding: 12px 16px 24px; }
+  .z .v { padding-bottom: 76px; }
+  .v h1 { font-size: 22px; }
+  .hd { margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; }
+  .hd p { margin-top: 4px; font-size: 14px; }
   .tile { padding: 12px 14px; }
-  #mini button { border-radius: 3px; }
+  .secs { gap: 8px; }
+  .sec { padding: 12px 14px; gap: 4px; }
+  .g { padding-bottom: 14px; }
+  #pad { bottom: 10px; padding: 4px; transition: transform .25s var(--ease), opacity .25s; }
+  #pad button { min-width: 48px; }
+  #po .at { display: inline; margin-left: 8px; color: var(--text-dim); font-weight: 500; }
+  /* Out of the way while reading down; learn.js brings it back on the way up. */
+  #pad.away:not(:focus-within) { transform: translate(-50%, calc(100% + 16px)); opacity: 0; pointer-events: none; }
 }
 @media (max-width: 560px) {
   /* Two tiles a row: a third one takes the whole row instead of leaving a hole. */

@@ -4,7 +4,7 @@
     python3 scripts/build_study_pages.py
 
 Copies each page as it is and only adds what ties it to the site: a link back to the start
-page, the site's icon and light/dark menu, and its look (quiz-app/base.css and learn/learn.css).
+page, the site's icon, light/dark menu and offline support, and its look (quiz-app/base.css and learn/learn.css).
 Edit the source file, never the copy.
 """
 from pathlib import Path
@@ -15,15 +15,20 @@ PAGES = {  # source -> page in quiz-app/
 }
 HEAD = """<meta name="theme-color" content="#0c0f15">
 <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PassForce">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="../theme.js?v=2"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../base.css?v=2">
-<link rel="stylesheet" href="learn.css?v=3">
+<link rel="stylesheet" href="learn.css?v=4">
 """
 LINK = """
  <a id="all-lessons" href="../index.html" aria-label="All lessons"><img src="../icons/icon.svg" alt="" width="36" height="36"><span>All lessons</span></a>"""
 FOOT = """<script src="../ui.js?v=2"></script>
-<script src="learn.js?v=2"></script>
+<script src="learn.js?v=3"></script>
+<script src="../pwa.js"></script>
 """
 
 

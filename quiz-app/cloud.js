@@ -37,6 +37,10 @@
     getUserData: function (username) {
       return rpc("fc_get_user_data", { p_username: username });
     },
+    // Signing in: moves what was saved under this browser's device id to the username.
+    claimDevice: function (deviceId, username) {
+      return rpc("fc_claim_device", { p_device: deviceId, p_username: username });
+    },
     pushAttempts: function (username, attempts) {
       return rpc("fc_push_attempts", { p_username: username, p_attempts: attempts });
     },

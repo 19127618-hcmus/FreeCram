@@ -7,6 +7,9 @@
 -- below, and each one only touches the rows of the username it is given. Anyone who knows
 -- (or guesses) a username can read and change that user's study history, so pick a
 -- username that is not trivial to guess.
+--
+-- Without a login the browser uses a random device id as its username: dev_ + 28 hex digits.
+-- Whoever has not used the app for 1 month loses their stored history (fc_purge_inactive, daily).
 
 create table if not exists public.attempts (
   id              uuid primary key,          -- generated in the browser, so retries never duplicate
@@ -35,6 +38,19 @@ create table if not exists public.user_state (
   updated_at bigint not null default 0
 );
 
+-- When each username / device id last used the app. Drives the 1-month clean-up.
+create table if not exists public.user_activity (
+  username       text        primary key,
+  last_active_at timestamptz not null default now()
+);
+create index if not exists user_activity_last_active_idx on public.user_activity (last_active_at);
+-- Whoever has data from before this table existed gets a full month from now.
+insert into public.user_activity (username)
+  select username from public.attempts union select username from public.user_state
+  on conflict (username) do nothing;
+
+alter table public.user_activity enable row level security;
+revoke all on public.user_activity from anon, authenticated;
 alter table public.attempts   enable row level security;
 alter table public.user_state enable row level security;
 -- No RLS policies on purpose: anon / authenticated get nothing on the tables directly.
@@ -53,6 +69,15 @@ begin
   return u;
 end $$;
 
+-- Called before every write, so a clean-up running at the same moment waits or is waited for.
+create or replace function public.fc_touch(p_user text)
+returns void
+language sql security definer set search_path = public
+as $$
+  insert into user_activity (username) values (p_user)
+  on conflict (username) do update set last_active_at = now();
+$$;
+
 -- Everything the app needs on load: the state document and a summary of every attempt.
 create or replace function public.fc_get_user_data(p_username text)
 returns jsonb
@@ -60,6 +85,9 @@ language plpgsql security definer set search_path = public
 as $$
 declare u text := fc_user(p_username);
 begin
+  -- Opening the app counts as activity, but a visitor with nothing stored gets no row.
+  update user_activity set last_active_at = now()
+  where username = u and last_active_at < now() - interval '1 hour';
   return jsonb_build_object(
     'state',      (select s.state from user_state s where s.username = u),
     'updated_at', coalesce((select s.updated_at from user_state s where s.username = u), 0),
@@ -86,6 +114,7 @@ begin
   if jsonb_typeof(p_attempts) <> 'array' or jsonb_array_length(p_attempts) > 1000 then
     raise exception 'expected an array of at most 1000 attempts' using errcode = '22023';
   end if;
+  perform fc_touch(u);
   insert into attempts (id, username, exam_key, deck_key, mode, is_wrong_review,
                         correct, total, pct, elapsed_ms, finished_at, answers, sections)
   select (a->>'id')::uuid, u, a->>'examKey', a->>'deckKey', coalesce(a->>'mode', 'practice'),
@@ -137,6 +166,7 @@ begin
   if pg_column_size(p_state) > 2000000 then
     raise exception 'state too large' using errcode = '22023';
   end if;
+  perform fc_touch(u);
   select s.state into v_old from user_state s where s.username = u for update;
   lost := fc_lost_answers(v_old, p_state);
   if lost is not null then
@@ -162,12 +192,68 @@ declare
   u text := fc_user(p_username);
   n int;
 begin
+  perform fc_touch(u);
   delete from attempts
   where username = u and exam_key = p_exam_key and deck_key = p_deck_key and finished_at <= p_before;
   get diagnostics n = row_count;
   return n;
 end $$;
 
+-- Signing in: the attempts saved under this browser's device id move to the username. The device's
+-- state document is dropped, because the browser holds it and merges it into the account itself.
+-- Only device ids can be claimed, never another username.
+create or replace function public.fc_claim_device(p_device text, p_username text)
+returns int
+language plpgsql security definer set search_path = public
+as $$
+declare
+  d text := fc_user(p_device);
+  u text := fc_user(p_username);
+  n int;
+begin
+  if d !~ '^dev_[0-9a-f]{28}$' or u ~ '^dev_[0-9a-f]{28}$' then
+    raise exception 'expected a device id and a username' using errcode = '22023';
+  end if;
+  perform fc_touch(u);
+  update attempts set username = u where username = d;
+  get diagnostics n = row_count;
+  delete from user_state    where username = d;
+  delete from user_activity where username = d;
+  return n;
+end $$;
+
+-- Delete everything of whoever has not used the app for 1 month. Returns how many were removed.
+create or replace function public.fc_purge_inactive()
+returns int
+language plpgsql security definer set search_path = public
+as $$
+declare gone text[];
+begin
+  with d as (
+    delete from user_activity where last_active_at < now() - interval '1 month' returning username
+  )
+  select coalesce(array_agg(username), '{}') into gone from d;
+  delete from attempts   where username = any (gone);
+  delete from user_state where username = any (gone);
+  return cardinality(gone);
+end $$;
+
+-- Every day at 19:00 UTC (02:00 in Vietnam). Scheduling the same name again replaces the job.
+do $$
+begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron') then
+    create extension if not exists pg_cron;
+    perform cron.schedule('freecram-purge-inactive', '0 19 * * *', 'select public.fc_purge_inactive()');
+  else
+    raise warning 'pg_cron is not available: inactive history will not be deleted automatically';
+  end if;
+end $$;
+
+-- Supabase grants new functions to anon by default, so internal ones are revoked by name.
+revoke all on function public.fc_touch(text)          from public, anon, authenticated;
+revoke all on function public.fc_purge_inactive()     from public, anon, authenticated;
+revoke all on function public.fc_claim_device(text, text)             from public;
+grant execute on function public.fc_claim_device(text, text)             to anon, authenticated;
 revoke all on function public.fc_get_user_data(text)                  from public;
 revoke all on function public.fc_push_attempts(text, jsonb)           from public;
 revoke all on function public.fc_put_state(text, jsonb, bigint)       from public;

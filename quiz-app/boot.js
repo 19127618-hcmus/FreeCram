@@ -33,7 +33,7 @@
       window.EXAMS_SOURCE = "bundled";
       return loadScript("data.js");
     })
-    .then(function () { return loadScript("app.js"); })
+    .then(function () { return loadScript("app.js?v=3"); })
     .catch(function (err) {
       document.getElementById("app").innerHTML =
         '<p class="boot-msg">Could not load the questions. Please reload the page.</p>';

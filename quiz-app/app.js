@@ -168,6 +168,7 @@
   var QSTATS_HISTORY_LEN = 10; // how many past results each question remembers
   // Cloud sync (see cloud.js / supabase/schema.sql)
   var USER_STORAGE_KEY = "mcquiz_user_v1"; // username signed in on this browser
+  var DEVICE_STORAGE_KEY = "mcquiz_device_v1"; // random id this browser saves under while not signed in
   var LINKED_STORAGE_KEY = "mcquiz_linked_user_v1"; // username this browser's data was merged into
   var STATE_TS_STORAGE_KEY = "mcquiz_state_ts_v1"; // no longer used, only removed on sign-out
   var BASE_STORAGE_KEY = "mcquiz_sync_base_v1"; // the cloud state this browser last synced with
@@ -633,7 +634,8 @@
   function saveHistory(list) {
     // Every attempt is kept. Once an attempt is in the cloud, its per-question answers are only
     // kept locally for the newest few, so the browser's storage does not fill up.
-    if (currentUser()) {
+    var owner = currentUser();
+    if (owner && localStorage.getItem(LINKED_STORAGE_KEY) === owner) {
       var pending = loadJson(PENDING_STORAGE_KEY, []);
       for (var i = 0; i < list.length - HISTORY_KEEP_ANSWERS; i++) {
         if (list[i].answers && pending.indexOf(list[i].id) < 0) delete list[i].answers;
@@ -719,7 +721,9 @@
     return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
   }
 
-  // ==== Cloud sync (Supabase, username-only) ====
+  // ==== Cloud sync (Supabase, username or device id) ====
+  // Not signed in: everything is saved under a random device id. Signing in moves it to the username.
+  // The database deletes whatever belongs to someone who has not used the app for 1 month.
   // History records are merged by id (never lost). The rest (wrong-answer bank, stats, unfinished
   // quizzes, "cleared" markers) is one document per user. Each browser remembers the cloud copy it
   // last synced with (the base) and only adds what changed here since then, so a browser holding
@@ -746,9 +750,46 @@
 
   function cloudEnabled() { return !!(window.CloudApi && window.CloudApi.enabled); }
 
-  function currentUser() {
+  // The username signed in here, or null.
+  function signedInUser() {
     if (!cloudEnabled()) return null;
     try { return localStorage.getItem(USER_STORAGE_KEY) || null; } catch (e) { return null; }
+  }
+
+  function isDeviceId(u) { return /^dev_[0-9a-f]{28}$/.test(u || ""); }
+
+  // Null when the browser blocks storage: an id that changes on every visit is no use.
+  function deviceId() {
+    try {
+      var id = localStorage.getItem(DEVICE_STORAGE_KEY);
+      if (!isDeviceId(id)) {
+        localStorage.setItem(DEVICE_STORAGE_KEY, "dev_" + newId().replace(/-/g, "").slice(4));
+        id = localStorage.getItem(DEVICE_STORAGE_KEY);
+      }
+      return id;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Who the cloud copy belongs to: the username, or this browser's device id.
+  function currentUser() {
+    if (!cloudEnabled()) return null;
+    return signedInUser() || deviceId();
+  }
+
+  // Nothing worth a row in the database: a visitor who has not answered or marked anything.
+  function nothingToSync() {
+    var local = localSyncedState();
+    return loadHistory().length === 0 &&
+      Object.keys(local).every(function (k) { return Object.keys(local[k] || {}).length === 0; });
+  }
+
+  // First sync after signing in: take over what the database holds under this browser's device id.
+  function claimDevice(user) {
+    if (isDeviceId(user) || localStorage.getItem(LINKED_STORAGE_KEY) === user) return Promise.resolve();
+    var device = localStorage.getItem(DEVICE_STORAGE_KEY);
+    return isDeviceId(device) ? CloudApi.claimDevice(device, user) : Promise.resolve();
   }
 
   function normalizeUsername(name) { return String(name || "").trim().toLowerCase(); }
@@ -1079,9 +1120,11 @@
     var user = currentUser();
     if (!user) return Promise.resolve();
     if (syncRunning) { syncQueued = true; return syncRunning; }
+    if (isDeviceId(user) && localStorage.getItem(LINKED_STORAGE_KEY) !== user && nothingToSync()) return Promise.resolve();
     var changed = false;
     setSyncStatus("syncing");
-    syncRunning = pushPending(user)
+    syncRunning = claimDevice(user)
+      .then(function () { return pushPending(user); })
       .then(function () { return CloudApi.getUserData(user); })
       .then(function (remote) {
         if (currentUser() !== user) return; // signed out meanwhile
@@ -1090,7 +1133,9 @@
 
         var remoteState = remote.state || {};
         var local = localSyncedState();
-        var firstLink = localStorage.getItem(LINKED_STORAGE_KEY) !== user;
+        // No state document although this browser synced before: it was deleted after 1 month without
+        // activity. Upload what is here again instead of taking it for "deleted on another device".
+        var firstLink = localStorage.getItem(LINKED_STORAGE_KEY) !== user || !remote.state;
         var base = loadJson(BASE_STORAGE_KEY, null) || {};
         var merged = firstLink ? mergeStates(local, remoteState) : mergeWithBase(base, local, remoteState);
 
@@ -1141,7 +1186,7 @@
       })
       .then(function () {
         setSyncStatus("ok");
-        if (changed && state.screen !== "quiz") render();
+        if (changed && state.screen !== "quiz") renderKeepingUsername();
       }, function (err) {
         setSyncStatus(navigator.onLine === false ? "offline" : "error", err && err.message);
       })
@@ -1169,9 +1214,20 @@
     return "";
   }
 
+  // A background sync must not wipe a username that is being typed.
+  function renderKeepingUsername() {
+    var old = document.getElementById("account-name");
+    var focused = old && document.activeElement === old;
+    render();
+    var input = document.getElementById("account-name");
+    if (!old || !input) return;
+    input.value = old.value;
+    if (focused) input.focus();
+  }
+
   function signIn(name) {
     var user = normalizeUsername(name);
-    if (!validUsername(user)) {
+    if (!validUsername(user) || isDeviceId(user)) {
       alert("Username must be 3-32 characters: letters, numbers, dot, dash or underscore.");
       return;
     }
@@ -1181,7 +1237,7 @@
   }
 
   function signOut() {
-    if (!currentUser()) return;
+    if (!signedInUser()) return;
     syncNow().then(function () {
       var unsynced = syncStatus.kind !== "ok" || loadJson(PENDING_STORAGE_KEY, []).length > 0;
       if (unsynced && !confirm("Could not sync the latest changes. Sign out anyway? They will be lost from this browser.")) return;
@@ -1271,12 +1327,13 @@
 
   function renderAccountBar() {
     if (!cloudEnabled()) return null;
-    var user = currentUser();
+    var user = signedInUser();
     if (!user) {
       var input = el("input", {
         type: "text",
+        id: "account-name",
         placeholder: "username",
-        title: "Sign in to save your history to the cloud",
+        title: "Your history is saved for this browser. Sign in to use it on other devices too. History is deleted after 1 month without activity.",
         maxlength: "32",
         autocomplete: "username",
         autocapitalize: "off",
@@ -1284,6 +1341,7 @@
         onkeydown: function (e) { if (e.key === "Enter") signIn(input.value); },
       });
       return el("div", { class: "account-bar" }, [
+        el("span", { class: "sync-status " + syncStatus.kind, id: "sync-status" }, [syncStatusText()]),
         input,
         el("button", { class: "secondary", onclick: function () { signIn(input.value); } }, ["Sign in"]),
       ]);

@@ -289,13 +289,19 @@ li>ul{margin:2px 0 4px}li.p>.x{font-weight:600}
 #book{position:absolute;z-index:1;overflow:hidden;pointer-events:none;background:var(--bg)}
 #book .d3{position:absolute;top:0;left:0;height:100%;transform-style:preserve-3d;will-change:transform}
 #book .piece{position:absolute;top:0;height:100%;overflow:hidden;contain:strict;background:var(--bg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-#book .piece>.v{inset:0 auto auto 0}
+#book .piece>.v{inset:0 auto auto 0;overflow:hidden}
 #book .blank{background:light-dark(#f8f6f1,#262d39)}
 #book .light,#book .fall,#book .cast{position:absolute;inset:0;opacity:0}
 #book .light{--l:light-dark(#1d253859,#05070c99);background:linear-gradient(90deg,var(--l) 4px,#0000 calc(100% - 4px))}
 #book .light.o{background:linear-gradient(270deg,var(--l) 4px,#0000 calc(100% - 4px))}
 #book .fall{background:light-dark(#1d253840,#0008)}
 #book .cast{right:auto;width:240px;background:linear-gradient(90deg,light-dark(#1d253866,#000c),light-dark(#1d253826,#0005) 35%,#0000)}
+/* on touch screens: the page itself is folded over, no copies of it (see foldPage) */
+.fold{position:absolute;pointer-events:none;z-index:1}.fold.turned{z-index:3;transform-origin:0 0;background:light-dark(#f8f6f1,#262d39);will-change:transform}
+.fold i{position:absolute;left:0;will-change:transform}
+.fold .cast{width:150px;background:linear-gradient(90deg,light-dark(#1d253866,#000c),light-dark(#1d253826,#0005) 35%,#0000)}
+.fold .curl{width:120px;background:linear-gradient(90deg,light-dark(#1d253859,#05070c99),light-dark(#fff,#ffffff26) 24%,light-dark(#1d253824,#0005) 58%,#0000)}
+.fold .rim{left:100%;top:0;height:100%;width:26px;background:linear-gradient(90deg,light-dark(#1d253840,#0009),#0000)}
 /* another book: a paperback with a printed cover */
 #book.change{background:radial-gradient(75% 65% at 50% 42%,light-dark(#fff,#2b3445),light-dark(#cdd4e0,#090b10))}
 #book .paper{position:absolute;top:0;left:0;height:100%;background:#efe8d8;box-shadow:0 30px 60px 6px #0007,0 8px 18px #0005}
@@ -4474,7 +4480,7 @@ const MOVE_KEY = 'mcquiz_pictures_v1'; let moving = !matchMedia('(prefers-reduce
 try { const m = localStorage.getItem(MOVE_KEY); if (m) moving = m === 'on'; } catch (e) { /* ignore */ }
 const moveBtn = () => `<button class="mo" type="button" aria-label="${moving ? L('Stop the moving pictures', 'Dừng hình chuyển động') : L('Let the pictures move', 'Cho hình chuyển động')}" title="${moving ? L('Stop the moving pictures', 'Dừng hình chuyển động') : L('Let the pictures move', 'Cho hình chuyển động')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${moving ? 'M8 5v14M16 5v14' : 'M8 5l11 7-11 7z'}"/></svg></button>`;
 document.documentElement.classList.toggle('calm', !moving);
-document.addEventListener('click', e => { const b = e.target.closest('.mo'); if (!b) return; moving = !moving; document.documentElement.classList.toggle('calm', !moving); b.outerHTML = moveBtn(); document.querySelector('.v:last-child .mo')?.focus();
+document.addEventListener('click', e => { const b = e.target.closest('.mo'); if (!b) return; moving = !moving; forget(); prepare(cur); document.documentElement.classList.toggle('calm', !moving); b.outerHTML = moveBtn(); document.querySelector('.v:last-child .mo')?.focus();
   try { localStorage.setItem(MOVE_KEY, moving ? 'on' : 'off'); } catch (x) { /* ignore */ } });
 const seen = new IntersectionObserver(a => a.forEach(x => x.target.classList.toggle('away', !x.isIntersecting))); // pictures out of sight stand still
 const watchPics = v => { seen.disconnect(); v.querySelectorAll('.pic,.chain').forEach(x => seen.observe(x)); };
@@ -4854,13 +4860,24 @@ const go = id => { if (location.hash.slice(1) === id || (!location.hash && id ==
 const viewHTML = n => n.d ? n.d === 1 ? topicHTML(n) : n.card ? cardHTML(n) : secHTML(n) : mapHTML();
 $('lang').onclick = () => {
   lang = L('vi', 'en'); try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
-  setTexts(); labels(); drawMini(); q.value = ''; res.hidden = true;
+  forget(); setTexts(); labels(); drawMini(); q.value = ''; res.hidden = true;
   // same place, same scroll position (as a share of the page: the two texts differ in length)
   const v = $('vs').lastElementChild, at = v.scrollTop / v.scrollHeight;
-  v.innerHTML = viewHTML(cur); watchPics(v); where(cur); v.scrollTop = at * v.scrollHeight;
+  v.innerHTML = viewHTML(cur); watchPics(v); where(cur); v.scrollTop = at * v.scrollHeight; prepare(cur);
 };
+// Opening a book makes all its pages ready, a few at a time, so that a turn only has to put one in place.
+// They wait in <template>s: not laid out or painted, so they cost next to no memory.
+const ready = new Map(); let book = null, filling = 0, settle = null; // settle: ends a page turn that is still running
+const forget = () => { ready.clear(); book = null; clearTimeout(filling); };
+function fill(v, n){ const p = ready.get(n); if (p) v.append(document.importNode(p.content, true)); else v.innerHTML = viewHTML(n); }
+function prepare(n){
+  const T = n.d ? topicOf(n) : null; if (!T || T === book) return;
+  forget(); book = T; const todo = [T, ...T.k, ...T.c];
+  const next = () => { for (const end = performance.now() + 6; todo.length && performance.now() < end;) { const x = todo.shift(); if (ready.has(x)) continue; const p = document.createElement('template'); p.innerHTML = viewHTML(x); ready.set(x, p); } if (todo.length) filling = setTimeout(next, 30); };
+  filling = setTimeout(next, 60);
+}
 function show(n){
-  const from = cur, vs = $('vs'); $('book')?.remove(); const olds = [...vs.children]; olds.slice(0, -1).forEach(e => e.remove());
+  const from = cur, vs = $('vs'); settle?.(); $('book')?.remove(); const olds = [...vs.children]; olds.slice(0, -1).forEach(e => e.remove());
   const old = olds.at(-1);
   if (n === from && !hit) return;
   // the old tile's place, measured before the layout changes
@@ -4870,12 +4887,13 @@ function show(n){
   let r = inn ? pick(old, anc(n, from.d + 1).id)?.getBoundingClientRect() : null; if (r && !r.width) r = null; // inside closed notes
   const ob = old && old.getBoundingClientRect();
   const v = document.createElement('div'); v.className = 'v' + (n.d ? ' s' + n.g : '');
-  v.innerHTML = viewHTML(n);
+  fill(v, n);
   vs.append(v); watchPics(v); cur = n; where(n);
   if (n.d) { last.map = n.d === 1 ? n.id : n.p.id; if (n.d === 2) last[n.p.id] = n.id; }
   if (out) { const b = pick(v, anc(from, n.d + 1).id); if (b) { b.classList.add('was'); b.scrollIntoView({block:'nearest'}); r = b.getBoundingClientRect(); } }
   const h1 = v.querySelector('h1'); if (from) h1.focus({preventScroll:true});
   if (hit) { const e = v.querySelector(`[data-n="${hit.i}"]`); if (e) { e.classList.add('hit'); e.scrollIntoView({block:'center'}); } hit = null; }
+  prepare(n);
   if (!old) return;
   if (still.matches || !v.animate) return old.remove();
   if (from.d && n.d && from !== n && (n.d === from.d || topicOf(n) !== topicOf(from))) return turn(old, v, from, n);
@@ -4939,7 +4957,28 @@ const placeOf = n => topics.indexOf(topicOf(n)) * 100 + (n.d === 2 ? sibs(n).ind
 const div = (cls, style, ...kids) => { const e = document.createElement('div'); e.className = cls; Object.assign(e.style, style); e.append(...kids); return e; };
 // the typefaces of the covers are fetched while nothing else happens, so the first cover already has them
 addEventListener('load', () => setTimeout(() => ['Playfair Display', 'Oswald'].forEach(f => document.fonts?.load(`700 20px "${f}"`, 'Aạ').catch(() => {})), 800));
+// Touch screens turn a page by folding it: the page is cut along a slanted line that runs across it, and a sheet of
+// blank paper, mirrored at that line, is its back. Cutting a page into strips, as below, needs a copy of the page per
+// strip; that took over 1 GB on an iPhone, which then closed the page.
+const touch = matchMedia('(pointer:coarse)');
+function foldPage(old, v, fwd){
+  const W = v.offsetWidth, H = v.offsetHeight, A = fwd ? old : v, a = .2, c = Math.cos(a), s = Math.sin(a), M = 2 * (W + H), far = W * c + H * s, px = x => x + 'px';
+  const box = {left:px(v.offsetLeft), top:px(v.offsetTop), width:px(W), height:px(H)}, rod = cls => { const e = document.createElement('i'), up = W * s + 20; e.className = cls; Object.assign(e.style, {top:px(-up), height:px(up + H * c + 20), transformOrigin:`0 ${px(up)}`}); return e; };
+  const cast = rod('cast'), curl = rod('curl'), rim = document.createElement('i'); rim.className = 'rim';
+  const under = div('fold', {...box, overflow:'hidden'}, cast), back = div('fold turned', box, curl, rim);
+  // the fold is the line x * c + y * s = d; a page is kept on one side of it, its back shows the other side
+  const side = (d, k) => `polygon(${[[d, M], [d, -M], [d + k * M, -M], [d + k * M, M]].map(([u, w]) => `${px(u * c - w * s)} ${px(u * s + w * c)}`).join()})`;
+  const at = d => `translate(${px(d * c)},${px(d * s)}) rotate(${a}rad)`, o = {duration:850, easing:'cubic-bezier(.45,.05,.35,1)', fill:'both', direction:fwd ? 'normal' : 'reverse'};
+  const run = (e, f) => { const m = e.animate([f(far), f(0)], o); m.pause(); return m; };
+  A.style.zIndex = 2; old.style.pointerEvents = 'none'; old.inert = true; $('vs').prepend(under, back);
+  const moves = [run(A, d => ({clipPath:side(d, -1)})), run(cast, d => ({transform:at(d)})), run(curl, d => ({transform:at(d)})),
+    run(back, d => ({clipPath:side(d, 1), transform:`matrix(${[1 - 2 * c * c, -2 * c * s, -2 * c * s, 1 - 2 * s * s, 2 * d * c, 2 * d * s]})`}))];
+  let timer = 0;
+  const end = settle = () => { settle = null; clearTimeout(timer); moves.forEach(m => m.cancel()); under.remove(); back.remove(); old.remove(); v.style.zIndex = ''; };
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (settle !== end) return; moves.forEach(m => m.play()); timer = setTimeout(end, o.duration + 30); }));
+}
 function turn(old, v, from, n){
+  if (topicOf(n) === topicOf(from) && (touch.matches || v.offsetWidth <= 620)) return foldPage(old, v, placeOf(n) > placeOf(from));
   const W = v.offsetWidth, H = v.offsetHeight, fwd = placeOf(n) > placeOf(from), change = topicOf(n) !== topicOf(from), px = x => x + 'px', scrolls = [];
   // the part of a page from x on, w wide; no page: blank paper
   const piece = (page, x, w) => {

@@ -4957,14 +4957,16 @@ function foldPage(old, v, fwd){
   const under = div('fold', {...box, overflow:'hidden'}, cast), back = div('fold turned', box, curl, rim);
   // the fold is the line x * c + y * s = d; a page is kept on one side of it, its back shows the other side
   const side = (d, k) => `polygon(${[[d, M], [d, -M], [d + k * M, -M], [d + k * M, M]].map(([u, w]) => `${px(u * c - w * s)} ${px(u * s + w * c)}`).join()})`;
-  const at = d => `translate(${px(d * c)},${px(d * s)}) rotate(${a}rad)`, o = {duration:850, easing:'cubic-bezier(.45,.05,.35,1)', fill:'both', direction:fwd ? 'normal' : 'reverse'};
-  const run = (e, f) => { const m = e.animate([f(far), f(0)], o); m.pause(); return m; };
-  A.style.zIndex = 2; old.style.pointerEvents = 'none'; old.inert = true; $('vs').prepend(under, back);
-  const moves = [run(A, d => ({clipPath:side(d, -1)})), run(cast, d => ({transform:at(d)})), run(curl, d => ({transform:at(d)})),
-    run(back, d => ({clipPath:side(d, 1), transform:`matrix(${[1 - 2 * c * c, -2 * c * s, -2 * c * s, 1 - 2 * s * s, 2 * d * c, 2 * d * s]})`}))];
-  let timer = 0;
-  const end = settle = () => { settle = null; clearTimeout(timer); moves.forEach(m => m.cancel()); under.remove(); back.remove(); old.remove(); v.style.zIndex = ''; };
-  requestAnimationFrame(() => requestAnimationFrame(() => { if (settle !== end) return; moves.forEach(m => m.play()); timer = setTimeout(end, o.duration + 30); }));
+  const rot = d => `translate(${px(d * c)},${px(d * s)}) rotate(${a}rad)`, ms = 850, ease = x => x < .5 ? 4 * x * x * x : 1 - (2 - 2 * x) ** 3 / 2;
+  // Every part is set in the same frame. As animations, Safari moves the paper and cuts the page at different times, and they drift apart.
+  const pose = x => { const d = far * (1 - ease(fwd ? x : 1 - x)); A.style.clipPath = side(d, -1); back.style.clipPath = side(d, 1); cast.style.transform = curl.style.transform = rot(d);
+    back.style.transform = `matrix(${[1 - 2 * c * c, -2 * c * s, -2 * c * s, 1 - 2 * s * s, 2 * d * c, 2 * d * s].map(n => n.toFixed(5))})`; };
+  A.style.zIndex = 2; old.style.pointerEvents = 'none'; old.inert = true; pose(0); $('vs').prepend(under, back);
+  let start = 0, frame = 0;
+  const end = settle = () => { settle = null; cancelAnimationFrame(frame); clearTimeout(timer); under.remove(); back.remove(); old.remove(); v.style.zIndex = v.style.clipPath = ''; };
+  const timer = setTimeout(end, ms * 2); // in case no frames are drawn
+  const draw = t => { start ||= t; const x = (t - start) / ms; if (x >= 1) return end(); pose(x); frame = requestAnimationFrame(draw); };
+  frame = requestAnimationFrame(() => { frame = requestAnimationFrame(draw); }); // the first position is painted before it starts to move
 }
 function turn(old, v, from, n){
   if (topicOf(n) === topicOf(from) && (touch.matches || v.offsetWidth <= 620)) return foldPage(old, v, placeOf(n) > placeOf(from));

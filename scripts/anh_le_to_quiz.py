@@ -2,7 +2,7 @@
 """Build the "Đề anh Lễ" deck (80 questions) from agentforce/Agentforce Exam.md.
 
     python3 scripts/anh_le_to_quiz.py            # report only
-    python3 scripts/anh_le_to_quiz.py --write    # update decks.json and exam_meta.json
+    python3 scripts/anh_le_to_quiz.py --write    # update the questions, decks.json and exam_meta.json
 
 Then run build_quiz_data.py and seed_questions.py. The file holds two tests of 40 questions, which
 become questions 1-80. A question another deck already has is copied from there (its answer and
@@ -15,13 +15,14 @@ import json
 import re
 import sys
 
-from freecram_merge_to_quiz import DECKS, END, INDENT, ROOT, SECTIONS, explain, read_texts
+from freecram_merge_to_quiz import ROOT, SECTIONS, explain, read_texts
 from freecram_infer_answers import same
+from quiz_data import DATA, load_decks, save_decks
 
 KEY = "anh_le"
 SOURCE = ROOT / "agentforce" / "Agentforce Exam.md"
 TEXTS = ROOT / "scripts" / "anh_le_explanations.txt"
-META = DECKS.with_name("exam_meta.json")
+META = DATA / "agentforce" / "exam_meta.json"
 # The same question in another deck, by number in this deck (checked by hand).
 KNOWN = {
     1: "exam2#17", 2: "exam3#18", 3: "freecram2#7", 4: "exam4#60", 5: "exam4#34", 6: "exam1#19",
@@ -86,7 +87,7 @@ def add_note(explanation, note):
 
 
 def main():
-    decks = json.loads(DECKS.read_text(encoding="utf-8"))
+    decks = load_decks("agentforce")
     meta_text = META.read_text(encoding="utf-8")
     meta = json.loads(meta_text)
     texts = read_texts(TEXTS)
@@ -113,16 +114,17 @@ def main():
             q = {**next(x for x in decks[deck]["questions"] if x["id"] == int(qid)), "id": n}
             if same(q["question"], r["stem"]) < 0.8:
                 sys.exit(f"question {n} is not {KNOWN[n]}")
-            if n in DIFFERS:
+            if n in DIFFERS and DIFFERS[n] not in q["explanation"]:
                 q["explanation"] = add_note(q["explanation"], DIFFERS[n])
-            q["explanation"] += (", " if "\nNguồn: " in q["explanation"] else "\n\nNguồn: ") + where
+            if where not in q["explanation"]:
+                q["explanation"] += (", " if "\nNguồn: " in q["explanation"] else "\n\nNguồn: ") + where
         questions.append(q)
     questions.sort(key=lambda q: q["id"] not in NEW)  # the new ones first, both parts in file order
 
     print(f"{len(questions)} questions: {len(NEW)} new, {len(KNOWN)} already in the app, {len(DIFFERS)} with another answer in the file")
     if "--write" in sys.argv:
         decks[KEY] = {"label": f"Đề anh Lễ ({len(questions)} câu)", "questions": questions}
-        DECKS.write_text(json.dumps(decks, ensure_ascii=False, indent=INDENT) + END, encoding="utf-8")
+        save_decks("agentforce", decks)
         meta["newQuestions"] = {KEY: sorted(NEW)}
         META.write_text(json.dumps(meta, ensure_ascii=False, indent=1) + ("\n" if meta_text.endswith("\n") else ""), encoding="utf-8")
 

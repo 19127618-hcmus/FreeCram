@@ -34,6 +34,10 @@
     getExams: function () {
       return rpc("fc_get_exams", {});
     },
+    // [{ key, kind, title, label, description, pageUrl }] for the start page
+    getLessons: function () {
+      return rpc("fc_get_lessons", {});
+    },
     getUserData: function (username) {
       return rpc("fc_get_user_data", { p_username: username });
     },

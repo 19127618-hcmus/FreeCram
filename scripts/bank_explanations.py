@@ -2,7 +2,7 @@
 """Write the Vietnamese explanations from bank_explanations.txt into the exam*/master* decks.
 
     python3 scripts/bank_explanations.py            # check only
-    python3 scripts/bank_explanations.py --write    # update decks.json
+    python3 scripts/bank_explanations.py --write    # update questions.json
 
 Then run build_quiz_data.py and seed_questions.py.
 
@@ -14,15 +14,15 @@ bank_explanations.txt, in the format of freecram_explanations.txt. Per question:
   + why the answer is right   A-E why that option is wrong   ~ everyday example
   ! what to remember   * caveat   @ Salesforce source (left out: the sources the question had)
 The explanation is written into every exam*/master* deck that has the same question. Its English part,
-its notes on corrected answers (✅, ✏️, ⚠️) and its "Nguồn:" line are kept.
+its notes on corrected answers (✅, ✏️, ⚠️) and its "Nguồn:" line are kept. Run anh_le_to_quiz.py --write
+afterwards: it puts back the "Đề anh Lễ" notes.
 """
-import json
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DECKS = ROOT / "quiz-app" / "data" / "agentforce" / "decks.json"
+from quiz_data import load_decks, save_decks
+
 TEXTS = Path(__file__).with_name("bank_explanations.txt")
 BANK = ["exam1", "exam2", "exam3", "exam4", "exam5", "master1", "master2"]
 VI = "\n\n**Giải thích (Tiếng Việt):**"
@@ -82,8 +82,7 @@ def explain(q, t):
 
 
 def main():
-    text = DECKS.read_text(encoding="utf-8")
-    decks = json.loads(text)
+    decks = load_decks("agentforce")
     texts = read_texts()
     from freecram_merge_to_quiz import MOVED
 
@@ -106,8 +105,7 @@ def main():
     left = {f"{k}-{q['id']}" for k in BANK for q in decks[k]["questions"] if "**Dịch đề bài:**" not in q["explanation"]}
     print(f"{len(texts)} explanations written, {len(left)} questions still in the old form")
     if "--write" in sys.argv:
-        indent = len(re.match(r"\{\n( +)", text)[1])
-        DECKS.write_text(json.dumps(decks, ensure_ascii=False, indent=indent) + ("\n" if text.endswith("\n") else ""), encoding="utf-8")
+        save_decks("agentforce", decks)
 
 
 if __name__ == "__main__":

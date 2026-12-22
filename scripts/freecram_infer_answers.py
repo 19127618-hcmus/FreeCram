@@ -22,9 +22,10 @@ from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from quiz_data import load_decks
+
 ROOT = Path(__file__).resolve().parent.parent
 FILES = sorted((ROOT / "agentforce").glob("*_FreeCram_v*.md"))
-DECKS = ROOT / "quiz-app" / "data" / "agentforce" / "decks.json"
 MANUAL = Path(__file__).with_name("freecram_answers.json")
 HOW = {"says": "giải thích nêu rõ", "elim": "giải thích loại trừ", "text": "giải thích trùng ý", "bank": "bộ đã review"}
 
@@ -108,7 +109,7 @@ def from_explanation(q):
 
 def load_bank():
     """The reviewed decks, without the decks other scripts build from them (freecram*, anh_le)."""
-    decks = json.loads(DECKS.read_text(encoding="utf-8"))
+    decks = load_decks("agentforce")
     return [q for key, deck in decks.items() if not key.startswith(("freecram", "anh_le")) for q in deck["questions"]]
 
 

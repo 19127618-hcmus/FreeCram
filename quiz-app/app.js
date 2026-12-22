@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  var el = window.UI.el, icon = window.UI.icon;
+
   // ---- Exams: data.js defines window.EXAMS = { examKey: { title, label, decks, meta } } ----
   var EXAMS = window.EXAMS || {
     "default": { title: "Exam Prep", label: "Exam Prep", decks: window.DECKS || {}, meta: window.EXAM_META },
@@ -142,11 +144,15 @@
     DECKS = decksInMode(examKey);
     EXAM_META = EXAMS[examKey].meta || { blueprint: [], examInfo: {} };
     try { localStorage.setItem(EXAM_STORAGE_KEY, examKey); } catch (e) { /* ignore */ }
+    // Keep the address on the exam that is open (resuming a quiz can switch exams).
+    var url = "exam.html?exam=" + encodeURIComponent(examKey);
+    if (location.search !== url.slice(url.indexOf("?"))) history.replaceState(null, "", url);
+    document.title = (EXAMS[examKey].title || examKey) + " · PassForce";
   }
 
   (function initExam() {
-    var saved = null;
-    try { saved = localStorage.getItem(EXAM_STORAGE_KEY); } catch (e) { /* ignore */ }
+    var saved = new URLSearchParams(location.search).get("exam");
+    try { if (!saved) saved = localStorage.getItem(EXAM_STORAGE_KEY); } catch (e) { /* ignore */ }
     setExam(saved);
   })();
 
@@ -299,8 +305,9 @@
     });
     function show() {
       var on = isMarked(deckKey, q);
-      btn.textContent = on ? "★" : "☆";
-      btn.appendChild(el("span", {}, [on ? " Marked" : " Mark"])); // hidden in the quiz on phones
+      btn.textContent = "";
+      btn.appendChild(icon("star"));
+      btn.appendChild(el("span", { class: "mark-label" }, [on ? "Marked" : "Mark"])); // hidden in the quiz on phones
       btn.setAttribute("aria-label", on ? "Marked" : "Mark this question");
       btn.classList.toggle("on", on);
       btn.setAttribute("aria-pressed", String(on));
@@ -1252,78 +1259,17 @@
   }
 
   function renderSetModeSwitch() {
-    return el("div", { class: "set-switch " + setMode, role: "group", "aria-label": "Question set size" }, [
-      { key: "full", label: "📚 60 questions" },
-      { key: "quick", label: "⚡ " + QUICK_NAME },
+    return window.UI.slidingThumb("setmode", el("div", { class: "set-switch " + setMode, role: "group", "aria-label": "Question set size" }, [
+      { key: "full", icon: "layers", label: "60 questions" },
+      { key: "quick", icon: "bolt", label: QUICK_NAME },
     ].map(function (m) {
       return el("button", {
         class: m.key === setMode ? "active" : "",
         "aria-pressed": String(m.key === setMode),
         onclick: function () { switchSetMode(m.key); },
-      }, [m.label]);
-    }));
+      }, [icon(m.icon), m.label]);
+    })));
   }
-
-  function themeIcon(shapes) {
-    return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" ' +
-      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + shapes + "</svg>";
-  }
-  var THEMES = [
-    { key: "light", label: "Light", icon: themeIcon('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>') },
-    { key: "dark", label: "Dark", icon: themeIcon('<path d="M20.5 14A8.5 8.5 0 1 1 10 3.5 6.8 6.8 0 0 0 20.5 14z"/>') },
-    { key: "system", label: "System", icon: themeIcon('<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/>') },
-  ];
-
-  // One icon; the choices open on hover, or on click / tap where there is no mouse.
-  // Changes the colours in place, without render(), so nothing on the current screen is reset.
-  function renderThemeSwitch() {
-    var hovering = false;
-    var trigger = el("button", {
-      class: "theme-trigger", "aria-haspopup": "true",
-      onclick: function () { setOpen(hovering || !wrap.classList.contains("open")); },
-    });
-    var items = THEMES.map(function (t) {
-      return el("button", {
-        "data-choice": t.key,
-        onclick: function () { window.Theme.set(t.key); mark(); trigger.focus(); setOpen(false); },
-      }, [el("span", { html: t.icon }), t.label]);
-    });
-    var wrap = el("div", {
-      class: "theme-switch",
-      onpointerenter: function (e) { if (e.pointerType === "mouse") { hovering = true; setOpen(true); } },
-      onpointerleave: function (e) { if (e.pointerType === "mouse") { hovering = false; setOpen(false); } },
-      onkeydown: function (e) { if (e.key === "Escape") { trigger.focus(); setOpen(false); } },
-      onfocusout: function (e) { if (e.relatedTarget && !wrap.contains(e.relatedTarget)) setOpen(false); },
-    }, [
-      trigger,
-      el("div", { class: "theme-menu" }, [el("div", { class: "theme-list", role: "group", "aria-label": "Theme" }, items)]),
-    ]);
-    function setOpen(open) {
-      wrap.classList.toggle("open", open);
-      trigger.setAttribute("aria-expanded", String(open));
-    }
-    function mark() {
-      THEMES.forEach(function (t, i) {
-        var active = t.key === window.Theme.get();
-        items[i].className = active ? "active" : "";
-        items[i].setAttribute("aria-pressed", String(active));
-        if (!active) return;
-        trigger.innerHTML = t.icon;
-        trigger.setAttribute("aria-label", "Theme: " + t.label);
-      });
-    }
-    mark();
-    setOpen(false);
-    return wrap;
-  }
-
-  // A tap anywhere else closes the theme menu.
-  document.addEventListener("pointerdown", function (e) {
-    var open = document.querySelector(".theme-switch.open");
-    if (!open || open.contains(e.target)) return;
-    open.classList.remove("open");
-    open.querySelector(".theme-trigger").setAttribute("aria-expanded", "false");
-  });
 
   function renderAccountBar() {
     if (!cloudEnabled()) return null;
@@ -1347,7 +1293,7 @@
       ]);
     }
     return el("div", { class: "account-bar" }, [
-      el("span", { class: "account-user" }, ["👤 " + user]),
+      el("span", { class: "account-user" }, [icon("user"), user]),
       el("span", { class: "sync-status " + syncStatus.kind, id: "sync-status" }, [syncStatusText()]),
       el("button", { class: "ghost", onclick: function () { syncNow(); } }, ["Sync now"]),
       el("button", { class: "ghost", onclick: signOut }, ["Sign out"]),
@@ -1433,26 +1379,6 @@
     window.addEventListener(type, function () { lastActivityAt = Date.now(); }, { passive: true, capture: true });
   });
 
-  function el(tag, attrs, children) {
-    var e = document.createElement(tag);
-    attrs = attrs || {};
-    Object.keys(attrs).forEach(function (k) {
-      var v = attrs[k];
-      if (v === null || v === undefined || v === false) return; // omit unset/false attrs entirely
-      if (k === "class") e.className = v;
-      else if (k === "html") e.innerHTML = v;
-      else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), v);
-      else if (k === "checked") e.checked = true;
-      else if (k === "disabled") e.disabled = true;
-      else e.setAttribute(k, v);
-    });
-    (children || []).forEach(function (c) {
-      if (typeof c === "string") e.appendChild(document.createTextNode(c));
-      else if (c) e.appendChild(c);
-    });
-    return e;
-  }
-
   // Minimal markdown-ish renderer: **bold**, bullet lines starting with * / -, line breaks
   // The parts of a Vietnamese explanation, by the start of their heading. style.css gives each its colours.
   var EXPLANATION_PARTS = [
@@ -1525,27 +1451,21 @@
     return a;
   }
 
+  var drawnScreen = null;
   function render() {
     syncTimerRunning();
     // Auto-save on every change while a quiz is running, so closing the tab never loses progress.
     if (state.screen === "quiz") saveInProgress();
     root.innerHTML = "";
+    // Slide the content in on a new screen only, not on every answer.
+    root.classList.toggle("enter", state.screen !== drawnScreen);
+    drawnScreen = state.screen;
     // The page only gets wide to make room for the open question list.
     root.classList.toggle("wide", state.screen === "quiz" && state.navOpen && !state.paused);
-    root.appendChild(
-      el("header", { class: "top" }, [
-        el("div", { class: "brand-row" }, [
-          el("img", { class: "brand-logo", src: "icons/icon.svg", alt: "", width: "40", height: "40" }),
-          el("div", { class: "brand-text" }, [
-            el("div", { class: "brand-name", html: 'Pass<span>Force</span>' }),
-            el("h1", {}, [(EXAMS[currentExam].title || currentExam) + " · Local Exam Prep"]),
-          ]),
-        ]),
-        state.screen !== "quiz" ? renderAccountBar() : null,
-        renderThemeSwitch(),
-        ["home", "overview", "heatmap", "overall"].indexOf(state.screen) >= 0 ? renderNavTabs() : null,
-      ])
-    );
+    var inQuiz = state.screen === "quiz";
+    var header = window.UI.renderHeader(EXAMS[currentExam].title || currentExam, !inQuiz, inQuiz ? [] : [renderAccountBar()]);
+    if (["home", "overview", "heatmap", "overall"].indexOf(state.screen) >= 0) header.appendChild(renderNavTabs());
+    root.appendChild(header);
     if (state.screen === "home") renderHome();
     else if (state.screen === "overview") renderOverview();
     else if (state.screen === "heatmap") renderHeatmap();
@@ -1779,7 +1699,7 @@
           el("button", {
             class: "secondary", disabled: marked ? null : "disabled",
             onclick: function () { startMarkedReview(key); },
-          }, ["★ Review marked (" + marked + ")"]),
+          }, [icon("star"), "Review marked (" + marked + ")"]),
         ]),
       ]));
 
@@ -1830,17 +1750,19 @@
 
   function renderNavTabs() {
     var tabs = [
-      { key: "home", label: "Practice" },
-      { key: "overview", label: "📊 Overview" },
-      { key: "heatmap", label: "🔥 Heatmap" },
-      { key: "overall", label: "🏆 Overall" },
+      { key: "home", icon: "practice", label: "Practice" },
+      { key: "overview", icon: "chart", label: "Overview" },
+      { key: "heatmap", icon: "flame", label: "Heatmap" },
+      { key: "overall", icon: "trophy", label: "Overall" },
     ];
     var nav = el("nav", { class: "nav-tabs" }, tabs.map(function (t) {
       return el("button", {
         class: "nav-tab" + (state.screen === t.key ? " active" : ""),
+        "aria-current": state.screen === t.key ? "page" : null,
         onclick: function () { state.screen = t.key; render(); window.scrollTo(0, 0); },
-      }, [t.label]);
+      }, [icon(t.icon), t.label]);
     }));
+    window.UI.slidingThumb("nav", nav);
     return el("div", { class: "nav-row-top" }, [nav, renderSetModeSwitch()]);
   }
 
@@ -1857,6 +1779,15 @@
   }
 
   // Overview of everything done for the current exam: totals, strengths/weaknesses, trend, per set.
+  function emptyState(title, text) {
+    return el("div", { class: "empty" }, [
+      el("div", { class: "empty-icon" }, [icon("exam")]),
+      el("h2", {}, [title]),
+      el("p", { class: "count" }, [text]),
+      el("button", { class: "primary", onclick: function () { state.screen = "home"; render(); window.scrollTo(0, 0); } }, ["Choose a set"]),
+    ]);
+  }
+
   function renderOverview() {
     var records = historyForExam(currentExam); // oldest -> newest
     var blueprint = EXAM_META.blueprint || [];
@@ -1865,8 +1796,7 @@
 
     if (records.length === 0) {
       root.appendChild(el("div", { class: "card" }, [
-        el("h2", { class: "section-title" }, ["Overview"]),
-        el("p", { class: "count" }, ["No finished attempts yet for this exam. Finish a quiz and your results show up here."]),
+        emptyState("No finished attempts yet", "Finish a quiz and your results show up here."),
       ]));
       return;
     }
@@ -2089,12 +2019,13 @@
     var card = el("div", { class: "card" }, [el("h2", { class: "section-title" }, ["Overall · 60 questions + " + QUICK_NAME])]);
     root.appendChild(card);
     if (done.length === 0) {
-      card.appendChild(el("p", { class: "count" }, ["No finished sets yet. Finish one in either mode and your scores show up here."]));
+      card.innerHTML = "";
+      card.appendChild(emptyState("No finished sets yet", "Finish one in either mode and your scores show up here."));
       return;
     }
     var overall = Math.round(mean(done.map(function (key) { return mean(scores[key]); })));
     card.appendChild(el("div", { class: "overall-avg" }, [
-      el("strong", { class: "pct " + scoreClass(overall) }, [overall + "%"]),
+      window.UI.ring(overall, scoreClass(overall)),
       " average of " + done.length + (done.length === 1 ? " set" : " sets"),
     ]));
     card.appendChild(el("div", { class: "chart one-line" }, (EXAM_META.blueprint || []).map(function (sec) {
@@ -2113,35 +2044,6 @@
         (passPct ? " The line marks the pass score (" + passPct + "%)." : "") +
         (skipped ? " " + skipped + " old attempt" + (skipped === 1 ? " has" : "s have") + " no section data and only count in the average." : ""),
     ]));
-  }
-
-  function renderExamSwitcher() {
-    var keys = Object.keys(EXAMS);
-    if (keys.length < 2) return null;
-    var card = el("div", { class: "card" });
-    card.appendChild(el("h2", { class: "section-title" }, ["Exam"]));
-    var tabs = el("div", { class: "exam-tabs" });
-    keys.forEach(function (key) {
-      var exam = EXAMS[key];
-      var count = Object.keys(decksInMode(key)).length;
-      tabs.appendChild(
-        el(
-          "button",
-          {
-            class: "exam-tab" + (key === currentExam ? " active" : ""),
-            onclick: function () {
-              if (key === currentExam) return;
-              setExam(key);
-              state.selectedDeck = null;
-              render();
-            },
-          },
-          [exam.label || key, el("span", { class: "exam-tab-sub" }, [count + " sets"])]
-        )
-      );
-    });
-    card.appendChild(tabs);
-    return card;
   }
 
   function savedProgressDeck(snap) {
@@ -2276,7 +2178,7 @@
       ]);
     }
     return el("div", { class: "settings-bar" }, [
-      el("div", { class: "set-switch full", role: "group", "aria-label": "Answer mode" }, [
+      window.UI.slidingThumb("mode", el("div", { class: "set-switch full", role: "group", "aria-label": "Answer mode" }, [
         { key: "practice", title: "Practice", desc: "See the answer & explanation right after each question" },
         { key: "exam", title: "Exam", desc: "See results only after submitting" },
       ].map(function (m) {
@@ -2286,7 +2188,7 @@
           "aria-pressed": String(state.mode === m.key),
           onclick: function () { state.mode = m.key; render(); },
         }, [m.title]);
-      })),
+      }))),
       toggle("shuffleQuestions", "Shuffle questions"),
       toggle("shuffleOptions", "Shuffle answers"),
       state.mode === "practice" ? toggle("hideExplanation", "Hide explanation") : null,
@@ -2312,7 +2214,7 @@
         }),
         "/ " + deck.questions.length,
       ]),
-      el("button", { class: "primary", onclick: startQuiz }, ["Start quiz"]),
+      el("button", { class: "primary", onclick: startQuiz }, [icon("play"), "Start quiz"]),
     ]);
   }
 
@@ -2336,7 +2238,7 @@
             onclick: function () {
               if (confirm("Clear the " + what + " of " + label + "?")) { clear(key); render(); }
             },
-          }, ["✕"]),
+          }, [icon("x")]),
         ]);
       })),
     ]);
@@ -2347,7 +2249,7 @@
   }
 
   function renderMarkedCard() {
-    return renderReviewCard("★ Marked Questions", "marked questions",
+    return renderReviewCard("Marked Questions", "marked questions",
       function (key) { return markedQuestions(key).length; }, startMarkedReview,
       function (key) { setMarked(key, markedQuestions(key), false); });
   }
@@ -2355,7 +2257,7 @@
   function renderHome() {
     var quick = setMode === "quick";
     var runs = runsByDeck(), saves = loadSaves();
-    [renderExamSwitcher(), renderSavesCard(), quick ? renderQuickStart(runs) : null].forEach(function (c) {
+    [renderSavesCard(), quick ? renderQuickStart(runs) : null].forEach(function (c) {
       if (c) root.appendChild(c);
     });
 
@@ -2405,13 +2307,13 @@
     var done = keys.filter(function (key) { return runs[key]; }).length;
     return el("div", { class: "card quick-start" }, [
       el("div", { class: "meta" }, [
-        el("div", {}, [el("strong", {}, ["⚡ " + done + " / " + keys.length + " sets done"])]),
+        el("div", {}, [el("strong", {}, [icon("bolt"), done + " / " + keys.length + " sets done"])]),
         el("div", { class: "save-progress" }, [
           el("div", { style: "width:" + Math.round((done / Math.max(1, keys.length)) * 100) + "%" }),
         ]),
       ]),
       next
-        ? el("button", { class: "primary", onclick: function () { startQuickSet(next); window.scrollTo(0, 0); } }, ["▶ " + DECKS[next].label])
+        ? el("button", { class: "primary", onclick: function () { startQuickSet(next); window.scrollTo(0, 0); } }, [icon("play"), DECKS[next].label])
         : el("div", { class: "count" }, ["All done. Pick any set to do it again."]),
     ]);
   }
@@ -2519,7 +2421,7 @@
     var card = el("div", { class: "card" });
 
     var progressWrap = el("div", { class: "progress-wrap" }, [
-      el("button", { class: "exit-btn", title: "Exit and save progress", onclick: exitAndSaveQuiz }, ["✕ Exit"]),
+      el("button", { class: "exit-btn", title: "Exit and save progress", onclick: exitAndSaveQuiz }, [icon("x"), "Exit"]),
       el("div", { class: "progress-text" }, ["Question " + (idx + 1) + " / " + total]),
       state.paused ? null : markButton(state.selectedDeck, q, function () {
         render();
@@ -2532,26 +2434,29 @@
       }, [formatTimerTime(currentElapsedMs())]),
     ]);
     card.appendChild(progressWrap);
+    card.appendChild(el("div", { class: "save-progress quiz-progress", "aria-hidden": "true" }, [
+      el("div", { style: "width:" + ((idx + 1) / total) * 100 + "%" }),
+    ]));
 
     if (state.paused) {
       card.appendChild(el("div", { class: "pause-panel" }, [
-        el("div", { class: "pause-icon" }, ["⏸"]),
+        el("div", { class: "pause-icon" }, [icon("pause")]),
         el("h2", { class: "section-title" }, ["Paused"]),
         el("p", { class: "count" }, ["No activity for 10 minutes, so the quiz was paused. The idle time is not counted."]),
-        el("button", { class: "primary", style: "width:auto;padding:12px 28px;", onclick: resumeFromPause }, ["▶ Resume"]),
+        el("button", { class: "primary", onclick: resumeFromPause }, [icon("play"), "Resume"]),
       ]));
       root.appendChild(card);
       return;
     }
 
     if (state.isWrongReview) {
-      card.appendChild(el("span", { class: "tag warn" }, [state.runKind === "marked" ? "★ Marked Questions" : "🔁 Wrong-Answer Review"]));
+      card.appendChild(el("span", { class: "tag warn" }, [icon(state.runKind === "marked" ? "star" : "retry"), state.runKind === "marked" ? "Marked Questions" : "Wrong-Answer Review"]));
     }
     if (q.section) {
       card.appendChild(el("span", { class: "tag" }, [q.section]));
     }
-    if (q.source) card.appendChild(el("span", { class: "tag source" }, ["📚 " + q.source]));
-    if (q.isNew) card.appendChild(el("span", { class: "tag new", title: NEW_TITLE }, ["🆕 New question"]));
+    if (q.source) card.appendChild(el("span", { class: "tag source" }, [icon("book"), q.source]));
+    if (q.isNew) card.appendChild(el("span", { class: "tag new", title: NEW_TITLE }, [icon("sparkle"), "New question"]));
 
     card.appendChild(el("div", { class: "question-text", html: renderMd(q.question) }));
 
@@ -2559,24 +2464,37 @@
     var selected = state.answers[idx];
 
     var optionsWrap = el("div", { class: "options" });
+    var canAnswer = !(state.mode === "practice" && isLocked);
     q.options.forEach(function (opt) {
-      var cls = "option";
+      var cls = "option", mark = null;
       if (selected === opt.letter) cls += " selected";
       if (state.mode === "practice" && isLocked) {
         cls += " disabled";
-        if (opt.letter === q.answer) cls += " correct";
-        else if (opt.letter === selected) cls += " incorrect";
+        if (opt.letter === q.answer) { cls += " correct"; mark = "check"; }
+        else if (opt.letter === selected) { cls += " incorrect"; mark = "x"; }
       }
       optionsWrap.appendChild(
         el(
           "div",
           {
             class: cls,
+            // not a <button>: the text of an answer must stay selectable
+            role: "button",
+            tabindex: canAnswer ? "0" : null,
+            "aria-pressed": String(selected === opt.letter),
+            "aria-disabled": canAnswer ? null : "true",
             onclick: function () { selectOption(idx, opt.letter); },
+            onkeydown: function (e) {
+              if ((e.key !== "Enter" && e.key !== " ") || !canAnswer) return;
+              e.preventDefault();
+              selectOption(idx, opt.letter);
+              root.querySelector(".nav-row .primary").focus({ preventScroll: true });
+            },
           },
           [
             el("div", { class: "letter" }, [opt.letter]),
-            el("div", { html: inlineMd(opt.text) }),
+            el("div", { class: "option-text", html: inlineMd(opt.text) }),
+            mark ? icon(mark) : null,
           ]
         )
       );
@@ -2587,13 +2505,14 @@
       var isCorrect = selected === q.answer;
       var explanationChildren = [
         el("span", { class: "label" }, [
-          isCorrect ? "✔ Correct" : "✘ Incorrect — the correct answer is " + q.answer + ". " + q.answerText,
+          icon(isCorrect ? "check" : "x"),
+          el("span", {}, [isCorrect ? "Correct" : "Incorrect. The correct answer is " + q.answer + ". " + q.answerText]),
         ]),
       ];
       if (!state.hideExplanation) {
         explanationChildren.push(el("div", { html: renderMd(q.explanation) }));
       }
-      card.appendChild(el("div", { class: "explanation" }, explanationChildren));
+      card.appendChild(el("div", { class: "explanation verdict " + (isCorrect ? "good" : "bad") }, explanationChildren));
     }
 
     var nav = el("div", { class: "nav-row" }, [
@@ -2604,7 +2523,7 @@
           disabled: idx === 0 ? "disabled" : null,
           onclick: goPrev,
         },
-        ["← Previous"]
+        [icon("left"), "Previous"]
       ),
       el("div", { class: "spacer" }),
       nextButton(idx, total),
@@ -2724,15 +2643,13 @@
 
   function nextButton(idx, total) {
     var isLast = idx === total - 1;
-    var label = isLast ? "Submit" : "Next →";
     return el(
       "button",
       {
         class: "primary",
-        style: "width:auto;margin-top:0;padding:12px 22px;",
         onclick: goNext,
       },
-      [label]
+      isLast ? ["Submit", icon("check")] : ["Next", icon("right")]
     );
   }
 
@@ -2790,7 +2707,7 @@
 
     var weightedSum = 0;
     var weightCovered = 0;
-    var chart = el("div", { class: "chart" });
+    var chart = el("div", { class: "chart one-line" });
 
     blueprint.forEach(function (s) {
       var st = stats[s.key];
@@ -2863,19 +2780,25 @@
     var pct = Math.round((correct / total) * 100);
     var scoreClass = pct >= 80 ? "good" : pct >= 60 ? "warn" : "bad";
 
+    var passPct = (EXAM_META.examInfo || {}).passingScorePct || null;
+
     var hero = el("div", { class: "card score-hero" }, [
-      el("div", { class: "score-num " + scoreClass }, [pct + "%"]),
-      el("div", { class: "score-sub" }, [correct + " / " + total + " correct"]),
-      el("div", { class: "score-sub" }, ["Time spent: " + formatTime(currentElapsedMs())]),
+      window.UI.ring(pct, scoreClass),
+      el("div", { class: "score-side" }, [
+        el("h2", {}, [!passPct ? "Quiz finished" : pct >= passPct ? "Above the " + passPct + "% pass mark" : "Below the " + passPct + "% pass mark"]),
+        el("dl", { class: "score-stats" }, [
+          ["Correct", correct + " / " + total], ["Wrong or blank", String(total - correct)], ["Time spent", formatTime(currentElapsedMs())],
+        ].map(function (s) { return el("div", {}, [el("dt", {}, [s[0]]), el("dd", {}, [s[1]])]); })),
+      ]),
     ]);
     root.appendChild(hero);
 
     var next = setMode === "quick" ? nextQuickKey(runsByDeck()) : null;
     var actions = el("div", { class: "row" }, [
       next ? el("button", { class: "primary", onclick: function () { startQuickSet(next); window.scrollTo(0, 0); } },
-        ["▶ Next: " + DECKS[next].label]) : null,
-      el("button", { class: "secondary", onclick: goHome }, ["← Choose another set"]),
-      el("button", { class: "secondary", onclick: function () { state.screen = "overview"; render(); window.scrollTo(0, 0); } }, ["📊 Overview"]),
+        [icon("play"), "Next: " + DECKS[next].label]) : null,
+      el("button", { class: "secondary", onclick: goHome }, [icon("left"), "Choose another set"]),
+      el("button", { class: "secondary", onclick: function () { state.screen = "overview"; render(); window.scrollTo(0, 0); } }, [icon("chart"), "Overview"]),
       el("button", { class: "secondary", onclick: function () { startQuiz(); } }, ["Retake this set"]),
       el(
         "button",
@@ -2948,7 +2871,11 @@
             "Correct answer: " + q.answer + ". " + q.answerText,
           ])
         );
-        item.appendChild(el("div", { class: "explanation", html: renderMd(q.explanation) }));
+        // Only the explanations of missed questions are open, so the list stays short.
+        if (q.explanation) item.appendChild(el("details", { open: isCorrect ? null : "" }, [
+          el("summary", {}, ["Explanation"]),
+          el("div", { class: "explanation", html: renderMd(q.explanation) }),
+        ]));
         reviewCard.appendChild(item);
       });
     });

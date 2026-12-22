@@ -4,7 +4,7 @@
   "use strict";
 
   var STORAGE_KEY = "mcquiz_theme_v1";
-  var BAR_COLORS = { dark: "#0f1115", light: "#f4f6fa" }; // same as --bg in style.css
+  var BAR_COLORS = { dark: "#0c0f15", light: "#f5f7fa" }; // same as --bg in base.css
   var systemLight = window.matchMedia("(prefers-color-scheme: light)");
   var choice = "dark"; // dark | light | system
   try {

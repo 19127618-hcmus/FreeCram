@@ -27,13 +27,25 @@
     });
   }
 
+  // An exam of lessons.js that the database doesn't serve is taken from data.js. All of them must be
+  // there whichever one is open: app.js drops unfinished quizzes of exams it doesn't know.
+  function addMissingExams() {
+    var keys = window.LESSONS.filter(function (l) { return l.kind === "exam"; }).map(function (l) { return l.key; });
+    var cloud = window.EXAMS;
+    if (keys.every(function (k) { return cloud[k]; })) return;
+    return loadScript("data.js").then(function () {
+      window.EXAMS = Object.assign({}, window.EXAMS, cloud);
+    });
+  }
+
   fromCloud()
+    .then(addMissingExams)
     .catch(function (err) {
       console.warn("Questions: using bundled data.js (" + err.message + ")");
       window.EXAMS_SOURCE = "bundled";
       return loadScript("data.js");
     })
-    .then(function () { return loadScript("app.js?v=3"); })
+    .then(function () { return loadScript("app.js?v=4"); })
     .catch(function (err) {
       document.getElementById("app").innerHTML =
         '<p class="boot-msg">Could not load the questions. Please reload the page.</p>';

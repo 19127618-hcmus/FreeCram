@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalization zoom map</title>
+<meta name="claude:search" content="A zoomable knowledge map (mind map) of Salesforce Personalization in Marketing Cloud Next. Sixteen topics sit in five colored rows, from understanding the product to measuring results. Click a tile to zoom into a topic, then a section; a small map always marks the current position. Includes search, on-screen arrows for previous and next, and sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eceef2);--mut:light-dark(#545b69,#a7aebb);--line:light-dark(#d9dce2,#2d333d);--soft:light-dark(#f3f4f6,#191e26);
+--mix:light-dark(#000,#fff);--side:248px;--disp:"Red Hat Display",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;text-align:left;padding:0}
+h1,h2,h3{font-family:var(--disp);font-weight:700;margin:0;line-height:1.12}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+code{font:500 .9em ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.s0{--c:#0b4f8a}.s1{--c:#0b6b66}.s2{--c:#b5121f}.s3{--c:#a34700}.s4{--c:#5a3a86}
+[class*=s]{--t:color-mix(in srgb,var(--c) 62%,var(--mix))}
+
+/* top bar: where am I, search, zoom */
+#top{flex:none;display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);position:relative;z-index:5;background:var(--bg)}
+#crumbs{flex:1;display:flex;align-items:center;gap:2px;overflow:hidden}
+#crumbs button{min-height:44px;padding:0 8px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut);flex:0 1 auto}
+#crumbs button:first-child{flex:none}
+#crumbs button:hover{background:var(--soft);color:var(--ink)}
+#crumbs button[aria-current]{color:var(--ink);font-weight:600}
+#crumbs i{flex:none;font-style:normal;color:var(--mut)}
+#find{position:relative;flex:0 1 230px}
+#q{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
+#res{position:absolute;right:0;top:50px;width:min(440px,calc(100vw - 32px));max-height:min(62vh,540px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px -12px #0007;padding:6px}
+#res button{display:block;width:100%;padding:9px 10px;border-radius:7px}
+#res button:hover,#res .on{background:var(--soft)}
+#res small{display:block;font-size:13px;color:var(--t);font-weight:500}
+#res p{margin:0;padding:10px;color:var(--mut)}
+#zoom{flex:none;display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;height:44px}
+#zoom>button{width:42px;height:42px;text-align:center;font-size:22px;line-height:1;border-radius:7px}
+#zoom button:hover:not(:disabled){background:var(--soft)}#zoom button:disabled{opacity:.3;cursor:default}
+#lv{width:104px;text-align:center;font-size:13px;line-height:1.2;color:var(--mut)}#lv b{display:block;color:var(--ink);font-size:14px}
+
+/* views */
+#main{flex:1;position:relative;overflow:hidden}
+.v{position:absolute;inset:0;overflow:auto;background:var(--bg);transform-origin:0 0;padding:20px 24px 40px;overscroll-behavior:contain}
+.z .v{left:var(--side)}
+.v h1{font-size:clamp(26px,3.2vw,38px);outline:0}
+
+/* level 1: the whole map */
+.map{display:flex;flex-direction:column;gap:12px}
+.map>p{margin:-4px 0 4px;color:var(--mut)}
+.row{flex:1 0 auto;display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;min-height:104px}
+.row h2{font-size:19px;color:var(--t);align-self:center}
+.row div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.tile{background:var(--c);color:#fff;border-radius:10px;padding:14px 15px;display:flex;flex-direction:column;justify-content:center;gap:5px;transition:filter .15s}
+.tile:hover{filter:brightness(1.18)}
+.tile b{font:700 clamp(16px,1.7vw,20px)/1.15 var(--disp)}.tile span{font-size:14px;line-height:1.3}
+.was{outline:3px solid var(--ink);outline-offset:2px}
+
+/* level 2: one topic */
+.hd{background:var(--c);color:#fff;margin:-20px -24px 20px;padding:20px 24px}
+.hd p{margin:6px 0 0}.hd .up{display:inline-block;font-size:14px;min-height:28px;text-decoration:underline;text-underline-offset:3px}
+.hd :focus-visible,.tile:focus-visible{outline-color:var(--ink)}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.sec{border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:10px;padding:15px 16px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.sec:hover{border-color:var(--t);background:color-mix(in srgb,var(--c) 7%,var(--bg))}
+.sec b{font:700 18px/1.2 var(--disp);color:var(--t)}
+.sec span{font-size:14px;line-height:1.35;color:var(--mut)}
+
+/* level 3: one section */
+.body{columns:2 330px;column-gap:36px;max-width:1080px}
+.g{break-inside:avoid;padding-bottom:20px}
+.g h3{font-size:18px;line-height:1.25;color:var(--t);margin-bottom:6px}
+ul{list-style:none;margin:0;padding:0}
+li{position:relative;padding:3px 0 3px 17px}
+li::before{content:"";position:absolute;left:2px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--t)}
+li.n{padding-left:24px}li.n::before{display:none}li>em{position:absolute;left:0;font-style:normal;font-weight:600;color:var(--t)}
+li>ul{margin:2px 0 4px}li.p>.x{font-weight:600}
+.x a{color:inherit;text-decoration-color:var(--t);text-underline-offset:3px}
+.no{font-size:13px;color:var(--mut);border:1px dashed var(--mut);border-radius:4px;padding:0 5px;white-space:nowrap}
+.rf{display:none;font-size:13px;color:var(--mut)}.refs .rf{display:inline}.rf a{color:inherit;margin-left:5px}
+.hit{background:#ffd84a;color:#10131a;border-radius:3px;box-shadow:0 0 0 4px #ffd84a}.hit code{background:#fff9}
+.src{max-width:1080px;border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font-size:14px}
+.src header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between}.src h3{font-size:16px}
+.src label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}.src input{width:18px;height:18px;accent-color:var(--c)}
+.src a{color:var(--t);text-underline-offset:3px}.src li::before{top:11px}
+
+/* the small map that never goes away while zoomed in */
+#side{position:absolute;inset:0 auto 0 0;width:var(--side);border-right:1px solid var(--line);padding:16px;overflow:auto;background:var(--bg);z-index:2}
+#mini{display:grid;gap:4px;width:100%}
+#mini div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+#mini button{height:27px;border-radius:4px;background:var(--c);opacity:.42;display:flex;align-items:center;gap:2px;padding:0 4px}
+#mini button:hover{opacity:.7}
+#mini .on{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+#mini i{flex:1;height:7px;border-radius:1px;background:#fff6}#mini i.on{background:#fff;height:17px;box-shadow:none}
+#here{margin:14px 0 16px;font-size:14px;line-height:1.4;color:var(--mut)}#here b{display:block;color:var(--ink);font:700 16px/1.25 var(--disp)}
+#side h2{font-size:15px;margin-bottom:4px}
+#sib button{display:block;width:100%;padding:7px 10px;border-radius:7px;font-size:14px;line-height:1.3;color:var(--mut)}
+#sib button:hover{background:var(--soft);color:var(--ink)}
+#sib .on{background:var(--c)!important;color:#fff!important;font-weight:600}
+
+/* on-screen arrows, for mouse-only use */
+#pad{position:absolute;z-index:3;bottom:16px;left:calc(50% + var(--side)/2);transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--ink);color:var(--bg);box-shadow:0 10px 26px -8px #0009}
+#pad button{height:48px;min-width:56px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;padding:0 14px;white-space:nowrap}
+#pad button:hover:not(:disabled){background:color-mix(in srgb,var(--bg) 20%,transparent)}#pad button:disabled{opacity:.3;cursor:default}
+#pad :focus-visible{outline-color:var(--bg);outline-offset:-3px}
+#pad svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.z .v{padding-bottom:96px}
+@media(max-width:860px){
+ #pad{left:50%}
+ #top{flex-wrap:wrap;gap:6px 8px;padding:6px 12px}#crumbs{flex:1 0 100%;order:-1}#find{flex:1}
+ .row{grid-template-columns:minmax(0,1fr);gap:5px;min-height:0}.row div{min-height:82px}.tile{padding:10px 12px}
+ .v{padding:14px 16px 32px}.z .v{padding-bottom:92px}.hd{margin:-14px -16px 16px;padding:14px 16px}
+ #main.z{display:flex;flex-direction:column}
+ #side{position:relative;inset:auto;width:auto;flex:none;display:flex;gap:14px;align-items:center;border:0;border-bottom:1px solid var(--line);padding:10px 16px}
+ #mini{width:148px;flex:none;gap:3px}#mini div{gap:3px}#mini button{height:13px;border-radius:2px;padding:0 2px;gap:1px}#mini i{height:3px}#mini i.on{height:9px}
+ #here{margin:0}#sw{display:none}
+ #vs{flex:1}.z .v{left:0}
+}
+@media(max-width:560px){.row div{grid-auto-flow:row;grid-template-columns:1fr 1fr}.tile{min-height:74px}.tile span{display:none}#lv{width:78px}}
+#vs{position:relative;height:100%;overflow:hidden}
+</style>
+<meta name="theme-color" content="#0c0f15">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+<script src="../theme.js?v=2"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../base.css?v=2">
+<link rel="stylesheet" href="learn.css?v=2">
+</head>
+<body>
+<header id="top">
+ <a id="all-lessons" href="../index.html" aria-label="All lessons"><img src="../icons/icon.svg" alt="" width="36" height="36"><span>All lessons</span></a>
+ <nav id="crumbs" aria-label="Your position"></nav>
+ <div id="find"><input id="q" type="search" placeholder="Search the map" aria-label="Search the map" autocomplete="off"><div id="res" hidden></div></div>
+ <div id="zoom" role="group" aria-label="Zoom"><button id="zo" aria-label="Zoom out" title="Zoom out (Esc)">−</button><div id="lv" aria-live="polite"></div><button id="zi" aria-label="Zoom in" title="Zoom in (+)">+</button></div>
+</header>
+<main id="main">
+ <aside id="side" aria-label="You are here" hidden><div id="mini"></div><p id="here"></p><div id="sw"><h2 id="sh"></h2><div id="sib"></div></div></aside>
+ <div id="vs"></div>
+ <div id="pad" role="group" aria-label="Move around the map" hidden><button id="pp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="po"></button><button id="pf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</main>
+<!-- Content: two spaces of indent = one level down. "Title :: subtitle". {375 schema} = sources; a line without any takes its parent's. {tl} = no source yet -->
+<script type="text/plain" id="data">
+What Personalization can do :: Capabilities, supported channels and limits
+  What is Personalization? {how}
+    Picks the right content or product for each person and delivers it on the right channel {basics}
+    Runs on Data 360
+      Data Spaces separate areas of data
+      Data Graphs hold precomputed data for fast reads
+    Delivered in two forms
+      An app that centralizes personalized experiences across clouds
+      A real-time service that channels call
+    Three ways to choose content {basics}
+      By objective, using machine learning
+      By rules the business sets
+      By conditions that return specific content
+  Recognize and understand customers
+    Unified CRM and web profile {372}
+    React to behavior within the session {expAbout}
+    Real-time segments {segments}
+      Customers who view certain products join the segment right away
+      Use that segment to choose content
+      Does not run if the graph contains both Account and Individual
+    Segments by interest {segments}
+      Standard segments based on affinity scores for style or color
+    Affinity scores {380}
+    Einstein Studio predictions {einstein}
+      Example: likelihood to buy
+      Use the result in a Targeting Rule to decide who gets a discount
+      The model must be created in Model Builder
+      Attach the model to a real-time Data Graph
+  Smart recommendations
+    Products and content {recItem}
+      An item can be a product, article, property, course or service
+      Learns from three groups of behavior
+        Discovery: views, category browsing
+        Consideration: clicks, add to cart, save, share
+        Conversion: purchase, sign-up, booking
+      The default setup for web, email and Agentforce
+    Promotions and offers {recPromo}
+      Ranks offers by fit and by business objective
+      Learns from interactions with offers and with the products they apply to
+      Data is usually sparse, so it often relies on the offer description
+    By intent in a conversation {recConv}
+      Agentforce extracts intent from what the customer says
+      Current intent takes priority over history
+        Buying a gift, for example: the buyer's own tastes are not used
+      Supports translation across languages
+    When there is no data yet: cold start {recCold}
+      New site: finds products with similar meaning from their descriptions
+      New product: can be recommended immediately
+      Switches to full personalization once there is enough data
+      The fuller the product description, the better the recommendations
+  Supported channels
+    Website {expAbout}
+      Create, preview and manage with WPM
+      Position, layout and display timing can all be set
+      Hands-on examples: banner, recommendations, popup, carousel {381 385 389 392}
+    Mobile app {mobile}
+      Developers build components and content zones once
+      Marketers create and publish without code
+      Rendered with the native interface
+      Preview with a QR code {expAbout}
+      Supports iOS, Android, React Native and Flutter
+    Email {177}
+      Loop through a product list with Repeater
+      Recommend with a Recommender
+    Agentforce
+      Product recommendations in a conversation {238}
+      Product cards in chat {386}
+      Adaptive Websites {adaptive}
+        The site changes its content as the conversation goes on
+        Starts from a search box or a chat bubble
+        Results appear in the Chat Window and Content Zones
+    Sales, Service, Loyalty Cloud {license}
+      Brings suggestions and insights to teams inside Salesforce apps
+    Other channels through the Decisioning API {175}
+  Processing in bulk: Batch Personalization {batch}
+    Creates decisions for a whole segment
+      The segment is based on Individual or Unified Individual
+      Filters to people who can be contacted by email or SMS
+    Schedule
+      Follows the segment schedule: every 1, 4, 12 or 24 hours
+      Full: regenerates for everyone
+      Incremental: only people new to the segment
+    Where do the results go?
+      Kept in an output DMO for 30 days
+      Sent to MCE, Azure, SFTP, GCP or S3 through DMO Activation
+      You must create the DMO Activation yourself
+  Multiple languages: Localization {local}
+    Translate only the fields that need it; price and SKU are shared
+    How the language is chosen, in order
+      1. Locale in the request, configured in the sitemap
+      2. Locale in the customer profile
+      3. Default value
+    When a translation is missing
+      Field not in the schema: the default version is used
+      Field present but empty: it stays empty
+  Testing and measurement
+    Experiment {exp}
+      Compare Recommenders with each other
+      Compare dynamic content
+      Compare experiences with an agent
+      Choose the metrics, eligibility conditions and control group
+    Pipeline Intelligence {analytics}
+      Number of requests, decisions and unique customers
+      Used for operational monitoring
+    Attribution Intelligence {analytics}
+      Revenue and orders tied to each Point
+      Use a ready-made model or create your own
+  Quick start with built-in Use Cases {usecase}
+    Maximize Revenue for products
+      Creates the Data Graphs, Content Schema, Recommender and Point
+      Includes the Top Sellers Calculated Insight
+    Maximize Clicks for articles
+      Creates the Data Graphs, Content Schema, Recommender and Point
+  Licenses and editions {license}
+    Editions: Developer, Professional, Enterprise, Unlimited
+    A Data 360 license is required
+    Personalization License
+      Full version, for high-volume web and mobile apps
+      Includes 50 million credits
+      20 attribution models
+    Personalization Card
+      For email, Agentforce, Sales, Service and Loyalty
+      Includes 1 million credits
+      2 attribution models
+    Real-Time add-on: priced by unique customers and interactions {basics}
+  Limits to know {limits}
+    Recommender
+      10 Recommenders per org
+        Personalization Card: 1 objective-based
+        MCA or MCE+: 3 objective-based
+      Returns at most 24 recommendations at a time
+      60,000 requests per minute
+      Data is fully refreshed every day
+      25 conditions per filter
+    Personalization Point
+      25 Decisions per Point
+      50 conditions per Decision or Experiment
+      10 merge fields per Decision
+    Measurement
+      100 Engagement Signals per org
+      25 signals to train each Recommender
+      20 attribution models per org, 10 per Data Space
+    Batch: 20 active jobs per org
+
+Foundations and concepts :: Three-layer architecture, terms and product differences
+  Telling the products apart :: Similar names, different architectures {175 basics}
+    Salesforce Personalization {175}
+      A separate app that runs on Data 360
+      Uses Data Graphs, Points, Decisions, Recommenders and WPM
+      Serves web, email, mobile app, Agentforce and API {basics license}
+    Marketing Cloud Personalization (MCP)
+      The legacy product, formerly Interaction Studio {tl}
+      Has its own Unified Customer Profile and campaign mechanism {tl}
+      Does not share an architecture with Salesforce Personalization {175}
+    Content Personalization in MCN {cp}
+      The content features built into Marketing Cloud Next
+      Includes merge fields, expressions, dynamic content and repeater
+      Dynamic content runs on Salesforce Personalization's Points, Decisions and Targeting Rules
+  Three-layer architecture :: Prepare data → Choose content → Display {175}
+    1. Data: prepare the data
+      Profile Data Graph: who the customer is and what they have done
+      Item Data Graph: which products or articles can be recommended
+      Calculated Insight: precomputed figures such as sales and views
+    2. Selection: choose what to return
+      The Point receives the personalization request
+      The Decision checks conditions and chooses content
+      The Recommender selects and ranks products
+    3. Display: show it
+      The Experience Template generates the HTML
+      WPM ties the Point and Template to a place on the page
+      Or call the Decisioning API yourself and render with JavaScript
+    Why separate the layers?
+      Change the design without touching product selection logic {tl}
+      One Point can be reused for web, chat and email {tl}
+      Easier to isolate faults: wrong data, wrong condition or wrong display {tl}
+  What happens when a customer opens the page? :: The real-time flow {thExplore 175}
+    1. The Web SDK sends behavior and the device ID to Data 360 {176 354}
+    2. The page sends a decision request to the Personalization Point {175}
+    3. Personalization reads that person's Profile Data Graph {175}
+    4. The matching Decision with the highest priority is chosen {175}
+    5. The Recommender takes products from the Item Data Graph {175}
+    6. The response follows the Content Schema structure {schema}
+    7. A Template or JavaScript displays the result {175}
+    Example: two customers open the same page {thExplore}
+      A returning customer who browses trail shoes sees best-selling trail shoes
+      A new customer with no history sees overall best sellers
+  Map of terms in the Personalization app {thExplore}
+    Selection
+      Recommenders: logic for recommending products and content
+      Personalization Points: where requests come in
+      Content Schema: the shape of the returned data, formerly Response Template
+      Experience Templates: display templates for web and mobile
+    Data
+      Data Graphs: Profile and Item
+      Engagement Signal: behavior used for learning and measurement
+      Calculated Affinities: interest scores by category
+    Operations
+      Personalization Campaigns: guided configuration flow
+      Batch Personalizations: bulk decisions for a segment
+      Experiments: A/B tests on a Point
+      Attributions and Personalization Intelligence: measure impact
+  Pairs that are easy to confuse
+    Profile Data Graph and Item Data Graph {175 graphs}
+      Profile answers "recommend to whom"
+      Item answers "recommend what"
+    Content Schema and Experience Template {schema}
+      The schema defines which fields are returned
+      The template defines how they look
+    Content Schema and Schema.json {362 schema}
+      Schema.json describes the events sent from the website
+      Content Schema describes the data a Decision returns
+    Web event and Engagement Signal {379}
+      Event: what the website sends
+      Signal: the part of the ingested data Personalization chooses to use
+    Affinity and Recommender {175 382}
+      Affinity calculates the level of interest
+      The Recommender uses that level to choose products
+    Data source and Repeater source {387}
+      Data source: data available to the email
+      Repeater source: the data looped in that block
+  Which edition can use what? :: Based on the author's table in #177 {177}
+    Growth and Advanced
+      Unified Individual: yes
+      Data Graph: yes
+      Event Data: yes
+    Advanced only
+      Personalization Recommender in email
+      Path Experiment {188}
+      Personalize Paths {333}
+    Starter and Pro
+      Event Data is available
+      No Data Graph
+    Always check the org's actual edition and add-ons
+
+Setup and cost :: Permissions, foundational data, dashboards and credits
+  Initial Personalization setup {176}
+    1. Check the org
+      The Personalization app and a suitable license are present
+      SDO demo orgs limit the number of Data Graphs
+    2. Assign permissions
+      Personalization Admin: full configuration
+      Personalization User: use the app
+      Personalization Intelligence User: view analytics
+      Clone the permission set if you need to customize it
+      Data Cloud Salesforce Connector
+        Turn on Access Personalization Platform
+        Grant read access to the objects you need
+    3. Deploy Foundational Data
+      Go to Personalization Setup → Foundational Setup
+      Deploy to each Data Space you will use
+      DMOs created
+        Personalization Point
+        Personalization Decision
+        Content Schema
+        Personalizer
+        Personalization Log
+      Calculated Insights created
+        Daily Personalization Requests: number of requests used
+        Daily Personalization Uniques: unique Individuals per day
+        You must schedule them yourself
+    4. Pipeline Intelligence Dashboard (optional)
+      Requires CRM Analytics to be on
+      Tracks request volume and usage for each Point
+    5. Attribution Intelligence (optional)
+      Uses the Product Browse, Shopping Cart and Product Order Engagement DMOs
+      Includes first-touch and last-touch models
+      Does not collect web events by itself
+      If it reports a mapping error, add the mapping, such as deviceId → Individual
+    6. Authentication Required on the Point
+      Turn on when an authenticated server calls the Decisioning API
+      The public web demos in the series all leave it off
+  Recommended implementation order {176 175}
+    1. Website Connector, Web SDK, Sitemap {176}
+    2. Data mapping to DMOs {176}
+    3. Identity Resolution and Profile Data Graph {176}
+    4. Product data and Item Data Graph {176 377}
+    5. Engagement Signal, Affinity, Recommender {176 379}
+    6. Content Schema, Point, Decision {176 175}
+    7. Experience Template with WPM, or the API {176 175}
+  Cost and credits
+    Track in Digital Wallet {175}
+    Charged by the number of decisions {175 basics}
+      Depending on the contract: Personalization Credits or Flex Credits
+    Profile Data decisions do not use Personalization credits {schema}
+    Real-Time Data Graphs have their own allowance {375}
+      Record Caching is counted by monthly active customers
+    A popup that does not appear can still generate requests {389}
+      The 24-hour cap only blocks display; WPM still calls the Decision
+    Multiple Identity Resolution rulesets cost more {372}
+    Anonymous profiles still affect the billable profile count {367}
+  Setup on the Marketing Cloud Next side {96 cp}
+    A Data Graph based on Unified Individual is required {96}
+    Choose the default Data Graph {96}
+      Setup → Reports and Optimization → Customer Engagement
+      Open Configure Basic Personalization and choose the graph
+      The email builder then assigns this graph automatically
+    Winter '27: setup moves into Salesforce Go {333}
+
+Data Graphs and identity :: Profile, Item, Real-Time, unifying CRM and web
+  What the two Data Graphs do {graphs}
+    What they are
+      Combine several DMOs into one flat, read-only record
+      Decisions, filters and content selection all read from this record
+    Profile Data Graph
+      Root DMO: Unified Individual
+      Salesforce documentation requires real-time for millisecond responses
+      Related objects, segments and insights can be added
+    Item Data Graph
+      Holds products, articles, offers, hotels and so on
+      The standard type (near real-time) is enough
+      Add Calculated Insights for rule-based recommendations
+  Configure a standard Data Graph {96}
+    Limits to remember
+      At most 25 DMOs and 200 fields per graph
+      Relationships go at most 6 levels from the root DMO
+      25 graphs per org (10 before April 14, 2026)
+      An SDO has only 3 graphs
+      Objects and fields cannot be removed after Save & Build
+    Steps to create one
+      Data Graphs → New → Start from Scratch → Standard
+      Root DMO: Unified Individual
+        If it is missing, Identity Resolution has not been run
+      Connect Unified Individual → Unified Link Individual → Individual
+      Select only the fields you need
+      Save & Build, then choose a refresh schedule
+    Refresh schedule
+      30 minutes, 1 hour, 4 hours
+      Daily, weekly, monthly
+      Email uses the data from the latest refresh
+      Align the refresh schedule with when the flow runs
+    Filters in the graph (since October 2025)
+      Sort, limit the number of records, set conditions
+      Engagement DMOs: 10 records by default, up to 100
+      Time range: 7 days by default, up to 30 days
+    Maintenance
+      New DMO fields must be added to the graph by hand
+      Refresh history is available (since June 2026)
+    To delete a graph
+      Remove dependencies first: flow versions, Points, email content
+      Use the Content Key in Query Editor to find the email name
+      Deleted content can take up to 48 hours to update
+    Einstein Send Time Optimization
+      Add Contact Point Email → Email Send Time Optimization
+      Choose Hourly Scores By Week
+  Import products and create an Item Data Graph {377}
+    Sample data
+      TrailNest demo shop: 30 products, 6 categories
+      backpacks, tents, sleeping, apparel, footwear, accessories
+    Create a Data Stream from CSV
+      Source: File Upload
+      Category: Other
+      Primary Key: productId
+      unitPrice is Number; the other columns are Text
+      Keep isSellable as Text because the standard field is Text
+    Map to Goods Product
+      Standard fields
+        productId → Goods Product Id and Product SKU
+        productName → Product Name
+        description → Product Description
+        isSellable → Is Sellable
+      Fields you must create
+        Category (Text)
+        Price (Number)
+        Image URL (Text)
+        Product URL (Text)
+    Create the Item Data Graph
+      Standard type, root DMO Goods Product
+      Select SKU, name, description, price, category, image, link and Is Sellable
+      Add the best-seller insight once the recommendation type is settled
+    Refresh schedule
+      The demo uses Monthly because the CSV is updated by hand
+      In practice, match how often price and stock change
+    Notes
+      Naming the graph does not limit which products it covers
+      If the org holds products from other projects, filter by ID prefix, such as TN-
+      With the graph in place you still need a Recommender and a display layer
+  Unify CRM and web profiles {372}
+    The problem
+      Web creates an Individual from deviceId
+      CRM creates an Individual from Contact ID
+      Customer ID is the bridge between them
+    Prepare the CRM side
+      Create formula fields for the identifier type and name
+      Customer ID → Identification Number
+      Contact ID → Party and Party Identification ID
+    Match rule
+      Object: Party Identification
+      Identification Number matches Exact
+      Type and Name must be the same in both sources
+      Case Sensitive is off by default
+    Reconciliation
+      Use Source Priority, with the Contact source first
+    Do not confuse
+      Anonymous/known status is not Identity Resolution
+      A unified profile with one known source counts as known
+      Standard IR and real-time IR run side by side
+    Check by querying Unified Link Individual
+  Create a Real-Time Profile Data Graph {375}
+    Main settings
+      Type: Real-Time
+      Root DMO: Unified Individual from the correct ruleset
+      Session End: 30 minutes
+      No refresh schedule to choose
+    Record Caching
+      On: faster responses, counts toward the allowance
+      Off: the first page may be slow
+    Data relationships
+      Unified Individual → Unified Link Individual → Individual
+      From Individual
+        Contact Point Email
+        Party Identification
+        Website Engagement
+        Product Browse Engagement
+        Shopping Cart Engagement → Shopping Cart Product Engagement
+        Product Order Engagement → Sales Order Product Engagement
+        Privacy Consent Log
+    Filters in the demo
+      Each Engagement DMO: last 7 days
+      At most the 20 newest records
+  Verify real-time Identity Resolution {376}
+    Why check?
+      Creating the graph does not prove that identities match
+    How to check
+      Data Explorer → Data Graphs → search by Unified Individual ID
+      Turn on Real-time View
+      Open a new incognito window and enter the same Customer ID
+    Correct result
+      The JSON has both the CRM ID and the new deviceId
+      Behavior on the new device sits in the same profile
+    Notes
+      The result appears only in the real-time graph
+      The DMO changes only after the next standard IR run
+
+Sitemap Builder :: Turn the website into behavioral data
+  Getting started with Sitemap Builder {354}
+    What is a sitemap?
+      A set of rules for understanding pages, products, actions and content zones
+      Not the sitemap used for SEO
+    The tool
+      A Chrome extension, available since Spring '26
+      Configuration needs little or no code
+    Create the Website Connector first
+      Setup → Websites & Mobile Apps
+      Enter the name, Alias, Custom Website type and Base URL
+      The Alias becomes part of the data stream and DLO names, so avoid duplicates
+      Copy the CDN URL of the Web SDK
+    Inject
+      Loads the SDK temporarily into the open page
+      While building, turn off Use SDK-embedded sitemap
+      It worked when you see SDK Loaded ✓
+    Three ways to start
+      From Scratch
+      Import Config
+      Retail Quick Start
+      Switching between them erases the current configuration
+    Settings tab
+      Dataspace: default
+      Logging: Debug while testing
+      SPA support: off if the site is not an SPA
+    Consent
+      Opt In, Opt Out or Advanced mode
+      Nothing is tracked before consent
+      The CMP status must be read on every page load
+      Update with `updateConsents()`
+    Startup order
+      Load the SDK
+      `Personalization.Config.initialize()`
+      `init()`, which requires consents and returns a Promise
+      Initialize the sitemap
+  Page Types: what page is this? {355}
+    Six page types in the demo
+      Home, Category, Product Detail
+      Cart, Checkout, Order Confirmation
+    Ways to identify a page
+      Exact path: exact match
+      Includes: contains a string
+      Regex: matches a pattern
+      Custom JavaScript: by query string or DOM
+      The first three only look at the pathname
+    Settings for each page type
+      On Page Load Interaction
+      Listeners
+      Content Zones
+      Contextual Attributes
+      Preview
+  Resolvers: what is on the page? {356}
+    Concept
+      A reusable way to get a value
+      Reads from the DOM, URL, Storage or JavaScript
+    Configuration fields
+      Name and Kind (Built-in or Custom JavaScript)
+      Method: CSS text, attribute, URL, meta tag, Window Path
+      Output Type: Text, Number, Boolean, Date
+      Selector: choose it on the page with Pick
+    Resolvers created
+      Product: ID, name, price, quantity
+      Checkout: email, Customer ID
+      Order: order ID, total
+      Line item: ID, quantity, price, using `$item`
+    Do and don't
+      Prefer `data-*` attributes or stable IDs
+      Avoid `nth-child`; it breaks easily when the design changes
+      A real site can read the dataLayer or commerce data
+  Profile Attributes: who is the customer? {357}
+    Default identity
+      anonymousId is stored in the site's cookie
+      The SDK sends a minimal Identity event by itself
+    Three profile event types
+      contactPointEmail: email address
+      partyIdentification: Customer ID with identifier type and name
+      identity: first and last name (not needed if CRM has them)
+    When to send?
+      When first known or when it changes
+      For example at login, sign-up or form submission
+    Where values come from
+      Resolver, URL Param, UTM Param, Cookie
+      Fixed values: String, Number, Boolean
+    Notes
+      Sending an ID or email does not unify profiles by itself
+      Mapping and Identity Resolution are still needed
+      Resolver settings are sometimes lost; check them in Preview
+  Events: what does the customer do? {359}
+    Two groups
+      Standard: Catalog, Cart, Order (eventType built in)
+      Custom: for example Page View as userEngagement
+    Five events in the demo
+      Product View: View Catalog Object, with price and name
+      Add to Cart: one product, Cart ID optional
+      Customer Confirm Email
+      Customer Identification: custom event with profile data
+      Purchase: order ID, total, line items
+    Parts to configure
+      Category and Interaction
+      Field Mapping
+      Interaction Attributes and Profile Attributes
+    Defining an event does not mean it has been sent
+  Link Events: when to send? {361}
+    On Page Load
+      Product View, Purchase, Page View
+    Listeners
+      Click `#add-to-cart` → Add to Cart
+      Click `#confirm-customer` → sends two events
+    Risks
+      A button click does not prove the action succeeded
+        Use an Application Event or the Data Layer instead
+      Reloading the confirmation page sends Purchase again
+        Deduplicate by order ID
+    sourcePageType tells views of each page type apart
+  Schema: structure of the data sent {362}
+    Generated from the existing configuration
+      Set the data type and Required for each field
+    Ten schemas
+      Catalog, Cart, Cart Item
+      Order, Order Item
+      Consent Log, userEngagement
+      Contact Point Email, Party Identification, Identity
+    Parent-child links
+      Order Item joins Order through orderEventId
+    Common fields added automatically
+      deviceId, eventId, dateTime, eventType
+      sessionId, pageView, sourcePageType, sourceUrl
+  Debug: are events really sent? {363}
+    Event Monitor
+      Start Monitoring, then interact with the page
+      No log: check `getConsents()` and JavaScript errors
+    Decision Monitor
+      View Decision API requests
+    Notes
+      One request can hold both profile and behavior data
+      The Confirm button in the demo is not authentication
+      Test again on the real site, because load timing differs
+    Tools to cross-check
+      DevTools → Network
+      Personalization Event Stream
+  Download the sitemap and schema {365}
+    Go to Review & Download
+    Three files
+      Sitemap.js: collection logic
+      Schema.json: event structure
+      Sitemap Builder Config: for backup and re-import
+    You can leave out schemas before exporting
+    Next steps
+      Upload the schema and sitemap to the Connector
+      Create the data streams, then map them
+
+Connector and Web SDK :: Send events to the right DMO, install the SDK
+  Website Connector and data mapping {367}
+    Two data paths
+      Lakehouse
+        Engagement: about 15 minutes
+        Profile: about every hour
+      Real-time layer
+        The author reports typically 95% within about 500 ms
+    Refresh mode for Profile
+      Partial: keeps values of fields not sent (recommended)
+      Incremental: may blank fields not sent
+    Profile mapping
+      identity → Individual, with deviceId as Individual ID
+      contactPointEmail → Contact Point Email
+      partyIdentification → Party Identification
+    Behavior mapping
+      Catalog → Product Browse Engagement
+      Cart → Shopping Cart Engagement
+      Cart Item → Shopping Cart Product Engagement
+      Order → Product Order Engagement
+        orderId → Correlation ID
+        Order total → Total Product Amount
+      Order Item → Sales Order Product Engagement
+        orderEventId → parent order
+        price → Unit Price Amount
+        totalPrice → Total Line Amount
+      userEngagement → Website Engagement
+      Consent Log → Privacy Consent Log (record only)
+    Common fields
+      eventId → primary key
+      dateTime → Engagement Date and Created Date
+      deviceId → Individual
+      sessionId → Session
+    Notes
+      Remove wrong automappings before saving
+      Uploading a sitemap does not set the target DMO
+      Clearing cookies or switching browsers creates a new deviceId
+  Install the Web SDK on CloudPages {369}
+    How to install
+      One `defer` script tag in the head, pointing to the CDN
+      Do not paste the sitemap or `init()` as well; the CDN includes them
+      Stop using Inject so it does not run twice
+    Consent
+      The test version always sets OptIn
+      A real site must connect to its consent management tool
+    Check in the browser
+      Look at Network and Console
+      The payload is Base64 encoded
+      Place a test order
+    Check in Data 360
+      Look at the DLO first, then the DMO
+      Product Order Engagement: correct Correlation ID
+      Sales Order Product Engagement: correct parent order ID
+      Contact Point Email and Party Identification: Party is the deviceId
+  From Salesforce: create a connector quickly {thBuild pwExp}
+    Websites & Mobile Apps → New Connection {thBuild}
+    Choose A Custom Website {thBuild}
+    The script URL is at the bottom of the connector detail page {pwExp}
+    When the SDK has the sitemap saved in the org {pwExp}
+      Turn on Use SDK-embedded sitemap to use the uploaded version
+
+Signals and affinity :: Measure behavior, score interest
+  Engagement Signal {379}
+    What is it?
+      Defines which behaviors Personalization uses
+      Not an event in the sitemap
+    Four required identifiers {pwRec}
+      User: who did it
+      Timestamp: when
+      Item: with which product
+      Event: tells each occurrence apart
+    Three signals in the demo
+      Product View
+        DMO: Product Browse Engagement
+        Filter action = View Catalog Object
+      Add To Cart
+        DMO: Shopping Cart Product Engagement
+        Filtering on the parent DMO caused an Affinity error, so it was removed
+      Purchase
+        DMO: Sales Order Product Engagement
+        Counts line items, not orders
+    How counting works
+      Each event is a separate signal
+      Buying a quantity of 2 is still one action
+      Returns must be excluded with a condition
+    Option to use in automation flows
+      Not needed if used only on the web
+  Signal Metric {pwRec thBuild}
+    A count metric is created when the signal is saved {pwRec thExplore}
+    Revenue metric {pwRec}
+      Open the Purchase signal → Related → New
+      Aggregate: SELECT
+      Field: Product Price Amount
+    As an objective for a Recommender {thBuild}
+      Only metrics using COUNT or SELECT are supported
+    Where else are signals used?
+      Custom Objective {thBuild 175}
+      Affinity {380}
+      Metrics for Experiments and Path Experiments {393 188}
+      Stages of the Attribution model {pwAttr}
+  Real-time Calculated Affinity {380}
+    The idea: add points for behavior, grouped by category
+    Points in the demo
+      View a product: Low, 1 point
+      Add to cart: Medium, 3 points
+      Purchase: High, 5 points
+      Positive adds points, Negative subtracts them
+    Settings
+      Object: Goods Product → Category
+      Lookback: 30 days
+      Decay: off in the test version
+      At most 10 signals
+    Two kinds of score
+      `raw_affinity_score`: original score, no upper limit
+      `affinity_score`: rounded on a 0–100 scale
+    After it is created
+      Processing takes about 5–10 minutes
+      A Real-Time Calculated Insight is generated
+      The insight is added to the Profile Data Graph automatically
+    Troubleshooting
+      Signal not listed: the graph is missing a field the signal uses
+      Deleting an affinity also deletes its insight
+    No segment needed
+  Where is Affinity used in the series?
+    Switching the home page hero banner {381}
+    Choosing the category for API recommendations {383}
+    Filtering directly in a Recommender {384}
+    Interest-based popup {389}
+    Banner and products in email {387}
+    Eligibility condition for the A/B test {393}
+
+Recommenders :: Select and rank products
+  Two recommendation strategies {thExplore 175}
+    Rule-Based {thExplore}
+      Follows rules the business sets
+      Fastest to launch, no training needed
+      Sort by price, priority, recently viewed or an insight
+      Results still differ by customer if there is a profile filter {175}
+    Objective-Based {thExplore}
+      A deep learning model chooses for each person
+      Requires a Real-Time Profile Data Graph
+      Needs at least 3 engagements for initial training
+      Keeps optimizing over time
+    Which should you choose? {thExplore}
+      Just starting, little data: Rule-Based
+      Returning customers, enough behavior: Objective-Based
+      Both can run side by side for the two customer groups
+  Objective-Based in detail {175 thBuild pwRec}
+    Built-in objectives {thBuild 175}
+      Maximize Revenue: likely to be bought and high in value
+      Maximize Clicks: likely to be clicked, suits articles
+      Maximize Revenue with Promotions: the best offer for each person
+    Create your own objective {175 pwRec}
+      1. Create an Engagement Signal
+      2. Create a Signal Metric
+      3. Choose Maximize or Minimize
+      4. Choose the metric to optimize
+      5. Add supporting signals: view, cart, purchase
+    Data requirements {175}
+      All required DMOs and fields are in the Data Graph
+      Choosing an objective does not create training data
+    Model refresh {175}
+      Active recommenders refresh every 24 hours
+      Check Latest Refresh Status and Last Successful Refresh
+      A real-time profile does not mean the model relearns instantly
+  Rule-Based in detail {thBuild pwRec}
+    Steps to create one
+      Choose the Data Space, Profile Graph and Item Graph
+      Choose the sort criteria
+      Add Include or Exclude filters
+      Save and wait for processing to finish
+    Example: Top Sellers {pwRec thBuild}
+      Add the Top Sellers insight to the Item Data Graph
+      Sort by TotalSoldUnits, descending
+      Filter: more than 100 sold, or price above 10
+    Other strategies {thBuild}
+      Recently Viewed: brings back products just viewed
+      Co-Buy: often bought together, suits the cart page
+      Co-Browse: often viewed together, suits the product page
+  Filters {thExplore 175}
+    Static: compare with a fixed value {thExplore 175}
+      For example in stock, or price under 200 USD
+      Accepts dynamic variables such as `{!Top_Category}` {175}
+      If the variable is not passed, the filter is skipped {175}
+    Decision Context: compare with the product being viewed
+      For example same category or same author
+    Profile Data Graph: compare with the customer profile
+      For example exclude products already bought
+    Do not filter too tightly {thExplore}
+      You can run short of products if there is no Fallback
+  Fallback Recommender {382 384}
+    Fills in products when the main one returns too few {382 175}
+      If 4 are needed and the category has 2, the rest come from another recommender
+    Turn it off while testing filters {175}
+    Different from a fallback Decision {384}
+      Fallback fills gaps within the same result
+      A fallback Decision serves customers with no data yet
+  Simulate: try before going live {thBuild 382}
+    Choose a Sample Recipient by Unified Individual ID {382 thBuild}
+    You can enter an Anchor Item {382}
+    Reveals filters that are too tight or wrong products {thBuild}
+    Dynamic variables cannot be passed to Simulate {382}
+    The number shown differs from the Point's maximum {384}
+  Hands-on: recommend by category through the API {382}
+    Goal
+      Customers who like Backpacks see Backpacks products
+      Including products they have never viewed
+    Who does what
+      Affinity: scores each category
+      The Hero Decision: returns the top category
+      Recommender: selects products in that category
+    Configuration
+      Sort by price ascending so results are easy to check
+      Step 1: use a fixed `apparel` filter, then Simulate
+      Step 2: change it to `{!Top_Category}`
+    The value must be the category code, not the display name
+  Hands-on: popular items in the favorite category {384}
+    Selection logic
+      Category comes from the individual customer's Affinity
+      Order comes from site-wide views over 14 days
+      No AI purchase prediction is used
+    1. Insight that counts views
+      Join Goods Product with Product Browse Engagement
+      Keep only View Catalog Object and product page URLs
+      14 days back from run time, which is 1,209,600 seconds
+      Dimension: product ID. Measure: number of views
+      One person viewing 3 times counts as 3 views
+    2. Add the insight to the Item Data Graph
+      The Dimension must contain the root DMO's primary key
+    3. Category filter
+      Filter type: Profile Data Graph, Match Any
+      WHERE raw_affinity_score Is Top 1
+      Without WHERE it takes every category that has a score
+    4. Two Decisions on the same Point
+      Priority 1: has Affinity
+        6 conditions joined by OR, score greater than 0
+      Priority 2: Always
+        Popular items across all categories
+    The Point returns at most 4 products
+
+Points, Decisions and schemas :: The brain that decides what content to return
+  Personalization Point {point 175}
+    What it is {175}
+      The unit that receives personalization requests
+      Not a display position on the page
+    What it ties together {175 point}
+      Data Space
+      Profile Data Graph
+      Personalization Type
+      Content Schema
+      Decisions
+    Configuration notes
+      The Recommender must use the same Profile Data Graph as the Point {175}
+      Choosing a standard or real-time graph affects how it is processed {175 graphs}
+      WPM lists only Points that use a real-time graph in the same data space {pwExp}
+      Set the maximum number of recommendations on the Point itself {383 384}
+  Content Schema {schema}
+    Formerly called Response Template
+    What it does
+      Defines the inputs shown when creating a Decision
+      Defines the structure of the returned data
+      Independent of channel, so it can be reused
+    Three types
+      Recommendations
+        Uses a Recommender with Profile and Item Graphs
+        Usually takes advantage of machine learning
+      Dynamic Content
+        Formerly called Manual Content
+        Rule-based content stored on the Decision itself
+        Suits banners, infobars and popups
+      Profile Data
+        Returns merge field data only
+        Needs real-time Data 360, not a Personalization license
+        Does not use Personalization credits
+    Personalization Campaigns support only the first two types
+    For Recommendations {383}
+      Choose the returned DMO, such as Goods Product
+      Fields must be in both the Schema and the Item Data Graph
+      Use Add Attribute for a title or accompanying text {384}
+  Decisions and Targeting Rules {175 point}
+    Parts
+      Conditions for when it applies {175}
+      Content or a Recommender {175}
+      Decision State: Draft or Live {175 383}
+    Priority {175}
+      When several Decisions match, the highest priority wins
+      Follows creation order by default and can be changed
+    The Always rule {175}
+      Always matches, but content still differs for each customer
+        Merge fields read each person's own values
+      Usually placed last as the fallback {384}
+    Conditions you can use
+      Attributes and insights in the Profile Data Graph {175 point}
+      UTM parameters {411}
+      Day of week, time and date range {411}
+    Two ways to build a banner {175}
+      Return the image and text directly
+      Return only a category code and let the Template change the design
+  Experience Template {175 381}
+    Turns returned data into HTML {381}
+      Handlebars type, Web channel
+      Start from a Global template or from scratch {381 385}
+    How to read values
+      `{{attributes.Field_Name}}` {381}
+      `{{subVar 'variable_name'}}` {385}
+    Interaction tracking {381 389}
+      Impressions and clicks are recorded by default
+      Turn it off when your own code controls display
+    Must be saved with Save & Activate before use {381}
+  Decisioning API {175 383}
+    When to use it? {175}
+      You want full control over how things are displayed
+      Channels without WPM: apps, servers, chatbots {176 386}
+    Trade-off {175 383}
+      You must record impressions and clicks yourself
+
+Website experiences :: WPM, banners, recommendations, popups, carousels
+  Web Personalization Manager (WPM) {wpm pwExp}
+    Open WPM {pwExp}
+      Add `?sf_personalization_wpm` to the URL
+      If the URL already has parameters, use `&` {385}
+      Log in to Salesforce when asked
+    Requirements {wpm}
+      The Web SDK is installed
+      A Personalization Point exists
+      The user has the right permissions
+    Create an experience {pwExp}
+      Personalization Experiences → Add New
+      Configure Embedded Content
+      Choose the Point, then the Template
+      Without a template: select and edit an element on the page {wpm pwExp}
+    Display options {pwExp}
+      Replace an Element: swaps the element
+      Add After an Element: inserts after it
+      Add an Overlay: a layer on top
+        Triggered on exit intent, on click or by scroll percentage
+    Engagement Destination {pwExp 385}
+      Website Engagement: banners
+      Product Engagement: product recommendations
+    Preview {pwExp}
+      Choose a specific Decision
+      Or Current User Decision with an Individual ID {385}
+    Publish {381 385}
+      Set State = Enabled, then Save
+      Disabled means not published
+  Switch the hero banner by Affinity {381}
+    Logic
+      Take the category with the highest raw_affinity_score
+      Order is not guaranteed when scores tie
+    1. Content Schema
+      Dynamic Content with one field, Top Category
+    2. Point
+      Uses the Real-Time Profile Data Graph
+      Authentication Required: off
+    3. Decision
+      A merge field takes Category from the Affinity insight
+      Sort by raw score, descending
+      Default Text: `default`
+      Targeting: Always
+    4. Experience Template
+      Handlebars reads `{{attributes.Top_Category}}`
+      Each category code maps to one banner
+      The value `default` shows the regular banner
+    5. WPM
+      Current Page Type, Replace an Element
+      Preview with a deviceId, then set Enabled
+  Home page recommendations through the API {383}
+    Processing flow
+      1. Get the browser ID with `getAnonymousId()`
+      2. Call the Hero Point to get Top_Category
+      3. Send Top_Category in `context` to the recommendation Point
+      4. Draw the product cards on the page
+    Configuration
+      A Recommendations schema that returns Goods Product
+      At most 4 products
+      An Always Decision with the category-based Recommender
+    Test the API
+      POST to the tenant's `/personalization/decisions`
+      Called from the published page: 200
+      Called from an external API tool: the author got 403
+    Common error
+      Returns every category: Top_Category is missing or misnamed
+    Where it appears
+      Home page, product detail, order confirmation
+      Without Affinity, no cards are shown
+    Limitation
+      No automatic impression or click tracking
+  Product page recommendations with WPM {385}
+    Prepare the page
+      Create a dedicated area `#product_detail_wpm_recs`
+      Do not set `hidden`, because no code removes it
+      Take this page out of the old API code to avoid showing cards twice
+    Template
+      Use the Simple Recommendations template
+      Map image, name, price and url
+      Keep automatic interaction tracking
+    WPM
+      Product Detail page, Replace an Element
+      Engagement Destination: Website Engagement
+    Check both customer groups
+      With Affinity: the right category, sorted by views
+      Without Affinity: popular across all categories
+    Refine the design
+      The template hard-codes the $ symbol; change it to ¥
+      Changing the symbol does not convert the currency
+      Format numbers with `Intl.NumberFormat`
+      Carousel: 3 cards on desktop, 2 on tablet, 1 on phone
+    When does the content change?
+      Category: on the next request, thanks to real-time data
+      Order: after the daily insight and Item Graph runs
+      A carousel already open does not reorder itself
+  Popup by Affinity {389}
+    Content by category
+      Backpacks: image banner
+      Tents: YouTube video
+      Apparel: HTML with image, text and button
+      Other categories or no data: not shown
+    Display rules
+      Product detail pages only
+      Screens from 1,024px wide, with a mouse
+      After scrolling at least 50%
+      At most once every 24 hours per browser
+      Close with ×, a click on the backdrop or Esc
+    Who does what
+      Decision: returns the category code
+      Template: holds 3 content blocks, hidden
+      WPM: inserts into `#tn_popup_slot`
+      CloudPages: checks the conditions and opens the popup
+    Why not use Add an Overlay?
+      The 24-hour cap has to work across pages
+      The video has to stop on close
+    Notes
+      Automatic tracking is off; add your own to measure it
+      History is stored in the browser, not per customer
+      When testing, clear the popup's localStorage key
+  Center-emphasized home page carousel {392}
+    Who does what
+      Recommender: popular across all categories, 14 days
+      Point: at most 10 products
+      Template: card design
+      JavaScript: arrows, swiping, enlarging the center card
+      WPM: places it on the home page
+    Create new configuration
+      Avoids editing shared items and affecting other pages
+    Experience
+      The 10 products returned differ from the number of cards visible at once
+      Only the image and button are links, to avoid accidental taps while swiping
+      No infinite loop; buttons are disabled at the ends
+    Switch over safely
+      Add `tn_carousel_preview=1` to see the new version
+      Regular visitors still see the old one
+      Set Enabled in WPM first, then change the HTML area
+      Remove the preview code and the home entry in the API code
+  Web banner from an MCN Campaign {411}
+    Winter '27 feature
+      Create a Personalization Campaign directly from a Campaign
+      Each Campaign links to only one Personalization Campaign
+      The Point is created automatically on completion
+    Scenario
+      The customer arrives from an email link with UTM parameters
+      Weekdays and weekends show different banners
+      Without UTM parameters, nothing is shown
+    Prepare first
+      A Content Schema with 5 fields: eyebrow, heading, description, button text, button link
+      An Experience Template that maps the 5 matching variables
+      An empty area `#tn_campaign_banner_slot`
+    Six guided steps
+      1. Data: accepts only a Real-Time Profile Graph
+      2. Strategy: Dynamic Content
+      3. Channel: Website
+      4. Template: Schema and Experience Template
+      5. Decision: content and conditions
+      6. Review & Save
+    Decision conditions
+      Source, medium and campaign all match
+      Date range within November 2026
+      Priority 1: Saturday and Sunday
+      Priority 2: Monday to Friday
+    Set the position in WPM
+      Continue to mapping → Finish mapping location
+      Turn on State and save
+    Shows in Preview but not on the live page?
+      Change Page Option to Page URL
+      Change it back to Current Page Type and save
+      The author has not found the cause
+    Check that UTM parameters survive the email redirect
+
+Email, landing pages and flows :: Personalization in Marketing Cloud Next
+  Overview of the tools {cp}
+    Data source
+      Must be added before its fields can be used
+    Merge field
+      Inserts customer data into content
+    Expression
+      Saves a filter and sort to reuse across channels
+    Dynamic content
+      Changes content by targeting rule
+    Repeater
+      Loops a list from an event, graph, recommender or Point
+    ML-Based Recommender
+      Chooses the best content at send time
+  Dynamic Content {174}
+    Structure
+      Point: a reusable container for conditions
+      Variation & Decision: each condition has its own name
+      Targeting Rule: combined with AND or OR
+      Priority: when several match, the higher one wins
+      Default Content: when no condition matches
+    Steps
+      1. Drag in a Paragraph or Image block
+      2. Click New Variation
+      3. Set the name and targeting rule
+      4. Add the remaining variations
+      5. Name the Point and set the priority order
+      6. Write the content of each variation
+      7. Add the Default, then Preview
+    Reuse a Point
+      Link: keeps conditions in sync between blocks
+      Copy: makes a separate version
+      Unlinking creates a new Point
+      Only the conditions are reused, not the content
+    Limits
+      25 Points per email
+        Linked blocks count as one Point {cp}
+      15 variations per Point
+    Landing pages
+      Available since Spring '26
+      For orgs created from Spring '25 onward; not in SDOs
+    Tip: agree on a naming convention
+      Duplicate names are allowed, so things get confusing quickly
+  Repeater and Recommender {177}
+    Requirements
+      Advanced Edition only, with Personalization credits
+      In email, a Recommender works only inside a Repeater
+      The Recommender must share the email's Data Graph
+      It must finish training and processing before you can select it
+    Prepare the data
+      Root item: Goods Product or Knowledge Article Version
+      Add price and image fields
+      Sales insight by product
+        The Dimension must be Goods Product Id
+    Create the Recommender
+      Rule-Based, sorted by sales descending
+      Filter Is Sellable = Y
+      Filter genre = the customer's preference
+    Add it to the email
+      1. Add the Recommender as a data source
+      2. Select it in the Repeater
+      3. Place merge fields in the image, name, price and button
+      The Repeater has no filter or sort of its own for this source
+      A data source can be replaced but not deleted
+    MCN needs only the Recommender; no Point to create by hand
+    You may see errors in an SDO
+  Use web Affinity in email {387}
+    The sample email has two parts
+      Hero banner: dynamic content
+      Products: Repeater and Recommender
+    Data source
+      Choose the Real-Time Data Graph
+      Add the Recommender for popular items by category
+    Hero banner
+      7 versions: the default and 6 categories
+      Condition: the Category with the Max raw score equals the category code
+      Think about priority when scores tie
+    Two key points
+      The email and Recommender share a Profile Data Graph
+      After adding the data source you must still choose the Repeater Source
+    Check in Preview with several customers
+    Ideas for use
+      Abandoned cart reminders
+      Follow-up after browsing
+      Regular promotional emails
+  Content Variables {290}
+    What are they?
+      Variables passed from a flow to content, since Summer '26
+      Similar to Personalization Strings in MCE
+      No Apex needed
+    Example: case closed email
+      In the content
+        Create 5 variables: case number, subject, closed date, last name, first name
+        Insert a merge field or type `$content.`
+      In the flow
+        Event-Triggered Flow on Case, when Closed
+        Get Records to fetch the Contact
+        Assign values in the send email action
+    Tips
+      Keep dates as Text so you can format them yourself
+      This flow cannot read fields of related objects
+  On-Demand Flow with Apex {244}
+    Background
+      Winter '26 added On-Demand Flows called by REST API
+      Spring '26 allows any extra data to be passed
+    Steps
+      1. Write an Apex class with the order fields
+      2. Add a test class and deploy to production
+      3. Add an Apex Class Data Provider to the email
+      4. Change the email type to Transactional
+      5. Create an Apex-Defined variable in the flow
+      6. Turn on Available for input
+      7. Give the profile that calls the API permission to run flows
+      8. Call the REST API with an access token
+    Notes
+      Format dates and numbers in Apex, not in the email
+      The flow variable name must match the JSON
+    Good for: order, payment, shipping and booking confirmations
+  CRM Record Query Flow {292}
+    What is it?
+      A type of Audience Flow, since Summer '26
+      Gets recipients from CRM just before it runs
+      No waiting for Data 360 to sync
+    Easy to get wrong about Data Graphs
+      Merge fields from the graph are not read; only the default value appears
+      Decisions in the flow can still use the graph
+      To personalize content, use Content Variables
+    Notes
+      The number of recipients is not known in advance
+      Do a trial run with a Wait element first
+
+Agentforce :: Bring recommendations into the conversation
+  Personalization × Agentforce {238}
+    Goal
+      Ask the agent and get the same results as in the email
+      Customers who like Rock and Jazz get different lists
+    Call it from Apex
+      Pass dataspace, usually `default`
+      Pass IndividualId, such as the Contact ID
+      Pass the API name of the Personalization Point
+      Endpoint in the article: `personalization/v1/decisions`
+    Connection
+      External Credential and Named Credential
+      A permission set for the running user and the agent user
+      Grant Apex Class Access to the agent
+    Display
+      Adaptive Response Formats on Enhanced Chat v1
+      At most 5 products; 6 or more is unstable
+  Product cards in Enhanced Web Chat v2 {386}
+    The idea
+      Web and chat share one Point
+      Clicking a suggestion button starts the conversation
+      At most 4 cards with image, name, price and link
+    The pieces
+      Point: selects products by Affinity
+      Apex: calls the Point and converts the data
+      Custom Lightning Type: connects Apex to the interface
+      LWC: draws the product cards
+      Agent Script: sets when to call and which ID to pass
+      JavaScript on the page: passes the browser ID to chat
+    Deployment
+      Try it and run tests in a Sandbox
+      Validate before deploying to production
+      The Sandbox does not need identical Data 360 data
+    Connection and permissions
+      No Authentication, because authentication is off on the Point
+      The URL is the tenant endpoint, without the API path
+      Assign the permission set to both the admin and the agent user
+    Agent Script
+      Keep the ID variable External so the agent cannot change it
+      The agent does not ask for or guess the ID from the conversation
+      Add an advisory subagent and routing rules
+    Common errors
+      No recommendations: the browser ID was not passed
+      Missing images: the domain is not in Trusted Sites
+      New version not visible: Embedded Service was not republished
+    On product pages, chat minimizes itself so it does not cover the content
+  Another approach from Salesforce {pwExp}
+    Web Curation Experience
+      Embeds an agent directly in the website
+      Replies with a curated list of products
+
+Measurement and testing :: Experiments, Attribution, Path Experiment
+  A/B test on a Personalization Point {393}
+    The question being tested
+      A: popular across all categories, at most 10
+      B: popular in the favorite category, at most 5
+      The carousel design stays the same
+    Signal for clicks
+      DMO: Product Browse Engagement
+      Action = catalog-object-click
+      Webpage Type = Home
+      Run a query to make sure data exists
+    A silent error that is easy to make
+      Fields the signal uses must be in the Profile Data Graph
+      If one is missing, the metric is not listed and no error appears
+    Metrics
+      Primary: clicks on recommendations
+      Secondary: add to cart, purchase
+    Audience
+      Only customers with Affinity above 0
+      Everyone else gets the default Decision
+    Cohorts
+      Control 50%: All Popular
+      Variation 50%: Affinity Popular
+      Split by person, not by view
+      Each person stays in the same group for the whole test
+    Lifecycle
+      Created → Start → Started
+      Configuration cannot be edited once it is running
+      Stop is not a pause; it cannot be restarted
+      Archive to keep the results
+    Reading the results
+      Look at the number of people in each group first
+      Then clicks, add to cart and purchases
+      A and B also differ in number of products
+        Do not credit the whole difference to Affinity
+  Attribution {pwAttr}
+    Foundation
+      Every decision is recorded in Data 360
+      Separate from Experiment analysis
+    Create a model
+      Choose the Identity Resolution ruleset
+      First Touch: credits the first interaction
+      Last Touch: credits the last interaction
+      Attribution Window: for example 7 days
+    Sample funnel
+      1. Click a recommendation
+      2. Add to cart
+      3. Purchase
+      Content Match: must be the same product at every stage
+    Results
+      Output DMO at Point level
+      Output DMO at content level
+      Dashboard in the Analytics tab
+    Real interactions are needed before there are numbers
+  Three measurement tools, three questions {pwAttr}
+    Experiment: which option is better?
+      Shows lift against control and a confidence interval
+    Attribution: how much do recommendations contribute to the journey?
+    Pipeline Intelligence: how many requests are being used?
+  Path Experiment in a flow {188}
+    Advanced Edition only
+    Random Split
+      Manual, with Test a subset cleared
+      At most 10 paths, with percentages you set
+      Percentages are statistical expectations; small samples drift easily
+    Find the winning path automatically
+      By click rate, open rate or unsubscribe rate
+      Or your own metric from an Engagement Signal
+      When the test ends, everyone remaining goes to the winner
+    Find the winning path manually
+      If you forget to choose, the remaining people leave the flow
+    Records behind it
+      Creates one Point and one Experiment named after the label
+      Avoid duplicate labels
+    Added in Spring '26
+      Automatic result notifications
+      Choose a path when debugging
+      History tab
+      Advanced Analytics tab
+
+What's new in Winter '27 :: Changes that affect personalization
+  Content {333}
+    Build once, use on many channels
+      SMS, WhatsApp, RCS, push, in-app
+      Data Sources are split into Inputs, Data and Expressions
+    AMPscript and Handlebars
+      Extended to SMS, WhatsApp, RCS, in-app and push
+      Adds regex, MD5 and SHA512 functions, and lookup and claim of Marketing Object rows
+    The best image for each person
+      An Objective-Based Recommender picks the image at send time
+      Learns from opens and clicks
+    Impression Region Tracking
+      Measures clicks by content region
+    Preview with several kinds of recipient
+      Lists, individuals, campaign recipients
+    A unique coupon code for each person
+  Flow {333}
+    Personalize Paths
+      Machine learning chooses the path for each customer
+      Standard metrics or an Engagement Signal
+      Advanced only
+    Manage Marketing Objects inside the flow
+    Order events through the REST API
+      Processing drops from 7–10 minutes to about 3 seconds
+  Retail triggers {333}
+    New arrivals in categories the customer cares about
+    Filter high-intent customers by number of views
+    Exclude customers who already bought
+    Define for yourself what counts as inactive
+  AI Agents {333}
+    Marketing Goals Agent
+      Chooses campaign, channel, content and timing for each customer
+      Advanced only
+    Content Agent
+      Drafts content from a brief, data and brand
+      Available in Growth and Advanced
+  Personalization Campaign from a Campaign {411}
+    A guided 6-step flow
+  Postponed, not available yet {333}
+    AMPscript and Handlebars on landing pages
+    Custom HTML for landing pages and forms
+    More data sources for forms and landing pages
+
+Tips and troubleshooting :: Collected from the hands-on articles
+  No web data
+    Check consent with `getConsents()` {363}
+    If the Page Type does not match, events attach to the wrong page {355}
+    The SDK runs twice because it is both installed and Injected {369}
+    Wrong DMO chosen or wrong automapping {367}
+  Signal, metric or Recommender not listed
+    The graph is missing a field the signal uses {393}
+    The Recommender uses a different Profile Data Graph {387}
+    The Recommender has not finished processing {177}
+  Wrong or missing recommendations
+    Every category is returned: the dynamic variable is missing {383}
+    Comparing the display name instead of the category code {382}
+    Filters too tight with no Fallback {thExplore}
+    The Is Top 1 condition is missing {384}
+    The insight or graph has no schedule {385}
+  Visible in Preview but not on the live page
+    The experience is not Enabled {381}
+    Choose the Location again and save {411}
+    The display area is not on the published page yet {392}
+  Old or slow data
+    A standard graph is only as fresh as its last refresh {96}
+    Insight-based ranking updates daily {385}
+    Standard IR has not run, so the DMO has not changed {376}
+  Principles to follow
+    Use fixed values first, dynamic variables later {382}
+    Turn off Fallback when testing {382}
+    Always have an option for customers with no data {384}
+    Create new configuration instead of editing what is live {392}
+    Start with a small Data Graph, then expand {96}
+    Name things consistently from the start {174}
+
+Learning path and sources :: Reading order and every source
+  The official 29-article series :: In the author's own order
+    Foundations
+      Basics {175}
+      Initial setup {176}
+    Sitemap Builder
+      Getting started {354}
+      Page Types {355}
+      Resolvers {356}
+      Profile Attributes {357}
+      Events {359}
+      Link Events {361}
+      Schema {362}
+      Debug {363}
+      Download files {365}
+    Data 360
+      Connector and mapping {367}
+      Install the Web SDK {369}
+      Unify CRM and web {372}
+      Real-Time Profile Graph {375}
+      Verify real-time IR {376}
+      Item Data Graph {377}
+    Personalization
+      Engagement Signals {379}
+      Affinity {380}
+      Hero banner {381}
+      Recommender for the API {382}
+      Recommendations through the API {383}
+      Recommender for WPM {384}
+      Recommendations with WPM {385}
+      Cards in chat {386}
+      In email {387}
+      Popup {389}
+      Carousel {392}
+      A/B test {393}
+  Articles outside the series
+    Data Graph {96}
+    Dynamic Content {174}
+    Repeater and Recommender {177}
+    Path Experiment {188}
+    Personalization × Agentforce {238}
+    On-Demand Flow with Apex {244}
+    Content Variables {290}
+    CRM Record Query Flow {292}
+    Winter '27 {333}
+    Web banner from a Campaign {411}
+  A 7-step learning path
+    1. Concepts and architecture {175}
+    2. Setup and permissions {176}
+    3. Data Graphs and product data {96 377}
+    4. Sitemap, SDK, identity {354 367 372}
+    5. Signals, Affinity, Recommenders {379 380 382}
+    6. Web and email display {381 385 387}
+    7. Agentforce and A/B testing {386 393}
+  Salesforce documentation read
+    Product overview {basics}
+    How it works {how}
+    Editions and licenses {license}
+    Limits {limits}
+    Item recommendations {recItem}
+    Promotion recommendations {recPromo}
+    Conversational recommendations {recConv}
+    Cold start {recCold}
+    Experiences {expAbout}
+    Mobile {mobile}
+    Adaptive Websites {adaptive}
+    Batch Personalization {batch}
+    Localization {local}
+    Segments {segments}
+    Einstein Studio {einstein}
+    Experimentation {exp}
+    Types of analytics {analytics}
+    Built-in Use Cases {usecase}
+    Content Schemas {schema}
+    Personalization Points {point}
+    Data Graphs {graphs}
+    Web Personalization Manager {wpm}
+    Content Personalization in MCN {cp}
+    Trailhead: Explore Recommenders {thExplore}
+    Trailhead: Build and Test {thBuild}
+    Workshop: Recommenders {pwRec}
+    Workshop: Web Experiences {pwExp}
+    Workshop: Attribution {pwAttr}
+  Further reading :: Links only; their content is not in this map
+    Data 360 Setup Guide {qs}
+    Personalization and Data 360 {d360}
+    Setup in MCN {cpsetup}
+    Sitemap and data ingestion {sitemapH}
+    Workshop: Sitemap {pwSite}
+    Developer Guide: Site Mapping {dev}
+    Spring '26 release {218}
+    Summer '26 release {285}
+    MCN Consultant exam prep {327}
+    Practice exam part 2 {330}
+    Practice exam part 3 {331}
+    Agent Context Engine {414}
+    Community guide site {guide}
+    SalesforceBen {ben}
+    Flutter SDK {flutter}
+  Article number corrections to the GPT version
+    Events is #359, not #358 {359}
+    Link Events is #361, not #359 {361}
+    Schema is #362, not #360 {362}
+    Debug is #363, not #361 {363}
+    Download is #365, not #362 {365}
+    Connector is #367, not #363 {367}
+    Web SDK is #369, not #364 {369}
+</script>
+<script>
+const M = s => 'https://medium.com/@marketingcloudtips/' + s;
+const H = id => `https://help.salesforce.com/s/articleView?id=${id}&language=en_US&type=5`;
+const PW = p => 'https://partnerworkshops.salesforce.com/workshops/salesforce-personalization/' + p;
+const TH = p => 'https://trailhead.salesforce.com/content/learn/modules/salesforce-personalization-recommenders-with-agentforce-marketing/' + p;
+
+const A = { // SFMC Tips articles
+  357:['blog','#357 · Configuring Profile Attributes',M('personalization-configuring-profile-attributes-in-sitemap-builder-a0d7d695d96f')],
+  359:['blog','#359 · Configure Events',M('personalization-configure-events-in-sitemap-builder-3bb639e9bb5c')],
+  361:['blog','#361 · Link Events',M('personalization-link-events-in-sitemap-builder-6715de0a7113')],
+  362:['blog','#362 · Review the Schema',M('personalization-review-the-schema-in-sitemap-builder-d40013183033')],
+  363:['blog','#363 · Check Debug',M('personalization-check-debug-in-sitemap-builder-dc590d0c7bf1')],
+  377:['blog','#377 · Import Product Data and Create an Item Data Graph',M('personalization-import-product-data-and-create-an-item-data-graph-2121d4dfa9b2')],
+  380:['blog','#380 · Configuring Real-Time Calculated Affinity',M('personalization-configuring-real-time-calculated-affinity-c832440d9fe6')],
+  382:['blog','#382 · Configure API Recommendations Based on Affinity',M('personalization-configure-api-recommendations-based-on-affinity-e4d28b2c96f5')],
+  383:['blog','#383 · Display API Recommendations on the Home Page',M('personalization-display-api-recommendations-on-the-home-page-2cab00551011')],
+  384:['blog','#384 · Configure WPM Recommendations Based on Affinity',M('personalization-configure-wpm-recommendations-based-on-affinity-4d4e82a0d8d2')],
+  385:['blog','#385 · Display WPM Recommendations on Product Detail Pages',M('personalization-display-wpm-recommendations-on-product-detail-pages-b934ccccfcce')],
+  387:['blog','#387 · Using Real-Time Data Graph in Emails',M('personalization-using-real-time-data-graph-in-emails-89155331874e')],
+  389:['blog','#389 · Display Popups Based on Affinity',M('personalization-display-popups-based-on-affinity-bfee23947aa0')],
+  393:['blog','#393 · A/B Testing Popular Products and Customer Interests',M('personalization-a-b-testing-popular-products-and-customer-interests-0daafb4e86b6')],
+  96:['blog','#96 · How to Configure Data Graphs',M('marketing-cloud-on-core-personalization-1af8d9aa9026')],
+  174:['blog','#174 · How to Set Up Dynamic Content (Email & Landing Pages)',M('marketing-cloud-next-how-to-set-up-dynamic-content-3c8ba2c53036')],
+  175:['blog','#175 · Understanding the Basics of Personalization',M('marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807')],
+  176:['blog','#176 · First Steps in Personalization Setup',M('marketing-cloud-next-initial-setup-for-personalization-be47931cef01')],
+  177:['blog','#177 · Repeater Component and Recommender',M('marketing-cloud-next-repeater-component-and-recommender-fb41b9c72ad0')],
+  188:['blog','#188 · A/B Testing with the “Path Experiment” Element',M('marketing-cloud-next-a-b-testing-with-the-path-experiment-element-5e39af4e0210')],
+  218:['blog','#218 · Spring ’26 Release Highlights',M('marketing-cloud-next-spring-26-release-highlights-24c0c804b0cb')],
+  238:['blog','#238 · Personalization × Agentforce',M('marketing-cloud-next-personalization-agentforce-1741523f070f')],
+  244:['blog','#244 · Personalizing On-Demand Flows Using Apex',M('marketing-cloud-next-personalizing-on-demand-flows-using-apex-366692c7ce6a')],
+  285:['blog','#285 · Summer ’26 Release Highlights',M('marketing-cloud-next-summer-26-release-highlights-04f6c5abdee6')],
+  290:['blog','#290 · Personalization with Content Variables',M('marketing-cloud-next-personalization-with-content-variables-18ebb6764911')],
+  292:['blog','#292 · CRM Record Query Flow',M('marketing-cloud-next-crm-record-query-conditional-search-flow-8bfb3e7c3d74')],
+  327:['blog','#327 · MCN Consultant Exam Experience & Study Guide',M('salesforce-certified-marketing-cloud-next-consultant-certification-officially-announced-17e72cf40b6f')],
+  330:['blog','#330 · MCN Consultant Practice Exam — Part 2',M('marketing-cloud-next-consultant-practice-exam-part-2-intermediate-81e3a086baaf')],
+  331:['blog','#331 · MCN Consultant Practice Exam — Part 3',M('marketing-cloud-next-consultant-practice-exam-part-3-advanced-c26421686e2a')],
+  333:['blog','#333 · Winter ’27 Release Highlights',M('marketing-cloud-next-winter-27-release-highlights-e703e0083c9a')],
+  354:['blog','#354 · Getting Started with Sitemap Builder',M('personalization-getting-started-with-sitemap-builder-14de4ce41e43')],
+  355:['blog','#355 · Configuring Page Types in Sitemap Builder',M('personalization-configuring-page-types-in-sitemap-builder-5070d2ca51a4')],
+  356:['blog','#356 · Configuring Resolvers in Sitemap Builder',M('personalization-configuring-resolvers-in-sitemap-builder-35ff82e9fd00')],
+  365:['blog','#365 · Downloading Sitemap and Schema',M('personalization-downloading-sitemap-and-schema-from-sitemap-builder-561477e15f88')],
+  367:['blog','#367 · Website Connector and Data Mapping',M('personalization-configuring-the-website-connector-and-data-mapping-ae6a331d542a')],
+  369:['blog','#369 · Installing the Web SDK on CloudPages',M('personalization-installing-the-web-sdk-on-cloudpages-c6b4f46fbb76')],
+  372:['blog','#372 · Unifying CRM and Web Profiles Using Customer ID',M('personalization-unifying-crm-and-web-profiles-using-customer-id-a3cb5eaba3aa')],
+  375:['blog','#375 · Creating a Real-Time Profile Data Graph',M('personalization-creating-a-real-time-profile-data-graph-cbc43611eee7')],
+  376:['blog','#376 · How to Verify Real-Time Identity Resolution',M('personalization-how-to-verify-real-time-identity-resolution-724b359ca3a5')],
+  379:['blog','#379 · Setting Up Engagement Signals',M('personalization-setting-up-engagement-signals-62963c4508c3')],
+  381:['blog','#381 · Switch Hero Banners Using Affinity',M('personalization-switch-hero-banners-using-affinity-6aec8cf0fca4')],
+  386:['blog','#386 · Recommendation Cards in Enhanced Web Chat v2',M('personalization-display-recommendation-cards-in-enhanced-web-chat-v2-dc301ea9f07b')],
+  392:['blog','#392 · Center-Emphasized Carousel on the Home Page',M('personalization-displaying-a-center-emphasized-carousel-on-the-home-page-79b3665c82c5')],
+  411:['blog','#411 · Web Banner from a Marketing Cloud Next Campaign',M('personalization-create-a-web-banner-from-a-marketing-cloud-next-campaign-6349f74ee35e')],
+  414:['blog','#414 · Agentforce: Agent Context Engine (ACE) via UI',M('agentforce-configure-agentic-memory-and-context-from-the-ui-58352a84ea4b')],
+};
+const S = { // official and other sources
+  how:['help','How Salesforce Personalization Works',H('mktg.persnl_basics_how_it_works.htm')],
+  license:['help','Standard Editions and Licenses',H('mktg.persnl_basics_standard_editions_and_licenses.htm')],
+  limits:['help','Limits for Salesforce Personalization',H('mktg.persnl_basics_limits.htm')],
+  recItem:['help','Item Recommenders',H('mktg.persnl_recommender_dlpr_item.htm')],
+  recPromo:['help','Promotion and Offer Recommenders',H('mktg.persnl_recommender_dlpr_promotion.htm')],
+  recConv:['help','Conversational Intent-Based Recommenders',H('mktg.persnl_recommender_dlpr_conversational.htm')],
+  recCold:['help','Cold Start Strategies for Recommendations',H('mktg.persnl_recommender_dlpr_cold_start.htm')],
+  expAbout:['help','About Personalization Experiences',H('mktg.persnl_experience_about.htm')],
+  mobile:['help','Mobile Personalization Experiences',H('mktg.persnl_experience_mobile_personalization.htm')],
+  adaptive:['help','Agentforce Adaptive Websites',H('mktg.persnl_agentforce_adaptive_websites.htm')],
+  batch:['help','Create a Batch Personalization',H('mktg.persnl_batch_create_batch_persnl.htm')],
+  local:['help','Using Localization for Personalization',H('mktg.persnl_setup_localization_using.htm')],
+  segments:['help','Using Segmentation with Salesforce Personalization',H('mktg.persnl_setup_segments_using.htm')],
+  einstein:['help','Einstein Studio Model Predictions for Personalization',H('mktg.persnl_esi_realtime_prediction_for_persnl.htm')],
+  exp:['help','Experimentation',H('mktg.persnl_exp_web_experimentation.htm')],
+  analytics:['help','Types of Salesforce Personalization Analytics',H('mktg.persnl_analytics_types.htm')],
+  usecase:['help','What the Use Case Setup Deploys',H('mktg.persnl_setup_use_case_what_deployed.htm')],
+  basics:['help','About Salesforce Personalization',H('mktg.persnl_basics.htm')],
+  setup:['help','Salesforce Personalization and Data 360 Setup',H('mktg.persnl_setup.htm')],
+  qs:['help','Setup Guide: Data 360 for Salesforce Personalization',H('mktg.persnl_qs_d360_setup_for_personalization.htm')],
+  graphs:['help','Using Data Graphs With Personalization',H('mktg.persnl_setup_data_graphs_using.htm')],
+  point:['help','Personalization Points in Salesforce Personalization',H('mktg.persnl_personalization_point.htm')],
+  d360:['help','Salesforce Personalization and Data 360 (real-time flow)',H('mktg.persnl_setup_data_cloud_and_einstein_personalization_learn_about.htm')],
+  wpm:['help','Web Personalization Manager',H('mktg.persnl_web_personalization_manager.htm')],
+  schema:['help','Content Schemas',H('mktg.persnl_content_schema_using.htm')],
+  cp:['help','Content Personalization in Marketing Cloud Next',H('mktg.mktg_content_personalization.htm')],
+  cpsetup:['help','Set Up Personalization Features in Marketing Cloud Next',H('mktg.mktg_data_graph_setup.htm')],
+  sitemapH:['help','Sitemap and Data Ingestion',H('mktg.mc_pers_mcn_for_pers_sitemap_and_data_ingestion.htm')],
+  thExplore:['th','Trailhead · Explore Salesforce Recommenders',TH('explore-salesforce-recommenders')],
+  thBuild:['th','Trailhead · Build and Test Recommenders',TH('build-and-test-recommenders')],
+  pwRec:['pw','Partner Workshop · Recommenders',PW('recommenders.html')],
+  pwSite:['pw','Partner Workshop · Web Sitemap',PW('sitemap.html')],
+  pwExp:['pw','Partner Workshop · Web Personalization Experiences',PW('personalization-experiences.html')],
+  pwAttr:['pw','Partner Workshop · Personalization Attribution',PW('personalization-attribution.html')],
+  dev:['dev','Developer Guide · Get Started with Site Mapping','https://developer.salesforce.com/docs/marketing/personalization/guide/sitemapping-getting-started.html'],
+  guide:['ext','Salesforce Personalization Guide (hands-on, community)','https://www.salesforce-personalization.guide/'],
+  ben:['ext','SalesforceBen · Salesforce Personalization: Real-Time AI','https://www.salesforceben.com/salesforce-personalization-real-time-ai-for-customer-experiences-that-scale/'],
+  flutter:['dev','GitHub · flutter-salesforce-personalization','https://github.com/salesforce-marketingcloud/flutter-salesforce-personalization/blob/main/doc/GETTING_STARTED.md'],
+  medium:['blog','Medium · @marketingcloudtips (Nobuyuki Watanabe)','https://medium.com/@marketingcloudtips'],
+};
+{
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const srcOf = k => A[k] || S[k];
+// sources that are linked only; their content was not read
+const UNREAD = new Set(['218','285','327','330','331','414','setup','qs','d360','cpsetup','sitemapH','pwSite','dev','guide','ben','flutter','medium']);
+// the five rows of the map, as positions in the content above
+const STAGES = [['Understand',[0,1,13]],['Prepare the data',[2,3,4,5]],['Decide',[6,7,8]],['Deliver',[9,10,11]],['Improve',[12,14,15]]];
+
+/* ---- read the content into a tree ---- */
+const ROOT = {t:'Whole map', c:[], src:[], d:0}, all = [], st = [ROOT];
+$('data').textContent.split('\n').forEach(line => {
+  if (!line.trim()) return;
+  const d = line.match(/^ */)[0].length / 2 + 1; let t = line.trim(), src = null;
+  const m = t.match(/\s\{([\w .]+)\}$/); if (m) { src = m[1].split(' '); t = t.slice(0, m.index); }
+  const [a, b] = t.split(' :: '), p = st[d - 1], n = {t:a, s:b || '', own:!!src, src:src || p.src, c:[], p, d, i:all.length};
+  p.c.push(n); st[d] = n; all.push(n);
+});
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const topics = [], byId = {map:ROOT}; ROOT.id = 'map';
+STAGES.forEach(([, ix], g) => ix.forEach(i => { const n = ROOT.c[i]; n.g = g; topics.push(n); }));
+topics.forEach(n => { n.id = slug(n.t); byId[n.id] = n; n.c.forEach((c, i) => { c.g = n.g; c.id = n.id + '-' + (i + 1); byId[c.id] = c; }); });
+const secs = topics.flatMap(n => n.c);
+const secOf = n => { while (n.d > 2) n = n.p; return n; };
+const under = n => { const s = new Set(); (function w(x){ if (x.own || !x.c.length) x.src.forEach(k => s.add(k)); x.c.forEach(w); })(n); return [...s]; };
+
+/* ---- the three views ---- */
+const mapHTML = () => `<div class="map" style="min-height:100%"><h1 tabindex="-1">Salesforce Personalization</h1><p>In Marketing Cloud Next, on Data 360. Click any tile to zoom in.</p>` +
+  STAGES.map(([t, ix], g) => `<section class="row s${g}"><h2>${t}</h2><div>${ix.map(i => ROOT.c[i]).map(n => `<button class="tile" data-go="${n.id}"><b>${esc(n.t)}</b><span>${esc(n.s)}</span></button>`).join('')}</div></section>`).join('') + '</div>';
+const topicHTML = n => `<div class="hd"><button class="up" data-go="map">${STAGES[n.g][0]}</button><h1 tabindex="-1">${esc(n.t)}</h1><p>${esc(n.s)}</p></div><div class="secs">` +
+  n.c.map(c => `<button class="sec" data-go="${c.id}"><b>${esc(c.t)}</b><span>${c.s ? fmt(c.s) : c.c.slice(0, 3).map(x => fmt(x.t.replace(/^\d+\. /, ''))).join(' · ') + (c.c.length > 3 ? ' …' : '')}</span></button>`).join('') + '</div>';
+const refs = n => { if (n.src.includes('tl')) return ' <span class="no" title="General knowledge or a summary, with no source to check against">no source</span>';
+  return n.own ? `<span class="rf">${n.src.map(k => `<a href="${srcOf(k)[2]}" target="_blank" rel="noopener" title="${esc(srcOf(k)[1])}">${A[k] ? '#' + k : esc(srcOf(k)[1])}</a>`).join('')}</span>` : ''; };
+const li = (n, lib) => { const m = n.t.match(/^(\d+\.) (.*)$/), t = fmt(m ? m[2] : n.t), one = lib && n.own && n.src.length === 1;
+  return `<li class="${m ? 'n ' : ''}${n.c.length ? 'p' : ''}">${m ? `<em>${m[1]}</em>` : ''}<span class="x" data-n="${n.i}">${one ? `<a href="${srcOf(n.src[0])[2]}" target="_blank" rel="noopener">${t}</a>` : t}</span>${one ? '' : refs(n)}${n.c.length ? `<ul>${n.c.map(c => li(c, lib)).join('')}</ul>` : ''}</li>`; };
+const secHTML = n => { const lib = n.p === ROOT.c[15]; let h = '', run = [];
+  const flush = () => { if (run.length) h += `<div class="g" ${run.length > 6 ? 'style="break-inside:auto"' : ''}><ul>${run.map(c => li(c, lib)).join('')}</ul></div>`; run = []; };
+  n.c.forEach(c => { if (!c.c.length) return run.push(c); flush(); h += `<section class="g"><h3><span class="x" data-n="${c.i}">${fmt(c.t)}</span>${refs(c)}</h3><ul>${c.c.map(x => li(x, lib)).join('')}</ul></section>`; }); flush();
+  const u = under(n).filter(k => k !== 'tl');
+  return `<div class="hd"><button class="up" data-go="${n.p.id}">${esc(n.p.t)}</button><h1 tabindex="-1">${esc(n.t)}</h1>${n.s ? `<p>${fmt(n.s)}</p>` : ''}</div><div class="body">${h}</div>` +
+    (lib || !u.length ? '' : `<section class="src"><header><h3>Sources</h3><label for="tag"><input type="checkbox" id="tag" ${tags ? 'checked' : ''}>Show the source beside each point</label></header><ul>${u.map(k => `<li><a href="${srcOf(k)[2]}" target="_blank" rel="noopener">${esc(srcOf(k)[1])}</a>${UNREAD.has(k) ? ' (link only)' : ''}</li>`).join('')}</ul></section>`); };
+
+/* ---- position: breadcrumb, small map, neighbors ---- */
+$('mini').innerHTML = STAGES.map(([, ix], g) => `<div class="s${g}">${ix.map(i => ROOT.c[i]).map(n => `<button data-go="${n.id}" title="${esc(n.t)}" aria-label="${esc(n.t)}"></button>`).join('')}</div>`).join('');
+function where(n){
+  const T = n.d === 2 ? n.p : n.d === 1 ? n : null, path = [ROOT, T, n.d === 2 ? n : null].filter(Boolean);
+  $('crumbs').innerHTML = path.map((x, i) => `${i ? '<i aria-hidden="true">›</i>' : ''}<button data-go="${x.id}" ${x === n ? 'aria-current="page"' : ''}>${esc(x.t)}</button>`).join('');
+  $('lv').innerHTML = `<b>${['Whole map','Topic','Section'][n.d]}</b>Level ${n.d + 1} of 3`;
+  $('zo').disabled = !n.d; $('zi').disabled = n.d === 2;
+  $('main').classList.toggle('z', !!T); $('side').hidden = !T;
+  document.title = (n.d ? n.t + ' · ' : '') + 'Personalization zoom map';
+  $('pad').hidden = !T;
+  if (!T) return;
+  const seq = n.d === 2 ? secs : topics, at = seq.indexOf(n);
+  [['pp', seq[at - 1], 'Previous'], ['pf', seq[at + 1], 'Next']].forEach(([id, x, w]) => { const b = $(id); b.disabled = !x; b.title = x ? `${w}: ${x.t}` : ''; b.setAttribute('aria-label', x ? `${w}: ${x.t}` : w); });
+  $('po').textContent = n.d === 2 ? 'Back to topic' : 'Back to map';
+  $('side').className = 's' + n.g;
+  $('mini').querySelectorAll('button').forEach(b => { const on = b.dataset.go === T.id; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
+    b.innerHTML = on && n.d === 2 ? T.c.map(c => `<i class="${c === n ? 'on' : ''}"></i>`).join('') : ''; });
+  $('here').innerHTML = `You are here<b>${esc(n.t)}</b>` + (n.d === 2 ? `Section ${T.c.indexOf(n) + 1} of ${T.c.length} in ${esc(T.t)}` : `Topic ${topics.indexOf(T) + 1} of 16, in ${STAGES[n.g][0]}`);
+  const sib = n.d === 2 ? T.c : topics.filter(x => x.g === n.g);
+  $('sh').textContent = n.d === 2 ? 'In this topic' : STAGES[n.g][0];
+  $('sib').innerHTML = sib.map(x => `<button data-go="${x.id}" class="${x === n ? 'on' : ''}" ${x === n ? 'aria-current="true"' : ''}>${esc(x.t)}</button>`).join('');
+  $('sib').querySelector('.on').scrollIntoView({block:'nearest'});
+}
+
+/* ---- zooming: the clicked tile grows into the screen, and shrinks back to its place ---- */
+let cur = null, tags = false, hit = null; const last = {}, still = matchMedia('(prefers-reduced-motion:reduce)');
+const go = id => { if (location.hash.slice(1) === id || (!location.hash && id === 'map')) show(byId[id]); else location.hash = id; };
+function show(n){
+  const from = cur, vs = $('vs'), olds = [...vs.children]; olds.slice(0, -1).forEach(e => e.remove());
+  const old = olds.at(-1);
+  if (n === from && !hit) return;
+  // the old tile's place, measured before the layout changes
+  const pick = (v, id) => v && v.querySelector(`.tile[data-go="${id}"],.sec[data-go="${id}"]`);
+  const inn = from && n.d > from.d, out = from && n.d < from.d;
+  const anc = (x, d) => { while (x.d > d) x = x.p; return x; };
+  let r = inn ? pick(old, anc(n, from.d + 1).id)?.getBoundingClientRect() : null;
+  const ob = old && old.getBoundingClientRect();
+  const v = document.createElement('div'); v.className = 'v' + (n.d ? ' s' + n.g : '') + (tags ? ' refs' : '');
+  v.innerHTML = n.d ? n.d === 1 ? topicHTML(n) : secHTML(n) : mapHTML();
+  vs.append(v); cur = n; where(n);
+  if (n.d) { last.map = n.d === 1 ? n.id : n.p.id; if (n.d === 2) last[n.p.id] = n.id; }
+  if (out) { const b = pick(v, anc(from, n.d + 1).id); if (b) { b.classList.add('was'); b.scrollIntoView({block:'nearest'}); r = b.getBoundingClientRect(); } }
+  const h1 = v.querySelector('h1'); if (from) h1.focus({preventScroll:true});
+  if (hit) { const e = v.querySelector(`[data-n="${hit.i}"]`); if (e) { e.classList.add('hit'); e.scrollIntoView({block:'center'}); } hit = null; }
+  if (!old) return;
+  if (still.matches || !v.animate) return old.remove();
+  const nb = v.getBoundingClientRect(), o = {duration:420, easing:'cubic-bezier(.3,.7,.2,1)', fill:'both'};
+  old.inert = true;
+  let A1, A2;
+  if (r) {
+    const big = inn ? nb : ob, box = inn ? ob : nb, k = r.width / big.width, K = big.width / r.width;
+    const small = `translate(${r.left - big.left}px,${r.top - big.top}px) scale(${k})`, wide = `translate(${big.left - box.left - (r.left - box.left) * K}px,${big.top - box.top - (r.top - box.top) * K}px) scale(${K})`;
+    if (inn) { A1 = [{transform:'none', opacity:1}, {transform:wide, opacity:0}]; A2 = [{transform:small, opacity:0}, {opacity:1, offset:.5}, {transform:'none', opacity:1}]; }
+    else { vs.append(old); A1 = [{transform:'none', opacity:1}, {opacity:.9, offset:.4}, {transform:small, opacity:0}]; A2 = [{transform:wide, opacity:0}, {transform:'none', opacity:1}]; }
+    // keep the outgoing view at its old size while the small map appears or leaves
+    const p = vs.getBoundingClientRect(); Object.assign(old.style, {left:ob.left - p.left + 'px', top:ob.top - p.top + 'px', right:'auto', bottom:'auto', width:ob.width + 'px', height:ob.height + 'px'});
+  } else { const s = topics.concat(secs), w = (n.d === from.d && s.indexOf(n) < s.indexOf(from)) ? -60 : 60;
+    A1 = [{opacity:1}, {opacity:0, transform:`translateX(${-w}px)`}]; A2 = [{opacity:0, transform:`translateX(${w}px)`}, {opacity:1, transform:'none'}]; }
+  const a2 = v.animate(A2, o); a2.onfinish = () => a2.cancel();
+  old.animate(A1, o).onfinish = () => old.remove(); setTimeout(() => old.remove(), 600);
+}
+const zoomOut = () => { if (cur.d) go(cur.d === 2 ? cur.p.id : 'map'); };
+const zoomIn = el => { if (cur.d === 2) return; const b = el?.closest?.('.tile,.sec') || document.querySelector('#vs .v:last-child :is(.tile,.sec):hover'); go(b ? b.dataset.go : last[cur.id] || (cur.d ? cur.c[0] : topics[0]).id); };
+const step = k => { const a = cur.d === 2 ? secs : topics, n = a[a.indexOf(cur) + k]; if (cur.d && n) go(n.id); };
+
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); if (!e.target.closest('#find')) $('res').hidden = true; });
+document.addEventListener('change', e => { if (e.target.id === 'tag') { tags = e.target.checked; e.target.closest('.v').classList.toggle('refs', tags); } });
+$('zo').onclick = $('po').onclick = zoomOut; $('pp').onclick = () => step(-1); $('pf').onclick = () => step(1); $('zi').onclick = () => zoomIn();
+document.addEventListener('keydown', e => {
+  if (e.target === $('q') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const f = {Escape:zoomOut, '-':zoomOut, '+':() => zoomIn(document.activeElement), '=':() => zoomIn(document.activeElement), ArrowLeft:() => step(-1), ArrowRight:() => step(1), '/':() => $('q').focus()}[e.key];
+  if (f) { e.preventDefault(); f(); }
+});
+// pinch on a trackpad (or Ctrl + wheel) and pinch on a touch screen: one gesture, one level
+let acc = 0, lock = 0;
+$('main').addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); const t = Date.now(); if (t < lock) { lock = Math.max(lock, t + 160); return; } acc += e.deltaY;
+  if (Math.abs(acc) > 24) { acc < 0 ? zoomIn(e.target) : zoomOut(); acc = 0; lock = t + 600; } }, {passive:false});
+let pd = 0, pt = null; const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+$('main').addEventListener('touchstart', e => { if (e.touches.length === 2) { pd = dist(e.touches); pt = document.elementFromPoint((e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2); } }, {passive:true});
+$('main').addEventListener('touchmove', e => { if (e.touches.length !== 2) return; e.preventDefault(); if (!pd) return; const k = dist(e.touches) / pd; if (k > 1.3) { pd = 0; zoomIn(pt); } else if (k < .77) { pd = 0; zoomOut(); } }, {passive:false});
+
+/* ---- search ---- */
+let hits = [], hi = 0; const q = $('q'), res = $('res');
+const open = n => { res.hidden = true; q.blur(); if (n.d < 3) return go(n.id); hit = n; go(secOf(n).id); };
+const mark = () => [...res.children].forEach((b, i) => { b.classList.toggle('on', i === hi); if (i === hi) b.scrollIntoView({block:'nearest'}); });
+q.oninput = q.onfocus = () => { const w = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean); res.hidden = !w.length; hi = 0; if (!w.length) return;
+  const f = all.filter(n => { const s = (n.t + ' ' + n.s + ' ' + n.src.map(k => '#' + k).join(' ')).toLowerCase(); return w.every(x => s.includes(x)); }).sort((a, b) => Math.min(a.d, 3) - Math.min(b.d, 3) || b.t.toLowerCase().includes(w.join(' ')) - a.t.toLowerCase().includes(w.join(' '))); hits = f.slice(0, 40);
+  res.innerHTML = hits.map((n, i) => `<button data-i="${i}" class="s${secOf(n).g}">${fmt(n.t)}<small>${n.d === 1 ? 'Topic in ' + STAGES[n.g][0] : esc(secOf(n).p.t) + (n.d > 2 ? ' › ' + esc(secOf(n).t) : '')}</small></button>`).join('') + (f.length > 40 ? `<p>Showing 40 of ${f.length}. Add a word to narrow it down.</p>` : f.length ? '' : '<p>Nothing found. Try a shorter word.</p>'); if (hits.length) mark(); };
+res.onclick = e => { const b = e.target.closest('[data-i]'); if (b) open(hits[b.dataset.i]); };
+q.onkeydown = e => { if (e.key === 'Escape') { q.value = ''; res.hidden = true; q.blur(); } else if (hits.length && !res.hidden) { if (e.key === 'Enter') open(hits[hi]); else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hi = (hi + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length; mark(); } } };
+
+addEventListener('claude:export', e => e.detail.setRows('#vs', all.filter(n => !n.c.length).map(n => { const s = secOf(n), p = []; for (let x = n.p; x && x.d > 2; x = x.p) p.unshift(x.t);
+  return {Topic:s.p ? s.p.t : '', Section:s.t, Group:p.join(' › '), Point:n.t, Sources:n.src.map(k => k === 'tl' ? 'no source' : srcOf(k)[1] + ' ' + srcOf(k)[2]).join('; ')}; })));
+const route = () => show(byId[location.hash.slice(1)] || ROOT);
+addEventListener('hashchange', route); route();
+}
+</script><script src="../ui.js?v=2"></script>
+<script src="learn.js?v=2"></script>
+</body></html>

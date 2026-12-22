@@ -2,18 +2,17 @@
 """Remove the line breaks that PDF pages and websites left in the middle of sentences.
 
     python3 scripts/fix_line_breaks.py           # show what would change
-    python3 scripts/fix_line_breaks.py --write   # update quiz-app/data/agentforce/decks.json
+    python3 scripts/fix_line_breaks.py --write   # update quiz-app/data/agentforce/questions.json
 
 Safe to run again. Only white space and bullet marks change, never words: speed sets find repeated
 questions by their words, so the sets (and the study history) stay the same.
 Then run build_quiz_data.py and seed_questions.py.
 """
-import json
 import re
 import sys
-from pathlib import Path
 
-DECKS = Path(__file__).resolve().parent.parent / "quiz-app" / "data" / "agentforce" / "decks.json"
+from quiz_data import load_decks, save_decks
+
 LIST_ITEM = re.compile(r"\s*([-*•]|\d+\.)\s")
 SENTENCE_END = re.compile(r"[.?!:][\"”’)*]*\s*$")
 
@@ -93,8 +92,7 @@ def fix_decks(decks):
 
 
 def main():
-    raw = DECKS.read_text(encoding="utf-8")
-    decks = json.loads(raw)
+    decks = load_decks("agentforce")
     changed = fix_decks(decks)
     for (field, _), new in changed.items():
         if field == "question":
@@ -102,9 +100,7 @@ def main():
     for name in ("question", "explanation"):
         print(f"{name}s changed (without repeats): {sum(f == name for f, _ in changed)}")
     if "--write" in sys.argv:
-        indent = re.match(r"\{\n( +)", raw)
-        DECKS.write_text(json.dumps(decks, ensure_ascii=False, indent=len(indent[1]) if indent else None)
-                         + ("\n" if raw.endswith("\n") else ""), encoding="utf-8")
+        save_decks("agentforce", decks)
 
 
 if __name__ == "__main__":

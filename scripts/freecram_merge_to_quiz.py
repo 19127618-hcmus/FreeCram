@@ -11,12 +11,12 @@ have every question of the August 2026 PDF (Link9) and the June 2026 PDF (Link10
 history is stored per deck and question number, so once people have used the decks, do not change
 the order.
 """
-import json
 import re
 import sys
 
 from fix_line_breaks import fix_decks
-from freecram_infer_answers import DECKS, FILES, ROOT, from_bank, load, load_bank, norm, same
+from quiz_data import load_decks, save_decks
+from freecram_infer_answers import FILES, ROOT, from_bank, load, load_bank, norm, same
 
 TEXTS = ROOT / "scripts" / "freecram_explanations.txt"
 DECK_COUNT = 4
@@ -221,7 +221,7 @@ def main():
     print("per deck:", ", ".join(f"{len(g)} ({sum(not q['match'] for q in g)} new)" for g in groups))
 
     if "--write" in sys.argv:
-        decks = json.loads(DECKS.read_text(encoding="utf-8"))
+        decks = load_decks("agentforce")
         decks = {k: d for k, d in decks.items() if not k.startswith("freecram")}
         named = [(f"freecram{n}", f"FreeCram Set {n}", group) for n, group in enumerate(groups, 1)]
         # These three repeat questions of the four decks, so they stay after them: speed sets skip repeats.
@@ -230,13 +230,8 @@ def main():
         for key, name, group in named:
             decks[key] = {"label": f"{name} ({len(group)} questions)", "questions": [item(q, i) for i, q in enumerate(group, 1)]}
         fix_decks(decks)
-        DECKS.write_text(json.dumps(decks, ensure_ascii=False, indent=INDENT) + END, encoding="utf-8")
+        save_decks("agentforce", decks)
 
-
-# Keep decks.json formatted as it is, so the diff shows only the new deck.
-_text = DECKS.read_text(encoding="utf-8")
-INDENT = len(re.match(r"\{\n( +)", _text)[1]) if _text.startswith("{\n") else None
-END = "\n" if _text.endswith("\n") else ""
 
 if __name__ == "__main__":
     main()

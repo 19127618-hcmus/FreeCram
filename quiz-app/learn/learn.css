@@ -32,7 +32,8 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 #zoom button:hover:not(:disabled) { background: var(--panel-3); }
 
 /* Tiles and sections */
-.map, .hd, .secs, .body, .src { max-width: 1400px; }
+/* As wide as the top bar, so both edges line up on every screen. */
+.map, .hd, .secs, .body, .src { max-width: none; }
 .v h1 { font-weight: 700; letter-spacing: -0.03em; }
 .row h2 { font-weight: 600; }
 .row div { gap: 10px; }
@@ -82,17 +83,31 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 #pad button:hover:not(:disabled) { background: var(--panel-3); }
 #pad svg { width: 20px; height: 20px; stroke-width: 2; }
 
+@media (min-width: 1700px) {
+  .body { columns: 3 330px; }
+}
 @media (max-width: 860px) {
-  #top { padding: 8px 12px; }
+  #top { padding: 8px 16px; } /* the same side margin as the page below */
   /* Logo, position and theme menu on the first row; search and zoom on the second. */
   #all-lessons { order: -2; }
   #all-lessons span { display: none; }
   #crumbs { flex: 1 0 0; }
-  #top .theme-switch { order: -1; }
+  #top .theme-switch { order: -1; margin-right: -10px; } /* the icon, not its button, meets the margin */
   #top::after { content: ""; order: -1; flex-basis: 100%; }
+  /* The results hang from the whole bar, not from the narrow search box, or they leave the screen.
+     Their height leaves room for the phone's keyboard. */
+  #find { position: static; }
+  #res { left: 16px; right: 16px; top: calc(100% + 6px); width: auto; max-height: min(44vh, 540px); }
+  /* Whole map › this section: the topic between them is one tap away in "Back to topic". */
+  #crumbs > :nth-child(3):not(:last-child), #crumbs > :nth-child(4) { display: none; }
+  #here b { height: 0; overflow: hidden; } /* only a line break: the title is right below */
   .hd { margin: 0 0 16px; padding: 18px; }
   .tile { padding: 12px 14px; }
   #mini button { border-radius: 3px; }
+}
+@media (max-width: 560px) {
+  /* Two tiles a row: a third one takes the whole row instead of leaving a hole. */
+  .row div > :last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition: none !important; }

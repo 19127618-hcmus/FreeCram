@@ -18,7 +18,7 @@ HEAD = """<meta name="theme-color" content="#0c0f15">
 <script src="../theme.js?v=2"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../base.css?v=2">
-<link rel="stylesheet" href="learn.css?v=2">
+<link rel="stylesheet" href="learn.css?v=3">
 """
 LINK = """
  <a id="all-lessons" href="../index.html" aria-label="All lessons"><img src="../icons/icon.svg" alt="" width="36" height="36"><span>All lessons</span></a>"""

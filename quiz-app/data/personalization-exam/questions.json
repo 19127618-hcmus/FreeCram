@@ -1,0 +1,1382 @@
+[
+ {
+  "id": 581,
+  "section": "Testing, Measurement and Limits",
+  "examSection": "measurement",
+  "question": "What does Attribution Intelligence help a business understand?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "How personalized content contributes to results such as orders and revenue"
+   },
+   {
+    "letter": "B",
+    "text": "How many personalization requests are still available in the contract"
+   },
+   {
+    "letter": "C",
+    "text": "Which web events were blocked because consent was missing"
+   }
+  ],
+  "answer": "A",
+  "answerText": "How personalized content contributes to results such as orders and revenue",
+  "explanation": "Option A is correct. Attribution links results such as orders to Personalization Points by using a model, for example first touch or last touch. Option B is a usage question, for which Digital Wallet is the place to look. Option C is a data collection question that is checked with debugging tools.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\n**Attribution Intelligence** giúp doanh nghiệp hiểu điều gì?\n\n**Thuật ngữ trong đề:**\n- attribution = ghi công cho điểm chạm nào đã góp phần tạo ra kết quả\n\n**Vì sao chọn \"Nội dung cá nhân hóa đóng góp thế nào vào đơn hàng và doanh thu\":**\n- Gắn kết quả với từng Point theo mô hình như **first touch** hoặc **last touch**.\n\n**Vì sao loại các phương án khác:**\n- \"Còn bao nhiêu request trong hợp đồng\": Xem ở **Digital Wallet**.\n- \"Web event nào bị chặn vì thiếu consent\": Kiểm tra bằng công cụ debug.\n\n**Ví dụ dễ hiểu:** Đội thắng 1-0, attribution trả lời ai góp công vào bàn thắng.\n\n**Ghi nhớ khi thi:** Doanh thu nhờ gợi ý → **Attribution**.\n\n📚 **Tài liệu:** [Help: Types of Salesforce Personalization Analytics](https://help.salesforce.com/s/articleView?id=mktg.persnl_analytics_types.htm&language=en_US&type=5) · [Partner Workshop · Personalization Attribution](https://partnerworkshops.salesforce.com/workshops/salesforce-personalization/personalization-attribution.html)"
+ },
+ {
+  "id": 582,
+  "section": "Web Data, Signals and Affinity",
+  "examSection": "signals",
+  "question": "After the Web SDK is installed, Event Monitor shows no events. There are no JavaScript errors, and the page type matches.\nWhat should the consultant check first?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Whether the Experience Template has been activated"
+   },
+   {
+    "letter": "B",
+    "text": "Whether the Recommender has a fallback"
+   },
+   {
+    "letter": "C",
+    "text": "Whether the visitor has given consent to tracking"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Whether the visitor has given consent to tracking",
+  "explanation": "Option C is correct. You can check it with `getConsents()`. The SDK does not track before consent is given, so missing consent is a common reason for no events. Option B and Option A affect which content is returned or displayed. They do not stop events from being collected.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nĐã cài Web SDK nhưng Event Monitor **không có event nào**. Không có lỗi JavaScript và page type khớp. Nên kiểm tra gì **trước tiên**?\n\n**Thuật ngữ trong đề:**\n- consent = sự đồng ý cho theo dõi\n\n**Vì sao chọn \"Khách đã đồng ý cho theo dõi chưa\":**\n- Kiểm tra bằng `getConsents()`.\n- SDK **không theo dõi khi chưa có consent**, nên đây là chỗ hay gặp nhất.\n\n**Vì sao loại các phương án khác:**\n- \"Experience Template đã activate chưa\": Ảnh hưởng đến hiển thị.\n- \"Recommender có fallback chưa\": Ảnh hưởng đến sản phẩm trả về, không ảnh hưởng đến việc thu event.\n\n**Ví dụ dễ hiểu:** Chưa ký giấy đồng ý thì camera chưa được bật.\n\n**Ghi nhớ khi thi:** Không có event → **kiểm tra consent trước**.\n\n📚 **Tài liệu:** [SFMC Tips #363 · Check Debug](https://medium.com/@marketingcloudtips/personalization-check-debug-in-sitemap-builder-dc590d0c7bf1) · [SFMC Tips #354 · Getting Started with Sitemap Builder](https://medium.com/@marketingcloudtips/personalization-getting-started-with-sitemap-builder-14de4ce41e43)"
+ },
+ {
+  "id": 583,
+  "section": "Data Graphs, Identity and Setup",
+  "examSection": "data",
+  "question": "An analyst at Cloud Kicks must view Personalization analytics. The analyst must not configure Recommenders, Points or Decisions.\nWhich permission set should the admin assign?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Personalization Intelligence User"
+   },
+   {
+    "letter": "B",
+    "text": "Data Cloud Architect with read access"
+   },
+   {
+    "letter": "C",
+    "text": "Personalization Admin"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Personalization Intelligence User",
+  "explanation": "Option A is correct. This permission set is for viewing analytics, so it follows the least-privilege principle. Option C gives full configuration access. Option B is for setting up and managing Data 360 and gives far more than the analyst needs.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột analyst cần **xem số liệu** Personalization nhưng **không được cấu hình** Recommender, Point hay Decision. Nên gán permission set nào?\n\n**Vì sao chọn \"Personalization Intelligence User\":**\n- Dành cho việc **xem analytics**, đúng nguyên tắc cấp quyền tối thiểu.\n\n**Vì sao loại các phương án khác:**\n- \"Data Cloud Architect\": Quyền thiết lập Data 360, vượt xa nhu cầu.\n- \"Personalization Admin\": Có toàn quyền cấu hình.\n\n**Ví dụ dễ hiểu:** Người xem báo cáo thì không cần chìa khóa phòng máy.\n\n**Ghi nhớ khi thi:** Chỉ xem số liệu → **Intelligence User**.\n\n📚 **Tài liệu:** [SFMC Tips #176 · First Steps in Personalization Setup](https://medium.com/@marketingcloudtips/marketing-cloud-next-initial-setup-for-personalization-be47931cef01)"
+ },
+ {
+  "id": 584,
+  "section": "Data Graphs, Identity and Setup",
+  "examSection": "data",
+  "question": "Which root Data Model Object (DMO) is used for a Profile Data Graph that must show one combined view of each customer?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Goods Product"
+   },
+   {
+    "letter": "B",
+    "text": "Website Engagement"
+   },
+   {
+    "letter": "C",
+    "text": "Unified Individual"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Unified Individual",
+  "explanation": "Option C is correct. Unified Individual is created by Identity Resolution and represents one person across sources, so it is the root for a combined customer view. Option A is a root for an Item Data Graph. Option B holds behavior and is added as a related object.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nProfile Data Graph cần cho **một góc nhìn hợp nhất về mỗi khách hàng**. DMO gốc (root) là gì?\n\n**Thuật ngữ trong đề:**\n- DMO = đối tượng dữ liệu đã chuẩn hóa trong Data 360\n\n**Vì sao chọn \"Unified Individual\":**\n- Do Identity Resolution tạo ra, đại diện cho **một người gộp từ nhiều nguồn**.\n\n**Vì sao loại các phương án khác:**\n- \"Goods Product\": Là gốc của Item Data Graph.\n- \"Website Engagement\": Chứa hành vi trên web, được nối vào graph như đối tượng liên quan.\n\n**Ví dụ dễ hiểu:** Gốc cây là con người; hành vi và email là cành.\n\n**Ghi nhớ khi thi:** Profile Data Graph → gốc **Unified Individual**.\n\n📚 **Tài liệu:** [SFMC Tips #96 · How to Configure Data Graphs](https://medium.com/@marketingcloudtips/marketing-cloud-on-core-personalization-1af8d9aa9026) · [Help: Using Data Graphs With Personalization](https://help.salesforce.com/s/articleView?id=mktg.persnl_setup_data_graphs_using.htm&language=en_US&type=5) · [SFMC Tips #375 · Creating a Real-Time Profile Data Graph](https://medium.com/@marketingcloudtips/personalization-creating-a-real-time-profile-data-graph-cbc43611eee7)"
+ },
+ {
+  "id": 585,
+  "section": "Web Data, Signals and Affinity",
+  "examSection": "signals",
+  "question": "A Calculated Affinity produces `raw_affinity_score` and `affinity_score`. Which statement is correct?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "`raw_affinity_score` is used in email, and `affinity_score` is used on the web"
+   },
+   {
+    "letter": "B",
+    "text": "`raw_affinity_score` has no upper limit, and `affinity_score` runs from 0 to 100"
+   },
+   {
+    "letter": "C",
+    "text": "`raw_affinity_score` counts products, and `affinity_score` counts customers"
+   }
+  ],
+  "answer": "B",
+  "answerText": "`raw_affinity_score` has no upper limit, and `affinity_score` runs from 0 to 100",
+  "explanation": "Option B is correct. The raw score is the original total of points, while the other score is normalized. This makes the raw score more useful for finding the top category when several scaled scores are close or equal. Option C and Option A invent differences: both scores describe interest and neither is tied to a channel.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCalculated Affinity tạo ra `raw_affinity_score` và `affinity_score`. Câu nào đúng?\n\n**Vì sao chọn \"`raw_affinity_score` không có trần, còn `affinity_score` được quy về thang 0 đến 100\":**\n- Raw là **tổng điểm gốc**. Điểm kia đã được **quy đổi về 0–100**.\n- Khi cần tìm danh mục đứng đầu, điểm raw giúp phân biệt rõ hơn.\n\n**Vì sao loại các phương án khác:**\n- \"Raw dùng cho email, điểm kia dùng cho web\": Không gắn với kênh nào.\n- \"Raw đếm sản phẩm, điểm kia đếm khách\": Cả hai đều đo mức quan tâm.\n\n**Ví dụ dễ hiểu:** Tổng điểm cả năm và điểm quy về thang 100.\n\n**Ghi nhớ khi thi:** raw = **không giới hạn**; affinity_score = **0–100**.\n\n📚 **Tài liệu:** [SFMC Tips #380 · Configuring Real-Time Calculated Affinity](https://medium.com/@marketingcloudtips/personalization-configuring-real-time-calculated-affinity-c832440d9fe6)"
+ },
+ {
+  "id": 586,
+  "section": "Web Data, Signals and Affinity",
+  "examSection": "signals",
+  "question": "NTO sends an Add to Cart event whenever a visitor clicks the button. Reports show more cart events than real carts, because some clicks fail when the product is out of stock.\nWhat is the best way to improve accuracy?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Send the event after the site confirms that the item was added"
+   },
+   {
+    "letter": "B",
+    "text": "Lower the affinity weight of the Add to Cart signal by half"
+   },
+   {
+    "letter": "C",
+    "text": "Send the event on page load of every product detail page"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Send the event after the site confirms that the item was added",
+  "explanation": "Option A is correct. A click shows intent but does not prove that the action succeeded. Sending the event after confirmation records only real additions. Option C would add even more false events. Option B changes the effect on scores, but the data stays wrong.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nNTO gửi event Add to Cart **mỗi khi khách bấm nút**. Báo cáo có nhiều event hơn số giỏ hàng thật, vì có lần bấm bị lỗi do **hết hàng**. Cách nào giúp số liệu đúng hơn?\n\n**Thuật ngữ trong đề:**\n- data layer = lớp dữ liệu mà website tự ghi ra để công cụ khác đọc\n\n**Vì sao chọn \"Gửi event sau khi web xác nhận đã thêm hàng\":**\n- Lấy từ **data layer hoặc application event**.\n- Bấm nút **không chứng minh** là thêm thành công. Hãy đợi website xác nhận.\n\n**Vì sao loại các phương án khác:**\n- \"Giảm trọng số affinity của Add to Cart\": Dữ liệu vẫn sai, chỉ ảnh hưởng ít hơn.\n- \"Gửi event khi tải mỗi trang sản phẩm\": Tạo thêm nhiều event sai.\n\n**Ví dụ dễ hiểu:** Bấm chuông cửa không có nghĩa là đã vào nhà.\n\n**Ghi nhớ khi thi:** Event quan trọng → gửi khi **hành động đã thành công**.\n\n📚 **Tài liệu:** [SFMC Tips #361 · Link Events](https://medium.com/@marketingcloudtips/personalization-link-events-in-sitemap-builder-6715de0a7113)"
+ },
+ {
+  "id": 587,
+  "section": "Decisions, Experiences and Channels",
+  "examSection": "experiences",
+  "question": "A Personalization Point has two Decisions. A customer matches the targeting rules of both.\nWhich content does the customer receive?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The content of the Decision that was edited most recently"
+   },
+   {
+    "letter": "B",
+    "text": "The content of both Decisions, shown one after the other"
+   },
+   {
+    "letter": "C",
+    "text": "The content of the matching Decision with the highest priority"
+   }
+  ],
+  "answer": "C",
+  "answerText": "The content of the matching Decision with the highest priority",
+  "explanation": "Option C is correct. When several Decisions match, priority decides. The starting priority follows the order of creation, and it can be changed at any time. Option B is wrong because one Decision is chosen. Option A is wrong because the edit date does not set the priority.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột Point có hai Decision và khách **khớp điều kiện của cả hai**. Khách nhận nội dung nào?\n\n**Vì sao chọn \"Nội dung của Decision khớp có ưu tiên cao nhất\":**\n- Ưu tiên ban đầu theo **thứ tự tạo**, và đổi được bất cứ lúc nào.\n\n**Vì sao loại các phương án khác:**\n- \"Decision được sửa gần nhất\": Ngày sửa không quyết định ưu tiên.\n- \"Cả hai, lần lượt\": Chỉ một Decision được chọn.\n\n**Ví dụ dễ hiểu:** Có hai vé hợp lệ thì dùng vé hạng cao hơn.\n\n**Ghi nhớ khi thi:** Nhiều Decision khớp → **ưu tiên cao nhất thắng**.\n\n📚 **Tài liệu:** [Help: Personalization Points in Salesforce Personalization](https://help.salesforce.com/s/articleView?id=mktg.persnl_personalization_point.htm&language=en_US&type=5) · [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ },
+ {
+  "id": 588,
+  "section": "Foundations and Architecture",
+  "examSection": "foundations",
+  "question": "Universal Containers wants its website to greet known customers with their first name and loyalty tier. It needs no recommendations or banners. The team wants the option whose decisions do not count toward Salesforce Personalization credits.\nWhich Content Schema type should the consultant use?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Recommendations"
+   },
+   {
+    "letter": "B",
+    "text": "Profile Data"
+   },
+   {
+    "letter": "C",
+    "text": "Dynamic Content"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Profile Data",
+  "explanation": "Option B is correct. A Profile Data schema returns merge field data from the customer's profile, and Salesforce states that these decisions do not count toward Salesforce Personalization credit consumption. Option A is for items chosen by a Recommender. Option C is for rule-based content such as banners and popups, which is not needed here.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nUniversal Containers muốn website chào khách quen bằng **tên và hạng thành viên**. Không cần gợi ý hay banner. Đội muốn loại có decision **không tính vào credit** của Salesforce Personalization. Nên dùng loại Content Schema nào?\n\n**Thuật ngữ trong đề:**\n- loyalty tier = hạng thành viên\n\n**Vì sao chọn \"Profile Data\":**\n- Loại này chỉ trả về **dữ liệu trong hồ sơ khách**.\n- Salesforce ghi rõ decision loại Profile Data **không tính vào mức tiêu thụ credit** của Salesforce Personalization.\n\n**Vì sao loại các phương án khác:**\n- \"Recommendations\": Dành cho danh sách sản phẩm do Recommender chọn.\n- \"Dynamic Content\": Dành cho nội dung theo quy tắc như banner, popup. Đề không cần.\n\n**Ví dụ dễ hiểu:** Chỉ cần đọc tên trên thẻ thành viên thì không phải nhờ người tư vấn chọn hàng.\n\n**Ghi nhớ khi thi:** Chỉ lấy dữ liệu hồ sơ, không tính credit → **Profile Data**.\n\n📚 **Tài liệu:** [Help: Content Schemas](https://help.salesforce.com/s/articleView?id=mktg.persnl_content_schema_using.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 589,
+  "section": "Data Graphs, Identity and Setup",
+  "examSection": "data",
+  "question": "Cloud Kicks wants to use an Objective-Based Recommender on its website. The team has built a standard Profile Data Graph that refreshes once a day and an Item Data Graph with products.\nWhat must the consultant change?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Use a Real-Time Profile Data Graph"
+   },
+   {
+    "letter": "B",
+    "text": "Change the Item Data Graph to use Unified Individual as its root"
+   },
+   {
+    "letter": "C",
+    "text": "Shorten the refresh of the standard Profile Data Graph to every four hours"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Use a Real-Time Profile Data Graph",
+  "explanation": "Option A is correct. Objective-Based Recommenders require a Real-Time Profile Data Graph with engagement history. Option B is wrong because the Item Data Graph is rooted in the item, such as Goods Product. Option C still leaves a standard graph, which does not meet the requirement.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCloud Kicks muốn dùng **Objective-Based Recommender** trên website. Hiện có Profile Data Graph loại **standard, làm mới mỗi ngày**, và Item Data Graph chứa sản phẩm. Phải thay đổi gì?\n\n**Vì sao chọn \"Dùng Real-Time Profile Data Graph\":**\n- Objective-Based **bắt buộc** có Real-Time Profile Data Graph kèm lịch sử tương tác.\n\n**Vì sao loại các phương án khác:**\n- \"Đổi gốc của Item Data Graph sang Unified Individual\": Gốc của Item Data Graph phải là sản phẩm, ví dụ Goods Product.\n- \"Rút lịch làm mới của graph standard xuống 4 giờ\": Làm mới nhanh hơn vẫn là graph standard.\n\n**Ví dụ dễ hiểu:** Muốn xem trực tiếp trận đấu thì phải mở kênh trực tiếp, không phải xem bản tin phát lại thường xuyên hơn.\n\n**Ghi nhớ khi thi:** Objective-Based → **Real-Time Profile Data Graph**.\n\n📚 **Tài liệu:** [Trailhead · Explore Salesforce Recommenders](https://trailhead.salesforce.com/content/learn/modules/salesforce-personalization-recommenders-with-agentforce-marketing/explore-salesforce-recommenders) · [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ },
+ {
+  "id": 590,
+  "section": "Web Data, Signals and Affinity",
+  "examSection": "signals",
+  "question": "What is the difference between Schema.json from Sitemap Builder and a Content Schema?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Schema.json describes the data a Decision returns; a Content Schema describes events sent from the website"
+   },
+   {
+    "letter": "B",
+    "text": "They are the same file, exported from two different screens"
+   },
+   {
+    "letter": "C",
+    "text": "Schema.json describes events sent from the website; a Content Schema describes the data a Decision returns"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Schema.json describes events sent from the website; a Content Schema describes the data a Decision returns",
+  "explanation": "Option C is correct. Schema.json belongs to data collection and is uploaded to the website connector. A Content Schema belongs to decisioning and is used by Points and Decisions. Option A reverses the two. Option B is wrong because they serve opposite directions of the data flow.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\n**Schema.json** của Sitemap Builder khác **Content Schema** ở điểm nào?\n\n**Vì sao chọn \"Schema.json mô tả event gửi từ website; Content Schema mô tả dữ liệu Decision trả về\":**\n- Schema.json là chiều **đi vào** (thu dữ liệu). Content Schema là chiều **đi ra** (trả nội dung).\n\n**Vì sao loại các phương án khác:**\n- \"Ngược lại\": Đảo vai trò của hai loại.\n- \"Là cùng một file\": Hai thứ phục vụ hai chiều dữ liệu khác nhau.\n\n**Ví dụ dễ hiểu:** Một bên là mẫu phiếu nhập kho, một bên là mẫu phiếu xuất kho.\n\n**Ghi nhớ khi thi:** Schema.json = **vào**; Content Schema = **ra**.\n\n📚 **Tài liệu:** [SFMC Tips #362 · Review the Schema](https://medium.com/@marketingcloudtips/personalization-review-the-schema-in-sitemap-builder-d40013183033) · [Help: Content Schemas](https://help.salesforce.com/s/articleView?id=mktg.persnl_content_schema_using.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 591,
+  "section": "Testing, Measurement and Limits",
+  "examSection": "measurement",
+  "question": "A consultant sets up an Experiment with a control cohort and one variation. The variation gets 40% of the participants, and part of the remaining percentage is left unallocated.\nWhat happens to the unallocated part?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "It is added to the control cohort"
+   },
+   {
+    "letter": "B",
+    "text": "Those customers see no content"
+   },
+   {
+    "letter": "C",
+    "text": "It is added to the variation"
+   }
+  ],
+  "answer": "A",
+  "answerText": "It is added to the control cohort",
+  "explanation": "Option A is correct. Cohort percentages must total 100%, and any unallocated share goes to the control cohort. Option C is wrong because the variation keeps its set percentage. Option B is wrong because these customers are part of the control and still receive its content.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nExperiment có nhóm đối chứng và một phương án. Phương án nhận **40%**, phần còn lại có một ít **chưa phân bổ**. Phần chưa phân bổ đi đâu?\n\n**Thuật ngữ trong đề:**\n- control cohort = nhóm đối chứng\n\n**Vì sao chọn \"Cộng vào nhóm đối chứng\":**\n- Tổng phải là **100%**, phần dư **tự về control**.\n\n**Vì sao loại các phương án khác:**\n- \"Những khách đó không thấy nội dung\": Họ thuộc nhóm đối chứng nên vẫn có nội dung.\n- \"Cộng vào phương án\": Phương án giữ đúng tỷ lệ đã đặt.\n\n**Ví dụ dễ hiểu:** Bánh chia còn dư thì để lại đĩa gốc.\n\n**Ghi nhớ khi thi:** Phần chưa phân bổ → **control**.\n\n📚 **Tài liệu:** [Help: Experiment Considerations](https://help.salesforce.com/s/articleView?id=mktg.persnl_exp_considerations.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 592,
+  "section": "Testing, Measurement and Limits",
+  "examSection": "measurement",
+  "question": "A popup calls a Decision through WPM on every product page. Custom JavaScript displays the popup only once every 24 hours per browser. The team expects credit use to fall by the same amount as the number of displays.\nWhat should the consultant explain?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The JavaScript cap also cancels the Decision request for the next 24 hours"
+   },
+   {
+    "letter": "B",
+    "text": "The Decision is still requested on every page view"
+   },
+   {
+    "letter": "C",
+    "text": "Credits are used only when the customer clicks the popup"
+   }
+  ],
+  "answer": "B",
+  "answerText": "The Decision is still requested on every page view",
+  "explanation": "Option B is correct. In this design the cap controls display only, and usage follows the decisions requested. To reduce requests, the experience must be called less often, for example on fewer pages. Option C is wrong because usage is not based on clicks. Option A is wrong because the script runs after WPM has already requested the Decision.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nPopup gọi Decision qua WPM ở **mọi trang sản phẩm**. JavaScript riêng chỉ cho **hiện 24 giờ một lần** trên mỗi trình duyệt. Đội nghĩ **credit sẽ giảm tương ứng**. Nên giải thích thế nào?\n\n**Vì sao chọn \"Mỗi lần xem trang vẫn gọi Decision\":**\n- Giới hạn 24 giờ chỉ **chặn phần hiển thị**.\n- Muốn giảm thì phải **gọi ít đi**, ví dụ đặt ở ít trang hơn.\n\n**Vì sao loại các phương án khác:**\n- \"JavaScript cũng hủy request trong 24 giờ\": Script chạy sau khi WPM đã gọi Decision.\n- \"Chỉ tốn credit khi khách bấm popup\": Mức dùng không tính theo lượt bấm.\n\n**Ví dụ dễ hiểu:** Gọi món rồi không ăn thì vẫn phải trả tiền.\n\n**Ghi nhớ khi thi:** Credit theo **số decision được gọi**, không theo số lần hiện.\n\n📚 **Tài liệu:** [SFMC Tips #389 · Display Popups Based on Affinity](https://medium.com/@marketingcloudtips/personalization-display-popups-based-on-affinity-bfee23947aa0) · [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ },
+ {
+  "id": 593,
+  "section": "Web Data, Signals and Affinity",
+  "examSection": "signals",
+  "question": "A consultant has created an Add to Cart signal. When the consultant sets up a Calculated Affinity, that signal is not in the list. No error message appears.\nWhat is the most likely cause?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The affinity already has a score above 100 for that category"
+   },
+   {
+    "letter": "B",
+    "text": "A field that the signal uses is missing from the Profile Data Graph"
+   },
+   {
+    "letter": "C",
+    "text": "The website has no Experience Template for the cart page"
+   }
+  ],
+  "answer": "B",
+  "answerText": "A field that the signal uses is missing from the Profile Data Graph",
+  "explanation": "Option B is correct. The fields used by the signal must be in the Profile Data Graph, and a missing field can hide the signal or its metric without an error. Option A is wrong because a score does not hide a signal. Option C is wrong because templates only display content.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nĐã tạo signal Add to Cart, nhưng khi cấu hình **Calculated Affinity** thì **không thấy signal đó** trong danh sách và **không báo lỗi**. Nguyên nhân dễ xảy ra nhất?\n\n**Vì sao chọn \"Profile Data Graph thiếu một field mà signal dùng\":**\n- Các field của signal **phải có trong Profile Data Graph**. Thiếu thì signal không hiện, cũng không báo lỗi.\n\n**Vì sao loại các phương án khác:**\n- \"Affinity đã vượt 100 điểm\": Điểm số không làm ẩn signal.\n- \"Trang giỏ hàng chưa có Experience Template\": Template chỉ lo hiển thị.\n\n**Ví dụ dễ hiểu:** Thiếu một giấy tờ thì tên bạn không có trong danh sách, và cũng không ai báo.\n\n**Ghi nhớ khi thi:** Không thấy signal hoặc metric → **kiểm tra field trong Profile Data Graph**.\n\n📚 **Tài liệu:** [SFMC Tips #380 · Configuring Real-Time Calculated Affinity](https://medium.com/@marketingcloudtips/personalization-configuring-real-time-calculated-affinity-c832440d9fe6) · [SFMC Tips #393 · A/B Testing Popular Products and Customer Interests](https://medium.com/@marketingcloudtips/personalization-a-b-testing-popular-products-and-customer-interests-0daafb4e86b6)"
+ },
+ {
+  "id": 594,
+  "section": "Recommenders",
+  "examSection": "recommenders",
+  "question": "A consultant creates an Objective-Based Recommender in a test org. The Real-Time Profile Data Graph is ready, but only one engagement activity has been recorded.\nWhat should the consultant do?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Collect more engagement data for the initial training"
+   },
+   {
+    "letter": "B",
+    "text": "Change the Experience Template to show fewer products"
+   },
+   {
+    "letter": "C",
+    "text": "Add more targeting rules to the Decision until the Recommender starts"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Collect more engagement data for the initial training",
+  "explanation": "Option A is correct. Salesforce requires at least three engagement activities before an Objective-Based Recommender can be trained. That is only the minimum, and good results need more. Option C limits which customers qualify and adds no training data. Option B changes the display only.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTạo **Objective-Based Recommender** trong org thử nghiệm. Real-Time Profile Data Graph đã sẵn sàng nhưng mới có **một lượt tương tác**. Nên làm gì?\n\n**Vì sao chọn \"Thu thêm dữ liệu tương tác cho lần huấn luyện đầu\":**\n- Cần **ít nhất ba lượt tương tác** để huấn luyện.\n- **3 là mức tối thiểu** để bắt đầu; muốn kết quả tốt cần nhiều hơn.\n\n**Vì sao loại các phương án khác:**\n- \"Sửa Experience Template cho hiện ít sản phẩm hơn\": Chỉ đổi giao diện.\n- \"Thêm targeting rule cho Decision\": Chỉ thu hẹp nhóm khách, không thêm dữ liệu.\n\n**Ví dụ dễ hiểu:** Muốn đoán gu ai đó thì phải thấy họ chọn vài lần đã.\n\n**Ghi nhớ khi thi:** Objective-Based cần **ít nhất 3 engagement**.\n\n📚 **Tài liệu:** [Trailhead · Explore Salesforce Recommenders](https://trailhead.salesforce.com/content/learn/modules/salesforce-personalization-recommenders-with-agentforce-marketing/explore-salesforce-recommenders)"
+ },
+ {
+  "id": 595,
+  "section": "Foundations and Architecture",
+  "examSection": "foundations",
+  "question": "Northern Trail Outfitters (NTO) has used Marketing Cloud Personalization, formerly Interaction Studio, for years. It is now moving to Salesforce Personalization. The project manager assumes that the existing campaigns and Unified Customer Profiles will simply appear in the new app.\nWhat should the consultant explain?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The campaigns appear automatically once both products are connected to the same website"
+   },
+   {
+    "letter": "B",
+    "text": "Only the profiles are shared; the campaigns must be exported from one product and imported into the other"
+   },
+   {
+    "letter": "C",
+    "text": "The two products have separate architectures, so the solution must be set up on Data 360"
+   }
+  ],
+  "answer": "C",
+  "answerText": "The two products have separate architectures, so the solution must be set up on Data 360",
+  "explanation": "Option C is correct. Salesforce Personalization does not share an architecture with the legacy product. It relies on Data 360 Data Graphs, Personalization Points, Decisions and Recommenders, so the solution has to be designed again. Option A is wrong because using the same website does not link the two products. Option B is wrong because the legacy profile store is not shared either.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nNTO dùng Marketing Cloud Personalization (tên cũ Interaction Studio) nhiều năm, nay chuyển sang **Salesforce Personalization**. Quản lý dự án nghĩ campaign và hồ sơ khách hàng cũ sẽ **tự xuất hiện** trong app mới. Consultant nên giải thích thế nào?\n\n**Vì sao chọn \"Hai sản phẩm có kiến trúc riêng, nên phải thiết lập trên Data 360\":**\n- App mới dùng **Data Graph, Point, Decision, Recommender**. Sản phẩm cũ có hồ sơ và campaign riêng.\n- Vì vậy cần thiết kế lại, không phải bật lên là có.\n\n**Vì sao loại các phương án khác:**\n- \"Campaign tự xuất hiện khi hai sản phẩm nối cùng một website\": Dùng chung website không làm hai sản phẩm dùng chung cấu hình.\n- \"Hồ sơ dùng chung, chỉ cần export và import campaign\": Kho hồ sơ của sản phẩm cũ cũng không dùng chung.\n\n**Ví dụ dễ hiểu:** Chuyển từ nhà cũ sang nhà mới có bản vẽ khác: đồ đạc phải sắp xếp lại, không tự chạy sang.\n\n**Ghi nhớ khi thi:** MCP (cũ) và Salesforce Personalization (mới): **khác kiến trúc**.\n\n📚 **Tài liệu:** [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807) · [Help: About Salesforce Personalization](https://help.salesforce.com/s/articleView?id=mktg.persnl_basics.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 596,
+  "section": "Web Data, Signals and Affinity",
+  "examSection": "signals",
+  "question": "The Purchase event is linked to the page load of the order confirmation page. Some customers reload that page, and revenue is counted twice.\nWhat should the consultant do?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Set the session length of the Real-Time Data Graph to zero"
+   },
+   {
+    "letter": "B",
+    "text": "Deduplicate the Purchase event by order ID"
+   },
+   {
+    "letter": "C",
+    "text": "Turn off the Purchase event and count checkout page views"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Deduplicate the Purchase event by order ID",
+  "explanation": "Option B is correct. Each reload sends the event again, and the order ID identifies events for the same order. Option C is wrong because a checkout view does not mean that an order was placed. Option A is wrong because session length does not stop repeated events.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nEvent Purchase gắn với lúc **tải trang xác nhận đơn**. Có khách **tải lại trang** nên doanh thu bị **tính hai lần**. Nên làm gì?\n\n**Thuật ngữ trong đề:**\n- deduplicate = loại bản trùng\n\n**Vì sao chọn \"Loại trùng event Purchase theo order ID\":**\n- Mỗi lần tải lại là một lần gửi. **Order ID** cho biết các event đó thuộc cùng một đơn.\n\n**Vì sao loại các phương án khác:**\n- \"Đặt thời lượng phiên của graph bằng 0\": Không ngăn được event gửi lặp.\n- \"Tắt Purchase, đếm lượt xem trang checkout\": Xem trang checkout chưa chắc đã đặt hàng.\n\n**Ví dụ dễ hiểu:** Một hóa đơn in hai bản vẫn chỉ là một lần mua, cứ nhìn số hóa đơn.\n\n**Ghi nhớ khi thi:** Purchase trùng do tải lại → **lọc theo order ID**.\n\n📚 **Tài liệu:** [SFMC Tips #361 · Link Events](https://medium.com/@marketingcloudtips/personalization-link-events-in-sitemap-builder-6715de0a7113)"
+ },
+ {
+  "id": 597,
+  "section": "Recommenders",
+  "examSection": "recommenders",
+  "question": "What does the Recommender simulator help a consultant do?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Compare two Recommenders with real visitors and report a winner"
+   },
+   {
+    "letter": "B",
+    "text": "Preview the items returned for a sample customer before going live"
+   },
+   {
+    "letter": "C",
+    "text": "Create test orders that train the model faster"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Preview the items returned for a sample customer before going live",
+  "explanation": "Option B is correct. The simulator shows results for a chosen profile and can reveal filters that are too strict or products that do not fit. Option C is wrong because simulation does not create engagement data. Option A describes an Experiment.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrình **mô phỏng (simulator)** của Recommender giúp làm gì?\n\n**Vì sao chọn \"Xem trước sản phẩm trả về cho một khách mẫu trước khi chạy thật\":**\n- Giúp phát hiện **filter quá chặt** hoặc sản phẩm không hợp.\n\n**Vì sao loại các phương án khác:**\n- \"So hai Recommender với khách thật rồi chọn bên thắng\": Đó là **Experiment**.\n- \"Tạo đơn hàng thử để huấn luyện nhanh hơn\": Mô phỏng không tạo dữ liệu tương tác.\n\n**Ví dụ dễ hiểu:** Mặc thử trước gương, chưa phải bước ra sân khấu.\n\n**Ghi nhớ khi thi:** Thử trước khi chạy → **Simulate**; so trên khách thật → **Experiment**.\n\n📚 **Tài liệu:** [Trailhead · Build and Test Recommenders](https://trailhead.salesforce.com/content/learn/modules/salesforce-personalization-recommenders-with-agentforce-marketing/build-and-test-recommenders) · [SFMC Tips #382 · Configure API Recommendations Based on Affinity](https://medium.com/@marketingcloudtips/personalization-configure-api-recommendations-based-on-affinity-e4d28b2c96f5)"
+ },
+ {
+  "id": 598,
+  "section": "Data Graphs, Identity and Setup",
+  "examSection": "data",
+  "question": "A marketer sends a daily email at 9:00 AM with merge fields from a standard Data Graph. The Data Graph refreshes every day at 11:00 AM. Customers complain that the email shows old information.\nWhat should the consultant recommend?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Move the email to a new Personalization Point with a higher priority"
+   },
+   {
+    "letter": "B",
+    "text": "Add a fallback Recommender to the email"
+   },
+   {
+    "letter": "C",
+    "text": "Schedule the Data Graph refresh to finish before the flow sends the email"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Schedule the Data Graph refresh to finish before the flow sends the email",
+  "explanation": "Option C is correct. An email uses the data from the graph's latest refresh, so the 9:00 AM send reads data from the day before. Aligning the schedules fixes the cause. Option A and Option B change which content is chosen, not how fresh the data is.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nEmail gửi lúc **9 giờ sáng**, lấy merge field từ Data Graph loại standard. Graph làm mới lúc **11 giờ sáng**. Khách phàn nàn email hiện **thông tin cũ**. Nên làm gì?\n\n**Vì sao chọn \"Đặt lịch để graph làm mới xong trước khi flow gửi email\":**\n- Email dùng dữ liệu của **lần làm mới gần nhất**, nên lúc 9 giờ vẫn là dữ liệu hôm trước.\n\n**Vì sao loại các phương án khác:**\n- \"Chuyển email sang Point mới có ưu tiên cao hơn\": Ưu tiên quyết định chọn nội dung nào, không làm dữ liệu mới hơn.\n- \"Thêm fallback Recommender\": Dùng khi thiếu sản phẩm gợi ý.\n\n**Ví dụ dễ hiểu:** Báo in xong lúc 11 giờ mà phát lúc 9 giờ thì chỉ có báo hôm qua.\n\n**Ghi nhớ khi thi:** Email cũ dữ liệu → xem **lịch làm mới graph và giờ chạy flow**.\n\n📚 **Tài liệu:** [SFMC Tips #96 · How to Configure Data Graphs](https://medium.com/@marketingcloudtips/marketing-cloud-on-core-personalization-1af8d9aa9026)"
+ },
+ {
+  "id": 599,
+  "section": "Recommenders",
+  "examSection": "recommenders",
+  "question": "A news website wants to recommend the articles each reader is most likely to open. It does not sell products.\nWhich built-in objective should the consultant choose?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Maximize Revenue with Promotions"
+   },
+   {
+    "letter": "B",
+    "text": "Maximize Revenue"
+   },
+   {
+    "letter": "C",
+    "text": "Maximize Clicks"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Maximize Clicks",
+  "explanation": "Option C is correct. Maximize Clicks suits content such as articles, where a click is the desired result. Option B favors items that are likely to be bought and have high value, which does not apply here. Option A is for choosing the best offer for each person.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nWebsite tin tức muốn gợi ý **bài viết mà mỗi độc giả dễ mở nhất**. Trang **không bán hàng**. Nên chọn mục tiêu có sẵn nào?\n\n**Vì sao chọn \"Maximize Clicks\":**\n- Hợp với bài viết, vì **lượt bấm** chính là kết quả mong muốn.\n\n**Vì sao loại các phương án khác:**\n- \"Maximize Revenue with Promotions\": Dùng để chọn ưu đãi tốt nhất cho từng người.\n- \"Maximize Revenue\": Ưu tiên món dễ bán và giá trị cao. Trang không bán gì.\n\n**Ví dụ dễ hiểu:** Tòa soạn đo số người đọc, không đo số tiền trong giỏ.\n\n**Ghi nhớ khi thi:** Bài viết → **Maximize Clicks**; bán hàng → **Maximize Revenue**.\n\n📚 **Tài liệu:** [Trailhead · Build and Test Recommenders](https://trailhead.salesforce.com/content/learn/modules/salesforce-personalization-recommenders-with-agentforce-marketing/build-and-test-recommenders) · [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ },
+ {
+  "id": 600,
+  "section": "Foundations and Architecture",
+  "examSection": "foundations",
+  "question": "In Salesforce Personalization, which component filters and ranks the products that a customer sees?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Recommender"
+   },
+   {
+    "letter": "B",
+    "text": "Experience Template"
+   },
+   {
+    "letter": "C",
+    "text": "Personalization Point"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Recommender",
+  "explanation": "Option A is correct. A Recommender uses the Profile and Item Data Graphs to filter and rank items. Option B only turns the returned data into HTML. Option C receives the personalization request and holds the Decisions, but it does not rank products itself.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrong Salesforce Personalization, thành phần nào **lọc và xếp hạng sản phẩm** mà khách hàng nhìn thấy?\n\n**Vì sao chọn \"Recommender\":**\n- Recommender đọc Profile Data Graph và Item Data Graph để **lọc rồi xếp thứ tự** sản phẩm.\n\n**Vì sao loại các phương án khác:**\n- \"Experience Template\": Chỉ biến dữ liệu trả về thành HTML, tức là lo phần nhìn.\n- \"Personalization Point\": Là nơi nhận yêu cầu và chứa các Decision, không tự xếp hạng sản phẩm.\n\n**Ví dụ dễ hiểu:** Point là quầy tiếp tân, Recommender là người chọn hàng, Template là người bày hàng.\n\n**Ghi nhớ khi thi:** Xếp hạng sản phẩm → **Recommender**.\n\n📚 **Tài liệu:** [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807) · [Trailhead · Explore Salesforce Recommenders](https://trailhead.salesforce.com/content/learn/modules/salesforce-personalization-recommenders-with-agentforce-marketing/explore-salesforce-recommenders)"
+ },
+ {
+  "id": 601,
+  "section": "Testing, Measurement and Limits",
+  "examSection": "measurement",
+  "question": "Cloud Kicks wants to know whether an affinity-based Recommender gets more clicks than its popular products list. Similar visitors should be split between the two options at the same time.\nWhich tool should the consultant use?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "An Experiment on the Personalization Point"
+   },
+   {
+    "letter": "B",
+    "text": "Attribution Intelligence with a last-touch model"
+   },
+   {
+    "letter": "C",
+    "text": "Pipeline Intelligence"
+   }
+  ],
+  "answer": "A",
+  "answerText": "An Experiment on the Personalization Point",
+  "explanation": "Option A is correct. An Experiment assigns visitors to cohorts and compares each variation with a control. Option B shows how recommendations contribute to a journey, but it does not create a controlled comparison. Option C reports request and decision volume.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCloud Kicks muốn biết Recommender theo affinity có được **bấm nhiều hơn** danh sách sản phẩm phổ biến không. Khách tương tự nhau được **chia cho hai phương án cùng lúc**. Dùng công cụ nào?\n\n**Vì sao chọn \"Experiment trên Personalization Point\":**\n- Chia khách thành các **cohort** và so từng phương án với nhóm đối chứng.\n\n**Vì sao loại các phương án khác:**\n- \"Attribution Intelligence với mô hình last-touch\": Cho biết gợi ý đóng góp gì vào hành trình, không tạo so sánh có đối chứng.\n- \"Pipeline Intelligence\": Báo cáo lượng request và decision.\n\n**Ví dụ dễ hiểu:** Cho hai nhóm nếm hai công thức rồi so điểm.\n\n**Ghi nhớ khi thi:** Phương án nào tốt hơn → **Experiment**.\n\n📚 **Tài liệu:** [Help: Experimentation](https://help.salesforce.com/s/articleView?id=mktg.persnl_exp_web_experimentation.htm&language=en_US&type=5) · [SFMC Tips #393 · A/B Testing Popular Products and Customer Interests](https://medium.com/@marketingcloudtips/personalization-a-b-testing-popular-products-and-customer-interests-0daafb4e86b6)"
+ },
+ {
+  "id": 602,
+  "section": "Recommenders",
+  "examSection": "recommenders",
+  "question": "A new online store opens next week. It has very little customer behavior data and wants to show products in stock, sorted by a priority the merchandising team sets.\nWhich approach should the consultant recommend?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "An Objective-Based Recommender that maximizes revenue"
+   },
+   {
+    "letter": "B",
+    "text": "An Experiment with two Objective-Based Recommenders"
+   },
+   {
+    "letter": "C",
+    "text": "A Rule-Based Recommender with an in-stock filter"
+   }
+  ],
+  "answer": "C",
+  "answerText": "A Rule-Based Recommender with an in-stock filter",
+  "explanation": "Option C is correct. Rule-Based needs no training or engagement history, and it can follow the team's priority. Option A needs engagement data and would choose by predicted value instead of the team's order. Option B has the same data problem twice.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCửa hàng online mới mở **tuần sau**, **rất ít dữ liệu hành vi**. Muốn hiện sản phẩm còn hàng, xếp theo **mức ưu tiên do đội bán hàng đặt**. Nên chọn cách nào?\n\n**Vì sao chọn \"Rule-Based Recommender kèm filter còn hàng\":**\n- **Không cần huấn luyện**, chạy được ngay và theo đúng thứ tự đội bán hàng muốn.\n\n**Vì sao loại các phương án khác:**\n- \"Objective-Based tối đa doanh thu\": Cần dữ liệu tương tác, và tự chọn theo dự đoán chứ không theo thứ tự của đội.\n- \"Experiment với hai Objective-Based\": Vẫn thiếu dữ liệu, lại thiếu gấp đôi.\n\n**Ví dụ dễ hiểu:** Nhân viên mới chưa biết khách thì cứ bán theo danh sách ưu tiên.\n\n**Ghi nhớ khi thi:** Ít dữ liệu, cần chạy nhanh, có thứ tự sẵn → **Rule-Based**.\n\n📚 **Tài liệu:** [Trailhead · Explore Salesforce Recommenders](https://trailhead.salesforce.com/content/learn/modules/salesforce-personalization-recommenders-with-agentforce-marketing/explore-salesforce-recommenders)"
+ },
+ {
+  "id": 603,
+  "section": "Web Data, Signals and Affinity",
+  "examSection": "signals",
+  "question": "A sitemap reads the product price with a CSS selector that contains `nth-child(3)`. After a small page redesign, price data stops arriving.\nWhat should the consultant recommend?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Change the resolver's output type from Number to Text"
+   },
+   {
+    "letter": "B",
+    "text": "Read the price from a stable `data-*` attribute or element ID"
+   },
+   {
+    "letter": "C",
+    "text": "Send the price in the Identity event together with the email"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Read the price from a stable `data-*` attribute or element ID",
+  "explanation": "Option B is correct. A position-based selector breaks when elements move, while a stable attribute or ID survives design changes. Option A changes the format of the value but does not help the resolver find it. Option C is wrong because an Identity event describes the person, not a product.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nSitemap đọc giá sản phẩm bằng CSS selector có `nth-child(3)`. Sau khi trang **sửa giao diện nhẹ**, dữ liệu giá không về nữa. Nên khuyên gì?\n\n**Thuật ngữ trong đề:**\n- resolver = cách lấy một giá trị từ trang\n\n**Vì sao chọn \"Đọc giá từ thuộc tính `data-*` hoặc ID ổn định\":**\n- `nth-child` phụ thuộc **vị trí** của phần tử nên giao diện đổi là hỏng. Thuộc tính hoặc ID ổn định thì không.\n\n**Vì sao loại các phương án khác:**\n- \"Đổi kiểu dữ liệu từ Number sang Text\": Chỉ đổi định dạng, không giúp tìm ra giá.\n- \"Gửi giá trong Identity event\": Identity event mô tả con người, không phải sản phẩm.\n\n**Ví dụ dễ hiểu:** Tìm bạn theo tên chắc hơn là \"người ngồi ghế thứ ba\".\n\n**Ghi nhớ khi thi:** Tránh `nth-child` → dùng **`data-*` hoặc ID**.\n\n📚 **Tài liệu:** [SFMC Tips #356 · Configuring Resolvers in Sitemap Builder](https://medium.com/@marketingcloudtips/personalization-configuring-resolvers-in-sitemap-builder-35ff82e9fd00)"
+ },
+ {
+  "id": 604,
+  "section": "Data Graphs, Identity and Setup",
+  "examSection": "data",
+  "question": "A developer sends the visitor's email from the website with the Web SDK. The events arrive in Data 360, but the web profile and the CRM contact with the same email are still separate.\nWhat explains this?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The Recommender has not finished processing the visitor's email address"
+   },
+   {
+    "letter": "B",
+    "text": "The data must also be mapped, and Identity Resolution must run"
+   },
+   {
+    "letter": "C",
+    "text": "Profiles are unified only when the visitor makes a purchase on the website"
+   }
+  ],
+  "answer": "B",
+  "answerText": "The data must also be mapped, and Identity Resolution must run",
+  "explanation": "Option B is correct. The Web SDK only delivers the data. Mapping to Contact Point Email and a matching Identity Resolution rule are what join the profiles. Option C invents a purchase condition. Option A is wrong because Recommenders select items and play no part in identity.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nDeveloper gửi **email của khách từ website** bằng Web SDK. Dữ liệu đã vào Data 360, nhưng hồ sơ web và contact CRM có cùng email **vẫn tách rời**. Vì sao?\n\n**Vì sao chọn \"Dữ liệu còn phải được map, và Identity Resolution phải chạy\":**\n- Web SDK chỉ **chuyển dữ liệu**.\n- Cần map vào Contact Point Email rồi để **Identity Resolution** gộp.\n\n**Vì sao loại các phương án khác:**\n- \"Recommender chưa xử lý xong email\": Recommender chọn sản phẩm, không liên quan đến định danh.\n- \"Chỉ gộp khi khách mua hàng\": Không có điều kiện này.\n\n**Ví dụ dễ hiểu:** Nộp hồ sơ vào văn phòng chưa có nghĩa là đã có người ghép hai hồ sơ làm một.\n\n**Ghi nhớ khi thi:** Gửi định danh → **map → Identity Resolution** mới gộp.\n\n📚 **Tài liệu:** [SFMC Tips #357 · Configuring Profile Attributes](https://medium.com/@marketingcloudtips/personalization-configuring-profile-attributes-in-sitemap-builder-a0d7d695d96f) · [SFMC Tips #372 · Unifying CRM and Web Profiles Using Customer ID](https://medium.com/@marketingcloudtips/personalization-unifying-crm-and-web-profiles-using-customer-id-a3cb5eaba3aa)"
+ },
+ {
+  "id": 605,
+  "section": "Decisions, Experiences and Channels",
+  "examSection": "experiences",
+  "question": "A website shows one banner in three languages. The request contains a locale that is configured in the sitemap, and the customer's profile contains a different locale.\nWhich language does Salesforce Personalization use?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The locale in the customer's profile"
+   },
+   {
+    "letter": "B",
+    "text": "The default version, because the two locales conflict"
+   },
+   {
+    "letter": "C",
+    "text": "The locale in the request"
+   }
+  ],
+  "answer": "C",
+  "answerText": "The locale in the request",
+  "explanation": "Option C is correct. The request locale is checked first, then the locale in the customer profile, and then the default value. Option A is used only when the request has no locale. Option B is the last choice and is not triggered by a conflict.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nWebsite có một banner với **ba ngôn ngữ**. Request có **locale cấu hình trong sitemap**, còn hồ sơ khách ghi **locale khác**. Hệ thống dùng ngôn ngữ nào?\n\n**Thuật ngữ trong đề:**\n- locale = mã ngôn ngữ và vùng, ví dụ en_US\n\n**Vì sao chọn \"Locale trong request\":**\n- Thứ tự xét: **request → hồ sơ khách → mặc định**.\n\n**Vì sao loại các phương án khác:**\n- \"Locale trong hồ sơ khách\": Chỉ dùng khi request không có locale.\n- \"Bản mặc định, vì hai locale xung đột\": Mặc định là lựa chọn cuối, không phải cách xử lý xung đột.\n\n**Ví dụ dễ hiểu:** Khách đang nói tiếng Pháp thì trả lời tiếng Pháp, dù hồ sơ ghi tiếng Anh.\n\n**Ghi nhớ khi thi:** Ngôn ngữ: **request > hồ sơ > mặc định**.\n\n📚 **Tài liệu:** [Help: Using Localization for Personalization](https://help.salesforce.com/s/articleView?id=mktg.persnl_setup_localization_using.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 606,
+  "section": "Foundations and Architecture",
+  "examSection": "foundations",
+  "question": "A customer opens a page that has a product recommendation. Which sequence describes what happens?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The Recommender calls the page, the page chooses a Decision, and the Item Data Graph displays the products"
+   },
+   {
+    "letter": "B",
+    "text": "The Point receives the request, a Decision is chosen, the Recommender selects products, the template displays them"
+   },
+   {
+    "letter": "C",
+    "text": "The template chooses the products, the Recommender displays them, and the Personalization Point stores the result"
+   }
+  ],
+  "answer": "B",
+  "answerText": "The Point receives the request, a Decision is chosen, the Recommender selects products, the template displays them",
+  "explanation": "Option B is correct. The request goes to the Point, which reads the customer's Profile Data Graph and evaluates its Decisions. The chosen Decision uses a Recommender to pick items from the Item Data Graph, and a template or JavaScript displays the response. Option C and Option A swap the roles of selection, data and display.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nKhách mở một trang có khu gợi ý sản phẩm. **Trình tự nào đúng**?\n\n**Vì sao chọn \"Point nhận yêu cầu → chọn Decision → Recommender chọn sản phẩm → Template hiển thị\":**\n- Đây là đúng thứ tự: **hỏi → quyết định → chọn hàng → hiển thị**.\n- Point đọc Profile Data Graph để biết khách là ai trước khi xét các Decision.\n\n**Vì sao loại các phương án khác:**\n- \"Recommender gọi trang, trang chọn Decision, Item Data Graph hiển thị\": Trang là bên gửi yêu cầu. Data Graph chỉ chứa dữ liệu.\n- \"Template chọn sản phẩm, Recommender hiển thị, Point lưu kết quả\": Đảo vai trò của Template và Recommender.\n\n**Ví dụ dễ hiểu:** Khách gọi món, quản lý chọn thực đơn phù hợp, bếp nấu, phục vụ bưng ra.\n\n**Ghi nhớ khi thi:** **Point → Decision → Recommender → Template**.\n\n📚 **Tài liệu:** [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807) · [Help: How Salesforce Personalization Works](https://help.salesforce.com/s/articleView?id=mktg.persnl_basics_how_it_works.htm&language=en_US&type=5) · [Trailhead · Explore Salesforce Recommenders](https://trailhead.salesforce.com/content/learn/modules/salesforce-personalization-recommenders-with-agentforce-marketing/explore-salesforce-recommenders)"
+ },
+ {
+  "id": 607,
+  "section": "Recommenders",
+  "examSection": "recommenders",
+  "question": "A retailer adds 200 new products that no customer has viewed yet. It wants a machine learning Recommender to be able to suggest them as soon as possible.\nWhat should the consultant advise?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Wait until every new product has been bought at least three times"
+   },
+   {
+    "letter": "B",
+    "text": "Leave the descriptions empty so the model treats all new products equally"
+   },
+   {
+    "letter": "C",
+    "text": "Provide complete, detailed descriptions of the new products"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Provide complete, detailed descriptions of the new products",
+  "explanation": "Option C is correct. When there is no behavior data, cold start strategies use the meaning of item descriptions, so fuller descriptions give better matches. Option A is wrong because new items can be recommended without purchases. Option B removes the information the model needs.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nNhà bán lẻ thêm **200 sản phẩm mới chưa ai xem**. Muốn Recommender dùng machine learning **gợi ý được chúng càng sớm càng tốt**. Nên khuyên gì?\n\n**Thuật ngữ trong đề:**\n- cold start = lúc chưa có dữ liệu hành vi\n\n**Vì sao chọn \"Viết mô tả đầy đủ, chi tiết cho sản phẩm mới\":**\n- Chưa có hành vi thì mô hình dựa vào **ý nghĩa của phần mô tả**.\n\n**Vì sao loại các phương án khác:**\n- \"Đợi mỗi sản phẩm mới được mua ít nhất ba lần\": Sản phẩm mới gợi ý được ngay. Con số 3 dễ gây nhầm với mức tối thiểu để huấn luyện.\n- \"Để trống mô tả cho công bằng\": Lấy đi đúng thông tin mô hình cần.\n\n**Ví dụ dễ hiểu:** Sách mới chưa ai đọc thì thủ thư giới thiệu dựa vào phần tóm tắt.\n\n**Ghi nhớ khi thi:** Cold start → **mô tả sản phẩm càng đủ càng tốt**.\n\n📚 **Tài liệu:** [Help: Cold Start Strategies for Recommendations](https://help.salesforce.com/s/articleView?id=mktg.persnl_recommender_dlpr_cold_start.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 608,
+  "section": "Testing, Measurement and Limits",
+  "examSection": "measurement",
+  "question": "A design for one Personalization Point needs 40 different Decisions, one for each store region.\nWhat should the consultant advise?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Keep the design, because a Point has no limit on Decisions"
+   },
+   {
+    "letter": "B",
+    "text": "Keep the design, but give all 40 Decisions the same priority"
+   },
+   {
+    "letter": "C",
+    "text": "Redesign it, because one Point supports at most 25 Decisions"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Redesign it, because one Point supports at most 25 Decisions",
+  "explanation": "Option C is correct. Salesforce lists a limit of 25 Decisions per Point. The regions could be grouped, handled with merge fields, or split across Points. Option A ignores the documented limit. Option B is wrong because priority does not change the limit.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nThiết kế cho **một Point** cần **40 Decision**, mỗi vùng cửa hàng một cái. Nên khuyên gì?\n\n**Vì sao chọn \"Thiết kế lại, vì mỗi Point tối đa 25 Decision\":**\n- Có thể **gom vùng**, dùng **merge field**, hoặc **tách ra nhiều Point**.\n\n**Vì sao loại các phương án khác:**\n- \"Giữ nguyên, vì Point không giới hạn số Decision\": Sai với giới hạn Salesforce công bố.\n- \"Giữ nguyên, cho 40 Decision cùng ưu tiên\": Ưu tiên không làm tăng giới hạn.\n\n**Ví dụ dễ hiểu:** Xe 25 chỗ không chở được 40 người, dù ai cũng có vé hạng nhất.\n\n**Ghi nhớ khi thi:** **25 Decision mỗi Point**.\n\n📚 **Tài liệu:** [Help: Limits for Salesforce Personalization](https://help.salesforce.com/s/articleView?id=mktg.persnl_basics_limits.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 609,
+  "section": "Foundations and Architecture",
+  "examSection": "foundations",
+  "question": "A company wants to use Salesforce Personalization only in email and Agentforce. Its expected volume fits within 1 million credits, and it has no plan for high-volume web or mobile use.\nWhich license fits this need best?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Personalization License"
+   },
+   {
+    "letter": "B",
+    "text": "Personalization Card"
+   },
+   {
+    "letter": "C",
+    "text": "A Data 360 license on its own"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Personalization Card",
+  "explanation": "Option B is correct. The Personalization Card is meant for email, Agentforce, Sales, Service and Loyalty, and includes 1 million credits. Option A is the full version for high-volume web and mobile apps with 50 million credits, more than this company needs. Option C is required as the base, but it does not provide this entitlement by itself.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột công ty chỉ dùng Salesforce Personalization cho **email và Agentforce**, lượng dùng nằm trong **1 triệu credit**, không có kế hoạch cho web hay app lưu lượng lớn. Loại license nào hợp nhất?\n\n**Vì sao chọn \"Personalization Card\":**\n- Dành cho **email, Agentforce, Sales, Service, Loyalty**, kèm 1 triệu credit.\n\n**Vì sao loại các phương án khác:**\n- \"Personalization License\": Bản đầy đủ cho web và app lưu lượng lớn, kèm 50 triệu credit. Thừa so với nhu cầu.\n- \"Chỉ license Data 360\": Data 360 là nền bắt buộc phải có, nhưng riêng nó chưa đủ quyền dùng ở đây.\n\n**Ví dụ dễ hiểu:** Đi làm gần nhà thì mua vé tháng xe buýt, không cần thuê cả chiếc xe.\n\n**Ghi nhớ khi thi:** Email, Agentforce, lượng nhỏ → **Card**; web, app lưu lượng lớn → **License**.\n\n📚 **Tài liệu:** [Help: Standard Editions and Licenses](https://help.salesforce.com/s/articleView?id=mktg.persnl_basics_standard_editions_and_licenses.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 610,
+  "section": "Recommenders",
+  "examSection": "recommenders",
+  "question": "NTO wants a Rule-Based Recommender that lists its best-selling products first. Units sold per product are calculated in a Calculated Insight.\nWhat should the consultant do?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Add the insight to the Item Data Graph and sort by units sold in descending order"
+   },
+   {
+    "letter": "B",
+    "text": "Add the insight to the Experience Template and sort by product name"
+   },
+   {
+    "letter": "C",
+    "text": "Create a targeting rule that shows the Decision only to customers with purchases"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Add the insight to the Item Data Graph and sort by units sold in descending order",
+  "explanation": "Option A is correct. The Recommender sorts items with fields and insights in the Item Data Graph, so the insight must be there first. Option B is wrong because a template formats results and does not rank the catalog. Option C limits who sees the content, not the order of the products.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nNTO muốn Rule-Based Recommender xếp **hàng bán chạy lên đầu**. Số lượng bán theo sản phẩm đã có trong một **Calculated Insight**. Nên làm gì?\n\n**Thuật ngữ trong đề:**\n- Calculated Insight = chỉ số tính sẵn trong Data 360\n\n**Vì sao chọn \"Thêm insight vào Item Data Graph và sắp theo số lượng bán giảm dần\":**\n- Recommender chỉ sắp được theo thứ **có trong Item Data Graph**.\n\n**Vì sao loại các phương án khác:**\n- \"Thêm insight vào Experience Template và sắp theo tên\": Template chỉ trình bày kết quả.\n- \"Tạo targeting rule chỉ cho khách đã mua\": Chỉ giới hạn ai được xem, không đổi thứ tự.\n\n**Ví dụ dễ hiểu:** Muốn xếp hạng thì bảng điểm phải nằm trong hồ sơ từng sản phẩm.\n\n**Ghi nhớ khi thi:** Top Sellers = **Insight → Item Data Graph → sắp giảm dần**.\n\n📚 **Tài liệu:** [Partner Workshop · Recommenders](https://partnerworkshops.salesforce.com/workshops/salesforce-personalization/recommenders.html) · [Trailhead · Build and Test Recommenders](https://trailhead.salesforce.com/content/learn/modules/salesforce-personalization-recommenders-with-agentforce-marketing/build-and-test-recommenders)"
+ },
+ {
+  "id": 611,
+  "section": "Data Graphs, Identity and Setup",
+  "examSection": "data",
+  "question": "Which statement correctly compares a Profile Data Graph with an Item Data Graph?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The Profile Data Graph describes customers; the Item Data Graph describes what can be recommended"
+   },
+   {
+    "letter": "B",
+    "text": "Both hold the same data, but the Item Data Graph is used only for reports"
+   },
+   {
+    "letter": "C",
+    "text": "The Profile Data Graph holds product prices; the Item Data Graph holds customer emails"
+   }
+  ],
+  "answer": "A",
+  "answerText": "The Profile Data Graph describes customers; the Item Data Graph describes what can be recommended",
+  "explanation": "Option A is correct. The Profile Data Graph answers \"recommend to whom\", and the Item Data Graph answers \"recommend what\". A Recommender needs both. Option C reverses the two. Option B is wrong because the Item Data Graph is the source of the recommended items.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nSo sánh nào giữa **Profile Data Graph** và **Item Data Graph** là đúng?\n\n**Vì sao chọn \"Profile mô tả khách hàng; Item mô tả sản phẩm hoặc nội dung có thể gợi ý\":**\n- Profile trả lời **\"gợi ý cho ai\"**.\n- Item trả lời **\"gợi ý cái gì\"**. Recommender cần cả hai.\n\n**Vì sao loại các phương án khác:**\n- \"Hai graph chứa cùng dữ liệu, Item chỉ dùng cho báo cáo\": Item Data Graph là nguồn sản phẩm để gợi ý.\n- \"Profile chứa giá sản phẩm; Item chứa email khách\": Ngược hoàn toàn.\n\n**Ví dụ dễ hiểu:** Người bán giỏi cần biết hai thứ: khách là ai và trong kho có gì.\n\n**Ghi nhớ khi thi:** Profile = **ai**; Item = **cái gì**.\n\n📚 **Tài liệu:** [Help: Using Data Graphs With Personalization](https://help.salesforce.com/s/articleView?id=mktg.persnl_setup_data_graphs_using.htm&language=en_US&type=5) · [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ },
+ {
+  "id": 612,
+  "section": "Testing, Measurement and Limits",
+  "examSection": "measurement",
+  "question": "An operations manager wants to monitor the number of personalization requests, decisions and unique customers for each period.\nWhich tool should the consultant recommend?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The Recommender simulator"
+   },
+   {
+    "letter": "B",
+    "text": "Pipeline Intelligence"
+   },
+   {
+    "letter": "C",
+    "text": "Attribution Intelligence"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Pipeline Intelligence",
+  "explanation": "Option B is correct. Pipeline Intelligence is used for operational monitoring of volume. Option C connects content with business results such as revenue. Option A previews results for one sample customer and gives no totals.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nQuản lý vận hành muốn theo dõi **số request, số decision và số khách** theo từng giai đoạn. Nên dùng công cụ nào?\n\n**Vì sao chọn \"Pipeline Intelligence\":**\n- Dùng để **theo dõi vận hành**, xem hệ thống chạy bao nhiêu.\n\n**Vì sao loại các phương án khác:**\n- \"Trình mô phỏng Recommender\": Chỉ xem trước cho một khách mẫu, không có số tổng.\n- \"Attribution Intelligence\": Nối nội dung với kết quả kinh doanh như doanh thu.\n\n**Ví dụ dễ hiểu:** Đồng hồ nước cho biết dùng bao nhiêu nước, không cho biết nấu ăn có ngon không.\n\n**Ghi nhớ khi thi:** Lượng dùng → **Pipeline**; doanh thu → **Attribution**.\n\n📚 **Tài liệu:** [Help: Types of Salesforce Personalization Analytics](https://help.salesforce.com/s/articleView?id=mktg.persnl_analytics_types.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 613,
+  "section": "Data Graphs, Identity and Setup",
+  "examSection": "data",
+  "question": "An admin is creating a Profile Data Graph. Unified Individual is not in the list of DMOs that can be chosen as the root.\nWhat is the most likely cause?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The Web SDK has not been installed on the website"
+   },
+   {
+    "letter": "B",
+    "text": "Identity Resolution has not been run"
+   },
+   {
+    "letter": "C",
+    "text": "No Item Data Graph exists in the data space"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Identity Resolution has not been run",
+  "explanation": "Option B is correct. Unified Individual exists only after an Identity Resolution ruleset has run. Option C is wrong because the two graphs are created independently. Option A is wrong because unified profiles can come from CRM data alone, without a website.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nAdmin đang tạo Profile Data Graph nhưng **không thấy Unified Individual** trong danh sách DMO gốc. Nguyên nhân dễ xảy ra nhất là gì?\n\n**Vì sao chọn \"Chưa chạy Identity Resolution\":**\n- Unified Individual chỉ có **sau khi ruleset Identity Resolution chạy**.\n\n**Vì sao loại các phương án khác:**\n- \"Chưa cài Web SDK\": Dữ liệu CRM cũng đủ để tạo hồ sơ hợp nhất, không cần website.\n- \"Chưa có Item Data Graph\": Hai loại graph tạo độc lập với nhau.\n\n**Ví dụ dễ hiểu:** Chưa gộp danh sách thì chưa thể có danh sách gộp để chọn.\n\n**Ghi nhớ khi thi:** Thiếu Unified Individual → **chạy Identity Resolution**.\n\n📚 **Tài liệu:** [SFMC Tips #96 · How to Configure Data Graphs](https://medium.com/@marketingcloudtips/marketing-cloud-on-core-personalization-1af8d9aa9026)"
+ },
+ {
+  "id": 614,
+  "section": "Data Graphs, Identity and Setup",
+  "examSection": "data",
+  "question": "NTO shows recommendations on its website. The product name appears, but the price is always missing. The price field has been added to the Content Schema, and the Goods Product DMO contains prices.\nWhat should the consultant check next?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Whether the price field is included in the Item Data Graph"
+   },
+   {
+    "letter": "B",
+    "text": "Whether the customer has a price affinity score"
+   },
+   {
+    "letter": "C",
+    "text": "Whether the Decision has the highest priority on the Point"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Whether the price field is included in the Item Data Graph",
+  "explanation": "Option A is correct. For a Recommendations schema, the returned fields must be in both the Content Schema and the Item Data Graph. Option B is wrong because affinity is a customer interest score and does not supply product fields. Option C is wrong because the product name already appears, so the Decision is being used.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nNTO hiển thị gợi ý trên web: **có tên sản phẩm nhưng luôn thiếu giá**. Field giá đã có trong Content Schema và DMO Goods Product có dữ liệu giá. Nên kiểm tra gì tiếp?\n\n**Vì sao chọn \"Field giá đã có trong Item Data Graph chưa\":**\n- Field trả về phải có ở **cả hai nơi**: Content Schema và Item Data Graph.\n\n**Vì sao loại các phương án khác:**\n- \"Khách có affinity về giá chưa\": Affinity là điểm quan tâm của khách, không cung cấp field sản phẩm.\n- \"Decision có ưu tiên cao nhất không\": Tên sản phẩm đã hiện, nghĩa là Decision đang chạy.\n\n**Ví dụ dễ hiểu:** Thực đơn có in cột giá, nhưng kho không gửi giá lên thì cột đó vẫn trống.\n\n**Ghi nhớ khi thi:** Field gợi ý phải có trong **Schema và Item Data Graph**.\n\n📚 **Tài liệu:** [SFMC Tips #383 · Display API Recommendations on the Home Page](https://medium.com/@marketingcloudtips/personalization-display-api-recommendations-on-the-home-page-2cab00551011) · [SFMC Tips #377 · Import Product Data and Create an Item Data Graph](https://medium.com/@marketingcloudtips/personalization-import-product-data-and-create-an-item-data-graph-2121d4dfa9b2)"
+ },
+ {
+  "id": 615,
+  "section": "Data Graphs, Identity and Setup",
+  "examSection": "data",
+  "question": "Universal Containers has CRM contacts and anonymous web visitors in Data 360. After a visitor enters a customer ID, the website sends that ID as a Party Identification event. The CRM contacts also have the customer ID mapped to Party Identification.\nHow should the consultant join the web and CRM profiles?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Create an Identity Resolution match rule on Party Identification"
+   },
+   {
+    "letter": "B",
+    "text": "Add both profiles to the same Item Data Graph and refresh the graph"
+   },
+   {
+    "letter": "C",
+    "text": "Create a targeting rule on the Personalization Point that compares the two customer IDs"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Create an Identity Resolution match rule on Party Identification",
+  "explanation": "Option A is correct. The customer ID is the bridge between the two sources, and a Party Identification match rule joins them when number, type and name match. Option C decides which content is shown and does not merge profiles. Option B is wrong because an Item Data Graph holds products, not identities.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nUniversal Containers có contact từ CRM và khách ẩn danh từ web. Khi khách nhập **customer ID**, web gửi ID đó dưới dạng Party Identification. CRM cũng đã map customer ID vào Party Identification. Làm sao **gộp hồ sơ web và CRM**?\n\n**Thuật ngữ trong đề:**\n- Party Identification = DMO chứa các mã định danh của một người\n\n**Vì sao chọn \"Tạo match rule của Identity Resolution trên Party Identification\":**\n- Customer ID là **cầu nối** giữa hai nguồn.\n- Loại (type) và tên (name) của mã phải **giống nhau ở cả hai nguồn** thì mới khớp.\n\n**Vì sao loại các phương án khác:**\n- \"Đưa hai hồ sơ vào cùng một Item Data Graph\": Item Data Graph chứa sản phẩm.\n- \"Tạo targeting rule trên Point để so hai customer ID\": Targeting rule chọn nội dung, không gộp hồ sơ.\n\n**Ví dụ dễ hiểu:** Hai quyển sổ ghi cùng số căn cước thì biết là một người.\n\n**Ghi nhớ khi thi:** Gộp web và CRM bằng mã khách → **match rule Party Identification**.\n\n📚 **Tài liệu:** [SFMC Tips #372 · Unifying CRM and Web Profiles Using Customer ID](https://medium.com/@marketingcloudtips/personalization-unifying-crm-and-web-profiles-using-customer-id-a3cb5eaba3aa)"
+ },
+ {
+  "id": 616,
+  "section": "Recommenders",
+  "examSection": "recommenders",
+  "question": "On a product detail page, NTO wants to show only products from the same category as the product being viewed.\nWhich filter type should the consultant use?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Static filter"
+   },
+   {
+    "letter": "B",
+    "text": "Decision Context filter"
+   },
+   {
+    "letter": "C",
+    "text": "Profile Data Graph filter"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Decision Context filter",
+  "explanation": "Option B is correct. A Decision Context filter compares candidates with the current context, here the viewed product. Option A compares with a fixed value, so it would show the same category on every page. Option C compares with the customer's profile, such as past purchases, and not with the current page.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nỞ trang chi tiết, NTO chỉ muốn hiện sản phẩm **cùng danh mục với sản phẩm đang xem**. Dùng loại filter nào?\n\n**Vì sao chọn \"Decision Context filter\":**\n- So với **bối cảnh hiện tại**, ở đây là sản phẩm đang xem.\n\n**Vì sao loại các phương án khác:**\n- \"Static filter\": So với giá trị cố định, nên trang nào cũng ra cùng một danh mục.\n- \"Profile Data Graph filter\": So với hồ sơ khách, ví dụ hàng đã mua.\n\n**Ví dụ dễ hiểu:** \"Lấy cho tôi món giống cái đang cầm trên tay.\"\n\n**Ghi nhớ khi thi:** Theo sản phẩm đang xem → **Decision Context**.\n\n📚 **Tài liệu:** [Trailhead · Explore Salesforce Recommenders](https://trailhead.salesforce.com/content/learn/modules/salesforce-personalization-recommenders-with-agentforce-marketing/explore-salesforce-recommenders) · [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ },
+ {
+  "id": 617,
+  "section": "Foundations and Architecture",
+  "examSection": "foundations",
+  "question": "What is the difference between a Content Schema and an Experience Template?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The Content Schema defines the page layout; the Experience Template defines which customers qualify"
+   },
+   {
+    "letter": "B",
+    "text": "The Content Schema is used only for email; the Experience Template is used only for Agentforce"
+   },
+   {
+    "letter": "C",
+    "text": "The Content Schema defines the returned fields; the Experience Template defines their display"
+   }
+  ],
+  "answer": "C",
+  "answerText": "The Content Schema defines the returned fields; the Experience Template defines their display",
+  "explanation": "Option C is correct. A Content Schema, formerly called Response Template, sets the inputs of a Decision and the structure of the returned data. It does not depend on a channel. An Experience Template turns that data into a visible design. Option A is wrong because layout belongs to the template and eligibility belongs to Targeting Rules. Option B invents channel limits.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\n**Content Schema** khác **Experience Template** ở điểm nào?\n\n**Vì sao chọn \"Schema quy định các field trả về; Template quy định cách hiển thị\":**\n- Content Schema (tên cũ: Response Template) là **khuôn dữ liệu**, dùng lại được cho nhiều kênh.\n- Experience Template là **khuôn giao diện**.\n\n**Vì sao loại các phương án khác:**\n- \"Schema quy định bố cục trang; Template quy định khách nào đủ điều kiện\": Bố cục là việc của Template. Khách nào đủ điều kiện là việc của Targeting Rule.\n- \"Schema chỉ cho email; Template chỉ cho Agentforce\": Không có giới hạn kênh như vậy.\n\n**Ví dụ dễ hiểu:** Schema là danh sách nguyên liệu, Template là cách bày món ra đĩa.\n\n**Ghi nhớ khi thi:** Schema = **dữ liệu gì**; Template = **trông thế nào**.\n\n📚 **Tài liệu:** [Help: Content Schemas](https://help.salesforce.com/s/articleView?id=mktg.persnl_content_schema_using.htm&language=en_US&type=5) · [SFMC Tips #381 · Switch Hero Banners Using Affinity](https://medium.com/@marketingcloudtips/personalization-switch-hero-banners-using-affinity-6aec8cf0fca4)"
+ },
+ {
+  "id": 618,
+  "section": "Recommenders",
+  "examSection": "recommenders",
+  "question": "A customer who usually buys running shoes tells an Agentforce agent, \"I need a gift for my mother, who loves gardening.\" The company wants recommendations to follow this request instead of the customer's history.\nWhich capability fits best?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "A Profile Data Graph filter on the customer's top category"
+   },
+   {
+    "letter": "B",
+    "text": "A Rule-Based Recommender sorted by recently viewed products"
+   },
+   {
+    "letter": "C",
+    "text": "Conversational intent-based recommendations"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Conversational intent-based recommendations",
+  "explanation": "Option C is correct. The agent extracts intent from what the customer says, and current intent takes priority over past behavior. Option B and Option A both rely on the customer's own history, so they would lead back to running shoes.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nKhách hay mua giày chạy nói với agent: \"Tôi cần **quà cho mẹ, mẹ thích làm vườn**.\" Công ty muốn gợi ý theo **yêu cầu này, không theo lịch sử**. Tính năng nào hợp nhất?\n\n**Vì sao chọn \"Gợi ý theo ý định trong hội thoại\":**\n- Agentforce lấy ý định từ lời khách nói, và **ý định hiện tại được ưu tiên hơn lịch sử**.\n\n**Vì sao loại các phương án khác:**\n- \"Profile filter theo danh mục khách thích nhất\": Cũng là sở thích của người mua, không phải của mẹ.\n- \"Rule-Based sắp theo sản phẩm vừa xem\": Dựa vào lịch sử, lại ra giày chạy.\n\n**Ví dụ dễ hiểu:** Người bán giỏi nghe bạn mua quà cho ai, không chỉ nhìn đồ bạn đang mang.\n\n**Ghi nhớ khi thi:** Mua quà, ý định trong chat → **conversational intent**.\n\n📚 **Tài liệu:** [Help: Conversational Intent-Based Recommenders](https://help.salesforce.com/s/articleView?id=mktg.persnl_recommender_dlpr_conversational.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 619,
+  "section": "Recommenders",
+  "examSection": "recommenders",
+  "question": "A page must always show four products. With a strict category filter, the main Recommender sometimes finds only two.\nWhat should the consultant configure?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "A longer lookback period on the affinity"
+   },
+   {
+    "letter": "B",
+    "text": "A fallback Recommender"
+   },
+   {
+    "letter": "C",
+    "text": "A second Decision with a lower priority"
+   }
+  ],
+  "answer": "B",
+  "answerText": "A fallback Recommender",
+  "explanation": "Option B is correct. A fallback Recommender fills the remaining places when the main one returns too few items. Option C is wrong because a lower-priority Decision is for customers who do not match the first Decision, so it does not fill gaps in one result. Option A changes scores, not the number of products in the category.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrang phải **luôn hiện đủ bốn sản phẩm**, nhưng filter danh mục chặt nên Recommender chính có lúc chỉ tìm được **hai**. Nên cấu hình gì?\n\n**Vì sao chọn \"Fallback Recommender\":**\n- **Lấp phần còn thiếu** khi Recommender chính trả về quá ít.\n\n**Vì sao loại các phương án khác:**\n- \"Kéo dài lookback của affinity\": Chỉ đổi điểm số, không tăng số sản phẩm.\n- \"Decision thứ hai ưu tiên thấp hơn\": Dành cho khách không khớp Decision đầu, không lấp chỗ trống trong cùng một kết quả. Đây là bẫy hay gặp.\n\n**Ví dụ dễ hiểu:** Thiếu hai cầu thủ thì gọi dự bị vào cho đủ đội.\n\n**Ghi nhớ khi thi:** Thiếu sản phẩm → **fallback Recommender**; khách chưa có dữ liệu → **fallback Decision**.\n\n📚 **Tài liệu:** [SFMC Tips #382 · Configure API Recommendations Based on Affinity](https://medium.com/@marketingcloudtips/personalization-configure-api-recommendations-based-on-affinity-e4d28b2c96f5) · [SFMC Tips #384 · Configure WPM Recommendations Based on Affinity](https://medium.com/@marketingcloudtips/personalization-configure-wpm-recommendations-based-on-affinity-4d4e82a0d8d2) · [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ },
+ {
+  "id": 620,
+  "section": "Foundations and Architecture",
+  "examSection": "foundations",
+  "question": "What is a Personalization Point?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "A fixed position on a web page that is defined with a CSS selector"
+   },
+   {
+    "letter": "B",
+    "text": "The unit that receives personalization requests and holds the Decisions"
+   },
+   {
+    "letter": "C",
+    "text": "A score that shows how interested a customer is in each product category"
+   }
+  ],
+  "answer": "B",
+  "answerText": "The unit that receives personalization requests and holds the Decisions",
+  "explanation": "Option B is correct. A channel calls the Point, and the Point evaluates its Decisions against the customer's profile. Option A is wrong because the position on the page is set separately, for example in Web Personalization Manager. Option C describes an affinity score.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\n**Personalization Point** là gì?\n\n**Vì sao chọn \"Đơn vị nhận yêu cầu cá nhân hóa và chứa các Decision\":**\n- Kênh nào cần nội dung thì **gọi vào Point**. Point xét các Decision rồi trả kết quả.\n\n**Vì sao loại các phương án khác:**\n- \"Một vị trí cố định trên trang, xác định bằng CSS selector\": Vị trí trên trang được đặt riêng, ví dụ trong WPM. Chữ \"Point\" dễ làm bạn chọn nhầm.\n- \"Điểm số cho biết khách quan tâm một danh mục đến đâu\": Đó là **affinity score**.\n\n**Ví dụ dễ hiểu:** Point giống số tổng đài: nhiều nơi cùng gọi vào, không phải là chỗ đặt điện thoại.\n\n**Ghi nhớ khi thi:** Point = **nơi nhận yêu cầu**, không phải vị trí hiển thị.\n\n📚 **Tài liệu:** [Help: Personalization Points in Salesforce Personalization](https://help.salesforce.com/s/articleView?id=mktg.persnl_personalization_point.htm&language=en_US&type=5) · [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ },
+ {
+  "id": 621,
+  "section": "Decisions, Experiences and Channels",
+  "examSection": "experiences",
+  "question": "A company wants its marketers to change content in the mobile app without a new code release for every campaign.\nHow should the work be divided?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Marketers write new native code for each campaign; developers approve it"
+   },
+   {
+    "letter": "B",
+    "text": "Developers build components once; marketers create and publish experiences"
+   },
+   {
+    "letter": "C",
+    "text": "Developers publish each campaign with WPM on the company website"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Developers build components once; marketers create and publish experiences",
+  "explanation": "Option B is correct. In mobile personalization, developers prepare reusable components and content zones, and marketers publish without code. Option A creates the dependency on code that the company wants to avoid. Option C is wrong because WPM manages website experiences, not the native app interface.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCông ty muốn marketer **đổi nội dung trong app di động** mà **không phải phát hành code mới** cho mỗi campaign. Nên chia việc thế nào?\n\n**Vì sao chọn \"Developer dựng component và content zone một lần; marketer tạo và xuất bản trải nghiệm\":**\n- Sau lần dựng đầu, marketer **không cần code**.\n\n**Vì sao loại các phương án khác:**\n- \"Marketer viết code native cho mỗi campaign\": Đúng cái công ty muốn tránh.\n- \"Developer xuất bản campaign bằng WPM trên website\": WPM lo trang web, không phải giao diện app.\n\n**Ví dụ dễ hiểu:** Thợ đóng khung tranh một lần, sau đó ai cũng thay được tranh.\n\n**Ghi nhớ khi thi:** Mobile: **dev dựng một lần, marketer xuất bản nhiều lần**.\n\n📚 **Tài liệu:** [Help: Mobile Personalization Experiences](https://help.salesforce.com/s/articleView?id=mktg.persnl_experience_mobile_personalization.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 622,
+  "section": "Decisions, Experiences and Channels",
+  "examSection": "experiences",
+  "question": "A banner appears correctly in the WPM preview, but visitors do not see it on the live website.\nWhat should the consultant check first?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Whether the experience state is set to Enabled and saved"
+   },
+   {
+    "letter": "B",
+    "text": "Whether the customer is included in an attribution model"
+   },
+   {
+    "letter": "C",
+    "text": "Whether the Item Data Graph has been refreshed since the preview"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Whether the experience state is set to Enabled and saved",
+  "explanation": "Option A is correct. A disabled experience can be previewed but is not published to visitors. Option C is unlikely because the preview already shows the right content. Option B is used for measurement and has no effect on display.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nBanner hiện đúng trong **Preview của WPM** nhưng khách **không thấy trên trang thật**. Kiểm tra gì trước tiên?\n\n**Vì sao chọn \"Trải nghiệm đã đặt Enabled và lưu chưa\":**\n- **Disabled** vẫn xem trước được nhưng **chưa xuất bản**.\n\n**Vì sao loại các phương án khác:**\n- \"Khách có attribution model chưa\": Chỉ dùng để đo lường.\n- \"Item Data Graph đã làm mới chưa\": Preview đã ra đúng nội dung nên ít khả năng do dữ liệu.\n\n**Ví dụ dễ hiểu:** Bài đã soạn xong, xem thử đẹp, nhưng chưa bấm đăng.\n\n**Ghi nhớ khi thi:** Preview có, live không → **Enabled chưa?**\n\n📚 **Tài liệu:** [SFMC Tips #381 · Switch Hero Banners Using Affinity](https://medium.com/@marketingcloudtips/personalization-switch-hero-banners-using-affinity-6aec8cf0fca4) · [Partner Workshop · Web Personalization Experiences](https://partnerworkshops.salesforce.com/workshops/salesforce-personalization/personalization-experiences.html)"
+ },
+ {
+  "id": 623,
+  "section": "Recommenders",
+  "examSection": "recommenders",
+  "question": "Customers complain that Cloud Kicks keeps recommending shoes they already bought.\nWhat should the consultant add to the Recommender?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "An exclude filter based on purchases in the Profile Data Graph"
+   },
+   {
+    "letter": "B",
+    "text": "An include filter with a fixed price range for all the products"
+   },
+   {
+    "letter": "C",
+    "text": "A fallback Recommender that returns the current top sellers"
+   }
+  ],
+  "answer": "A",
+  "answerText": "An exclude filter based on purchases in the Profile Data Graph",
+  "explanation": "Option A is correct. A Profile Data Graph filter compares each item with that customer's own history, so purchased products can be excluded. Option B does not know what the customer bought. Option C only fills empty places, and its top sellers could also be products the customer already owns.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nKhách phàn nàn Cloud Kicks **cứ gợi ý giày họ đã mua**. Nên thêm gì vào Recommender?\n\n**Vì sao chọn \"Filter loại trừ dùng dữ liệu mua hàng trong Profile Data Graph\":**\n- Filter này so từng sản phẩm với **lịch sử của chính khách đó**.\n\n**Vì sao loại các phương án khác:**\n- \"Filter bao gồm theo một mức giá cố định\": Không biết khách đã mua gì.\n- \"Fallback Recommender trả về hàng bán chạy\": Chỉ lấp chỗ trống, vẫn có thể ra món đã mua.\n\n**Ví dụ dễ hiểu:** Người bán nhớ bạn đã mua đôi này rồi nên không mời lại.\n\n**Ghi nhớ khi thi:** Loại hàng đã mua → **Exclude + Profile Data Graph filter**.\n\n📚 **Tài liệu:** [Trailhead · Explore Salesforce Recommenders](https://trailhead.salesforce.com/content/learn/modules/salesforce-personalization-recommenders-with-agentforce-marketing/explore-salesforce-recommenders) · [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ },
+ {
+  "id": 624,
+  "section": "Decisions, Experiences and Channels",
+  "examSection": "experiences",
+  "question": "A company wants personalized offers on its in-store kiosks. The kiosks run a custom application that WPM cannot manage.\nWhat should the consultant recommend, and what must the team remember?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Call the Decisioning API, and record impressions and clicks in the custom application"
+   },
+   {
+    "letter": "B",
+    "text": "Call the Decisioning API; impressions and clicks are always recorded automatically"
+   },
+   {
+    "letter": "C",
+    "text": "Use an Email Repeater and embed the email in the kiosk application"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Call the Decisioning API, and record impressions and clicks in the custom application",
+  "explanation": "Option A is correct. The Decisioning API serves channels without WPM and gives full control over the display. The trade-off is that the team must track impressions and clicks itself. Option B is true for the standard web templates, not for a custom display. Option C is not a valid way to serve a real-time kiosk.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCông ty muốn hiện ưu đãi cá nhân hóa trên **kiosk tại cửa hàng**, chạy **app riêng** mà WPM không quản lý được. Nên khuyên gì, và phải nhớ điều gì?\n\n**Thuật ngữ trong đề:**\n- impression = lượt nội dung được hiển thị\n\n**Vì sao chọn \"Gọi Decisioning API, và tự ghi impression, click trong app\":**\n- API dành cho kênh **không có WPM**, toàn quyền hiển thị.\n- Đổi lại, đội phải **tự theo dõi** lượt hiện và lượt bấm.\n\n**Vì sao loại các phương án khác:**\n- \"Gọi Decisioning API, impression và click luôn tự ghi\": Chỉ đúng với template web tiêu chuẩn.\n- \"Dùng Repeater của email rồi nhúng vào kiosk\": Không phải cách phục vụ kiosk thời gian thực.\n\n**Ví dụ dễ hiểu:** Tự nấu ăn ở nhà thì được nêm theo ý mình, nhưng phải tự rửa bát.\n\n**Ghi nhớ khi thi:** Kênh riêng → **Decisioning API + tự ghi tương tác**.\n\n📚 **Tài liệu:** [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807) · [SFMC Tips #383 · Display API Recommendations on the Home Page](https://medium.com/@marketingcloudtips/personalization-display-api-recommendations-on-the-home-page-2cab00551011)"
+ },
+ {
+  "id": 625,
+  "section": "Web Data, Signals and Affinity",
+  "examSection": "signals",
+  "question": "Cloud Kicks wants a category affinity in which a purchase shows much stronger interest than a product view. A return should reduce the interest.\nHow should the consultant configure the Calculated Affinity?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Give all three signals the same weight and sort the products by price"
+   },
+   {
+    "letter": "B",
+    "text": "Create a separate Profile Data Graph for each of the three signals"
+   },
+   {
+    "letter": "C",
+    "text": "High positive weight for purchase, low positive for view, negative for return"
+   }
+  ],
+  "answer": "C",
+  "answerText": "High positive weight for purchase, low positive for view, negative for return",
+  "explanation": "Option C is correct. An affinity adds or subtracts points per signal and groups them by a dimension such as category. Option A would treat a view, a purchase and a return the same way. Option B is unnecessary because one affinity can combine several signals from one graph.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCloud Kicks muốn tính affinity theo danh mục: **mua hàng** phải thể hiện quan tâm mạnh hơn nhiều so với **xem sản phẩm**, còn **trả hàng** thì làm giảm. Cấu hình thế nào?\n\n**Vì sao chọn \"Mua: trọng số dương cao; xem: dương thấp; trả hàng: âm\":**\n- Affinity **cộng hoặc trừ điểm** theo từng signal rồi gộp theo danh mục.\n\n**Vì sao loại các phương án khác:**\n- \"Ba signal cùng trọng số và sắp sản phẩm theo giá\": Như vậy trả hàng cũng được cộng như mua.\n- \"Tạo ba Profile Data Graph cho ba signal\": Một affinity gộp được nhiều signal trong cùng một graph.\n\n**Ví dụ dễ hiểu:** Thích món nào thì gọi lại (cộng nhiều), nhìn thực đơn (cộng ít), trả món (trừ điểm).\n\n**Ghi nhớ khi thi:** Affinity = **hành vi × trọng số**, có thể âm.\n\n📚 **Tài liệu:** [SFMC Tips #380 · Configuring Real-Time Calculated Affinity](https://medium.com/@marketingcloudtips/personalization-configuring-real-time-calculated-affinity-c832440d9fe6)"
+ },
+ {
+  "id": 626,
+  "section": "Data Graphs, Identity and Setup",
+  "examSection": "data",
+  "question": "A consultant tests identity on a new device. The Real-Time Data Graph shows the CRM ID and the new device ID in one profile. A query on the unified link DMO does not show the new device yet.\nWhat is the best explanation?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The new device ID was rejected because it belongs to an anonymous visitor"
+   },
+   {
+    "letter": "B",
+    "text": "The DMO is updated only by the next standard Identity Resolution run"
+   },
+   {
+    "letter": "C",
+    "text": "Real-time Identity Resolution failed, so the ruleset must be deleted and created again"
+   }
+  ],
+  "answer": "B",
+  "answerText": "The DMO is updated only by the next standard Identity Resolution run",
+  "explanation": "Option B is correct. Real-time and standard Identity Resolution run side by side. The real-time result appears in the real-time graph first, and the DMO is updated by the next standard run. Option C is wrong because the graph already shows a successful match. Option A is wrong because the device ID is in the unified profile.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nConsultant thử định danh trên thiết bị mới. **Real-Time Data Graph đã có** CRM ID và device ID mới trong một hồ sơ, nhưng truy vấn DMO liên kết **chưa thấy** thiết bị mới. Giải thích nào đúng nhất?\n\n**Vì sao chọn \"DMO chỉ được cập nhật ở lần chạy Identity Resolution tiêu chuẩn kế tiếp\":**\n- Hai loại Identity Resolution **chạy song song**. Kết quả thời gian thực hiện ở graph trước.\n\n**Vì sao loại các phương án khác:**\n- \"Device ID bị từ chối vì là khách ẩn danh\": ID đó đã nằm trong hồ sơ gộp.\n- \"Identity Resolution thời gian thực bị lỗi, phải tạo lại ruleset\": Graph đã khớp, tức là đang chạy đúng.\n\n**Ví dụ dễ hiểu:** Bảng điện tử báo ngay, còn sổ cái đến cuối ngày mới ghi.\n\n**Ghi nhớ khi thi:** Real-time thấy ở **graph trước**, DMO **đợi lần chạy chuẩn**.\n\n📚 **Tài liệu:** [SFMC Tips #376 · How to Verify Real-Time Identity Resolution](https://medium.com/@marketingcloudtips/personalization-how-to-verify-real-time-identity-resolution-724b359ca3a5)"
+ },
+ {
+  "id": 627,
+  "section": "Recommenders",
+  "examSection": "recommenders",
+  "question": "A Recommender has a static filter with the dynamic variable `{!Top_Category}`. On the live page, products from every category appear.\nWhat is the most likely cause?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The Item Data Graph contains only one category of products"
+   },
+   {
+    "letter": "B",
+    "text": "The request does not pass the variable, so the filter is skipped"
+   },
+   {
+    "letter": "C",
+    "text": "The Decision is still in Draft state and has not been set to Live"
+   }
+  ],
+  "answer": "B",
+  "answerText": "The request does not pass the variable, so the filter is skipped",
+  "explanation": "Option B is correct. When a dynamic variable is missing or misnamed in the request, the filter is skipped and all categories can appear. Option A would produce one category, not all. Option C is wrong because a Draft Decision would not deliver these recommendations to the live page.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nRecommender có static filter dùng biến động `{!Top_Category}`. Trên trang thật lại hiện sản phẩm của **mọi danh mục**. Nguyên nhân dễ xảy ra nhất?\n\n**Vì sao chọn \"Request không truyền biến, nên filter bị bỏ qua\":**\n- Biến **thiếu hoặc sai tên** thì filter không chạy, và mọi danh mục đều lọt qua.\n\n**Vì sao loại các phương án khác:**\n- \"Item Data Graph chỉ có một danh mục\": Nếu vậy chỉ ra một danh mục, ngược với hiện tượng.\n- \"Decision còn ở trạng thái Draft\": Draft thì sẽ không trả gợi ý này ra trang thật.\n\n**Ví dụ dễ hiểu:** Dặn \"chỉ lấy loại ___\" mà bỏ trống thì người ta mang ra tất cả.\n\n**Ghi nhớ khi thi:** Ra mọi danh mục → **biến động chưa được truyền**.\n\n📚 **Tài liệu:** [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807) · [SFMC Tips #383 · Display API Recommendations on the Home Page](https://medium.com/@marketingcloudtips/personalization-display-api-recommendations-on-the-home-page-2cab00551011)"
+ },
+ {
+  "id": 628,
+  "section": "Recommenders",
+  "examSection": "recommenders",
+  "question": "What is the main difference between a Rule-Based and an Objective-Based Recommender?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Rule-Based follows criteria set by the business; Objective-Based learns toward a goal"
+   },
+   {
+    "letter": "B",
+    "text": "Rule-Based always shows the same items to everyone; Objective-Based cannot use filters"
+   },
+   {
+    "letter": "C",
+    "text": "Rule-Based works only in email; Objective-Based works only on the web"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Rule-Based follows criteria set by the business; Objective-Based learns toward a goal",
+  "explanation": "Option A is correct. Rule-Based sorts by rules or insights such as Top Sellers, while Objective-Based learns from engagement. Option C is wrong because neither type is bound to one channel. Option B is wrong because profile filters can change Rule-Based results for each customer, and both types support filters.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nKhác biệt chính giữa **Rule-Based** và **Objective-Based Recommender** là gì?\n\n**Vì sao chọn \"Rule-Based theo tiêu chí doanh nghiệp đặt; Objective-Based học để đạt mục tiêu\":**\n- Rule-Based xếp theo **quy tắc hoặc insight** (ví dụ Top Sellers).\n- Objective-Based **học từ hành vi** của khách.\n\n**Vì sao loại các phương án khác:**\n- \"Rule-Based luôn hiện giống nhau cho mọi người, Objective-Based không dùng filter được\": Rule-Based vẫn khác nhau theo khách nếu có **profile filter**; cả hai loại đều có filter.\n- \"Rule-Based chỉ cho email, Objective-Based chỉ cho web\": Không loại nào bị bó vào một kênh.\n\n**Ví dụ dễ hiểu:** Rule-Based là bán theo danh sách sếp đưa; Objective-Based là người bán tự học gu của khách.\n\n**Ghi nhớ khi thi:** Quy tắc → **Rule-Based**; học theo mục tiêu → **Objective-Based**.\n\n📚 **Tài liệu:** [Trailhead · Explore Salesforce Recommenders](https://trailhead.salesforce.com/content/learn/modules/salesforce-personalization-recommenders-with-agentforce-marketing/explore-salesforce-recommenders) · [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ },
+ {
+  "id": 629,
+  "section": "Decisions, Experiences and Channels",
+  "examSection": "experiences",
+  "question": "Cloud Kicks has a Decision for customers with a category affinity. New visitors have no affinity and see an empty area.\nWhat should the consultant add?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "A fallback Recommender inside the existing affinity Decision"
+   },
+   {
+    "letter": "B",
+    "text": "An Always Decision at the lowest priority that shows popular products"
+   },
+   {
+    "letter": "C",
+    "text": "An Always rule on the affinity Decision, placed at the highest priority"
+   }
+  ],
+  "answer": "B",
+  "answerText": "An Always Decision at the lowest priority that shows popular products",
+  "explanation": "Option B is correct. New visitors do not match the first Decision, so another Decision must catch them. Placing it last keeps the affinity Decision first for known interests. Option A is not reached because these visitors never enter that Decision. Option C would send every visitor to the affinity content, even without a score.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCloud Kicks có Decision cho khách **đã có affinity**. **Khách mới chưa có affinity** nên thấy khu vực **trống**. Nên thêm gì?\n\n**Vì sao chọn \"Một Decision điều kiện Always, ưu tiên thấp nhất, hiện sản phẩm phổ biến\":**\n- Khách mới **không khớp Decision đầu** nên cần một Decision khác đón họ. Đặt cuối để không giành chỗ của Decision affinity.\n\n**Vì sao loại các phương án khác:**\n- \"Fallback Recommender trong Decision affinity\": Khách mới không vào được Decision đó nên không dùng tới.\n- \"Đặt Always cho Decision affinity và để ưu tiên cao nhất\": Ai cũng vào đó, kể cả người chưa có điểm.\n\n**Ví dụ dễ hiểu:** Quầy VIP ở trước, cuối dãy vẫn phải có quầy cho mọi người.\n\n**Ghi nhớ khi thi:** Khách chưa có dữ liệu → **Decision Always đặt cuối**.\n\n📚 **Tài liệu:** [SFMC Tips #384 · Configure WPM Recommendations Based on Affinity](https://medium.com/@marketingcloudtips/personalization-configure-wpm-recommendations-based-on-affinity-4d4e82a0d8d2) · [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ },
+ {
+  "id": 630,
+  "section": "Decisions, Experiences and Channels",
+  "examSection": "experiences",
+  "question": "Every night, NTO must prepare a personalized offer for each member of a large segment. The results are then sent to Marketing Cloud Engagement.\nWhich feature should the consultant use?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "A WPM experience that is shown on exit intent"
+   },
+   {
+    "letter": "B",
+    "text": "Batch Personalization, with a DMO activation to Marketing Cloud Engagement"
+   },
+   {
+    "letter": "C",
+    "text": "A real-time request from each customer's browser to a Personalization Point"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Batch Personalization, with a DMO activation to Marketing Cloud Engagement",
+  "explanation": "Option B is correct. Batch Personalization creates decisions for a whole segment and stores them in an output DMO. The consultant then creates a DMO activation to send them to the destination. Option A and Option C work only while a customer is on the website, so they cannot prepare results for the full segment overnight.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMỗi đêm NTO phải chuẩn bị ưu đãi riêng cho **từng người trong một segment lớn**, rồi gửi kết quả sang **Marketing Cloud Engagement**. Dùng tính năng nào?\n\n**Thuật ngữ trong đề:**\n- activation = đẩy dữ liệu từ Data 360 sang hệ thống khác\n\n**Vì sao chọn \"Batch Personalization, kèm DMO activation sang Marketing Cloud Engagement\":**\n- Tạo quyết định **cho cả segment**, lưu vào **output DMO**.\n- Phải tự tạo DMO activation để gửi đi.\n\n**Vì sao loại các phương án khác:**\n- \"Trải nghiệm WPM hiện khi khách định rời trang\": Chỉ chạy lúc khách đang ở trên web.\n- \"Request thời gian thực từ trình duyệt từng khách\": Khách không mở web ban đêm thì không có kết quả.\n\n**Ví dụ dễ hiểu:** Nấu sẵn suất ăn cho cả đoàn, thay vì đợi từng người gọi món.\n\n**Ghi nhớ khi thi:** Cả segment, theo lịch → **Batch Personalization + DMO activation**.\n\n📚 **Tài liệu:** [Help: Create a Batch Personalization](https://help.salesforce.com/s/articleView?id=mktg.persnl_batch_create_batch_persnl.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 631,
+  "section": "Decisions, Experiences and Channels",
+  "examSection": "experiences",
+  "question": "A Decision uses the Always rule and contains a merge field for the customer's favorite category. What do different customers see?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Only customers who have a favorite category in the profile qualify"
+   },
+   {
+    "letter": "B",
+    "text": "Every customer qualifies, and all of them see the same content"
+   },
+   {
+    "letter": "C",
+    "text": "Every customer qualifies, but each one can see a different value"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Every customer qualifies, but each one can see a different value",
+  "explanation": "Option C is correct. Always controls eligibility only. The merge field still reads each customer's own profile. Option B confuses eligibility with content. Option A is wrong because Always has no condition, so customers without a value also qualify and need default text.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột Decision dùng điều kiện **Always** và có merge field **danh mục yêu thích**. Các khách khác nhau sẽ thấy gì?\n\n**Vì sao chọn \"Ai cũng đủ điều kiện, nhưng mỗi người có thể thấy giá trị khác nhau\":**\n- Always chỉ quyết định **ai được vào**. Merge field vẫn đọc **hồ sơ của từng người**.\n\n**Vì sao loại các phương án khác:**\n- \"Chỉ khách có danh mục yêu thích mới đủ điều kiện\": Always không có điều kiện. Khách chưa có giá trị thì cần default text.\n- \"Mọi khách thấy nội dung giống hệt nhau\": Nhầm điều kiện vào với nội dung.\n\n**Ví dụ dễ hiểu:** Ai cũng nhận được thiệp, nhưng tên trên thiệp mỗi người một khác.\n\n**Ghi nhớ khi thi:** Always = **ai cũng vào**, không phải **ai cũng thấy giống nhau**.\n\n📚 **Tài liệu:** [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ },
+ {
+  "id": 632,
+  "section": "Decisions, Experiences and Channels",
+  "examSection": "experiences",
+  "question": "In Marketing Cloud Next, a marketer uses the same dynamic content conditions in three blocks of an email. When a condition changes, all three blocks must stay in sync.\nHow should the marketer reuse the Personalization Point?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Link the Point in all three blocks"
+   },
+   {
+    "letter": "B",
+    "text": "Create a separate Point for each block and give all three the same name"
+   },
+   {
+    "letter": "C",
+    "text": "Copy the Point into each block"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Link the Point in all three blocks",
+  "explanation": "Option A is correct. Linked blocks share the conditions, so one change applies to all of them. The content of each block remains separate. Option C creates independent versions that no longer sync. Option B is wrong because a shared name does not connect Points and only causes confusion.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrong MCN, marketer dùng **cùng bộ điều kiện dynamic content cho ba khối** trong một email. Khi sửa điều kiện, **cả ba phải đổi theo**. Nên dùng lại Point thế nào?\n\n**Vì sao chọn \"Link Point ở cả ba khối\":**\n- Các khối link **dùng chung điều kiện**, sửa một lần là đổi hết. Nội dung từng khối vẫn riêng.\n\n**Vì sao loại các phương án khác:**\n- \"Tạo ba Point riêng nhưng đặt cùng tên\": Trùng tên không nối các Point với nhau, chỉ gây rối.\n- \"Copy Point vào từng khối\": Tạo bản độc lập, không đồng bộ nữa.\n\n**Ví dụ dễ hiểu:** Chia sẻ link tài liệu thì ai cũng thấy bản mới; gửi file copy thì không.\n\n**Ghi nhớ khi thi:** Cần đồng bộ → **Link**; cần tách riêng → **Copy**.\n\n📚 **Tài liệu:** [SFMC Tips #174 · How to Set Up Dynamic Content (Email & Landing Pages)](https://medium.com/@marketingcloudtips/marketing-cloud-next-how-to-set-up-dynamic-content-3c8ba2c53036)"
+ },
+ {
+  "id": 633,
+  "section": "Testing, Measurement and Limits",
+  "examSection": "measurement",
+  "question": "In an Experiment, option A shows ten popular products with the old design. Option B shows five affinity-based products with a new design. Option B gets more clicks, and the manager says that affinity caused the improvement.\nWhat should the consultant point out?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Several things changed at once, so the result cannot be credited to affinity alone"
+   },
+   {
+    "letter": "B",
+    "text": "The Experiment is invalid, because both options must use the same Recommender"
+   },
+   {
+    "letter": "C",
+    "text": "The result is certain, because an Experiment always proves the cause of each change"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Several things changed at once, so the result cannot be credited to affinity alone",
+  "explanation": "Option A is correct. The options also differ in the number of products and the design, and either could explain the clicks. A clearer test changes one factor at a time. Option C is wrong because an Experiment compares whole options, not each difference inside them. Option B is wrong because comparing Recommenders is a normal use of an Experiment.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrong Experiment, A hiện **10 sản phẩm phổ biến, thiết kế cũ**; B hiện **5 sản phẩm theo affinity, thiết kế mới**. B được bấm nhiều hơn, quản lý kết luận là **nhờ affinity**. Consultant nên chỉ ra điều gì?\n\n**Vì sao chọn \"Nhiều thứ thay đổi cùng lúc, nên không thể quy hết cho affinity\":**\n- Hai bên còn khác **số sản phẩm** và **thiết kế**.\n- Muốn rõ thì mỗi lần chỉ đổi **một yếu tố**.\n\n**Vì sao loại các phương án khác:**\n- \"Experiment không hợp lệ, vì hai bên phải dùng cùng Recommender\": So hai Recommender là cách dùng bình thường.\n- \"Kết quả chắc chắn, vì Experiment luôn chứng minh nguyên nhân của từng thay đổi\": Experiment so cả phương án, không tách từng khác biệt bên trong.\n\n**Ví dụ dễ hiểu:** Vừa đổi giày vừa đổi đường chạy, chạy nhanh hơn thì chưa biết nhờ cái nào.\n\n**Ghi nhớ khi thi:** A/B test → **mỗi lần đổi một thứ**.\n\n📚 **Tài liệu:** [SFMC Tips #393 · A/B Testing Popular Products and Customer Interests](https://medium.com/@marketingcloudtips/personalization-a-b-testing-popular-products-and-customer-interests-0daafb4e86b6) · [Help: Experimentation](https://help.salesforce.com/s/articleView?id=mktg.persnl_exp_web_experimentation.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 634,
+  "section": "Data Graphs, Identity and Setup",
+  "examSection": "data",
+  "question": "During initial setup, an org plans to use Salesforce Personalization in two data spaces. What must the admin do with the Foundational Data?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Deploy it once to the default data space, which covers all others"
+   },
+   {
+    "letter": "B",
+    "text": "Skip it, because the Foundational Data is needed only for Agentforce"
+   },
+   {
+    "letter": "C",
+    "text": "Deploy it to each data space that will be used"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Deploy it to each data space that will be used",
+  "explanation": "Option C is correct. The foundational setup creates the DMOs and Calculated Insights that Personalization needs, such as Personalization Point, Decision and Log, and it is deployed per data space. Option A would leave the second data space without them. Option B is wrong because these objects support all channels.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nKhi thiết lập ban đầu, org định dùng Salesforce Personalization ở **hai data space**. Admin phải làm gì với **Foundational Data**?\n\n**Thuật ngữ trong đề:**\n- data space = vùng tách dữ liệu trong Data 360\n\n**Vì sao chọn \"Deploy vào từng data space sẽ dùng\":**\n- Bước này tạo các **DMO và Calculated Insight nền** (Point, Decision, Log…), và phải làm **riêng cho từng data space**.\n\n**Vì sao loại các phương án khác:**\n- \"Deploy một lần vào data space mặc định\": Data space thứ hai sẽ thiếu các đối tượng nền.\n- \"Bỏ qua vì chỉ cần cho Agentforce\": Mọi kênh đều cần.\n\n**Ví dụ dễ hiểu:** Mở hai chi nhánh thì chi nhánh nào cũng phải lắp điện nước.\n\n**Ghi nhớ khi thi:** Foundational Data → **từng data space**.\n\n📚 **Tài liệu:** [SFMC Tips #176 · First Steps in Personalization Setup](https://medium.com/@marketingcloudtips/marketing-cloud-next-initial-setup-for-personalization-be47931cef01)"
+ },
+ {
+  "id": 635,
+  "section": "Decisions, Experiences and Channels",
+  "examSection": "experiences",
+  "question": "A marketer adds a Repeater to a Marketing Cloud Next email. The required Recommender has finished processing, but it cannot be selected. The org has Advanced Edition and Personalization credits.\nWhat is the most likely cause?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The email has no landing page linked to it in the same campaign"
+   },
+   {
+    "letter": "B",
+    "text": "The Recommender can be used only outside a Repeater component"
+   },
+   {
+    "letter": "C",
+    "text": "The Recommender and the email use different Profile Data Graphs"
+   }
+  ],
+  "answer": "C",
+  "answerText": "The Recommender and the email use different Profile Data Graphs",
+  "explanation": "Option C is correct. In email, a Recommender must share the email's Data Graph to be available. Option A is not a requirement. Option B is the opposite of the rule, because in email a Recommender works inside a Repeater.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMarketer thêm **Repeater** vào email MCN. Recommender đã xử lý xong nhưng **không chọn được**. Org có bản Advanced và credit Personalization. Nguyên nhân dễ xảy ra nhất?\n\n**Thuật ngữ trong đề:**\n- Repeater = khối lặp qua một danh sách\n\n**Vì sao chọn \"Recommender và email dùng hai Profile Data Graph khác nhau\":**\n- Trong email, hai bên **phải dùng chung Data Graph**.\n\n**Vì sao loại các phương án khác:**\n- \"Email chưa nối với landing page\": Không phải yêu cầu.\n- \"Recommender chỉ dùng được ngoài Repeater\": Ngược lại, trong email Recommender chạy **bên trong** Repeater.\n\n**Ví dụ dễ hiểu:** Hai người nói chuyện được khi dùng chung một ngôn ngữ.\n\n**Ghi nhớ khi thi:** Email + Recommender → **cùng Data Graph, đặt trong Repeater**.\n\n📚 **Tài liệu:** [SFMC Tips #177 · Repeater Component and Recommender](https://medium.com/@marketingcloudtips/marketing-cloud-next-repeater-component-and-recommender-fb41b9c72ad0) · [SFMC Tips #387 · Using Real-Time Data Graph in Emails](https://medium.com/@marketingcloudtips/personalization-using-real-time-data-graph-in-emails-89155331874e)"
+ },
+ {
+  "id": 636,
+  "section": "Foundations and Architecture",
+  "examSection": "foundations",
+  "question": "What best describes Salesforce Personalization?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "A real-time decisioning app on Data 360 that serves several channels"
+   },
+   {
+    "letter": "B",
+    "text": "An email-only feature of Marketing Cloud Next that inserts merge fields into messages at send time"
+   },
+   {
+    "letter": "C",
+    "text": "The new name of Marketing Cloud Personalization (Interaction Studio), with the same profiles and campaigns"
+   }
+  ],
+  "answer": "A",
+  "answerText": "A real-time decisioning app on Data 360 that serves several channels",
+  "explanation": "Option A is correct. Salesforce Personalization runs on Data 360, uses its Data Graphs, and serves decisions to web, mobile app, email, Agentforce and the API. Option B describes only a small part of content personalization in Marketing Cloud Next. Option C is a common mix-up: the legacy product has its own architecture and is not the same product renamed.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCâu nào mô tả đúng nhất về **Salesforce Personalization**?\n\n**Thuật ngữ trong đề:**\n- decisioning = ra quyết định hiển thị nội dung nào cho ai\n\n**Vì sao chọn \"Một app ra quyết định thời gian thực trên Data 360, phục vụ nhiều kênh\":**\n- Sản phẩm này đọc dữ liệu từ **Data Graph trong Data 360**.\n- Kết quả dùng được cho web, app, email, Agentforce và API.\n\n**Vì sao loại các phương án khác:**\n- \"Tính năng chỉ dành cho email, chèn merge field lúc gửi\": Đây chỉ là một phần nhỏ của việc cá nhân hóa nội dung trong MCN. Từ khóa sai: **\"email-only\"**.\n- \"Tên mới của Marketing Cloud Personalization (Interaction Studio)\": Hai sản phẩm có kiến trúc khác nhau, không phải đổi tên.\n\n**Ví dụ dễ hiểu:** Như một người tư vấn đứng sau mọi quầy: khách ghé quầy nào thì quầy đó hỏi người này nên đưa gì.\n\n**Ghi nhớ khi thi:** Salesforce Personalization = **chạy trên Data 360, đa kênh, thời gian thực**.\n\n📚 **Tài liệu:** [Help: About Salesforce Personalization](https://help.salesforce.com/s/articleView?id=mktg.persnl_basics.htm&language=en_US&type=5) · [Help: How Salesforce Personalization Works](https://help.salesforce.com/s/articleView?id=mktg.persnl_basics_how_it_works.htm&language=en_US&type=5) · [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ },
+ {
+  "id": 637,
+  "section": "Web Data, Signals and Affinity",
+  "examSection": "signals",
+  "question": "Which statement about an Engagement Signal is correct?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "It defines which ingested behavior Personalization uses"
+   },
+   {
+    "letter": "B",
+    "text": "It is a message sent to the customer after an engagement"
+   },
+   {
+    "letter": "C",
+    "text": "It is the JavaScript call that sends a click from the website to Data 360"
+   }
+  ],
+  "answer": "A",
+  "answerText": "It defines which ingested behavior Personalization uses",
+  "explanation": "Option A is correct. A signal can be used for training, affinity and measurement. It is defined on top of engagement data that already exists in Data 360, and it identifies the user, time, item and event. Option C describes a web event. Option B confuses the signal with an outgoing message.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCâu nào đúng về **Engagement Signal**?\n\n**Vì sao chọn \"Xác định hành vi nào trong dữ liệu đã thu sẽ được Personalization dùng\":**\n- Signal được định nghĩa **trên dữ liệu đã có** trong Data 360.\n- Nó cần bốn thứ: **người dùng, thời điểm, sản phẩm, event**.\n\n**Vì sao loại các phương án khác:**\n- \"Tin nhắn gửi cho khách sau khi tương tác\": Signal không phải là tin nhắn.\n- \"Lệnh JavaScript gửi cú bấm từ website\": Đó là web event.\n\n**Ví dụ dễ hiểu:** Camera quay mọi thứ (event), còn signal là đoạn phim bạn chọn ra để phân tích.\n\n**Ghi nhớ khi thi:** Event = **web gửi gì**; Signal = **Personalization dùng gì**.\n\n📚 **Tài liệu:** [SFMC Tips #379 · Setting Up Engagement Signals](https://medium.com/@marketingcloudtips/personalization-setting-up-engagement-signals-62963c4508c3) · [Partner Workshop · Recommenders](https://partnerworkshops.salesforce.com/workshops/salesforce-personalization/recommenders.html)"
+ },
+ {
+  "id": 638,
+  "section": "Web Data, Signals and Affinity",
+  "examSection": "signals",
+  "question": "In Salesforce Personalization, what is the purpose of a sitemap?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "To store the HTML of each personalized banner"
+   },
+   {
+    "letter": "B",
+    "text": "To help search engines find and index every page of the website"
+   },
+   {
+    "letter": "C",
+    "text": "To tell the Web SDK how to recognize pages, products and actions"
+   }
+  ],
+  "answer": "C",
+  "answerText": "To tell the Web SDK how to recognize pages, products and actions",
+  "explanation": "Option C is correct. A sitemap is a set of rules that maps the website to data the Web SDK can send. Option B describes an SEO sitemap, which has the same name but another purpose. Option A is the job of an Experience Template.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrong Salesforce Personalization, **sitemap** dùng để làm gì?\n\n**Vì sao chọn \"Cho Web SDK biết cách nhận ra trang, sản phẩm và hành động\":**\n- Sitemap là **bộ quy tắc đọc website**: đây là trang gì, sản phẩm nào, khách vừa làm gì.\n\n**Vì sao loại các phương án khác:**\n- \"Lưu HTML của từng banner\": Đó là việc của Experience Template.\n- \"Giúp công cụ tìm kiếm index website\": Đó là sitemap của SEO, chỉ trùng tên.\n\n**Ví dụ dễ hiểu:** Như bản chú thích giúp người mới đọc được sơ đồ cửa hàng.\n\n**Ghi nhớ khi thi:** Sitemap ở đây = **quy tắc đọc trang**, không phải SEO.\n\n📚 **Tài liệu:** [SFMC Tips #354 · Getting Started with Sitemap Builder](https://medium.com/@marketingcloudtips/personalization-getting-started-with-sitemap-builder-14de4ce41e43) · [Developer Guide · Get Started with Site Mapping](https://developer.salesforce.com/docs/marketing/personalization/guide/sitemapping-getting-started.html)"
+ },
+ {
+  "id": 639,
+  "section": "Decisions, Experiences and Channels",
+  "examSection": "experiences",
+  "question": "A marketer opens Web Personalization Manager (WPM) to create an experience. An existing Personalization Point does not appear in the list. The Web SDK works, and the marketer has the right permissions.\nWhat should the consultant check?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Whether the Point is connected to a Marketing Cloud Next email"
+   },
+   {
+    "letter": "B",
+    "text": "Whether the Point has at least one completed Experiment"
+   },
+   {
+    "letter": "C",
+    "text": "Whether the Point uses a real-time graph in the same data space"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Whether the Point uses a real-time graph in the same data space",
+  "explanation": "Option C is correct. WPM lists only Points that use a real-time graph in the matching data space. Option B is wrong because an Experiment is optional. Option A is wrong because web experiences do not depend on an email.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMarketer mở **WPM** để tạo trải nghiệm nhưng **không thấy Point đã có** trong danh sách. Web SDK chạy tốt và đủ quyền. Nên kiểm tra gì?\n\n**Vì sao chọn \"Point có dùng Profile Data Graph thời gian thực, cùng data space không\":**\n- WPM **chỉ liệt kê** Point có real-time graph trong cùng data space.\n\n**Vì sao loại các phương án khác:**\n- \"Point đã nối với email MCN chưa\": Trải nghiệm web không phụ thuộc email.\n- \"Point đã có Experiment hoàn tất chưa\": Experiment không bắt buộc.\n\n**Ví dụ dễ hiểu:** Danh bạ chỉ hiện số cùng tổng đài đang trực tuyến.\n\n**Ghi nhớ khi thi:** WPM không thấy Point → **real-time graph + đúng data space**.\n\n📚 **Tài liệu:** [Partner Workshop · Web Personalization Experiences](https://partnerworkshops.salesforce.com/workshops/salesforce-personalization/personalization-experiences.html)"
+ },
+ {
+  "id": 640,
+  "section": "Foundations and Architecture",
+  "examSection": "foundations",
+  "question": "Cloud Kicks shows recommended shoes on its home page. The brand team wants larger images and a new button color. The products and their order must stay the same.\nWhat should the consultant change?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The Item Data Graph"
+   },
+   {
+    "letter": "B",
+    "text": "The Recommender's sort criteria"
+   },
+   {
+    "letter": "C",
+    "text": "The Experience Template"
+   }
+  ],
+  "answer": "C",
+  "answerText": "The Experience Template",
+  "explanation": "Option C is correct. The template controls the HTML and design, so it can change without touching product selection. Option B would change the order of the products, which the brand team wants to keep. Option A holds product data and does not control button color or image size on the page.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCloud Kicks hiển thị giày gợi ý ở trang chủ. Đội thương hiệu muốn **ảnh to hơn và đổi màu nút**, nhưng **sản phẩm và thứ tự phải giữ nguyên**. Cần sửa gì?\n\n**Vì sao chọn \"Experience Template\":**\n- Template quyết định HTML và thiết kế, nên sửa được mà **không đụng vào cách chọn sản phẩm**.\n\n**Vì sao loại các phương án khác:**\n- \"Item Data Graph\": Nơi chứa dữ liệu sản phẩm, không quyết định màu nút hay cỡ ảnh.\n- \"Tiêu chí sắp xếp của Recommender\": Sửa chỗ này sẽ đổi thứ tự sản phẩm, trái yêu cầu.\n\n**Ví dụ dễ hiểu:** Muốn đổi khung tranh thì thay khung, không cần vẽ lại tranh.\n\n**Ghi nhớ khi thi:** Chỉ đổi giao diện → **Experience Template**.\n\n📚 **Tài liệu:** [SFMC Tips #381 · Switch Hero Banners Using Affinity](https://medium.com/@marketingcloudtips/personalization-switch-hero-banners-using-affinity-6aec8cf0fca4) · [SFMC Tips #175 · Understanding the Basics of Personalization](https://medium.com/@marketingcloudtips/marketing-cloud-next-understanding-the-basics-of-personalization-8bc5141ab807)"
+ }
+]

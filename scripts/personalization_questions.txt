@@ -1,0 +1,906 @@
+# The 60 self-written Personalization practice questions. Read by personalization_to_quiz.py.
+# #= section | type (concept, scenario)   Q question   R right option   1 2 wrong options
+# E explanation, {R} {1} {2} = the option letters   VQ question in Vietnamese   T terms
+# VR right option : why   V1 V2 wrong options : why   X example   M to remember   S source keys
+# (the keys of the map in quiz-app/learn/personalization.html). " ;; " starts a new line.
+
+#= foundations | concept
+Q What best describes Salesforce Personalization?
+R A real-time decisioning app on Data 360 that serves several channels
+1 An email-only feature of Marketing Cloud Next that inserts merge fields into messages at send time
+2 The new name of Marketing Cloud Personalization (Interaction Studio), with the same profiles and campaigns
+E {R} is correct. Salesforce Personalization runs on Data 360, uses its Data Graphs, and serves decisions to web, mobile app, email, Agentforce and the API. {1} describes only a small part of content personalization in Marketing Cloud Next. {2} is a common mix-up: the legacy product has its own architecture and is not the same product renamed.
+VQ Câu nào mô tả đúng nhất về **Salesforce Personalization**?
+T decisioning = ra quyết định hiển thị nội dung nào cho ai
+VR Một app ra quyết định thời gian thực trên Data 360, phục vụ nhiều kênh : Sản phẩm này đọc dữ liệu từ **Data Graph trong Data 360**. ;; Kết quả dùng được cho web, app, email, Agentforce và API.
+V1 Tính năng chỉ dành cho email, chèn merge field lúc gửi : Đây chỉ là một phần nhỏ của việc cá nhân hóa nội dung trong MCN. Từ khóa sai: **"email-only"**.
+V2 Tên mới của Marketing Cloud Personalization (Interaction Studio) : Hai sản phẩm có kiến trúc khác nhau, không phải đổi tên.
+X Như một người tư vấn đứng sau mọi quầy: khách ghé quầy nào thì quầy đó hỏi người này nên đưa gì.
+M Salesforce Personalization = **chạy trên Data 360, đa kênh, thời gian thực**.
+S basics how 175
+
+#= foundations | scenario
+Q Northern Trail Outfitters (NTO) has used Marketing Cloud Personalization, formerly Interaction Studio, for years. It is now moving to Salesforce Personalization. The project manager assumes that the existing campaigns and Unified Customer Profiles will simply appear in the new app.
+What should the consultant explain?
+R The two products have separate architectures, so the solution must be set up on Data 360
+1 The campaigns appear automatically once both products are connected to the same website
+2 Only the profiles are shared; the campaigns must be exported from one product and imported into the other
+E {R} is correct. Salesforce Personalization does not share an architecture with the legacy product. It relies on Data 360 Data Graphs, Personalization Points, Decisions and Recommenders, so the solution has to be designed again. {1} is wrong because using the same website does not link the two products. {2} is wrong because the legacy profile store is not shared either.
+VQ NTO dùng Marketing Cloud Personalization (tên cũ Interaction Studio) nhiều năm, nay chuyển sang **Salesforce Personalization**. Quản lý dự án nghĩ campaign và hồ sơ khách hàng cũ sẽ **tự xuất hiện** trong app mới. Consultant nên giải thích thế nào?
+VR Hai sản phẩm có kiến trúc riêng, nên phải thiết lập trên Data 360 : App mới dùng **Data Graph, Point, Decision, Recommender**. Sản phẩm cũ có hồ sơ và campaign riêng. ;; Vì vậy cần thiết kế lại, không phải bật lên là có.
+V1 Campaign tự xuất hiện khi hai sản phẩm nối cùng một website : Dùng chung website không làm hai sản phẩm dùng chung cấu hình.
+V2 Hồ sơ dùng chung, chỉ cần export và import campaign : Kho hồ sơ của sản phẩm cũ cũng không dùng chung.
+X Chuyển từ nhà cũ sang nhà mới có bản vẽ khác: đồ đạc phải sắp xếp lại, không tự chạy sang.
+M MCP (cũ) và Salesforce Personalization (mới): **khác kiến trúc**.
+S 175 basics
+
+#= foundations | concept
+Q In Salesforce Personalization, which component filters and ranks the products that a customer sees?
+R Recommender
+1 Experience Template
+2 Personalization Point
+E {R} is correct. A Recommender uses the Profile and Item Data Graphs to filter and rank items. {1} only turns the returned data into HTML. {2} receives the personalization request and holds the Decisions, but it does not rank products itself.
+VQ Trong Salesforce Personalization, thành phần nào **lọc và xếp hạng sản phẩm** mà khách hàng nhìn thấy?
+VR Recommender : Recommender đọc Profile Data Graph và Item Data Graph để **lọc rồi xếp thứ tự** sản phẩm.
+V1 Experience Template : Chỉ biến dữ liệu trả về thành HTML, tức là lo phần nhìn.
+V2 Personalization Point : Là nơi nhận yêu cầu và chứa các Decision, không tự xếp hạng sản phẩm.
+X Point là quầy tiếp tân, Recommender là người chọn hàng, Template là người bày hàng.
+M Xếp hạng sản phẩm → **Recommender**.
+S 175 thExplore
+
+#= foundations | concept
+Q What is the difference between a Content Schema and an Experience Template?
+R The Content Schema defines the returned fields; the Experience Template defines their display
+1 The Content Schema defines the page layout; the Experience Template defines which customers qualify
+2 The Content Schema is used only for email; the Experience Template is used only for Agentforce
+E {R} is correct. A Content Schema, formerly called Response Template, sets the inputs of a Decision and the structure of the returned data. It does not depend on a channel. An Experience Template turns that data into a visible design. {1} is wrong because layout belongs to the template and eligibility belongs to Targeting Rules. {2} invents channel limits.
+VQ **Content Schema** khác **Experience Template** ở điểm nào?
+VR Schema quy định các field trả về; Template quy định cách hiển thị : Content Schema (tên cũ: Response Template) là **khuôn dữ liệu**, dùng lại được cho nhiều kênh. ;; Experience Template là **khuôn giao diện**.
+V1 Schema quy định bố cục trang; Template quy định khách nào đủ điều kiện : Bố cục là việc của Template. Khách nào đủ điều kiện là việc của Targeting Rule.
+V2 Schema chỉ cho email; Template chỉ cho Agentforce : Không có giới hạn kênh như vậy.
+X Schema là danh sách nguyên liệu, Template là cách bày món ra đĩa.
+M Schema = **dữ liệu gì**; Template = **trông thế nào**.
+S schema 381
+
+#= foundations | scenario
+Q Cloud Kicks shows recommended shoes on its home page. The brand team wants larger images and a new button color. The products and their order must stay the same.
+What should the consultant change?
+R The Experience Template
+1 The Recommender's sort criteria
+2 The Item Data Graph
+E {R} is correct. The template controls the HTML and design, so it can change without touching product selection. {1} would change the order of the products, which the brand team wants to keep. {2} holds product data and does not control button color or image size on the page.
+VQ Cloud Kicks hiển thị giày gợi ý ở trang chủ. Đội thương hiệu muốn **ảnh to hơn và đổi màu nút**, nhưng **sản phẩm và thứ tự phải giữ nguyên**. Cần sửa gì?
+VR Experience Template : Template quyết định HTML và thiết kế, nên sửa được mà **không đụng vào cách chọn sản phẩm**.
+V1 Tiêu chí sắp xếp của Recommender : Sửa chỗ này sẽ đổi thứ tự sản phẩm, trái yêu cầu.
+V2 Item Data Graph : Nơi chứa dữ liệu sản phẩm, không quyết định màu nút hay cỡ ảnh.
+X Muốn đổi khung tranh thì thay khung, không cần vẽ lại tranh.
+M Chỉ đổi giao diện → **Experience Template**.
+S 381 175
+
+#= foundations | concept
+Q A customer opens a page that has a product recommendation. Which sequence describes what happens?
+R The Point receives the request, a Decision is chosen, the Recommender selects products, the template displays them
+1 The template chooses the products, the Recommender displays them, and the Personalization Point stores the result
+2 The Recommender calls the page, the page chooses a Decision, and the Item Data Graph displays the products
+E {R} is correct. The request goes to the Point, which reads the customer's Profile Data Graph and evaluates its Decisions. The chosen Decision uses a Recommender to pick items from the Item Data Graph, and a template or JavaScript displays the response. {1} and {2} swap the roles of selection, data and display.
+VQ Khách mở một trang có khu gợi ý sản phẩm. **Trình tự nào đúng**?
+VR Point nhận yêu cầu → chọn Decision → Recommender chọn sản phẩm → Template hiển thị : Đây là đúng thứ tự: **hỏi → quyết định → chọn hàng → hiển thị**. ;; Point đọc Profile Data Graph để biết khách là ai trước khi xét các Decision.
+V1 Template chọn sản phẩm, Recommender hiển thị, Point lưu kết quả : Đảo vai trò của Template và Recommender.
+V2 Recommender gọi trang, trang chọn Decision, Item Data Graph hiển thị : Trang là bên gửi yêu cầu. Data Graph chỉ chứa dữ liệu.
+X Khách gọi món, quản lý chọn thực đơn phù hợp, bếp nấu, phục vụ bưng ra.
+M **Point → Decision → Recommender → Template**.
+S 175 how thExplore
+
+#= foundations | scenario
+Q Universal Containers wants its website to greet known customers with their first name and loyalty tier. It needs no recommendations or banners. The team wants the option whose decisions do not count toward Salesforce Personalization credits.
+Which Content Schema type should the consultant use?
+R Profile Data
+1 Recommendations
+2 Dynamic Content
+E {R} is correct. A Profile Data schema returns merge field data from the customer's profile, and Salesforce states that these decisions do not count toward Salesforce Personalization credit consumption. {1} is for items chosen by a Recommender. {2} is for rule-based content such as banners and popups, which is not needed here.
+VQ Universal Containers muốn website chào khách quen bằng **tên và hạng thành viên**. Không cần gợi ý hay banner. Đội muốn loại có decision **không tính vào credit** của Salesforce Personalization. Nên dùng loại Content Schema nào?
+T loyalty tier = hạng thành viên
+VR Profile Data : Loại này chỉ trả về **dữ liệu trong hồ sơ khách**. ;; Salesforce ghi rõ decision loại Profile Data **không tính vào mức tiêu thụ credit** của Salesforce Personalization.
+V1 Recommendations : Dành cho danh sách sản phẩm do Recommender chọn.
+V2 Dynamic Content : Dành cho nội dung theo quy tắc như banner, popup. Đề không cần.
+X Chỉ cần đọc tên trên thẻ thành viên thì không phải nhờ người tư vấn chọn hàng.
+M Chỉ lấy dữ liệu hồ sơ, không tính credit → **Profile Data**.
+S schema
+
+#= foundations | scenario
+Q A company wants to use Salesforce Personalization only in email and Agentforce. Its expected volume fits within 1 million credits, and it has no plan for high-volume web or mobile use.
+Which license fits this need best?
+R Personalization Card
+1 Personalization License
+2 A Data 360 license on its own
+E {R} is correct. The Personalization Card is meant for email, Agentforce, Sales, Service and Loyalty, and includes 1 million credits. {1} is the full version for high-volume web and mobile apps with 50 million credits, more than this company needs. {2} is required as the base, but it does not provide this entitlement by itself.
+VQ Một công ty chỉ dùng Salesforce Personalization cho **email và Agentforce**, lượng dùng nằm trong **1 triệu credit**, không có kế hoạch cho web hay app lưu lượng lớn. Loại license nào hợp nhất?
+VR Personalization Card : Dành cho **email, Agentforce, Sales, Service, Loyalty**, kèm 1 triệu credit.
+V1 Personalization License : Bản đầy đủ cho web và app lưu lượng lớn, kèm 50 triệu credit. Thừa so với nhu cầu.
+V2 Chỉ license Data 360 : Data 360 là nền bắt buộc phải có, nhưng riêng nó chưa đủ quyền dùng ở đây.
+X Đi làm gần nhà thì mua vé tháng xe buýt, không cần thuê cả chiếc xe.
+M Email, Agentforce, lượng nhỏ → **Card**; web, app lưu lượng lớn → **License**.
+S license
+
+#= foundations | concept
+Q What is a Personalization Point?
+R The unit that receives personalization requests and holds the Decisions
+1 A fixed position on a web page that is defined with a CSS selector
+2 A score that shows how interested a customer is in each product category
+E {R} is correct. A channel calls the Point, and the Point evaluates its Decisions against the customer's profile. {1} is wrong because the position on the page is set separately, for example in Web Personalization Manager. {2} describes an affinity score.
+VQ **Personalization Point** là gì?
+VR Đơn vị nhận yêu cầu cá nhân hóa và chứa các Decision : Kênh nào cần nội dung thì **gọi vào Point**. Point xét các Decision rồi trả kết quả.
+V1 Một vị trí cố định trên trang, xác định bằng CSS selector : Vị trí trên trang được đặt riêng, ví dụ trong WPM. Chữ "Point" dễ làm bạn chọn nhầm.
+V2 Điểm số cho biết khách quan tâm một danh mục đến đâu : Đó là **affinity score**.
+X Point giống số tổng đài: nhiều nơi cùng gọi vào, không phải là chỗ đặt điện thoại.
+M Point = **nơi nhận yêu cầu**, không phải vị trí hiển thị.
+S point 175
+
+#= data | concept
+Q Which statement correctly compares a Profile Data Graph with an Item Data Graph?
+R The Profile Data Graph describes customers; the Item Data Graph describes what can be recommended
+1 The Profile Data Graph holds product prices; the Item Data Graph holds customer emails
+2 Both hold the same data, but the Item Data Graph is used only for reports
+E {R} is correct. The Profile Data Graph answers "recommend to whom", and the Item Data Graph answers "recommend what". A Recommender needs both. {1} reverses the two. {2} is wrong because the Item Data Graph is the source of the recommended items.
+VQ So sánh nào giữa **Profile Data Graph** và **Item Data Graph** là đúng?
+VR Profile mô tả khách hàng; Item mô tả sản phẩm hoặc nội dung có thể gợi ý : Profile trả lời **"gợi ý cho ai"**. ;; Item trả lời **"gợi ý cái gì"**. Recommender cần cả hai.
+V1 Profile chứa giá sản phẩm; Item chứa email khách : Ngược hoàn toàn.
+V2 Hai graph chứa cùng dữ liệu, Item chỉ dùng cho báo cáo : Item Data Graph là nguồn sản phẩm để gợi ý.
+X Người bán giỏi cần biết hai thứ: khách là ai và trong kho có gì.
+M Profile = **ai**; Item = **cái gì**.
+S graphs 175
+
+#= data | scenario
+Q Cloud Kicks wants to use an Objective-Based Recommender on its website. The team has built a standard Profile Data Graph that refreshes once a day and an Item Data Graph with products.
+What must the consultant change?
+R Use a Real-Time Profile Data Graph
+1 Change the Item Data Graph to use Unified Individual as its root
+2 Shorten the refresh of the standard Profile Data Graph to every four hours
+E {R} is correct. Objective-Based Recommenders require a Real-Time Profile Data Graph with engagement history. {1} is wrong because the Item Data Graph is rooted in the item, such as Goods Product. {2} still leaves a standard graph, which does not meet the requirement.
+VQ Cloud Kicks muốn dùng **Objective-Based Recommender** trên website. Hiện có Profile Data Graph loại **standard, làm mới mỗi ngày**, và Item Data Graph chứa sản phẩm. Phải thay đổi gì?
+VR Dùng Real-Time Profile Data Graph : Objective-Based **bắt buộc** có Real-Time Profile Data Graph kèm lịch sử tương tác.
+V1 Đổi gốc của Item Data Graph sang Unified Individual : Gốc của Item Data Graph phải là sản phẩm, ví dụ Goods Product.
+V2 Rút lịch làm mới của graph standard xuống 4 giờ : Làm mới nhanh hơn vẫn là graph standard.
+X Muốn xem trực tiếp trận đấu thì phải mở kênh trực tiếp, không phải xem bản tin phát lại thường xuyên hơn.
+M Objective-Based → **Real-Time Profile Data Graph**.
+S thExplore 175
+
+#= data | concept
+Q Which root Data Model Object (DMO) is used for a Profile Data Graph that must show one combined view of each customer?
+R Unified Individual
+1 Goods Product
+2 Website Engagement
+E {R} is correct. Unified Individual is created by Identity Resolution and represents one person across sources, so it is the root for a combined customer view. {1} is a root for an Item Data Graph. {2} holds behavior and is added as a related object.
+VQ Profile Data Graph cần cho **một góc nhìn hợp nhất về mỗi khách hàng**. DMO gốc (root) là gì?
+T DMO = đối tượng dữ liệu đã chuẩn hóa trong Data 360
+VR Unified Individual : Do Identity Resolution tạo ra, đại diện cho **một người gộp từ nhiều nguồn**.
+V1 Goods Product : Là gốc của Item Data Graph.
+V2 Website Engagement : Chứa hành vi trên web, được nối vào graph như đối tượng liên quan.
+X Gốc cây là con người; hành vi và email là cành.
+M Profile Data Graph → gốc **Unified Individual**.
+S 96 graphs 375
+
+#= data | scenario
+Q An admin is creating a Profile Data Graph. Unified Individual is not in the list of DMOs that can be chosen as the root.
+What is the most likely cause?
+R Identity Resolution has not been run
+1 No Item Data Graph exists in the data space
+2 The Web SDK has not been installed on the website
+E {R} is correct. Unified Individual exists only after an Identity Resolution ruleset has run. {1} is wrong because the two graphs are created independently. {2} is wrong because unified profiles can come from CRM data alone, without a website.
+VQ Admin đang tạo Profile Data Graph nhưng **không thấy Unified Individual** trong danh sách DMO gốc. Nguyên nhân dễ xảy ra nhất là gì?
+VR Chưa chạy Identity Resolution : Unified Individual chỉ có **sau khi ruleset Identity Resolution chạy**.
+V1 Chưa có Item Data Graph : Hai loại graph tạo độc lập với nhau.
+V2 Chưa cài Web SDK : Dữ liệu CRM cũng đủ để tạo hồ sơ hợp nhất, không cần website.
+X Chưa gộp danh sách thì chưa thể có danh sách gộp để chọn.
+M Thiếu Unified Individual → **chạy Identity Resolution**.
+S 96
+
+#= data | scenario
+Q NTO shows recommendations on its website. The product name appears, but the price is always missing. The price field has been added to the Content Schema, and the Goods Product DMO contains prices.
+What should the consultant check next?
+R Whether the price field is included in the Item Data Graph
+1 Whether the customer has a price affinity score
+2 Whether the Decision has the highest priority on the Point
+E {R} is correct. For a Recommendations schema, the returned fields must be in both the Content Schema and the Item Data Graph. {1} is wrong because affinity is a customer interest score and does not supply product fields. {2} is wrong because the product name already appears, so the Decision is being used.
+VQ NTO hiển thị gợi ý trên web: **có tên sản phẩm nhưng luôn thiếu giá**. Field giá đã có trong Content Schema và DMO Goods Product có dữ liệu giá. Nên kiểm tra gì tiếp?
+VR Field giá đã có trong Item Data Graph chưa : Field trả về phải có ở **cả hai nơi**: Content Schema và Item Data Graph.
+V1 Khách có affinity về giá chưa : Affinity là điểm quan tâm của khách, không cung cấp field sản phẩm.
+V2 Decision có ưu tiên cao nhất không : Tên sản phẩm đã hiện, nghĩa là Decision đang chạy.
+X Thực đơn có in cột giá, nhưng kho không gửi giá lên thì cột đó vẫn trống.
+M Field gợi ý phải có trong **Schema và Item Data Graph**.
+S 383 377
+
+#= data | scenario
+Q Universal Containers has CRM contacts and anonymous web visitors in Data 360. After a visitor enters a customer ID, the website sends that ID as a Party Identification event. The CRM contacts also have the customer ID mapped to Party Identification.
+How should the consultant join the web and CRM profiles?
+R Create an Identity Resolution match rule on Party Identification
+1 Create a targeting rule on the Personalization Point that compares the two customer IDs
+2 Add both profiles to the same Item Data Graph and refresh the graph
+E {R} is correct. The customer ID is the bridge between the two sources, and a Party Identification match rule joins them when number, type and name match. {1} decides which content is shown and does not merge profiles. {2} is wrong because an Item Data Graph holds products, not identities.
+VQ Universal Containers có contact từ CRM và khách ẩn danh từ web. Khi khách nhập **customer ID**, web gửi ID đó dưới dạng Party Identification. CRM cũng đã map customer ID vào Party Identification. Làm sao **gộp hồ sơ web và CRM**?
+T Party Identification = DMO chứa các mã định danh của một người
+VR Tạo match rule của Identity Resolution trên Party Identification : Customer ID là **cầu nối** giữa hai nguồn. ;; Loại (type) và tên (name) của mã phải **giống nhau ở cả hai nguồn** thì mới khớp.
+V1 Tạo targeting rule trên Point để so hai customer ID : Targeting rule chọn nội dung, không gộp hồ sơ.
+V2 Đưa hai hồ sơ vào cùng một Item Data Graph : Item Data Graph chứa sản phẩm.
+X Hai quyển sổ ghi cùng số căn cước thì biết là một người.
+M Gộp web và CRM bằng mã khách → **match rule Party Identification**.
+S 372
+
+#= data | scenario
+Q A developer sends the visitor's email from the website with the Web SDK. The events arrive in Data 360, but the web profile and the CRM contact with the same email are still separate.
+What explains this?
+R The data must also be mapped, and Identity Resolution must run
+1 Profiles are unified only when the visitor makes a purchase on the website
+2 The Recommender has not finished processing the visitor's email address
+E {R} is correct. The Web SDK only delivers the data. Mapping to Contact Point Email and a matching Identity Resolution rule are what join the profiles. {1} invents a purchase condition. {2} is wrong because Recommenders select items and play no part in identity.
+VQ Developer gửi **email của khách từ website** bằng Web SDK. Dữ liệu đã vào Data 360, nhưng hồ sơ web và contact CRM có cùng email **vẫn tách rời**. Vì sao?
+VR Dữ liệu còn phải được map, và Identity Resolution phải chạy : Web SDK chỉ **chuyển dữ liệu**. ;; Cần map vào Contact Point Email rồi để **Identity Resolution** gộp.
+V1 Chỉ gộp khi khách mua hàng : Không có điều kiện này.
+V2 Recommender chưa xử lý xong email : Recommender chọn sản phẩm, không liên quan đến định danh.
+X Nộp hồ sơ vào văn phòng chưa có nghĩa là đã có người ghép hai hồ sơ làm một.
+M Gửi định danh → **map → Identity Resolution** mới gộp.
+S 357 372
+
+#= data | scenario
+Q A marketer sends a daily email at 9:00 AM with merge fields from a standard Data Graph. The Data Graph refreshes every day at 11:00 AM. Customers complain that the email shows old information.
+What should the consultant recommend?
+R Schedule the Data Graph refresh to finish before the flow sends the email
+1 Move the email to a new Personalization Point with a higher priority
+2 Add a fallback Recommender to the email
+E {R} is correct. An email uses the data from the graph's latest refresh, so the 9:00 AM send reads data from the day before. Aligning the schedules fixes the cause. {1} and {2} change which content is chosen, not how fresh the data is.
+VQ Email gửi lúc **9 giờ sáng**, lấy merge field từ Data Graph loại standard. Graph làm mới lúc **11 giờ sáng**. Khách phàn nàn email hiện **thông tin cũ**. Nên làm gì?
+VR Đặt lịch để graph làm mới xong trước khi flow gửi email : Email dùng dữ liệu của **lần làm mới gần nhất**, nên lúc 9 giờ vẫn là dữ liệu hôm trước.
+V1 Chuyển email sang Point mới có ưu tiên cao hơn : Ưu tiên quyết định chọn nội dung nào, không làm dữ liệu mới hơn.
+V2 Thêm fallback Recommender : Dùng khi thiếu sản phẩm gợi ý.
+X Báo in xong lúc 11 giờ mà phát lúc 9 giờ thì chỉ có báo hôm qua.
+M Email cũ dữ liệu → xem **lịch làm mới graph và giờ chạy flow**.
+S 96
+
+#= data | scenario
+Q A consultant tests identity on a new device. The Real-Time Data Graph shows the CRM ID and the new device ID in one profile. A query on the unified link DMO does not show the new device yet.
+What is the best explanation?
+R The DMO is updated only by the next standard Identity Resolution run
+1 Real-time Identity Resolution failed, so the ruleset must be deleted and created again
+2 The new device ID was rejected because it belongs to an anonymous visitor
+E {R} is correct. Real-time and standard Identity Resolution run side by side. The real-time result appears in the real-time graph first, and the DMO is updated by the next standard run. {1} is wrong because the graph already shows a successful match. {2} is wrong because the device ID is in the unified profile.
+VQ Consultant thử định danh trên thiết bị mới. **Real-Time Data Graph đã có** CRM ID và device ID mới trong một hồ sơ, nhưng truy vấn DMO liên kết **chưa thấy** thiết bị mới. Giải thích nào đúng nhất?
+VR DMO chỉ được cập nhật ở lần chạy Identity Resolution tiêu chuẩn kế tiếp : Hai loại Identity Resolution **chạy song song**. Kết quả thời gian thực hiện ở graph trước.
+V1 Identity Resolution thời gian thực bị lỗi, phải tạo lại ruleset : Graph đã khớp, tức là đang chạy đúng.
+V2 Device ID bị từ chối vì là khách ẩn danh : ID đó đã nằm trong hồ sơ gộp.
+X Bảng điện tử báo ngay, còn sổ cái đến cuối ngày mới ghi.
+M Real-time thấy ở **graph trước**, DMO **đợi lần chạy chuẩn**.
+S 376
+
+#= data | concept
+Q During initial setup, an org plans to use Salesforce Personalization in two data spaces. What must the admin do with the Foundational Data?
+R Deploy it to each data space that will be used
+1 Deploy it once to the default data space, which covers all others
+2 Skip it, because the Foundational Data is needed only for Agentforce
+E {R} is correct. The foundational setup creates the DMOs and Calculated Insights that Personalization needs, such as Personalization Point, Decision and Log, and it is deployed per data space. {1} would leave the second data space without them. {2} is wrong because these objects support all channels.
+VQ Khi thiết lập ban đầu, org định dùng Salesforce Personalization ở **hai data space**. Admin phải làm gì với **Foundational Data**?
+T data space = vùng tách dữ liệu trong Data 360
+VR Deploy vào từng data space sẽ dùng : Bước này tạo các **DMO và Calculated Insight nền** (Point, Decision, Log…), và phải làm **riêng cho từng data space**.
+V1 Deploy một lần vào data space mặc định : Data space thứ hai sẽ thiếu các đối tượng nền.
+V2 Bỏ qua vì chỉ cần cho Agentforce : Mọi kênh đều cần.
+X Mở hai chi nhánh thì chi nhánh nào cũng phải lắp điện nước.
+M Foundational Data → **từng data space**.
+S 176
+
+#= data | scenario
+Q An analyst at Cloud Kicks must view Personalization analytics. The analyst must not configure Recommenders, Points or Decisions.
+Which permission set should the admin assign?
+R Personalization Intelligence User
+1 Personalization Admin
+2 Data Cloud Architect with read access
+E {R} is correct. This permission set is for viewing analytics, so it follows the least-privilege principle. {1} gives full configuration access. {2} is for setting up and managing Data 360 and gives far more than the analyst needs.
+VQ Một analyst cần **xem số liệu** Personalization nhưng **không được cấu hình** Recommender, Point hay Decision. Nên gán permission set nào?
+VR Personalization Intelligence User : Dành cho việc **xem analytics**, đúng nguyên tắc cấp quyền tối thiểu.
+V1 Personalization Admin : Có toàn quyền cấu hình.
+V2 Data Cloud Architect : Quyền thiết lập Data 360, vượt xa nhu cầu.
+X Người xem báo cáo thì không cần chìa khóa phòng máy.
+M Chỉ xem số liệu → **Intelligence User**.
+S 176
+
+#= signals | concept
+Q In Salesforce Personalization, what is the purpose of a sitemap?
+R To tell the Web SDK how to recognize pages, products and actions
+1 To help search engines find and index every page of the website
+2 To store the HTML of each personalized banner
+E {R} is correct. A sitemap is a set of rules that maps the website to data the Web SDK can send. {1} describes an SEO sitemap, which has the same name but another purpose. {2} is the job of an Experience Template.
+VQ Trong Salesforce Personalization, **sitemap** dùng để làm gì?
+VR Cho Web SDK biết cách nhận ra trang, sản phẩm và hành động : Sitemap là **bộ quy tắc đọc website**: đây là trang gì, sản phẩm nào, khách vừa làm gì.
+V1 Giúp công cụ tìm kiếm index website : Đó là sitemap của SEO, chỉ trùng tên.
+V2 Lưu HTML của từng banner : Đó là việc của Experience Template.
+X Như bản chú thích giúp người mới đọc được sơ đồ cửa hàng.
+M Sitemap ở đây = **quy tắc đọc trang**, không phải SEO.
+S 354 dev
+
+#= signals | scenario
+Q A sitemap reads the product price with a CSS selector that contains `nth-child(3)`. After a small page redesign, price data stops arriving.
+What should the consultant recommend?
+R Read the price from a stable `data-*` attribute or element ID
+1 Change the resolver's output type from Number to Text
+2 Send the price in the Identity event together with the email
+E {R} is correct. A position-based selector breaks when elements move, while a stable attribute or ID survives design changes. {1} changes the format of the value but does not help the resolver find it. {2} is wrong because an Identity event describes the person, not a product.
+VQ Sitemap đọc giá sản phẩm bằng CSS selector có `nth-child(3)`. Sau khi trang **sửa giao diện nhẹ**, dữ liệu giá không về nữa. Nên khuyên gì?
+T resolver = cách lấy một giá trị từ trang
+VR Đọc giá từ thuộc tính `data-*` hoặc ID ổn định : `nth-child` phụ thuộc **vị trí** của phần tử nên giao diện đổi là hỏng. Thuộc tính hoặc ID ổn định thì không.
+V1 Đổi kiểu dữ liệu từ Number sang Text : Chỉ đổi định dạng, không giúp tìm ra giá.
+V2 Gửi giá trong Identity event : Identity event mô tả con người, không phải sản phẩm.
+X Tìm bạn theo tên chắc hơn là "người ngồi ghế thứ ba".
+M Tránh `nth-child` → dùng **`data-*` hoặc ID**.
+S 356
+
+#= signals | scenario
+Q NTO sends an Add to Cart event whenever a visitor clicks the button. Reports show more cart events than real carts, because some clicks fail when the product is out of stock.
+What is the best way to improve accuracy?
+R Send the event after the site confirms that the item was added
+1 Send the event on page load of every product detail page
+2 Lower the affinity weight of the Add to Cart signal by half
+E {R} is correct. A click shows intent but does not prove that the action succeeded. Sending the event after confirmation records only real additions. {1} would add even more false events. {2} changes the effect on scores, but the data stays wrong.
+VQ NTO gửi event Add to Cart **mỗi khi khách bấm nút**. Báo cáo có nhiều event hơn số giỏ hàng thật, vì có lần bấm bị lỗi do **hết hàng**. Cách nào giúp số liệu đúng hơn?
+T data layer = lớp dữ liệu mà website tự ghi ra để công cụ khác đọc
+VR Gửi event sau khi web xác nhận đã thêm hàng : Lấy từ **data layer hoặc application event**. ;; Bấm nút **không chứng minh** là thêm thành công. Hãy đợi website xác nhận.
+V1 Gửi event khi tải mỗi trang sản phẩm : Tạo thêm nhiều event sai.
+V2 Giảm trọng số affinity của Add to Cart : Dữ liệu vẫn sai, chỉ ảnh hưởng ít hơn.
+X Bấm chuông cửa không có nghĩa là đã vào nhà.
+M Event quan trọng → gửi khi **hành động đã thành công**.
+S 361
+
+#= signals | scenario
+Q The Purchase event is linked to the page load of the order confirmation page. Some customers reload that page, and revenue is counted twice.
+What should the consultant do?
+R Deduplicate the Purchase event by order ID
+1 Turn off the Purchase event and count checkout page views
+2 Set the session length of the Real-Time Data Graph to zero
+E {R} is correct. Each reload sends the event again, and the order ID identifies events for the same order. {1} is wrong because a checkout view does not mean that an order was placed. {2} is wrong because session length does not stop repeated events.
+VQ Event Purchase gắn với lúc **tải trang xác nhận đơn**. Có khách **tải lại trang** nên doanh thu bị **tính hai lần**. Nên làm gì?
+T deduplicate = loại bản trùng
+VR Loại trùng event Purchase theo order ID : Mỗi lần tải lại là một lần gửi. **Order ID** cho biết các event đó thuộc cùng một đơn.
+V1 Tắt Purchase, đếm lượt xem trang checkout : Xem trang checkout chưa chắc đã đặt hàng.
+V2 Đặt thời lượng phiên của graph bằng 0 : Không ngăn được event gửi lặp.
+X Một hóa đơn in hai bản vẫn chỉ là một lần mua, cứ nhìn số hóa đơn.
+M Purchase trùng do tải lại → **lọc theo order ID**.
+S 361
+
+#= signals | scenario
+Q After the Web SDK is installed, Event Monitor shows no events. There are no JavaScript errors, and the page type matches.
+What should the consultant check first?
+R Whether the visitor has given consent to tracking
+1 Whether the Recommender has a fallback
+2 Whether the Experience Template has been activated
+E {R} is correct. You can check it with `getConsents()`. The SDK does not track before consent is given, so missing consent is a common reason for no events. {1} and {2} affect which content is returned or displayed. They do not stop events from being collected.
+VQ Đã cài Web SDK nhưng Event Monitor **không có event nào**. Không có lỗi JavaScript và page type khớp. Nên kiểm tra gì **trước tiên**?
+T consent = sự đồng ý cho theo dõi
+VR Khách đã đồng ý cho theo dõi chưa : Kiểm tra bằng `getConsents()`. ;; SDK **không theo dõi khi chưa có consent**, nên đây là chỗ hay gặp nhất.
+V1 Recommender có fallback chưa : Ảnh hưởng đến sản phẩm trả về, không ảnh hưởng đến việc thu event.
+V2 Experience Template đã activate chưa : Ảnh hưởng đến hiển thị.
+X Chưa ký giấy đồng ý thì camera chưa được bật.
+M Không có event → **kiểm tra consent trước**.
+S 363 354
+
+#= signals | concept
+Q What is the difference between Schema.json from Sitemap Builder and a Content Schema?
+R Schema.json describes events sent from the website; a Content Schema describes the data a Decision returns
+1 Schema.json describes the data a Decision returns; a Content Schema describes events sent from the website
+2 They are the same file, exported from two different screens
+E {R} is correct. Schema.json belongs to data collection and is uploaded to the website connector. A Content Schema belongs to decisioning and is used by Points and Decisions. {1} reverses the two. {2} is wrong because they serve opposite directions of the data flow.
+VQ **Schema.json** của Sitemap Builder khác **Content Schema** ở điểm nào?
+VR Schema.json mô tả event gửi từ website; Content Schema mô tả dữ liệu Decision trả về : Schema.json là chiều **đi vào** (thu dữ liệu). Content Schema là chiều **đi ra** (trả nội dung).
+V1 Ngược lại : Đảo vai trò của hai loại.
+V2 Là cùng một file : Hai thứ phục vụ hai chiều dữ liệu khác nhau.
+X Một bên là mẫu phiếu nhập kho, một bên là mẫu phiếu xuất kho.
+M Schema.json = **vào**; Content Schema = **ra**.
+S 362 schema
+
+#= signals | concept
+Q Which statement about an Engagement Signal is correct?
+R It defines which ingested behavior Personalization uses
+1 It is the JavaScript call that sends a click from the website to Data 360
+2 It is a message sent to the customer after an engagement
+E {R} is correct. A signal can be used for training, affinity and measurement. It is defined on top of engagement data that already exists in Data 360, and it identifies the user, time, item and event. {1} describes a web event. {2} confuses the signal with an outgoing message.
+VQ Câu nào đúng về **Engagement Signal**?
+VR Xác định hành vi nào trong dữ liệu đã thu sẽ được Personalization dùng : Signal được định nghĩa **trên dữ liệu đã có** trong Data 360. ;; Nó cần bốn thứ: **người dùng, thời điểm, sản phẩm, event**.
+V1 Lệnh JavaScript gửi cú bấm từ website : Đó là web event.
+V2 Tin nhắn gửi cho khách sau khi tương tác : Signal không phải là tin nhắn.
+X Camera quay mọi thứ (event), còn signal là đoạn phim bạn chọn ra để phân tích.
+M Event = **web gửi gì**; Signal = **Personalization dùng gì**.
+S 379 pwRec
+
+#= signals | scenario
+Q A consultant has created an Add to Cart signal. When the consultant sets up a Calculated Affinity, that signal is not in the list. No error message appears.
+What is the most likely cause?
+R A field that the signal uses is missing from the Profile Data Graph
+1 The affinity already has a score above 100 for that category
+2 The website has no Experience Template for the cart page
+E {R} is correct. The fields used by the signal must be in the Profile Data Graph, and a missing field can hide the signal or its metric without an error. {1} is wrong because a score does not hide a signal. {2} is wrong because templates only display content.
+VQ Đã tạo signal Add to Cart, nhưng khi cấu hình **Calculated Affinity** thì **không thấy signal đó** trong danh sách và **không báo lỗi**. Nguyên nhân dễ xảy ra nhất?
+VR Profile Data Graph thiếu một field mà signal dùng : Các field của signal **phải có trong Profile Data Graph**. Thiếu thì signal không hiện, cũng không báo lỗi.
+V1 Affinity đã vượt 100 điểm : Điểm số không làm ẩn signal.
+V2 Trang giỏ hàng chưa có Experience Template : Template chỉ lo hiển thị.
+X Thiếu một giấy tờ thì tên bạn không có trong danh sách, và cũng không ai báo.
+M Không thấy signal hoặc metric → **kiểm tra field trong Profile Data Graph**.
+S 380 393
+
+#= signals | scenario
+Q Cloud Kicks wants a category affinity in which a purchase shows much stronger interest than a product view. A return should reduce the interest.
+How should the consultant configure the Calculated Affinity?
+R High positive weight for purchase, low positive for view, negative for return
+1 Give all three signals the same weight and sort the products by price
+2 Create a separate Profile Data Graph for each of the three signals
+E {R} is correct. An affinity adds or subtracts points per signal and groups them by a dimension such as category. {1} would treat a view, a purchase and a return the same way. {2} is unnecessary because one affinity can combine several signals from one graph.
+VQ Cloud Kicks muốn tính affinity theo danh mục: **mua hàng** phải thể hiện quan tâm mạnh hơn nhiều so với **xem sản phẩm**, còn **trả hàng** thì làm giảm. Cấu hình thế nào?
+VR Mua: trọng số dương cao; xem: dương thấp; trả hàng: âm : Affinity **cộng hoặc trừ điểm** theo từng signal rồi gộp theo danh mục.
+V1 Ba signal cùng trọng số và sắp sản phẩm theo giá : Như vậy trả hàng cũng được cộng như mua.
+V2 Tạo ba Profile Data Graph cho ba signal : Một affinity gộp được nhiều signal trong cùng một graph.
+X Thích món nào thì gọi lại (cộng nhiều), nhìn thực đơn (cộng ít), trả món (trừ điểm).
+M Affinity = **hành vi × trọng số**, có thể âm.
+S 380
+
+#= signals | concept
+Q A Calculated Affinity produces `raw_affinity_score` and `affinity_score`. Which statement is correct?
+R `raw_affinity_score` has no upper limit, and `affinity_score` runs from 0 to 100
+1 `raw_affinity_score` counts products, and `affinity_score` counts customers
+2 `raw_affinity_score` is used in email, and `affinity_score` is used on the web
+E {R} is correct. The raw score is the original total of points, while the other score is normalized. This makes the raw score more useful for finding the top category when several scaled scores are close or equal. {1} and {2} invent differences: both scores describe interest and neither is tied to a channel.
+VQ Calculated Affinity tạo ra `raw_affinity_score` và `affinity_score`. Câu nào đúng?
+VR `raw_affinity_score` không có trần, còn `affinity_score` được quy về thang 0 đến 100 : Raw là **tổng điểm gốc**. Điểm kia đã được **quy đổi về 0–100**. ;; Khi cần tìm danh mục đứng đầu, điểm raw giúp phân biệt rõ hơn.
+V1 Raw đếm sản phẩm, điểm kia đếm khách : Cả hai đều đo mức quan tâm.
+V2 Raw dùng cho email, điểm kia dùng cho web : Không gắn với kênh nào.
+X Tổng điểm cả năm và điểm quy về thang 100.
+M raw = **không giới hạn**; affinity_score = **0–100**.
+S 380
+
+#= recommenders | concept
+Q What is the main difference between a Rule-Based and an Objective-Based Recommender?
+R Rule-Based follows criteria set by the business; Objective-Based learns toward a goal
+1 Rule-Based works only in email; Objective-Based works only on the web
+2 Rule-Based always shows the same items to everyone; Objective-Based cannot use filters
+E {R} is correct. Rule-Based sorts by rules or insights such as Top Sellers, while Objective-Based learns from engagement. {1} is wrong because neither type is bound to one channel. {2} is wrong because profile filters can change Rule-Based results for each customer, and both types support filters.
+VQ Khác biệt chính giữa **Rule-Based** và **Objective-Based Recommender** là gì?
+VR Rule-Based theo tiêu chí doanh nghiệp đặt; Objective-Based học để đạt mục tiêu : Rule-Based xếp theo **quy tắc hoặc insight** (ví dụ Top Sellers). ;; Objective-Based **học từ hành vi** của khách.
+V1 Rule-Based chỉ cho email, Objective-Based chỉ cho web : Không loại nào bị bó vào một kênh.
+V2 Rule-Based luôn hiện giống nhau cho mọi người, Objective-Based không dùng filter được : Rule-Based vẫn khác nhau theo khách nếu có **profile filter**; cả hai loại đều có filter.
+X Rule-Based là bán theo danh sách sếp đưa; Objective-Based là người bán tự học gu của khách.
+M Quy tắc → **Rule-Based**; học theo mục tiêu → **Objective-Based**.
+S thExplore 175
+
+#= recommenders | scenario
+Q A new online store opens next week. It has very little customer behavior data and wants to show products in stock, sorted by a priority the merchandising team sets.
+Which approach should the consultant recommend?
+R A Rule-Based Recommender with an in-stock filter
+1 An Objective-Based Recommender that maximizes revenue
+2 An Experiment with two Objective-Based Recommenders
+E {R} is correct. Rule-Based needs no training or engagement history, and it can follow the team's priority. {1} needs engagement data and would choose by predicted value instead of the team's order. {2} has the same data problem twice.
+VQ Cửa hàng online mới mở **tuần sau**, **rất ít dữ liệu hành vi**. Muốn hiện sản phẩm còn hàng, xếp theo **mức ưu tiên do đội bán hàng đặt**. Nên chọn cách nào?
+VR Rule-Based Recommender kèm filter còn hàng : **Không cần huấn luyện**, chạy được ngay và theo đúng thứ tự đội bán hàng muốn.
+V1 Objective-Based tối đa doanh thu : Cần dữ liệu tương tác, và tự chọn theo dự đoán chứ không theo thứ tự của đội.
+V2 Experiment với hai Objective-Based : Vẫn thiếu dữ liệu, lại thiếu gấp đôi.
+X Nhân viên mới chưa biết khách thì cứ bán theo danh sách ưu tiên.
+M Ít dữ liệu, cần chạy nhanh, có thứ tự sẵn → **Rule-Based**.
+S thExplore
+
+#= recommenders | scenario
+Q A consultant creates an Objective-Based Recommender in a test org. The Real-Time Profile Data Graph is ready, but only one engagement activity has been recorded.
+What should the consultant do?
+R Collect more engagement data for the initial training
+1 Add more targeting rules to the Decision until the Recommender starts
+2 Change the Experience Template to show fewer products
+E {R} is correct. Salesforce requires at least three engagement activities before an Objective-Based Recommender can be trained. That is only the minimum, and good results need more. {1} limits which customers qualify and adds no training data. {2} changes the display only.
+VQ Tạo **Objective-Based Recommender** trong org thử nghiệm. Real-Time Profile Data Graph đã sẵn sàng nhưng mới có **một lượt tương tác**. Nên làm gì?
+VR Thu thêm dữ liệu tương tác cho lần huấn luyện đầu : Cần **ít nhất ba lượt tương tác** để huấn luyện. ;; **3 là mức tối thiểu** để bắt đầu; muốn kết quả tốt cần nhiều hơn.
+V1 Thêm targeting rule cho Decision : Chỉ thu hẹp nhóm khách, không thêm dữ liệu.
+V2 Sửa Experience Template cho hiện ít sản phẩm hơn : Chỉ đổi giao diện.
+X Muốn đoán gu ai đó thì phải thấy họ chọn vài lần đã.
+M Objective-Based cần **ít nhất 3 engagement**.
+S thExplore
+
+#= recommenders | scenario
+Q A news website wants to recommend the articles each reader is most likely to open. It does not sell products.
+Which built-in objective should the consultant choose?
+R Maximize Clicks
+1 Maximize Revenue
+2 Maximize Revenue with Promotions
+E {R} is correct. Maximize Clicks suits content such as articles, where a click is the desired result. {1} favors items that are likely to be bought and have high value, which does not apply here. {2} is for choosing the best offer for each person.
+VQ Website tin tức muốn gợi ý **bài viết mà mỗi độc giả dễ mở nhất**. Trang **không bán hàng**. Nên chọn mục tiêu có sẵn nào?
+VR Maximize Clicks : Hợp với bài viết, vì **lượt bấm** chính là kết quả mong muốn.
+V1 Maximize Revenue : Ưu tiên món dễ bán và giá trị cao. Trang không bán gì.
+V2 Maximize Revenue with Promotions : Dùng để chọn ưu đãi tốt nhất cho từng người.
+X Tòa soạn đo số người đọc, không đo số tiền trong giỏ.
+M Bài viết → **Maximize Clicks**; bán hàng → **Maximize Revenue**.
+S thBuild 175
+
+#= recommenders | scenario
+Q On a product detail page, NTO wants to show only products from the same category as the product being viewed.
+Which filter type should the consultant use?
+R Decision Context filter
+1 Static filter
+2 Profile Data Graph filter
+E {R} is correct. A Decision Context filter compares candidates with the current context, here the viewed product. {1} compares with a fixed value, so it would show the same category on every page. {2} compares with the customer's profile, such as past purchases, and not with the current page.
+VQ Ở trang chi tiết, NTO chỉ muốn hiện sản phẩm **cùng danh mục với sản phẩm đang xem**. Dùng loại filter nào?
+VR Decision Context filter : So với **bối cảnh hiện tại**, ở đây là sản phẩm đang xem.
+V1 Static filter : So với giá trị cố định, nên trang nào cũng ra cùng một danh mục.
+V2 Profile Data Graph filter : So với hồ sơ khách, ví dụ hàng đã mua.
+X "Lấy cho tôi món giống cái đang cầm trên tay."
+M Theo sản phẩm đang xem → **Decision Context**.
+S thExplore 175
+
+#= recommenders | scenario
+Q Customers complain that Cloud Kicks keeps recommending shoes they already bought.
+What should the consultant add to the Recommender?
+R An exclude filter based on purchases in the Profile Data Graph
+1 An include filter with a fixed price range for all the products
+2 A fallback Recommender that returns the current top sellers
+E {R} is correct. A Profile Data Graph filter compares each item with that customer's own history, so purchased products can be excluded. {1} does not know what the customer bought. {2} only fills empty places, and its top sellers could also be products the customer already owns.
+VQ Khách phàn nàn Cloud Kicks **cứ gợi ý giày họ đã mua**. Nên thêm gì vào Recommender?
+VR Filter loại trừ dùng dữ liệu mua hàng trong Profile Data Graph : Filter này so từng sản phẩm với **lịch sử của chính khách đó**.
+V1 Filter bao gồm theo một mức giá cố định : Không biết khách đã mua gì.
+V2 Fallback Recommender trả về hàng bán chạy : Chỉ lấp chỗ trống, vẫn có thể ra món đã mua.
+X Người bán nhớ bạn đã mua đôi này rồi nên không mời lại.
+M Loại hàng đã mua → **Exclude + Profile Data Graph filter**.
+S thExplore 175
+
+#= recommenders | scenario
+Q A page must always show four products. With a strict category filter, the main Recommender sometimes finds only two.
+What should the consultant configure?
+R A fallback Recommender
+1 A second Decision with a lower priority
+2 A longer lookback period on the affinity
+E {R} is correct. A fallback Recommender fills the remaining places when the main one returns too few items. {1} is wrong because a lower-priority Decision is for customers who do not match the first Decision, so it does not fill gaps in one result. {2} changes scores, not the number of products in the category.
+VQ Trang phải **luôn hiện đủ bốn sản phẩm**, nhưng filter danh mục chặt nên Recommender chính có lúc chỉ tìm được **hai**. Nên cấu hình gì?
+VR Fallback Recommender : **Lấp phần còn thiếu** khi Recommender chính trả về quá ít.
+V1 Decision thứ hai ưu tiên thấp hơn : Dành cho khách không khớp Decision đầu, không lấp chỗ trống trong cùng một kết quả. Đây là bẫy hay gặp.
+V2 Kéo dài lookback của affinity : Chỉ đổi điểm số, không tăng số sản phẩm.
+X Thiếu hai cầu thủ thì gọi dự bị vào cho đủ đội.
+M Thiếu sản phẩm → **fallback Recommender**; khách chưa có dữ liệu → **fallback Decision**.
+S 382 384 175
+
+#= recommenders | concept
+Q What does the Recommender simulator help a consultant do?
+R Preview the items returned for a sample customer before going live
+1 Create test orders that train the model faster
+2 Compare two Recommenders with real visitors and report a winner
+E {R} is correct. The simulator shows results for a chosen profile and can reveal filters that are too strict or products that do not fit. {1} is wrong because simulation does not create engagement data. {2} describes an Experiment.
+VQ Trình **mô phỏng (simulator)** của Recommender giúp làm gì?
+VR Xem trước sản phẩm trả về cho một khách mẫu trước khi chạy thật : Giúp phát hiện **filter quá chặt** hoặc sản phẩm không hợp.
+V1 Tạo đơn hàng thử để huấn luyện nhanh hơn : Mô phỏng không tạo dữ liệu tương tác.
+V2 So hai Recommender với khách thật rồi chọn bên thắng : Đó là **Experiment**.
+X Mặc thử trước gương, chưa phải bước ra sân khấu.
+M Thử trước khi chạy → **Simulate**; so trên khách thật → **Experiment**.
+S thBuild 382
+
+#= recommenders | scenario
+Q NTO wants a Rule-Based Recommender that lists its best-selling products first. Units sold per product are calculated in a Calculated Insight.
+What should the consultant do?
+R Add the insight to the Item Data Graph and sort by units sold in descending order
+1 Add the insight to the Experience Template and sort by product name
+2 Create a targeting rule that shows the Decision only to customers with purchases
+E {R} is correct. The Recommender sorts items with fields and insights in the Item Data Graph, so the insight must be there first. {1} is wrong because a template formats results and does not rank the catalog. {2} limits who sees the content, not the order of the products.
+VQ NTO muốn Rule-Based Recommender xếp **hàng bán chạy lên đầu**. Số lượng bán theo sản phẩm đã có trong một **Calculated Insight**. Nên làm gì?
+T Calculated Insight = chỉ số tính sẵn trong Data 360
+VR Thêm insight vào Item Data Graph và sắp theo số lượng bán giảm dần : Recommender chỉ sắp được theo thứ **có trong Item Data Graph**.
+V1 Thêm insight vào Experience Template và sắp theo tên : Template chỉ trình bày kết quả.
+V2 Tạo targeting rule chỉ cho khách đã mua : Chỉ giới hạn ai được xem, không đổi thứ tự.
+X Muốn xếp hạng thì bảng điểm phải nằm trong hồ sơ từng sản phẩm.
+M Top Sellers = **Insight → Item Data Graph → sắp giảm dần**.
+S pwRec thBuild
+
+#= recommenders | scenario
+Q A Recommender has a static filter with the dynamic variable `{!Top_Category}`. On the live page, products from every category appear.
+What is the most likely cause?
+R The request does not pass the variable, so the filter is skipped
+1 The Item Data Graph contains only one category of products
+2 The Decision is still in Draft state and has not been set to Live
+E {R} is correct. When a dynamic variable is missing or misnamed in the request, the filter is skipped and all categories can appear. {1} would produce one category, not all. {2} is wrong because a Draft Decision would not deliver these recommendations to the live page.
+VQ Recommender có static filter dùng biến động `{!Top_Category}`. Trên trang thật lại hiện sản phẩm của **mọi danh mục**. Nguyên nhân dễ xảy ra nhất?
+VR Request không truyền biến, nên filter bị bỏ qua : Biến **thiếu hoặc sai tên** thì filter không chạy, và mọi danh mục đều lọt qua.
+V1 Item Data Graph chỉ có một danh mục : Nếu vậy chỉ ra một danh mục, ngược với hiện tượng.
+V2 Decision còn ở trạng thái Draft : Draft thì sẽ không trả gợi ý này ra trang thật.
+X Dặn "chỉ lấy loại ___" mà bỏ trống thì người ta mang ra tất cả.
+M Ra mọi danh mục → **biến động chưa được truyền**.
+S 175 383
+
+#= recommenders | scenario
+Q A customer who usually buys running shoes tells an Agentforce agent, "I need a gift for my mother, who loves gardening." The company wants recommendations to follow this request instead of the customer's history.
+Which capability fits best?
+R Conversational intent-based recommendations
+1 A Rule-Based Recommender sorted by recently viewed products
+2 A Profile Data Graph filter on the customer's top category
+E {R} is correct. The agent extracts intent from what the customer says, and current intent takes priority over past behavior. {1} and {2} both rely on the customer's own history, so they would lead back to running shoes.
+VQ Khách hay mua giày chạy nói với agent: "Tôi cần **quà cho mẹ, mẹ thích làm vườn**." Công ty muốn gợi ý theo **yêu cầu này, không theo lịch sử**. Tính năng nào hợp nhất?
+VR Gợi ý theo ý định trong hội thoại : Agentforce lấy ý định từ lời khách nói, và **ý định hiện tại được ưu tiên hơn lịch sử**.
+V1 Rule-Based sắp theo sản phẩm vừa xem : Dựa vào lịch sử, lại ra giày chạy.
+V2 Profile filter theo danh mục khách thích nhất : Cũng là sở thích của người mua, không phải của mẹ.
+X Người bán giỏi nghe bạn mua quà cho ai, không chỉ nhìn đồ bạn đang mang.
+M Mua quà, ý định trong chat → **conversational intent**.
+S recConv
+
+#= recommenders | scenario
+Q A retailer adds 200 new products that no customer has viewed yet. It wants a machine learning Recommender to be able to suggest them as soon as possible.
+What should the consultant advise?
+R Provide complete, detailed descriptions of the new products
+1 Wait until every new product has been bought at least three times
+2 Leave the descriptions empty so the model treats all new products equally
+E {R} is correct. When there is no behavior data, cold start strategies use the meaning of item descriptions, so fuller descriptions give better matches. {1} is wrong because new items can be recommended without purchases. {2} removes the information the model needs.
+VQ Nhà bán lẻ thêm **200 sản phẩm mới chưa ai xem**. Muốn Recommender dùng machine learning **gợi ý được chúng càng sớm càng tốt**. Nên khuyên gì?
+T cold start = lúc chưa có dữ liệu hành vi
+VR Viết mô tả đầy đủ, chi tiết cho sản phẩm mới : Chưa có hành vi thì mô hình dựa vào **ý nghĩa của phần mô tả**.
+V1 Đợi mỗi sản phẩm mới được mua ít nhất ba lần : Sản phẩm mới gợi ý được ngay. Con số 3 dễ gây nhầm với mức tối thiểu để huấn luyện.
+V2 Để trống mô tả cho công bằng : Lấy đi đúng thông tin mô hình cần.
+X Sách mới chưa ai đọc thì thủ thư giới thiệu dựa vào phần tóm tắt.
+M Cold start → **mô tả sản phẩm càng đủ càng tốt**.
+S recCold
+
+#= experiences | scenario
+Q A Personalization Point has two Decisions. A customer matches the targeting rules of both.
+Which content does the customer receive?
+R The content of the matching Decision with the highest priority
+1 The content of both Decisions, shown one after the other
+2 The content of the Decision that was edited most recently
+E {R} is correct. When several Decisions match, priority decides. The starting priority follows the order of creation, and it can be changed at any time. {1} is wrong because one Decision is chosen. {2} is wrong because the edit date does not set the priority.
+VQ Một Point có hai Decision và khách **khớp điều kiện của cả hai**. Khách nhận nội dung nào?
+VR Nội dung của Decision khớp có ưu tiên cao nhất : Ưu tiên ban đầu theo **thứ tự tạo**, và đổi được bất cứ lúc nào.
+V1 Cả hai, lần lượt : Chỉ một Decision được chọn.
+V2 Decision được sửa gần nhất : Ngày sửa không quyết định ưu tiên.
+X Có hai vé hợp lệ thì dùng vé hạng cao hơn.
+M Nhiều Decision khớp → **ưu tiên cao nhất thắng**.
+S point 175
+
+#= experiences | scenario
+Q Cloud Kicks has a Decision for customers with a category affinity. New visitors have no affinity and see an empty area.
+What should the consultant add?
+R An Always Decision at the lowest priority that shows popular products
+1 A fallback Recommender inside the existing affinity Decision
+2 An Always rule on the affinity Decision, placed at the highest priority
+E {R} is correct. New visitors do not match the first Decision, so another Decision must catch them. Placing it last keeps the affinity Decision first for known interests. {1} is not reached because these visitors never enter that Decision. {2} would send every visitor to the affinity content, even without a score.
+VQ Cloud Kicks có Decision cho khách **đã có affinity**. **Khách mới chưa có affinity** nên thấy khu vực **trống**. Nên thêm gì?
+VR Một Decision điều kiện Always, ưu tiên thấp nhất, hiện sản phẩm phổ biến : Khách mới **không khớp Decision đầu** nên cần một Decision khác đón họ. Đặt cuối để không giành chỗ của Decision affinity.
+V1 Fallback Recommender trong Decision affinity : Khách mới không vào được Decision đó nên không dùng tới.
+V2 Đặt Always cho Decision affinity và để ưu tiên cao nhất : Ai cũng vào đó, kể cả người chưa có điểm.
+X Quầy VIP ở trước, cuối dãy vẫn phải có quầy cho mọi người.
+M Khách chưa có dữ liệu → **Decision Always đặt cuối**.
+S 384 175
+
+#= experiences | concept
+Q A Decision uses the Always rule and contains a merge field for the customer's favorite category. What do different customers see?
+R Every customer qualifies, but each one can see a different value
+1 Every customer qualifies, and all of them see the same content
+2 Only customers who have a favorite category in the profile qualify
+E {R} is correct. Always controls eligibility only. The merge field still reads each customer's own profile. {1} confuses eligibility with content. {2} is wrong because Always has no condition, so customers without a value also qualify and need default text.
+VQ Một Decision dùng điều kiện **Always** và có merge field **danh mục yêu thích**. Các khách khác nhau sẽ thấy gì?
+VR Ai cũng đủ điều kiện, nhưng mỗi người có thể thấy giá trị khác nhau : Always chỉ quyết định **ai được vào**. Merge field vẫn đọc **hồ sơ của từng người**.
+V1 Mọi khách thấy nội dung giống hệt nhau : Nhầm điều kiện vào với nội dung.
+V2 Chỉ khách có danh mục yêu thích mới đủ điều kiện : Always không có điều kiện. Khách chưa có giá trị thì cần default text.
+X Ai cũng nhận được thiệp, nhưng tên trên thiệp mỗi người một khác.
+M Always = **ai cũng vào**, không phải **ai cũng thấy giống nhau**.
+S 175
+
+#= experiences | scenario
+Q A marketer opens Web Personalization Manager (WPM) to create an experience. An existing Personalization Point does not appear in the list. The Web SDK works, and the marketer has the right permissions.
+What should the consultant check?
+R Whether the Point uses a real-time graph in the same data space
+1 Whether the Point has at least one completed Experiment
+2 Whether the Point is connected to a Marketing Cloud Next email
+E {R} is correct. WPM lists only Points that use a real-time graph in the matching data space. {1} is wrong because an Experiment is optional. {2} is wrong because web experiences do not depend on an email.
+VQ Marketer mở **WPM** để tạo trải nghiệm nhưng **không thấy Point đã có** trong danh sách. Web SDK chạy tốt và đủ quyền. Nên kiểm tra gì?
+VR Point có dùng Profile Data Graph thời gian thực, cùng data space không : WPM **chỉ liệt kê** Point có real-time graph trong cùng data space.
+V1 Point đã có Experiment hoàn tất chưa : Experiment không bắt buộc.
+V2 Point đã nối với email MCN chưa : Trải nghiệm web không phụ thuộc email.
+X Danh bạ chỉ hiện số cùng tổng đài đang trực tuyến.
+M WPM không thấy Point → **real-time graph + đúng data space**.
+S pwExp
+
+#= experiences | scenario
+Q A banner appears correctly in the WPM preview, but visitors do not see it on the live website.
+What should the consultant check first?
+R Whether the experience state is set to Enabled and saved
+1 Whether the Item Data Graph has been refreshed since the preview
+2 Whether the customer is included in an attribution model
+E {R} is correct. A disabled experience can be previewed but is not published to visitors. {1} is unlikely because the preview already shows the right content. {2} is used for measurement and has no effect on display.
+VQ Banner hiện đúng trong **Preview của WPM** nhưng khách **không thấy trên trang thật**. Kiểm tra gì trước tiên?
+VR Trải nghiệm đã đặt Enabled và lưu chưa : **Disabled** vẫn xem trước được nhưng **chưa xuất bản**.
+V1 Item Data Graph đã làm mới chưa : Preview đã ra đúng nội dung nên ít khả năng do dữ liệu.
+V2 Khách có attribution model chưa : Chỉ dùng để đo lường.
+X Bài đã soạn xong, xem thử đẹp, nhưng chưa bấm đăng.
+M Preview có, live không → **Enabled chưa?**
+S 381 pwExp
+
+#= experiences | scenario
+Q A company wants personalized offers on its in-store kiosks. The kiosks run a custom application that WPM cannot manage.
+What should the consultant recommend, and what must the team remember?
+R Call the Decisioning API, and record impressions and clicks in the custom application
+1 Call the Decisioning API; impressions and clicks are always recorded automatically
+2 Use an Email Repeater and embed the email in the kiosk application
+E {R} is correct. The Decisioning API serves channels without WPM and gives full control over the display. The trade-off is that the team must track impressions and clicks itself. {1} is true for the standard web templates, not for a custom display. {2} is not a valid way to serve a real-time kiosk.
+VQ Công ty muốn hiện ưu đãi cá nhân hóa trên **kiosk tại cửa hàng**, chạy **app riêng** mà WPM không quản lý được. Nên khuyên gì, và phải nhớ điều gì?
+T impression = lượt nội dung được hiển thị
+VR Gọi Decisioning API, và tự ghi impression, click trong app : API dành cho kênh **không có WPM**, toàn quyền hiển thị. ;; Đổi lại, đội phải **tự theo dõi** lượt hiện và lượt bấm.
+V1 Gọi Decisioning API, impression và click luôn tự ghi : Chỉ đúng với template web tiêu chuẩn.
+V2 Dùng Repeater của email rồi nhúng vào kiosk : Không phải cách phục vụ kiosk thời gian thực.
+X Tự nấu ăn ở nhà thì được nêm theo ý mình, nhưng phải tự rửa bát.
+M Kênh riêng → **Decisioning API + tự ghi tương tác**.
+S 175 383
+
+#= experiences | scenario
+Q In Marketing Cloud Next, a marketer uses the same dynamic content conditions in three blocks of an email. When a condition changes, all three blocks must stay in sync.
+How should the marketer reuse the Personalization Point?
+R Link the Point in all three blocks
+1 Copy the Point into each block
+2 Create a separate Point for each block and give all three the same name
+E {R} is correct. Linked blocks share the conditions, so one change applies to all of them. The content of each block remains separate. {1} creates independent versions that no longer sync. {2} is wrong because a shared name does not connect Points and only causes confusion.
+VQ Trong MCN, marketer dùng **cùng bộ điều kiện dynamic content cho ba khối** trong một email. Khi sửa điều kiện, **cả ba phải đổi theo**. Nên dùng lại Point thế nào?
+VR Link Point ở cả ba khối : Các khối link **dùng chung điều kiện**, sửa một lần là đổi hết. Nội dung từng khối vẫn riêng.
+V1 Copy Point vào từng khối : Tạo bản độc lập, không đồng bộ nữa.
+V2 Tạo ba Point riêng nhưng đặt cùng tên : Trùng tên không nối các Point với nhau, chỉ gây rối.
+X Chia sẻ link tài liệu thì ai cũng thấy bản mới; gửi file copy thì không.
+M Cần đồng bộ → **Link**; cần tách riêng → **Copy**.
+S 174
+
+#= experiences | scenario
+Q A marketer adds a Repeater to a Marketing Cloud Next email. The required Recommender has finished processing, but it cannot be selected. The org has Advanced Edition and Personalization credits.
+What is the most likely cause?
+R The Recommender and the email use different Profile Data Graphs
+1 The email has no landing page linked to it in the same campaign
+2 The Recommender can be used only outside a Repeater component
+E {R} is correct. In email, a Recommender must share the email's Data Graph to be available. {1} is not a requirement. {2} is the opposite of the rule, because in email a Recommender works inside a Repeater.
+VQ Marketer thêm **Repeater** vào email MCN. Recommender đã xử lý xong nhưng **không chọn được**. Org có bản Advanced và credit Personalization. Nguyên nhân dễ xảy ra nhất?
+T Repeater = khối lặp qua một danh sách
+VR Recommender và email dùng hai Profile Data Graph khác nhau : Trong email, hai bên **phải dùng chung Data Graph**.
+V1 Email chưa nối với landing page : Không phải yêu cầu.
+V2 Recommender chỉ dùng được ngoài Repeater : Ngược lại, trong email Recommender chạy **bên trong** Repeater.
+X Hai người nói chuyện được khi dùng chung một ngôn ngữ.
+M Email + Recommender → **cùng Data Graph, đặt trong Repeater**.
+S 177 387
+
+#= experiences | scenario
+Q Every night, NTO must prepare a personalized offer for each member of a large segment. The results are then sent to Marketing Cloud Engagement.
+Which feature should the consultant use?
+R Batch Personalization, with a DMO activation to Marketing Cloud Engagement
+1 A WPM experience that is shown on exit intent
+2 A real-time request from each customer's browser to a Personalization Point
+E {R} is correct. Batch Personalization creates decisions for a whole segment and stores them in an output DMO. The consultant then creates a DMO activation to send them to the destination. {1} and {2} work only while a customer is on the website, so they cannot prepare results for the full segment overnight.
+VQ Mỗi đêm NTO phải chuẩn bị ưu đãi riêng cho **từng người trong một segment lớn**, rồi gửi kết quả sang **Marketing Cloud Engagement**. Dùng tính năng nào?
+T activation = đẩy dữ liệu từ Data 360 sang hệ thống khác
+VR Batch Personalization, kèm DMO activation sang Marketing Cloud Engagement : Tạo quyết định **cho cả segment**, lưu vào **output DMO**. ;; Phải tự tạo DMO activation để gửi đi.
+V1 Trải nghiệm WPM hiện khi khách định rời trang : Chỉ chạy lúc khách đang ở trên web.
+V2 Request thời gian thực từ trình duyệt từng khách : Khách không mở web ban đêm thì không có kết quả.
+X Nấu sẵn suất ăn cho cả đoàn, thay vì đợi từng người gọi món.
+M Cả segment, theo lịch → **Batch Personalization + DMO activation**.
+S batch
+
+#= experiences | scenario
+Q A company wants its marketers to change content in the mobile app without a new code release for every campaign.
+How should the work be divided?
+R Developers build components once; marketers create and publish experiences
+1 Marketers write new native code for each campaign; developers approve it
+2 Developers publish each campaign with WPM on the company website
+E {R} is correct. In mobile personalization, developers prepare reusable components and content zones, and marketers publish without code. {1} creates the dependency on code that the company wants to avoid. {2} is wrong because WPM manages website experiences, not the native app interface.
+VQ Công ty muốn marketer **đổi nội dung trong app di động** mà **không phải phát hành code mới** cho mỗi campaign. Nên chia việc thế nào?
+VR Developer dựng component và content zone một lần; marketer tạo và xuất bản trải nghiệm : Sau lần dựng đầu, marketer **không cần code**.
+V1 Marketer viết code native cho mỗi campaign : Đúng cái công ty muốn tránh.
+V2 Developer xuất bản campaign bằng WPM trên website : WPM lo trang web, không phải giao diện app.
+X Thợ đóng khung tranh một lần, sau đó ai cũng thay được tranh.
+M Mobile: **dev dựng một lần, marketer xuất bản nhiều lần**.
+S mobile
+
+#= experiences | scenario
+Q A website shows one banner in three languages. The request contains a locale that is configured in the sitemap, and the customer's profile contains a different locale.
+Which language does Salesforce Personalization use?
+R The locale in the request
+1 The locale in the customer's profile
+2 The default version, because the two locales conflict
+E {R} is correct. The request locale is checked first, then the locale in the customer profile, and then the default value. {1} is used only when the request has no locale. {2} is the last choice and is not triggered by a conflict.
+VQ Website có một banner với **ba ngôn ngữ**. Request có **locale cấu hình trong sitemap**, còn hồ sơ khách ghi **locale khác**. Hệ thống dùng ngôn ngữ nào?
+T locale = mã ngôn ngữ và vùng, ví dụ en_US
+VR Locale trong request : Thứ tự xét: **request → hồ sơ khách → mặc định**.
+V1 Locale trong hồ sơ khách : Chỉ dùng khi request không có locale.
+V2 Bản mặc định, vì hai locale xung đột : Mặc định là lựa chọn cuối, không phải cách xử lý xung đột.
+X Khách đang nói tiếng Pháp thì trả lời tiếng Pháp, dù hồ sơ ghi tiếng Anh.
+M Ngôn ngữ: **request > hồ sơ > mặc định**.
+S local
+
+#= measurement | scenario
+Q Cloud Kicks wants to know whether an affinity-based Recommender gets more clicks than its popular products list. Similar visitors should be split between the two options at the same time.
+Which tool should the consultant use?
+R An Experiment on the Personalization Point
+1 Attribution Intelligence with a last-touch model
+2 Pipeline Intelligence
+E {R} is correct. An Experiment assigns visitors to cohorts and compares each variation with a control. {1} shows how recommendations contribute to a journey, but it does not create a controlled comparison. {2} reports request and decision volume.
+VQ Cloud Kicks muốn biết Recommender theo affinity có được **bấm nhiều hơn** danh sách sản phẩm phổ biến không. Khách tương tự nhau được **chia cho hai phương án cùng lúc**. Dùng công cụ nào?
+VR Experiment trên Personalization Point : Chia khách thành các **cohort** và so từng phương án với nhóm đối chứng.
+V1 Attribution Intelligence với mô hình last-touch : Cho biết gợi ý đóng góp gì vào hành trình, không tạo so sánh có đối chứng.
+V2 Pipeline Intelligence : Báo cáo lượng request và decision.
+X Cho hai nhóm nếm hai công thức rồi so điểm.
+M Phương án nào tốt hơn → **Experiment**.
+S exp 393
+
+#= measurement | concept
+Q What does Attribution Intelligence help a business understand?
+R How personalized content contributes to results such as orders and revenue
+1 How many personalization requests are still available in the contract
+2 Which web events were blocked because consent was missing
+E {R} is correct. Attribution links results such as orders to Personalization Points by using a model, for example first touch or last touch. {1} is a usage question, for which Digital Wallet is the place to look. {2} is a data collection question that is checked with debugging tools.
+VQ **Attribution Intelligence** giúp doanh nghiệp hiểu điều gì?
+T attribution = ghi công cho điểm chạm nào đã góp phần tạo ra kết quả
+VR Nội dung cá nhân hóa đóng góp thế nào vào đơn hàng và doanh thu : Gắn kết quả với từng Point theo mô hình như **first touch** hoặc **last touch**.
+V1 Còn bao nhiêu request trong hợp đồng : Xem ở **Digital Wallet**.
+V2 Web event nào bị chặn vì thiếu consent : Kiểm tra bằng công cụ debug.
+X Đội thắng 1-0, attribution trả lời ai góp công vào bàn thắng.
+M Doanh thu nhờ gợi ý → **Attribution**.
+S analytics pwAttr
+
+#= measurement | scenario
+Q An operations manager wants to monitor the number of personalization requests, decisions and unique customers for each period.
+Which tool should the consultant recommend?
+R Pipeline Intelligence
+1 Attribution Intelligence
+2 The Recommender simulator
+E {R} is correct. Pipeline Intelligence is used for operational monitoring of volume. {1} connects content with business results such as revenue. {2} previews results for one sample customer and gives no totals.
+VQ Quản lý vận hành muốn theo dõi **số request, số decision và số khách** theo từng giai đoạn. Nên dùng công cụ nào?
+VR Pipeline Intelligence : Dùng để **theo dõi vận hành**, xem hệ thống chạy bao nhiêu.
+V1 Attribution Intelligence : Nối nội dung với kết quả kinh doanh như doanh thu.
+V2 Trình mô phỏng Recommender : Chỉ xem trước cho một khách mẫu, không có số tổng.
+X Đồng hồ nước cho biết dùng bao nhiêu nước, không cho biết nấu ăn có ngon không.
+M Lượng dùng → **Pipeline**; doanh thu → **Attribution**.
+S analytics
+
+#= measurement | scenario
+Q A consultant sets up an Experiment with a control cohort and one variation. The variation gets 40% of the participants, and part of the remaining percentage is left unallocated.
+What happens to the unallocated part?
+R It is added to the control cohort
+1 It is added to the variation
+2 Those customers see no content
+E {R} is correct. Cohort percentages must total 100%, and any unallocated share goes to the control cohort. {1} is wrong because the variation keeps its set percentage. {2} is wrong because these customers are part of the control and still receive its content.
+VQ Experiment có nhóm đối chứng và một phương án. Phương án nhận **40%**, phần còn lại có một ít **chưa phân bổ**. Phần chưa phân bổ đi đâu?
+T control cohort = nhóm đối chứng
+VR Cộng vào nhóm đối chứng : Tổng phải là **100%**, phần dư **tự về control**.
+V1 Cộng vào phương án : Phương án giữ đúng tỷ lệ đã đặt.
+V2 Những khách đó không thấy nội dung : Họ thuộc nhóm đối chứng nên vẫn có nội dung.
+X Bánh chia còn dư thì để lại đĩa gốc.
+M Phần chưa phân bổ → **control**.
+S expCons
+
+#= measurement | scenario
+Q In an Experiment, option A shows ten popular products with the old design. Option B shows five affinity-based products with a new design. Option B gets more clicks, and the manager says that affinity caused the improvement.
+What should the consultant point out?
+R Several things changed at once, so the result cannot be credited to affinity alone
+1 The result is certain, because an Experiment always proves the cause of each change
+2 The Experiment is invalid, because both options must use the same Recommender
+E {R} is correct. The options also differ in the number of products and the design, and either could explain the clicks. A clearer test changes one factor at a time. {1} is wrong because an Experiment compares whole options, not each difference inside them. {2} is wrong because comparing Recommenders is a normal use of an Experiment.
+VQ Trong Experiment, A hiện **10 sản phẩm phổ biến, thiết kế cũ**; B hiện **5 sản phẩm theo affinity, thiết kế mới**. B được bấm nhiều hơn, quản lý kết luận là **nhờ affinity**. Consultant nên chỉ ra điều gì?
+VR Nhiều thứ thay đổi cùng lúc, nên không thể quy hết cho affinity : Hai bên còn khác **số sản phẩm** và **thiết kế**. ;; Muốn rõ thì mỗi lần chỉ đổi **một yếu tố**.
+V1 Kết quả chắc chắn, vì Experiment luôn chứng minh nguyên nhân của từng thay đổi : Experiment so cả phương án, không tách từng khác biệt bên trong.
+V2 Experiment không hợp lệ, vì hai bên phải dùng cùng Recommender : So hai Recommender là cách dùng bình thường.
+X Vừa đổi giày vừa đổi đường chạy, chạy nhanh hơn thì chưa biết nhờ cái nào.
+M A/B test → **mỗi lần đổi một thứ**.
+S 393 exp
+
+#= measurement | scenario
+Q A design for one Personalization Point needs 40 different Decisions, one for each store region.
+What should the consultant advise?
+R Redesign it, because one Point supports at most 25 Decisions
+1 Keep the design, because a Point has no limit on Decisions
+2 Keep the design, but give all 40 Decisions the same priority
+E {R} is correct. Salesforce lists a limit of 25 Decisions per Point. The regions could be grouped, handled with merge fields, or split across Points. {1} ignores the documented limit. {2} is wrong because priority does not change the limit.
+VQ Thiết kế cho **một Point** cần **40 Decision**, mỗi vùng cửa hàng một cái. Nên khuyên gì?
+VR Thiết kế lại, vì mỗi Point tối đa 25 Decision : Có thể **gom vùng**, dùng **merge field**, hoặc **tách ra nhiều Point**.
+V1 Giữ nguyên, vì Point không giới hạn số Decision : Sai với giới hạn Salesforce công bố.
+V2 Giữ nguyên, cho 40 Decision cùng ưu tiên : Ưu tiên không làm tăng giới hạn.
+X Xe 25 chỗ không chở được 40 người, dù ai cũng có vé hạng nhất.
+M **25 Decision mỗi Point**.
+S limits
+
+#= measurement | scenario
+Q A popup calls a Decision through WPM on every product page. Custom JavaScript displays the popup only once every 24 hours per browser. The team expects credit use to fall by the same amount as the number of displays.
+What should the consultant explain?
+R The Decision is still requested on every page view
+1 Credits are used only when the customer clicks the popup
+2 The JavaScript cap also cancels the Decision request for the next 24 hours
+E {R} is correct. In this design the cap controls display only, and usage follows the decisions requested. To reduce requests, the experience must be called less often, for example on fewer pages. {1} is wrong because usage is not based on clicks. {2} is wrong because the script runs after WPM has already requested the Decision.
+VQ Popup gọi Decision qua WPM ở **mọi trang sản phẩm**. JavaScript riêng chỉ cho **hiện 24 giờ một lần** trên mỗi trình duyệt. Đội nghĩ **credit sẽ giảm tương ứng**. Nên giải thích thế nào?
+VR Mỗi lần xem trang vẫn gọi Decision : Giới hạn 24 giờ chỉ **chặn phần hiển thị**. ;; Muốn giảm thì phải **gọi ít đi**, ví dụ đặt ở ít trang hơn.
+V1 Chỉ tốn credit khi khách bấm popup : Mức dùng không tính theo lượt bấm.
+V2 JavaScript cũng hủy request trong 24 giờ : Script chạy sau khi WPM đã gọi Decision.
+X Gọi món rồi không ăn thì vẫn phải trả tiền.
+M Credit theo **số decision được gọi**, không theo số lần hiện.
+S 389 175

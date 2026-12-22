@@ -2276,7 +2276,7 @@
     if (info.totalQuestions) {
       root.appendChild(
         el("footer", { class: "hint" }, [
-          "Real exam: " + info.totalQuestions + " multiple-choice questions" +
+          (info.unofficial ? "Not an official exam. Suggested: " : "Real exam: ") + info.totalQuestions + " multiple-choice questions" +
             (info.unscoredQuestions ? " (plus up to " + info.unscoredQuestions + " unscored questions)" : "") +
             ", " + info.durationMinutes + " minutes, minimum passing score " + info.passingScorePct + "%.",
         ])

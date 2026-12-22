@@ -1,0 +1,41 @@
+{
+ "blueprint": [
+  {
+   "key": "foundations",
+   "label": "Foundations and Architecture",
+   "weight": 15
+  },
+  {
+   "key": "data",
+   "label": "Data Graphs, Identity and Setup",
+   "weight": 18
+  },
+  {
+   "key": "signals",
+   "label": "Web Data, Signals and Affinity",
+   "weight": 17
+  },
+  {
+   "key": "recommenders",
+   "label": "Recommenders",
+   "weight": 20
+  },
+  {
+   "key": "experiences",
+   "label": "Decisions, Experiences and Channels",
+   "weight": 18
+  },
+  {
+   "key": "measurement",
+   "label": "Testing, Measurement and Limits",
+   "weight": 12
+  }
+ ],
+ "examInfo": {
+  "totalQuestions": 60,
+  "unscoredQuestions": 0,
+  "durationMinutes": 105,
+  "passingScorePct": 72,
+  "unofficial": true
+ }
+}

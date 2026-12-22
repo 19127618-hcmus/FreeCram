@@ -15,6 +15,13 @@ window.LESSONS = [
   "description": "FreeCram set plus three practice sets: easy, intermediate and advanced."
  },
  {
+  "key": "personalization-exam",
+  "kind": "exam",
+  "title": "Salesforce Personalization (Practice)",
+  "label": "Practice",
+  "description": "60 self-written questions, concepts and scenarios. Not an official exam."
+ },
+ {
   "key": "personalization",
   "kind": "study",
   "title": "Salesforce Personalization",

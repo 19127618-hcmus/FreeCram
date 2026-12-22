@@ -1,0 +1,96 @@
+<!doctype html><meta charset="utf-8"><title>Personalization films</title>
+<!-- The short films on the Personalization map. scripts/build_films.mjs turns each one into an MP4.
+     To look at one here: films.html?film=how&lang=vi -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700&display=swap">
+<style>body{margin:0;background:#888}svg{display:block;width:1200px;height:900px}text{font-family:"Be Vietnam Pro",sans-serif;font-weight:500}</style>
+<div id="s"></div>
+<script>
+const Q = new URLSearchParams(location.search), vi = (Q.get('lang') || 'vi') === 'vi', t2 = s => s.split('|')[vi ? 1 : 0] ?? s;
+const INK = '#1b2130', MUT = '#5b6478', OR = '#f2a33a', GR = '#2f9e6b', RD = '#d2483f';
+let B, A, LN, BG; // strong, light, line, background: one set per film
+const BLUE = ['#2f56b8', '#c5d2f6', '#27458f', '#f1f5fd'], WINE = ['#9a2f45', '#efd0d7', '#7d2537', '#fcf3f5'];
+/* time: 0 before a, 1 after a + d */
+const e = (t, a = 0, d = .6) => { const k = Math.min(1, Math.max(0, (t - a) / d)); return 1 - (1 - k) ** 3; };
+const mix = (a, b, k) => a + (b - a) * k;
+const pop = (t, a) => { const k = Math.min(1, Math.max(0, (t - a) / .5)); return k === 0 ? 0 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2; };
+/* shapes */
+const G = (x, y, s, o, inner) => o <= 0 || s <= 0 ? '' : `<g transform="translate(${x} ${y})scale(${s})" opacity="${o}">${inner}</g>`;
+const R = (x, y, w, h, f, r = 14, more = '') => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" rx="${r}" fill="${f}" ${more}/>`;
+const C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const P = (d, f = 'none', st = LN, w = 5) => `<path d="${d}" fill="${f}" stroke="${st}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const X = (x, y, size, s, {f = INK, a = 'middle', w = 700} = {}) => `<text x="${x}" y="${y}" font-size="${size}" fill="${f}" text-anchor="${a}" style="font-weight:${w}">${t2(s)}</text>`;
+const man = (x, y, s = 1, c = B, o = 1) => G(x, y, s, o, C(0, -46, 32, c) + `<path d="M-58 66C-58 10-32-4 0-4S58 10 58 66z" fill="${c}"/>`);
+const pack = (x, y, s = 1, o = 1, c = B) => G(x, y, s, o, P('M-20-44a20 20 0 0 1 40 0', 'none', LN, 7) + `<path d="M-40 48V-12a32 32 0 0 1 32-32H8a32 32 0 0 1 32 32v60z" fill="${c}"/>` + R(-24, 8, 48, 28, '#fff', 7));
+const tent = (x, y, s = 1, o = 1) => G(x, y, s, o, `<path d="M0-46 58 46H-58z" fill="${OR}"/><path d="M0-8 20 46H-20z" fill="#fff"/>`);
+const item = (k, x, y, s, o = 1) => (k === 't' ? tent : pack)(x, y, s, o);
+const tick = (x, y, s = 1) => G(x, y, s, s > 0 ? 1 : 0, C(0, 0, 24, GR) + P('M-11 1l8 9 14-18', 'none', '#fff', 6));
+const cross = (x, y, s = 1) => G(x, y, s, s > 0 ? 1 : 0, C(0, 0, 24, RD) + P('M-9-9 9 9M9-9-9 9', 'none', '#fff', 6));
+const box = (x, y, w, h, inner = '', o = 1) => `<g opacity="${o}">${R(x, y, w, h, '#fff', 22, `stroke="${LN}" stroke-opacity=".35" stroke-width="3"`)}${inner}</g>`;
+const win = (x, y, w, h, inner = '', o = 1) => box(x, y, w, h, P(`M${x} ${y + 46}H${x + w}`, 'none', A, 3) + [26, 50, 74].map(d => C(x + d, y + 23, 7, A)).join('') + inner, o);
+const cursor = (x, y, press = 0) => (press > 0 && press < 1 ? `<circle cx="${x}" cy="${y}" r="${20 + press * 50}" fill="none" stroke="${OR}" stroke-width="6" opacity="${1 - press}"/>` : '') + G(x, y, press > 0 && press < .5 ? .88 : 1, 1, `<path d="M0 0 14 66 31 45 58 41z" fill="${INK}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`);
+const press = (t, a) => t < a ? 0 : Math.min(1, (t - a) / .6);
+const arrow = (x1, y1, x2, y2, k) => { if (k <= 0) return ''; const x = mix(x1, x2, k), y = mix(y1, y2, k), a = Math.atan2(y2 - y1, x2 - x1) * 57.3; return P(`M${x1} ${y1}L${x} ${y}`, 'none', LN, 7) + `<g transform="translate(${x} ${y})rotate(${a})">${P('M-18-16 0 0-18 16', 'none', LN, 7)}</g>`; };
+const bar = (x, y, w, h, c, n, o = 1) => `<g opacity="${o}">${R(x, y, w, h, c, h / 2.6)}</g>` + X(x + w + 22, y + h * .73, h * .66, String(n), {a:'start'});
+const head = (n, s, t) => { const k = e(t, 0, .5); return `<g opacity="${k}">${C(90, 82, 34, B)}${X(90, 97, 40, String(n), {f:'#fff'})}${X(144, 98, 46, s, {a:'start'})}</g>`; };
+const wrap = s => { if (s.length <= 40) return [s]; if (/\. ./.test(s)) return s.split(/(?<=\.) /); const w = s.split(' '); let best = null; for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), m = Math.max(a.length, b.length); if (!best || m < best[0]) best = [m, a, b]; } return best.slice(1); };
+
+/* [seconds, caption, picture at time t] */
+const MIX = ['b', 't', 'b', 'b', 't', 'b', 't', 'b'];
+const FILMS = {
+how:[BLUE, [
+ [3.6, '', t => man(400, 470, 1.9 * pop(t, .1)) + win(560, 300, 420, 300, [0, 1, 2].map(i => item('btb'[i], 650 + i * 120, 480, pop(t, .5 + i * .2))).join(''), e(t, .2)) + `<g opacity="${e(t, .4)}">${X(600, 180, 64, 'How does Personalization work?|Personalization hoạt động ra sao?')}</g>`],
+ [5.4, 'Lan visits a shop and looks at backpacks.|Lan ghé shop và xem balo.', t => { const k = e(t, .6, 1), k2 = e(t, 2.7, .9), p = press(t, 1.8) || 0, q = press(t, 3.8);
+   return man(170, 440, 1.5) + X(170, 600, 44, 'Lan') + win(330, 150, 780, 470, [0, 1, 2, 3].map(i => R(365 + i * 182, 250, 164, 280, i === 0 && t > 1.8 || i === 2 && t > 3.8 ? A : BG, 18) + item('btbt'[i], 447 + i * 182, 370, 1.15) + R(400 + i * 182, 470, 94, 16, A, 8)).join('')) + cursor(mix(mix(900, 450, k), 815, k2), mix(600, 400, k), q || p); }],
+ [6.6, 'The website notes what Lan does.|Website ghi lại những gì Lan đã làm.', t => head(1, 'Remember|Ghi nhớ', t) + box(330, 160, 540, 460, R(330, 160, 540, 100, A, 22) + man(400, 218, .5) + X(460, 228, 44, 'Lan', {a:'start'}) + [['Viewed backpack 12|Đã xem balo 12'], ['Viewed backpack 07|Đã xem balo 07'], ['Added 12 to the cart|Bỏ balo 12 vào giỏ']].map(([s], i) => tick(382, 325 + i * 76, pop(t, .9 + i * 1.2)) + `<g opacity="${e(t, .9 + i * 1.2)}">${X(425, 339 + i * 76, 38, s, {a:'start', w:500})}</g>`).join('') + `<g opacity="${e(t, 4.5)}">${X(600, 578, 40, 'Likes: backpacks|Thích: balo', {f:B})}</g>`)],
+ [6.4, 'The system picks what suits Lan.|Hệ thống chọn ra những thứ hợp với Lan.', t => { let n = 0; const go = e(t, 3, 1);
+   return head(2, 'Choose|Chọn', t) + MIX.map((k, i) => { const x = 240 + i % 4 * 240, y = 270 + (i >> 2) * 220; if (k === 't') return item(k, x, y, 1.4 * (1 - .5 * e(t, 1.8, .7)), (1 - .88 * e(t, 1.8, .7)) * (1 - e(t, 2.8, .4))); const j = n++; return j < 4 ? item(k, mix(x, 240 + j * 240, go), mix(y, 380, go), mix(1.4, 1.7, go)) + tick(mix(x, 240 + j * 240, go) + 62, mix(y, 380, go) - 66, pop(t, 4.1 + j * .15)) : item(k, x, y, 1.4, 1 - go); }).join(''); }],
+ [6, 'Lan’s home page now shows 4 backpacks.|Trang chủ của Lan giờ hiện 4 chiếc balo.', t => head(3, 'Show|Hiển thị', t) + win(180, 150, 840, 480, R(210, 220, 780, 90, B, 16) + X(600, 280, 42, 'Backpacks for Lan|Balo dành cho Lan', {f:'#fff'}) + [0, 1, 2, 3].map(i => { const k = e(t, .9 + i * .35, .7); return R(210 + i * 200, 335, 180, 265, BG, 18) + item('b', 300 + i * 200, mix(-120, 455, k), 1.35, k > 0 ? 1 : 0) + R(250 + i * 200, 550, 100 * e(t, 1.6 + i * .35), 18, A, 9); }).join(''))],
+ [6.6, 'Minh opens the same page and sees other things.|Minh mở cùng trang đó nhưng thấy đồ khác.', t => [['Lan', 'b', B, 60], ['Minh', 't', OR, 620]].map(([n, k, c, x], z) => man(x + 260, 200, .95, c, e(t, z * .5)) + `<g opacity="${e(t, z * .5)}">${X(x + 350, 215, 44, n, {a:'start'})}</g>` + win(x, 300, 520, 330, R(x + 22, 366, 476, 60, c, 14) + [0, 1, 2, 3].map(i => R(x + 22 + i * 121, 445, 113, 160, BG, 14) + item(k, x + 78 + i * 121, 525, .85 * pop(t, 1 + z * 1.4 + i * .15))).join(''), e(t, z * .5))).join('')],
+ [6.6, 'Lan opens a tent. The system remembers that too.|Lan mở xem lều. Hệ thống nhớ thêm điều đó.', t => { const k = e(t, .5, .9), g = e(t, 2.4, .8) * 1 + e(t, 4.2, .6) * 0;
+   return head(4, 'Learn|Học thêm', t) + win(90, 180, 440, 430, R(125, 255, 370, 320, press(t, 1.4) ? '#fde9cc' : BG, 20) + tent(310, 400, 2.3)) + cursor(mix(560, 330, k), mix(620, 440, k), press(t, 1.4)) + X(630, 260, 44, 'What Lan likes|Lan thích gì', {a:'start'}) + pack(665, 360, .8) + bar(730, 330, 260, 58, B, 5) + tent(665, 490, .8) + bar(730, 460, 52 * g, 58, OR, Math.round(g)); }],
+ [6.4, 'It starts again with every visit.|Và cứ thế lặp lại, mỗi lần khách ghé.', t => { const N = ['Remember|Ghi nhớ', 'Choose|Chọn', 'Show|Hiển thị', 'Learn|Học thêm'], XY = [[600, 170], [900, 390], [600, 610], [300, 390]], a = (t * 1.35 - 1.2) % 6.283;
+   return `<ellipse cx="600" cy="390" rx="300" ry="220" fill="none" stroke="${A}" stroke-width="14"/>` + man(600, 400, 1.3) + C(600 + 300 * Math.sin(a), 390 - 220 * Math.cos(a), 20, OR) + N.map((s, i) => G(...XY[i], pop(t, .1 + i * .25), 1, R(-150, -46, 300, 92, B, 46) + X(0, 15, 42, `${i + 1}. ${s.split('|')[0]}|${i + 1}. ${s.split('|')[1]}`, {f:'#fff'}))).join(''); }]]],
+
+points:[WINE, [
+ [3.4, '', t => pack(420, 440, 2.4 * pop(t, .2)) + tent(780, 440, 2.4 * pop(t, .5)) + `<g opacity="${e(t, .3)}">${X(600, 200, 60, 'What does Lan like more?|Lan thích thứ nào hơn?')}</g>`],
+ ...[['Looking at a product: 1 point.|Xem một sản phẩm: 1 điểm.', 'b', 'Views a backpack|Xem balo', 1, 0, 0], ['Looking again: 1 more point.|Xem thêm lần nữa: thêm 1 điểm.', 'b', 'Views a backpack|Xem balo', 1, 1, 0], ['Adding to the cart: 3 points.|Thêm vào giỏ: 3 điểm.', 'b', 'Backpack in the cart|Balo vào giỏ', 3, 2, 0], ['Now Lan looks at a tent: 1 point.|Giờ Lan xem lều: 1 điểm.', 't', 'Views a tent|Xem lều', 1, 5, 0], ['Buying says the most: 5 points.|Mua hàng là rõ nhất: 5 điểm.', 't', 'Buys a tent|Mua lều', 5, 5, 1]].map(([cap, k, what, n, b, d]) =>
+  [3.8, cap, t => { const g = e(t, 1.7, .7), fly = e(t, 1, .8), pb = b + (k === 'b' ? n * g : 0), pt = d + (k === 't' ? n * g : 0);
+   return box(70, 190, 400, 390, item(k, 270, 350, 2 * pop(t, .1)) + X(270, 530, 40, what)) + X(580, 215, 44, 'Lan’s points|Điểm của Lan', {a:'start'}) + pack(610, 330, .85) + bar(680, 298, 62 * pb, 64, B, Math.round(pb)) + tent(610, 480, .85) + bar(680, 448, 62 * pt, 64, OR, Math.round(pt)) +
+    (t > .7 && t < 2 ? G(mix(400, 700, fly), mix(220, k === 'b' ? 330 : 480, fly), 1, 1 - e(t, 1.6, .3), C(0, 0, 46, GR) + X(0, 16, 44, '+' + n, {f:'#fff'})) : ''); }]),
+ [5.6, 'Tents lead, so Lan’s page shows tents.|Lều đang dẫn đầu, nên trang của Lan hiện lều.', t => pack(130, 300, .8) + bar(190, 270, 200, 60, B, 5) + tent(130, 420, .8) + bar(190, 390, 240, 60, OR, 6) + arrow(520, 390, 620, 390, e(t, .6)) + win(660, 180, 470, 430, R(690, 250, 410, 80, OR, 14) + [0, 1, 2, 3].map(i => R(690 + i % 2 * 210, 345 + (i >> 1) * 128, 200, 118, BG, 14) + tent(790 + i % 2 * 210, 405 + (i >> 1) * 128, .9 * pop(t, 1.3 + i * .25))).join(''), e(t, .8))]]],
+
+pick:[WINE, (() => { // 8 products: kind, in stock, views
+ const D = [['b', 1, 5], ['t', 1, 9], ['b', 1, 8], ['b', 0, 7], ['b', 1, 3], ['t', 1, 4], ['b', 1, 6], ['b', 1, 2]], xy = i => [225 + i % 4 * 250, 270 + (i >> 2) * 250];
+ const left = D.map((d, i) => i).filter(i => D[i][0] === 'b' && D[i][1]), rank = [...left].sort((a, b) => D[b][2] - D[a][2]);
+ const card = (i, x, y, o, s = 1, more = '') => G(x, y, s, o, R(-100, -100, 200, 200, '#fff', 22, `stroke="${LN}" stroke-opacity=".3" stroke-width="3"`) + item(D[i][0], 0, -8, 1.15) + more);
+ const views = i => X(0, 82, 28, `${D[i][2]} views|${D[i][2]} lượt xem`, {f:MUT});
+ return [
+ [3.4, '', t => [0, 1, 2, 3, 4].map(i => item('btbtb'[i], 240 + i * 180, 440, 1.5 * pop(t, .2 + i * .15))).join('') + `<g opacity="${e(t, .3)}">${X(600, 200, 60, 'How are 4 products chosen?|Chọn ra 4 sản phẩm thế nào?')}</g>`],
+ [3.8, 'We start with every product in the shop.|Bắt đầu với mọi sản phẩm của shop.', t => D.map((d, i) => card(i, ...xy(i), 1, pop(t, .1 + i * .12))).join('')],
+ [4.4, 'Lan likes backpacks, so the tents go.|Lan thích balo, nên bỏ lều ra.', t => D.map((d, i) => d[0] === 't' ? card(i, ...xy(i), 1 - e(t, 2, .7), 1 - .4 * e(t, 2, .7)) + (t < 2.6 ? cross(xy(i)[0] + 84, xy(i)[1] - 84, pop(t, .9)) : '') : card(i, ...xy(i), 1)).join('')],
+ [4.4, 'This one is out of stock. It goes too.|Món này hết hàng, cũng bỏ ra.', t => D.map((d, i) => d[0] === 't' ? '' : !d[1] ? card(i, ...xy(i), 1 - e(t, 2.4, .7), 1 - .4 * e(t, 2.4, .7), G(0, 70, pop(t, .7), 1, R(-92, -24, 184, 48, RD, 24) + X(0, 11, 28, 'Out of stock|Hết hàng', {f:'#fff'}))) : card(i, ...xy(i), 1)).join('')],
+ [5.6, 'The most viewed ones move to the front.|Món được xem nhiều nhất lên đứng đầu.', t => left.map(i => { const k = e(t, 2, 1.1), r = rank.indexOf(i), [x, y] = xy(i); return card(i, mix(x, 140 + r * 230, k), mix(y, 390, k), 1, 1, `<g opacity="${e(t, .5)}">${views(i)}</g>`) + (t > 3.1 ? G(mix(x, 140 + r * 230, k), 255, pop(t, 3.1 + r * .15), 1, C(0, 0, 28, r < 4 ? B : A) + X(0, 12, 34, String(r + 1), {f:r < 4 ? '#fff' : INK})) : ''); }).join('')],
+ [5.6, 'The first 4 appear on Lan’s page.|4 món đầu tiên hiện trên trang của Lan.', t => win(110, 160, 980, 460, R(140, 226, 920, 84, B, 16) + X(600, 283, 42, 'Backpacks for Lan|Balo dành cho Lan', {f:'#fff'}), e(t, .2)) + rank.map((i, r) => r < 4 ? card(i, mix(140 + r * 230, 250 + r * 233, e(t, .3, .9)), mix(390, 465, e(t, .3, .9)), 1, 1.05, views(i)) : card(i, 140 + r * 230, 390, 1 - e(t, 0, .4))).join('')]]; })()],
+
+who:[WINE, (() => {
+ const L3 = ['Likes tents?|Thích lều?', 'Likes backpacks?|Thích balo?', 'Everyone else|Tất cả khách còn lại'], OUT = [['t', 't'], ['b', 'b'], ['b', 't']];
+ const run = (name, c, hit) => t => { const at = i => 1.3 + i * 1.1, end = at(hit) + .7;
+  return man(140, 340, 1.3, c, 1) + X(140, 490, 42, name) + arrow(240, 390, 330, 390, e(t, .4)) +
+   box(350, 160, 470, 470, X(585, 225, 38, 'The shop’s instructions|Quy định của shop') + L3.map((s, i) => { const on = t > at(i) && i <= hit; return R(375, 255 + i * 118, 420, 98, i === hit && t > at(i) + .4 ? '#d9f0e4' : on ? A : BG, 18) + X(400, 317 + i * 118, 34, `${i + 1}. ${L3[i].split('|')[0]}|${i + 1}. ${L3[i].split('|')[1]}`, {a:'start', w:500}) + (i <= hit ? (i === hit ? tick : cross)(778, 262 + i * 118, pop(t, at(i) + .35)) : ''); }).join('')) +
+   arrow(840, 390, 910, 390, e(t, end)) + win(930, 250, 220, 290, [0, 1].map(i => R(950, 310 + i * 108, 180, 98, BG, 14) + item(OUT[hit][i], 1040, 360 + i * 108, .75 * pop(t, end + .4 + i * .25))).join('')); };
+ return [
+ [3.4, '', t => man(350, 460, 1.6 * pop(t, .2)) + man(600, 460, 1.6 * pop(t, .4), OR) + man(850, 460, 1.6 * pop(t, .6), '#8b93a7') + `<g opacity="${e(t, .3)}">${X(600, 210, 60, 'Who sees what?|Ai sẽ thấy gì?')}</g>`],
+ [5.2, 'You write the instructions, in order.|Bạn đặt ra các quy định, theo thứ tự.', t => box(250, 150, 700, 480, X(600, 230, 46, 'The shop’s instructions|Quy định của shop') + L3.map((s, i) => `<g opacity="${e(t, .6 + i * .8)}">${R(290, 270 + i * 114, 620, 94, BG, 18)}${X(318, 331 + i * 114, 36, `${i + 1}. ${s.split('|')[0]}|${i + 1}. ${s.split('|')[1]}`, {a:'start', w:500})}${OUT[i].map((k, j) => item(k, 798 + j * 74, 316 + i * 114, .58)).join('')}</g>`).join(''))],
+ [6.2, 'Lan does not like tents. She likes backpacks.|Lan không thích lều. Lan thích balo.', run('Lan', B, 1)],
+ [4.8, 'The first match decides. The rest is skipped.|Khớp dòng nào trước thì dùng dòng đó.', t => run('Lan', B, 1)(9) + `<g opacity="${.75 * e(t, .3)}">${R(375, 491, 420, 98, '#fff', 18)}</g>` + R(369, 367, 432, 110, 'none', 22, `stroke="${GR}" stroke-width="${5 + 3 * Math.sin(t * 4)}"`)],
+ [7, 'A new visitor matches nothing, so the last line is used.|Khách mới không khớp dòng nào, nên dùng dòng cuối.', run('New visitor|Khách mới', '#8b93a7', 2)],
+ [4.6, 'So nobody ever sees an empty space.|Nhờ vậy không ai thấy chỗ trống.', t => [[B, 'bb'], [OR, 'tt'], ['#8b93a7', 'bt']].map(([c, k], i) => man(230 + i * 370, 230, .95, c, e(t, i * .3)) + win(80 + i * 370, 330, 300, 290, [0, 1].map(j => R(100 + i * 370 + j * 134, 400, 126, 190, BG, 14) + item(k[j], 163 + i * 370 + j * 134, 495, .95 * pop(t, .7 + i * .3 + j * .15))).join(''), e(t, i * .3))).join('')]]; })()]
+};
+
+const [pal, scenes] = FILMS[Q.get('film') || 'how']; [B, A, LN, BG] = pal;
+const total = scenes.reduce((a, s) => a + s[0], 0);
+window.film = {total, seek(t){ let i = 0; while (i < scenes.length - 1 && t >= scenes[i][0]) t -= scenes[i++][0];
+  const [len, cap, draw] = scenes[i], first = i === 0, lastOne = i === scenes.length - 1, o = Math.min(first ? 1 : t / .3, lastOne ? 1 : (len - t) / .3, 1), lines = cap ? wrap(t2(cap)) : [];
+  document.getElementById('s').innerHTML = `<svg viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg">${R(0, 0, 1200, 900, BG, 0)}<g opacity="${Math.max(0, o)}">${draw(t)}${lines.map((s, j) => X(600, (lines.length > 1 ? 740 : 772) + j * 66, 50, s + '|' + s)).join('')}</g></svg>`; }};
+if (!Q.has('render')) { const t0 = performance.now(), from = +Q.get('t') || 0; (function f(){ film.seek((from + (performance.now() - t0) / 1000) % total); requestAnimationFrame(f); })(); }
+</script>

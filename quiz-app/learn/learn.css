@@ -35,7 +35,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 
 /* Tiles and sections */
 /* As wide as the top bar, so both edges line up on every screen. */
-.map, .hd, .secs, .body, .src { max-width: none; }
+.map, .hd, .secs, .body { max-width: none; }
 .v h1 { font-weight: 700; letter-spacing: -0.03em; }
 .row h2 { font-weight: 600; }
 .row div { gap: 10px; }

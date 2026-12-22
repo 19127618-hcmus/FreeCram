@@ -19,7 +19,7 @@ window.LESSONS = [
   "kind": "study",
   "title": "Salesforce Personalization",
   "label": "Study map",
-  "description": "Sixteen topics, from the basics to measuring results, with links to the sources.",
+  "description": "Seventeen topics, from how it works to measuring results, with links to the sources.",
   "pageUrl": "learn/personalization.html"
  }
 ];

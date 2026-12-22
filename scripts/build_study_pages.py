@@ -4,7 +4,7 @@
     python3 scripts/build_study_pages.py
 
 Copies each page as it is and only adds what ties it to the site: a link back to the start
-page, the site's icon, light/dark menu and offline support, and its look (quiz-app/base.css and learn/learn.css).
+page, the site's icon, link preview, light/dark menu and offline support, and its look (quiz-app/base.css and learn/learn.css).
 Edit the source file, never the copy.
 """
 from pathlib import Path
@@ -14,11 +14,22 @@ PAGES = {  # source -> page in quiz-app/
     "personalization/personalization-zoom-map-full.html": "learn/personalization.html",
 }
 HEAD = """<meta name="theme-color" content="#0c0f15">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="PassForce">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PassForce">
+<meta property="og:title" content="Salesforce Personalization · PassForce">
+<meta property="og:description" content="A study map of seventeen topics, from how it works to measuring results.">
+<meta property="og:image" content="https://sfexamtest.vercel.app/icons/og-personalization.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Salesforce Personalization study map: remember, choose, show, learn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sfexamtest.vercel.app/icons/og-personalization.png?v=1">
 <script src="../theme.js?v=2"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../base.css?v=2">

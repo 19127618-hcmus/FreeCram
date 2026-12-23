@@ -1,0 +1,41 @@
+{
+ "blueprint": [
+  {
+   "key": "foundations",
+   "label": "Foundations and Product Names",
+   "weight": 17
+  },
+  {
+   "key": "analytics",
+   "label": "Marketing Analytics: MPI and MI",
+   "weight": 23
+  },
+  {
+   "key": "budgets",
+   "label": "Ads, Budgets and Meridian",
+   "weight": 13
+  },
+  {
+   "key": "einstein",
+   "label": "Einstein Predictions and Scoring",
+   "weight": 18
+  },
+  {
+   "key": "context",
+   "label": "Intelligent Context and Agent Memory",
+   "weight": 17
+  },
+  {
+   "key": "agents",
+   "label": "Marketing Agents, Cost and Release Status",
+   "weight": 12
+  }
+ ],
+ "examInfo": {
+  "totalQuestions": 60,
+  "unscoredQuestions": 0,
+  "durationMinutes": 105,
+  "passingScorePct": 72,
+  "unofficial": true
+ }
+}

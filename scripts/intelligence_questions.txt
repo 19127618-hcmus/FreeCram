@@ -1,0 +1,894 @@
+# The 60 self-written Marketing Intelligence practice questions. Read by practice_to_quiz.py.
+# #= section | type (concept, scenario)   Q question   R right option   1 2 wrong options
+# E explanation, {R} {1} {2} = the option letters   VQ question in Vietnamese   T terms
+# VR right option : why   V1 V2 wrong options : why   X example   M to remember   S source keys
+# (the keys of the map in quiz-app/learn/intelligence.html). " ;; " starts a new line.
+# Facts as of 23 December 2026, from the study map; not checked on an org.
+
+#= foundations | concept
+Q Which statement correctly matches the three kinds of "Intelligence" tools in Salesforce Marketing with their jobs?
+R Analytics shows what happened, Einstein estimates what is likely, context tells the AI what to know
+1 Analytics estimates what is likely, Einstein stores documents, context shows what happened
+2 Analytics sends the messages, Einstein approves the budgets, context replaces the customer data
+E {R} is correct. Analytics tools report past results, Einstein models make predictions, and context tools give the AI documents and past conversations. {1} mixes up the three jobs. {2} is wrong because none of these tools sends messages or approves budgets by itself.
+VQ Câu nào ghép đúng **ba nhóm công cụ "Intelligence"** trong Salesforce Marketing với việc của từng nhóm?
+T context = ngữ cảnh, tức thông tin đưa cho AI để trả lời cho hợp
+VR Analytics cho biết chuyện đã xảy ra, Einstein ước tính điều dễ xảy ra, context cho AI biết điều cần biết : Ba nhóm lần lượt là **số liệu**, **dự đoán** và **ngữ cảnh**.
+V1 Analytics ước tính, Einstein lưu tài liệu, context báo cáo quá khứ : Đổi chỗ việc của ba nhóm.
+V2 Analytics gửi tin, Einstein duyệt ngân sách, context thay dữ liệu khách : Các công cụ này không tự gửi tin và không duyệt ngân sách.
+X Trong một cửa hàng: một người đọc sổ bán hàng, một người đoán khách sẽ mua gì, một người giữ sổ ghi chép.
+M Analytics = **đã xảy ra**; Einstein = **dễ xảy ra**; context = **AI cần biết gì**.
+S mi ai ic
+
+#= foundations | scenario
+Q Cloud Kicks runs email in Marketing Cloud Next and buys ads on Google, Meta and TikTok. The marketing director wants one report that compares the results of all these channels.
+Which product should the consultant recommend?
+R Marketing Intelligence
+1 Marketing Performance Intelligence
+2 Intelligent Context
+E {R} is correct. Marketing Intelligence has connectors for ad platforms and joins all channels in one data model. {1} covers only first-party channels and has no ad connectors. {2} prepares documents for AI and does not report on campaigns.
+VQ Cloud Kicks gửi email bằng Marketing Cloud Next và mua quảng cáo trên **Google, Meta, TikTok**. Giám đốc marketing muốn **một báo cáo so sánh tất cả các kênh**. Nên đề xuất sản phẩm nào?
+VR Marketing Intelligence : Có **connector tới các nền tảng quảng cáo** và gộp mọi kênh vào một mô hình dữ liệu chung.
+V1 Marketing Performance Intelligence : Chỉ xem được các kênh của chính công ty, **không có connector quảng cáo**.
+V2 Intelligent Context : Dùng để chuẩn bị tài liệu cho AI, không phải báo cáo.
+X MPI là sổ bán hàng của riêng cửa hàng; MI là sổ gộp cả tiền thuê biển quảng cáo ngoài phố.
+M Có **quảng cáo trả tiền** → **MI**. Chỉ kênh của mình → MPI.
+S mi mpiCompare
+
+#= foundations | concept
+Q What is the current name of the product that was once called Datorama?
+R Marketing Cloud Intelligence
+1 Marketing Performance Intelligence
+2 Marketing Intelligence
+E {R} is correct. Datorama became Marketing Cloud Intelligence (MCI), a separate platform. {1} is the new name of Marketing Performance, the dashboards included in Marketing Cloud Next. {2} is a newer product built on Data 360 and Tableau Next.
+VQ Sản phẩm trước đây tên là **Datorama** hiện nay tên là gì?
+VR Marketing Cloud Intelligence : Viết tắt là **MCI**, một nền tảng riêng.
+V1 Marketing Performance Intelligence : Tên mới của Marketing Performance, là bộ dashboard có sẵn trong Marketing Cloud Next.
+V2 Marketing Intelligence : Sản phẩm mới hơn, chạy trên Data 360 và Tableau Next.
+X Ba tên chỉ khác nhau một chữ, giống ba anh em cùng họ: phải gọi đủ tên mới đúng người.
+M **Datorama → Marketing Cloud Intelligence (MCI)**.
+S anPrice mi
+
+#= foundations | scenario
+Q Universal Containers has used Marketing Cloud Intelligence (MCI) for years. The team heard that Marketing Intelligence "replaces" it and fears a forced migration.
+What should the consultant explain?
+R Salesforce states no plan to end MCI, and Intelligence+ lets a customer use both products
+1 MCI stops working as soon as Marketing Intelligence is installed in the same company
+2 MCI was renamed Marketing Intelligence, so its dashboards already run on Data 360
+E {R} is correct. MCI is still supported and Intelligence+ covers both products side by side. {1} is wrong because the two are separate platforms. {2} is wrong because Marketing Intelligence is a different, newer product and not a new name for MCI.
+VQ Universal Containers dùng **MCI** nhiều năm. Team nghe nói Marketing Intelligence sẽ **"thay thế"** MCI và sợ bị buộc phải chuyển. Consultant nên giải thích thế nào?
+VR Salesforce không có kế hoạch ngừng MCI, và Intelligence+ cho dùng cả hai : MCI vẫn được hỗ trợ. ;; Muốn dùng thêm sản phẩm mới thì có gói **Intelligence+**.
+V1 MCI ngừng chạy ngay khi cài Marketing Intelligence : Hai nền tảng tách biệt, cài cái này không tắt cái kia.
+V2 MCI đã đổi tên thành Marketing Intelligence : Đây là hai sản phẩm khác nhau, không phải đổi tên.
+X Hãng ra mẫu xe mới nhưng vẫn bảo hành mẫu cũ; bạn có thể giữ cả hai trong gara.
+M Đừng nói "MI thay thế Datorama". Dùng cả hai → **Intelligence+**.
+S anPrice
+
+#= foundations | concept
+Q An article from November 2026 describes the Agent Context Engine (ACE). Under which name should a reader look for this feature today?
+R Agent Memory of Data 360
+1 Context Intelligence
+2 Intelligent Context
+E {R} is correct. Agent Context Engine was renamed Agent Memory in Data 360 in December 2026. {1} is a Marketing Intelligence feature previewed for Spring '27. {2} is the Data 360 workspace that tunes how documents are read and searched.
+VQ Một bài viết tháng 11/2026 nói về **Agent Context Engine (ACE)**. Hiện nay phải tìm tính năng này dưới tên nào?
+VR Agent Memory của Data 360 : ACE được **đổi tên từ tháng 12/2026**.
+V1 Context Intelligence : Tính năng của Marketing Intelligence, mới là preview cho Spring '27.
+V2 Intelligent Context : Không gian làm việc với tài liệu trong Data 360.
+X Quán quen đổi biển hiệu: món vẫn vậy, nhưng tìm theo tên cũ thì không ra.
+M **ACE → Agent Memory (Data 360)**.
+S rnPacks aceBlog
+
+#= foundations | scenario
+Q Northern Trail Outfitters (NTO) wants its AI assistant to answer questions from long PDF product manuals. The answers often miss half of a table. A colleague suggests Context Intelligence.
+Which tool fits this need?
+R Intelligent Context, because it tunes how documents are read and searched
+1 Context Intelligence, because it cuts PDF files into passages for the assistant
+2 Agent Memory of Data 360, because it stores the manuals as long-term facts
+E {R} is correct. Intelligent Context in Data 360 is the workspace for testing and improving how documents are read. {1} confuses two names: Context Intelligence is an announced Marketing Intelligence feature. {2} is wrong because Agent Memory keeps information from conversations, not product manuals.
+VQ NTO muốn trợ lý AI trả lời từ **file PDF hướng dẫn sản phẩm** dài, nhưng câu trả lời hay thiếu nửa bảng. Đồng nghiệp gợi ý Context Intelligence. Công cụ nào mới đúng?
+VR Intelligent Context, vì nó tinh chỉnh cách đọc và tìm trong tài liệu : Đây là nơi **thử và chỉnh cách cắt tài liệu** để AI tìm đúng đoạn.
+V1 Context Intelligence, vì nó cắt PDF thành đoạn : Nhầm tên. Context Intelligence thuộc Marketing Intelligence, không xử lý tài liệu.
+V2 Agent Memory của Data 360, vì nó lưu tài liệu làm fact : Agent Memory nhớ **các lần trò chuyện**, không phải kho tài liệu.
+X Intelligent Context là người dạy trợ lý cách đọc sách; Agent Memory là cuốn sổ ghi khách đã nói gì.
+M **Tài liệu** → Intelligent Context. **Trò chuyện** → Agent Memory.
+S ic rnMi27 aceBlog
+
+#= foundations | concept
+Q What best describes the relationship between Intelligence tools and Agentforce?
+R Intelligence works out scores, reports and context; Agentforce reasons and carries out actions
+1 Agentforce is the reporting part of Intelligence and is included in the same license
+2 Intelligence only works after at least one Agentforce agent has been activated
+E {R} is correct. The two are separate: one produces insight, the other acts on it. {1} is wrong because they have separate licenses and separate ways of charging. {2} is wrong because dashboards and send time predictions work without any agent.
+VQ Câu nào mô tả đúng nhất **quan hệ giữa các công cụ Intelligence và Agentforce**?
+VR Intelligence tính ra điểm số, báo cáo, ngữ cảnh; Agentforce suy luận và thực hiện : Một bên **tìm ra**, một bên **làm**.
+V1 Agentforce là phần báo cáo của Intelligence, chung license : License và cách tính tiền **tách riêng**.
+V2 Intelligence chỉ chạy khi đã bật một agent : Dashboard và dự đoán giờ gửi vẫn chạy khi không có agent.
+X Intelligence là người đọc bản đồ, Agentforce là người lái xe.
+M Intelligence = **tính ra**; Agentforce = **làm**.
+S press ai afPrice
+
+#= foundations | scenario
+Q A small outdoor shop uses Marketing Cloud Next Growth and has no Agentforce agents. The owner believes that the Intelligence features are useless without an agent.
+What should the consultant suggest first?
+R Turn on Send Time Optimization and review the included MPI dashboards every week
+1 Buy Marketing Intelligence, because the included dashboards need an agent to load data
+2 Wait until an agent is live, because Einstein predictions are delivered only by agents
+E {R} is correct. Both features come with the Growth edition and work without an agent. {1} is wrong because MPI does not need an agent, and a shop without ads has little use for Marketing Intelligence. {2} is wrong because send time predictions are used directly in a journey.
+VQ Một shop nhỏ dùng **Marketing Cloud Next Growth**, **chưa có agent nào**. Chủ shop nghĩ các tính năng Intelligence vô dụng nếu không có agent. Nên gợi ý làm gì trước?
+VR Bật Send Time Optimization và xem dashboard MPI hằng tuần : Cả hai **có sẵn từ Growth** và chạy **không cần agent**.
+V1 Mua Marketing Intelligence vì dashboard có sẵn cần agent : MPI không cần agent.
+V2 Đợi có agent vì dự đoán của Einstein chỉ đi qua agent : Giờ gửi tốt nhất được dùng thẳng trong journey.
+X Có đồng hồ và sổ bán hàng thì dùng được ngay, không cần chờ thuê thêm nhân viên.
+M **Dùng thứ đã có trước**: MPI + Send Time Optimization.
+S ai mpiSetup
+
+#= foundations | scenario
+Q In the first meeting, a client says: "We already have Intelligence." The consultant must find out which product the client means.
+What is the best next step?
+R Ask where they open it, whether it shows ads, and which exact name is in the contract
+1 Assume it is Marketing Intelligence, because it is the newest of the products
+2 Ask how many emails they send each month, because the product depends on the volume
+E {R} is correct. Several products share the word, and the place, the ad data and the contract name tell them apart. {1} is a guess that can be wrong: it may be MPI or MCI. {2} is wrong because email volume does not identify the product.
+VQ Trong buổi họp đầu, khách nói: **"Chúng tôi đã có Intelligence rồi."** Consultant cần biết khách đang nói tới sản phẩm nào. Bước tiếp theo tốt nhất là gì?
+VR Hỏi mở nó ở đâu, có số liệu quảng cáo không, và tên chính xác trong hợp đồng : Ba câu này đủ để **phân biệt MPI, MI và MCI**.
+V1 Coi như là Marketing Intelligence vì mới nhất : Đoán mò. Có thể là MPI hoặc MCI.
+V2 Hỏi số email mỗi tháng : Số email không cho biết đang dùng sản phẩm nào.
+X Khách nói "tôi đi xe Honda": phải hỏi thêm là xe máy hay ô tô.
+M Nghe chữ "Intelligence" → **hỏi tên đầy đủ**.
+S mpiCompare anPrice
+
+#= foundations | concept
+Q How does Agent Memory of Data 360 differ from Agent Memory of Agentforce?
+R The Data 360 one is shared by several agents; the Agentforce one is turned on per agent
+1 The Data 360 one stores only documents; the Agentforce one stores only campaign results
+2 They are one feature, shown under two names in two different Setup menus
+E {R} is correct. Agent Memory of Data 360 is a shared memory that applications outside Salesforce can use too. Agent Memory of Agentforce is a separate feature that is switched on for each agent. {1} describes neither feature. {2} is wrong because they have different setup, limits and release status.
+VQ **Agent Memory của Data 360** khác **Agent Memory của Agentforce** ở điểm nào?
+VR Bản Data 360 dùng chung cho nhiều agent; bản Agentforce bật cho từng agent : Bản Data 360 dùng được cả cho trợ lý **ngoài Salesforce**.
+V1 Một bên chỉ lưu tài liệu, một bên chỉ lưu kết quả campaign : Cả hai đều không phải như vậy.
+V2 Là một tính năng với hai tên : Cách thiết lập, giới hạn và trạng thái phát hành đều khác.
+X Một bên là sổ chung cả phòng cùng đọc, bên kia là sổ tay riêng của từng nhân viên.
+M Data 360 = **dùng chung**; Agentforce = **từng agent**.
+S aceBlog rnMemory memCons
+
+#= analytics | concept
+Q Which data does Marketing Performance Intelligence (MPI) report on?
+R First-party data from the company's own Marketing Cloud Next channels
+1 Cost and click data from Google Ads, Meta Ads and other ad platforms
+2 First-party data together with market data bought from other companies
+E {R} is correct. MPI shows campaign, content, goal, journey and ROI dashboards for first-party data. {1} needs Marketing Intelligence, because MPI has no ad connectors. {2} is wrong because MPI does not bring in data from other companies.
+VQ **Marketing Performance Intelligence (MPI)** báo cáo trên loại dữ liệu nào?
+T first-party data = dữ liệu do chính công ty thu được từ kênh của mình
+VR Dữ liệu first-party từ các kênh Marketing Cloud Next của công ty : Có dashboard về **campaign, content, goals, journey, ROI**.
+V1 Chi phí và lượt bấm từ Google Ads, Meta Ads : Phải có **Marketing Intelligence** mới lấy được.
+V2 First-party cộng dữ liệu thị trường mua ngoài : MPI không lấy dữ liệu bên ngoài.
+X MPI là sổ bán hàng của chính cửa hàng, không ghi chuyện ngoài phố.
+M MPI = **chỉ first-party, không có connector quảng cáo**.
+S mpiCompare mpiSetup
+
+#= analytics | scenario
+Q A client on Marketing Cloud Next Growth asks whether using the Marketing Performance Intelligence dashboards will cost anything beyond the edition price.
+What is the correct answer?
+R There is no separate license, but the dashboards consume Data 360 credits
+1 There is no cost at all, because included features never use credits
+2 There is a separate license, because only the Advanced edition includes MPI
+E {R} is correct. MPI is included in Growth and Advanced, and it still uses Data 360 credits. {1} confuses "included" with "free of any usage". {2} is wrong because Growth includes MPI too.
+VQ Khách dùng **Marketing Cloud Next Growth** hỏi: dùng dashboard **MPI** có **tốn thêm gì ngoài giá edition** không?
+VR Không cần license riêng, nhưng dashboard dùng credit Data 360 : MPI **có sẵn** trong Growth và Advanced, nhưng vẫn **tiêu credit**.
+V1 Hoàn toàn không tốn gì : "Có sẵn" không có nghĩa là không dùng credit.
+V2 Phải mua license vì chỉ Advanced mới có MPI : Growth cũng có MPI.
+X Phòng khách sạn có sẵn máy lạnh, nhưng bật lên vẫn tốn điện.
+M **Included ≠ miễn phí hoàn toàn**: MPI vẫn dùng credit Data 360.
+S mpiSetup anPrice
+
+#= analytics | scenario
+Q An admin at Universal Containers has installed the data kits for Marketing Performance Intelligence, but is not able to press Install.
+What should be checked first?
+R Whether the admin has both Data Cloud Architect and Marketing Cloud Admin
+1 Whether the admin has a Marketing Intelligence permission set group
+2 Whether at least 52 weeks of campaign data are stored in Data 360
+E {R} is correct. The person who installs MPI needs both permission sets. {1} belongs to Marketing Intelligence, a different product. {2} is a data requirement of Meridian and has nothing to do with installing MPI.
+VQ Admin của Universal Containers đã cài data kit cho **MPI** nhưng **không bấm Install được**. Cần kiểm tra gì trước?
+VR Admin đã có cả Data Cloud Architect và Marketing Cloud Admin chưa : Người cài MPI cần **cả hai quyền**.
+V1 Admin có permission set group của Marketing Intelligence chưa : Đó là quyền của sản phẩm khác.
+V2 Data 360 đã có 52 tuần dữ liệu chưa : Đây là yêu cầu của Meridian.
+X Két có hai ổ khóa: thiếu một chìa thì không mở được.
+M Cài MPI = **Data Cloud Architect + Marketing Cloud Admin**.
+S mpiSetup
+
+#= analytics | scenario
+Q A marketing manager at Cloud Kicks only needs to read the Marketing Performance Intelligence dashboards.
+Which access should the admin give?
+R Tableau Next Included App Business User and Marketing Cloud Manager
+1 Data Cloud Architect and Marketing Cloud Admin
+2 MI Marketing Manager and Marketing Goals Approvals
+E {R} is correct. A reader needs these two permissions, and one alone is not enough. {1} is the access for the person who installs MPI and gives far more rights than needed. {2} combines a Marketing Intelligence role with the approval permission of Agentic Campaigns.
+VQ Một marketing manager chỉ cần **đọc** dashboard **MPI**. Admin nên cấp quyền nào?
+VR Tableau Next Included App Business User và Marketing Cloud Manager : Người đọc cần **đủ cả hai**, thiếu một là chưa xem được trọn vẹn.
+V1 Data Cloud Architect và Marketing Cloud Admin : Quyền của **người cài đặt**, quá rộng cho người chỉ đọc.
+V2 MI Marketing Manager và Marketing Goals Approvals : Một quyền của MI, một quyền duyệt của Agentic Campaigns.
+X Khách vào xem phim cần vé và số ghế, không cần chìa khóa phòng máy.
+M Đọc MPI = **Tableau Next Included App Business User + Marketing Cloud Manager**.
+S mpiSetup
+
+#= analytics | scenario
+Q At NTO, the Marketing Performance Intelligence dashboards are empty for every user, although all permissions are correct. The admin finds out that MPI was installed before Winter '26.
+What should the admin do?
+R Uninstall the old version, install MPI again and assign access again
+1 Keep the old version and only refresh the semantic data model
+2 Deploy the Sales Data Kit twice so that the old dashboards are replaced
+E {R} is correct. Permissions are ruled out, and an installation from before Winter '26 has to be removed and installed again, so it helps to write down who has access first. {1} and {2} do not replace the old installation.
+VQ Ở NTO, dashboard **MPI bị trống với mọi người dùng**, dù quyền đã đúng. Admin phát hiện MPI được **cài từ trước Winter '26**. Admin nên làm gì?
+VR Gỡ bản cũ, cài lại MPI và cấp quyền lại : Bản cài trước Winter '26 **phải cài lại**. ;; Trước khi gỡ nên ghi lại ai đang có quyền.
+V1 Giữ bản cũ, chỉ làm mới semantic data model : Không thay được bản đã cài.
+V2 Deploy Sales Data Kit hai lần : Data kit không thay thế dashboard cũ.
+X Ứng dụng quá cũ không tự cập nhật được: phải xóa đi rồi cài lại.
+M MPI trước Winter '26 → **gỡ rồi cài lại**.
+S mpiSetup
+
+#= analytics | scenario
+Q A company does not use Sales Cloud and prefers not to deploy the Sales Data Kit while setting up Marketing Performance Intelligence.
+What can the admin do instead?
+R Map the bounce fields of Contact Point Email manually
+1 Skip the Marketing data kits as well and press Install
+2 Create one pipeline for each ad platform in use
+E {R} is correct. The setup allows either the Sales Data Kit or a manual mapping of the bounce fields. {1} is wrong because the Marketing data kits are the first step and stay necessary. {2} is part of the Marketing Intelligence setup.
+VQ Một công ty **không muốn deploy Sales Data Kit** khi thiết lập MPI. Admin có thể làm gì thay thế?
+T bounce = email bị trả lại ;; mapping = nối field nguồn với field đích
+VR Tự map các field bounce của Contact Point Email : Tài liệu cho chọn **một trong hai cách**.
+V1 Bỏ luôn Marketing data kit rồi bấm Install : Marketing data kit là **bước đầu tiên, bắt buộc**.
+V2 Tạo pipeline cho từng nền tảng quảng cáo : Đây là bước của Marketing Intelligence.
+X Không mua bộ lắp sẵn thì tự vặn từng con ốc, kết quả như nhau.
+M MPI: **Sales Data Kit hoặc map field bounce bằng tay**.
+S mpiSetup
+
+#= analytics | concept
+Q Which three items must be ready on the Prerequisites page before Marketing Intelligence is installed?
+R Data 360, Data Governance and Tableau Next
+1 Data 360, Agentforce and Einstein Studio
+2 Tableau Next, Sales Cloud and Slack
+E {R} is correct. Marketing Intelligence stores data in Data 360, uses Data Governance and shows dashboards with Tableau Next. {1} lists tools that other features use, for example Meridian in Einstein Studio. {2} leaves out Data 360, which is the base of the product.
+VQ Trước khi cài **Marketing Intelligence**, ba mục nào phải sẵn sàng ở trang **Prerequisites**?
+VR Data 360, Data Governance và Tableau Next : Dữ liệu nằm ở **Data 360**, dashboard hiển thị bằng **Tableau Next**.
+V1 Data 360, Agentforce và Einstein Studio : Agentforce không nằm trong danh sách này; Einstein Studio dùng cho Meridian.
+V2 Tableau Next, Sales Cloud và Slack : Thiếu Data 360, là nền của cả sản phẩm.
+X Muốn mở quán phải có kho hàng, nội quy và quầy trưng bày.
+M MI cần: **Data 360 + Data Governance + Tableau Next**.
+S miSetup
+
+#= analytics | scenario
+Q Universal Containers pays for ads in US dollars, euros and yen. It is about to set up Marketing Intelligence.
+What should the admin take care of before the semantic data model is deployed?
+R Turn on Multiple Currencies
+1 Create one data space per currency
+2 Convert all ad accounts to US dollars
+E {R} is correct. Companies with several currencies turn on Multiple Currencies first; missing exchange rates can lead to errors in the dashboards. {1} would split the data and prevent one common report. {2} is not required and changes the accounts on the ad platforms.
+VQ Universal Containers trả tiền quảng cáo bằng **USD, EUR và JPY**, sắp thiết lập Marketing Intelligence. Trước khi deploy semantic data model, admin cần làm gì?
+VR Bật Multiple Currencies : Phải bật **trước**, và nhập đủ tỷ giá, nếu không dashboard dễ báo lỗi.
+V1 Tạo mỗi loại tiền một data space : Dữ liệu bị tách ra, không còn báo cáo chung.
+V2 Đổi hết tài khoản quảng cáo sang USD : Không cần, lại phải sửa trên từng nền tảng.
+X Trước khi cộng hóa đơn ba nước, phải có bảng tỷ giá trên bàn.
+M Nhiều loại tiền → **bật Multiple Currencies trước**.
+S miSetup
+
+#= analytics | concept
+Q Why does Marketing Intelligence use one shared semantic data model?
+R So that a measure such as cost means the same for every channel
+1 So that each ad platform can keep its own definition of cost
+2 So that customers receive the same message on every channel
+E {R} is correct. The model gives data from different platforms one common meaning, which makes channels comparable. {1} describes the problem that the model solves. {2} is about sending messages, which is not the job of a data model.
+VQ Vì sao Marketing Intelligence dùng **một semantic data model chung**?
+T semantic data model = mô hình quy định ý nghĩa chung của từng số liệu
+VR Để một số liệu như chi phí có cùng nghĩa ở mọi kênh : Có **cùng định nghĩa** thì mới so sánh các kênh được.
+V1 Để mỗi nền tảng giữ định nghĩa chi phí riêng : Đây chính là vấn đề mà mô hình giải quyết.
+V2 Để khách nhận cùng một tin ở mọi kênh : Đó là chuyện gửi tin, không phải mô hình dữ liệu.
+X Ba người đo bằng gang tay, thước và feet: phải đổi về mét mới so được.
+M Semantic model = **một nghĩa chung cho mọi kênh**; mỗi data space có **1 model**.
+S mi miLimits
+
+#= analytics | scenario
+Q An agency manages 2,400 accounts on one ad platform and wants to load all of them into Marketing Intelligence.
+What does the consultant need to plan?
+R At least three pipelines, because one pipeline takes up to 1,000 ad accounts
+1 A single pipeline, because the number of ad accounts per pipeline is not limited
+2 One pipeline for each account, because a pipeline takes one ad account only
+E {R} is correct. With a limit of 1,000 ad accounts per pipeline, 2,400 accounts need three pipelines. {1} ignores the documented limit. {2} would create 2,400 pipelines for no reason.
+VQ Một agency quản lý **2.400 tài khoản** trên một nền tảng quảng cáo và muốn đưa hết vào Marketing Intelligence. Cần lên kế hoạch thế nào?
+VR Ít nhất ba pipeline, vì mỗi pipeline nhận tối đa 1.000 tài khoản : 2.400 ÷ 1.000 = 2,4 → **làm tròn lên 3**.
+V1 Một pipeline, vì không giới hạn : Tài liệu ghi rõ giới hạn **1.000**.
+V2 Mỗi tài khoản một pipeline : Không cần, một pipeline nhận được rất nhiều tài khoản.
+X Xe 1.000 chỗ, khách 2.400 người: phải gọi ba xe.
+M **1.000 ad account / pipeline**.
+S miLimits
+
+#= analytics | scenario
+Q Cloud Kicks ran its summer sale by email, on Google Ads and on Meta Ads. Each platform shows it as a separate campaign. The manager wants to see one total result.
+Which Marketing Intelligence feature should be used?
+R Anchor Campaigns
+1 Segment Intelligence
+2 Data Guardian
+E {R} is correct. An anchor campaign groups the campaigns of several channels into one, with up to 15 campaigns when grouped by hand. {1} compares how customer groups react. {2} checks whether campaign names follow a pattern and does not add up results.
+VQ Cloud Kicks chạy **khuyến mãi hè** qua email, Google Ads và Meta Ads; mỗi nơi hiện thành một campaign riêng. Quản lý muốn xem **một kết quả chung**. Dùng tính năng nào?
+VR Anchor Campaigns : **Gộp campaign của nhiều kênh thành một**. Gộp bằng tay thì tối đa 15 campaign.
+V1 Segment Intelligence : So sánh phản ứng của các nhóm khách.
+V2 Data Guardian : Kiểm tra cách đặt tên, không cộng kết quả.
+X Ba hóa đơn của cùng một bữa tiệc, kẹp chung vào một ghim.
+M Nhiều kênh, một chiến dịch → **Anchor Campaign**.
+S mi miLimits
+
+#= analytics | scenario
+Q At NTO, customers often see an ad, open an email a week later and then buy. The report credits only the email, and the ads look useless.
+What should the consultant recommend?
+R Use an attribution model that shares credit between several touchpoints
+1 Stop the ads, because the report shows that they bring no orders
+2 Change to a new attribution model each month and keep the best result
+E {R} is correct. A model that looks only at the last step hides the part played by earlier contacts. {1} draws a conclusion from a one-sided view. {2} makes results impossible to compare, because each model shares the credit in a different way.
+VQ Khách của NTO thường **thấy quảng cáo, tuần sau mở email rồi mới mua**. Báo cáo chỉ ghi công cho email nên quảng cáo trông vô dụng. Nên đề xuất gì?
+T attribution = cách chia công cho các điểm chạm ;; touchpoint = điểm chạm
+VR Dùng mô hình attribution chia công cho nhiều điểm chạm : Chỉ tính bước cuối thì **che mất vai trò của bước đầu**.
+V1 Dừng quảng cáo : Kết luận vội từ một cách tính lệch về bước cuối.
+V2 Mỗi tháng đổi mô hình, giữ kết quả đẹp nhất : Các tháng sẽ **không so sánh được** với nhau.
+X Chỉ khen người ghi bàn mà quên người chuyền bóng.
+M Chọn **một** mô hình attribution và giữ nguyên.
+S mi miPage
+
+#= analytics | scenario
+Q A manager wants to see in Marketing Intelligence whether new customers and regular customers react differently to the same campaign.
+What should the consultant set up?
+R Segment Intelligence, with the connector to Salesforce CRM data
+1 Campaign Summaries, with a separate prompt for each customer group
+2 Anchor Campaigns, with one anchor for each customer group
+E {R} is correct. Segment Intelligence shows results per customer group and needs the CRM connection. {1} writes a short text about a campaign and does not split the results by group. {2} groups campaigns across channels, not customers.
+VQ Quản lý muốn xem trong Marketing Intelligence liệu **khách mới và khách quen phản ứng khác nhau** với cùng một campaign. Cần thiết lập gì?
+VR Segment Intelligence, kèm connector tới dữ liệu CRM : Xem kết quả **theo từng nhóm khách**, cần nối dữ liệu CRM.
+V1 Campaign Summaries, mỗi nhóm một prompt : Chỉ viết tóm tắt bằng chữ.
+V2 Anchor Campaigns, mỗi nhóm một anchor : Gộp **campaign**, không chia khách.
+X Điểm trung bình cả lớp che mất chuyện nửa lớp giỏi, nửa lớp yếu.
+M Kết quả theo **nhóm khách** → **Segment Intelligence** (cần CRM).
+S mi miPage
+
+#= analytics | scenario
+Q A company sends email and SMS from Marketing Cloud Next Advanced and buys no ads. It asks whether it should add Marketing Intelligence to measure its campaigns.
+What is the best advice?
+R Start with the included MPI and look at MI again when paid ads become important
+1 Buy MI now, because MPI cannot show journeys or return on investment
+2 Buy Intelligence+, because the Advanced edition no longer includes any dashboards
+E {R} is correct. MPI covers first-party channels, and the main strength of MI is data from ad platforms. {1} is wrong because MPI has dashboards for journeys and ROI. {2} is wrong because MPI is part of both Growth and Advanced.
+VQ Công ty gửi email và SMS bằng **Marketing Cloud Next Advanced**, **không mua quảng cáo**. Có nên mua thêm Marketing Intelligence để đo campaign không?
+VR Bắt đầu với MPI có sẵn, khi quảng cáo trở nên quan trọng thì xem lại MI : MPI **đủ cho các kênh của mình**; MI mạnh ở dữ liệu quảng cáo.
+V1 Mua MI ngay vì MPI không có journey và ROI : Sai, MPI **có** dashboard journey và ROI.
+V2 Mua Intelligence+ vì Advanced không còn dashboard : Sai, Advanced vẫn có MPI.
+X Nấu ăn cho hai người thì chưa cần bếp nhà hàng.
+M **Không chạy quảng cáo → MPI là đủ**.
+S mpiCompare mpiSetup
+
+#= budgets | concept
+Q What does the Paid Media Optimization agent do?
+R Pauses ads that fall below a threshold that was set
+1 Writes new ad texts when an ad has few clicks
+2 Buys more ad space when an ad performs well
+E {R} is correct. The agent watches ad performance and pauses ads that fall below the limit. {1} is a content task and not the job of this agent. {2} is wrong because the agent stops weak ads and does not buy more space.
+VQ Agent **Paid Media Optimization** làm việc gì?
+T threshold = ngưỡng, mức tối thiểu đã đặt trước
+VR Tạm dừng quảng cáo rơi xuống dưới ngưỡng đã đặt : Bạn đặt **ngưỡng**, agent dừng quảng cáo yếu.
+V1 Viết lại nội dung quảng cáo khi ít lượt bấm : Đây là việc soạn nội dung.
+V2 Mua thêm quảng cáo khi kết quả tốt : Agent này chỉ dừng quảng cáo yếu.
+X Cầu dao tự ngắt khi dòng điện vượt mức an toàn.
+M Paid Media Optimization = **dưới ngưỡng thì pause**.
+S miAgents
+
+#= budgets | scenario
+Q Cloud Kicks advertises on Google Ads, Meta Ads and TikTok. It wants the Budget Reallocation agent to move money between all three.
+What should the consultant point out?
+R The agent supports Google Ads and Meta Ads only, so TikTok must be handled separately
+1 The agent supports every platform that has a Marketing Intelligence connector
+2 The agent moves money only within one channel, so three agents are needed
+E {R} is correct. As of December 2026, Budget Reallocation is a Beta for Google Ads and Meta Ads. {1} confuses reading data with changing budgets: a connector alone is not enough. {2} is wrong because the agent can propose changes within a channel and between channels.
+VQ Cloud Kicks quảng cáo trên **Google Ads, Meta Ads và TikTok**, muốn agent **Budget Reallocation** chuyển tiền qua lại giữa cả ba. Cần lưu ý gì?
+VR Agent chỉ hỗ trợ Google Ads và Meta Ads, TikTok phải xử lý riêng : Tính đến tháng 12/2026, agent còn là **Beta** và chỉ có hai nền tảng này.
+V1 Hỗ trợ mọi nền tảng có connector : Connector để **đọc số liệu**, không có nghĩa là sửa được ngân sách.
+V2 Chỉ chuyển tiền trong một kênh : Agent đề xuất được cả **trong một kênh lẫn giữa các kênh**.
+X Xem được số dư ở ba ngân hàng, nhưng mới chuyển khoản được ở hai nơi.
+M Budget Reallocation = **Google Ads + Meta Ads** (Beta).
+S budget
+
+#= budgets | concept
+Q When does a change proposed by the Budget Reallocation agent take effect?
+R After a person approves it
+1 At once, as soon as the agent has compared the ads
+2 At the end of the month, together with the invoice
+E {R} is correct. The agent compares ads every day and makes suggestions, and a person decides on them. {1} is wrong because nothing changes without approval. {2} is wrong because the suggestions are daily and are not tied to an invoice.
+VQ Khi nào thay đổi do agent **Budget Reallocation** đề xuất **có hiệu lực**?
+VR Sau khi có người duyệt : Agent chỉ **đề xuất hằng ngày**, con người quyết định.
+V1 Ngay khi agent so sánh xong : Không có gì thay đổi nếu chưa duyệt.
+V2 Cuối tháng, cùng lúc với hóa đơn : Đề xuất đưa ra mỗi ngày, không gắn với hóa đơn.
+X Trợ lý soạn sẵn lệnh chi, sếp ký thì tiền mới chuyển.
+M Ngân sách: **agent đề xuất, người duyệt**.
+S budget
+
+#= budgets | scenario
+Q Data Guardian finds campaigns with wrong names on Google Ads and on LinkedIn. The team wants all of the names corrected.
+What should they expect?
+R The agent can rename the Google Ads campaigns after approval; LinkedIn is corrected by hand
+1 The agent can rename the campaigns on both platforms after approval
+2 The agent only lists wrong names and cannot rename campaigns on any platform
+E {R} is correct. Data Guardian can rename campaigns on Google Ads and Meta Ads only. {1} goes too far, because LinkedIn is not supported for renaming. {2} does not go far enough, because renaming on Google Ads and Meta Ads is possible.
+VQ **Data Guardian** tìm thấy campaign đặt sai tên trên **Google Ads và LinkedIn**. Team muốn sửa hết. Kết quả sẽ thế nào?
+VR Agent đổi tên được campaign Google Ads sau khi duyệt; LinkedIn phải sửa bằng tay : Chỉ **Google Ads và Meta Ads** được đổi tên.
+V1 Đổi tên được ở cả hai nền tảng : LinkedIn chưa được hỗ trợ.
+V2 Chỉ liệt kê, không đổi tên ở đâu cả : Vẫn đổi được trên Google Ads và Meta Ads.
+X Thầy giáo sửa được bài của lớp mình, còn bài lớp khác thì chỉ đánh dấu lỗi.
+M Data Guardian đổi tên: **chỉ Google Ads + Meta Ads**.
+S guardian
+
+#= budgets | scenario
+Q A retailer started measuring its marketing 30 weeks ago and wants to plan next year's channel budgets with Meridian.
+What should the consultant say?
+R Wait: Meridian needs at least 52 weeks of data, and two years is better
+1 Go ahead: Meridian needs only 28 days of data, and 90 days is better
+2 Go ahead: Meridian fills missing weeks with data from similar companies
+E {R} is correct. Meridian needs at least 52 weeks of activity, spend and results. {1} quotes the history that Einstein in Marketing Cloud Engagement recommends. {2} invents a feature: the model is trained on the company's own data.
+VQ Một nhà bán lẻ mới đo marketing được **30 tuần** và muốn dùng **Meridian** để lập ngân sách năm sau. Nên trả lời thế nào?
+VR Chờ thêm: Meridian cần ít nhất 52 tuần dữ liệu, hai năm thì tốt hơn : Cần đủ **hoạt động, chi phí và doanh thu hoặc chuyển đổi**.
+V1 Làm được: chỉ cần 28 ngày : Đây là mức khuyên dùng của Einstein trong Marketing Cloud Engagement.
+V2 Làm được: tuần thiếu lấy từ công ty tương tự : Không có tính năng này.
+X Muốn biết quán bán chạy mùa nào thì phải theo dõi ít nhất đủ bốn mùa.
+M Meridian ≥ **52 tuần**.
+S meridianSet meridian
+
+#= budgets | concept
+Q What kind of question is Meridian designed to answer?
+R How much each channel added to sales over time, and how to split the next budget
+1 Which subject line a single customer is most likely to open tomorrow
+2 Which campaign names do not follow the agreed pattern this week
+E {R} is correct. Meridian is an open-source marketing mix model by Google that compares spending and results over many weeks. {1} is about one person and one message, which a mix model does not look at. {2} is the job of Data Guardian.
+VQ **Meridian** được làm ra để trả lời loại câu hỏi nào?
+T marketing mix model = mô hình ước tính đóng góp của từng kênh vào doanh số
+VR Mỗi kênh đóng góp bao nhiêu vào doanh số, và chia ngân sách tới thế nào : Là **marketing mix model** mã nguồn mở của Google.
+V1 Ngày mai một khách dễ mở tiêu đề nào : Mô hình nhìn **tổng thể theo tuần**, không nhìn từng người.
+V2 Tuần này tên campaign nào sai mẫu : Việc của Data Guardian.
+X Nhìn cả mùa bóng để biết vị trí nào giúp đội thắng, không phải xem một cú sút.
+M Meridian = **marketing mix model**, lập kế hoạch ngân sách.
+S meridian
+
+#= budgets | scenario
+Q A team trained a Meridian model in January. In July it wants the model to take the newest six months into account.
+What should the team do?
+R Train a new model that includes the recent data
+1 Edit the existing model and add the new weeks
+2 Do nothing, because the model learns every night
+E {R} is correct. Training again means creating a new model, and training can take up to two hours. {1} is wrong because an existing model is not extended. {2} is wrong because the model does not learn by itself.
+VQ Team đã train model **Meridian** vào tháng 1. Đến tháng 7 muốn model tính cả **sáu tháng gần nhất**. Cần làm gì?
+VR Train một model mới có dữ liệu gần đây : Train lại nghĩa là **tạo model mới**, mất tối đa khoảng 2 giờ.
+V1 Sửa model cũ, thêm các tuần mới : Model cũ không nối thêm dữ liệu được.
+V2 Không làm gì, model tự học mỗi đêm : Model không tự học thêm.
+X Ảnh chụp tháng 1 không tự có thêm người của tháng 7: phải chụp tấm mới.
+M Train lại Meridian = **model mới**.
+S meridianSet
+
+#= budgets | scenario
+Q The legal team of a bank reviews the ad agents of Marketing Intelligence before a pilot. It asks what to check about data use.
+What should the consultant mention?
+R Data sent to these agents may be used to train models, so this must be cleared first
+1 These agents never process any data, because they work only with campaign names
+2 Beta features have no data terms, so a review can wait until general availability
+E {R} is correct. Salesforce documents the data usage of these agents, and training of models can be part of it. {1} is wrong because the agents work with performance and budget data. {2} is wrong because Beta features often come with extra terms to accept first.
+VQ Phòng pháp chế của một ngân hàng xem xét các **agent quảng cáo của Marketing Intelligence** trước khi chạy thử. Về **cách dùng dữ liệu**, cần nói rõ điều gì?
+VR Dữ liệu gửi cho agent có thể được dùng để train model, nên phải làm rõ trước : Salesforce có trang tài liệu riêng về **data usage** của các agent này.
+V1 Agent không xử lý dữ liệu nào : Agent dùng số liệu hiệu quả và ngân sách.
+V2 Beta không có điều khoản dữ liệu, để sau cũng được : Tính năng Beta thường có **thêm điều khoản** phải chấp nhận trước.
+X Trước khi gửi hồ sơ cho đối tác, phải đọc xem họ được phép dùng vào việc gì.
+M Agent quảng cáo + dữ liệu nhạy cảm → **đọc data usage trước**.
+S miAgents
+
+#= einstein | concept
+Q Which Einstein features are available from the Growth edition of Marketing Cloud Next?
+R Send Time Optimization and Metrics Guard
+1 Engagement Scoring and Engagement Frequency
+2 Copy Insights and Content Selection
+E {R} is correct. Both are part of Growth and Advanced. {1} needs the Advanced edition. {2} names features of Marketing Cloud Engagement, which is a different product.
+VQ Tính năng Einstein nào **có từ edition Growth** của Marketing Cloud Next?
+VR Send Time Optimization và Metrics Guard : Có trong **cả Growth và Advanced**.
+V1 Engagement Scoring và Engagement Frequency : **Chỉ có ở Advanced**.
+V2 Copy Insights và Content Selection : Tính năng của Marketing Cloud Engagement, sản phẩm khác.
+X Xe bản thường đã có định vị và cảm biến; bản cao cấp mới có thêm ghế massage.
+M Growth: **giờ gửi + lọc lượt mở ảo**. Advanced: thêm **điểm + tần suất**.
+S ai
+
+#= einstein | scenario
+Q A company on Marketing Cloud Next Growth sees many unsubscribes and wants Einstein to find the right number of emails for each person.
+What should the consultant tell them?
+R Engagement Frequency fits the need, but it requires the Advanced edition
+1 Send Time Optimization fits the need, and it is included in Growth
+2 Metrics Guard fits the need, but it must be bought as an add-on
+E {R} is correct. Engagement Frequency estimates how many messages suit a person, and it is available only in Advanced. {1} chooses the hour, not the number of emails. {2} removes machine opens and clicks from reports, and it is included.
+VQ Công ty dùng **Marketing Cloud Next Growth** bị nhiều người hủy đăng ký, muốn Einstein tìm **số lượng email vừa đủ** cho từng người. Nên trả lời thế nào?
+VR Engagement Frequency đúng nhu cầu, nhưng cần edition Advanced : Tính năng này lo **gửi bao nhiêu là vừa**.
+V1 Send Time Optimization đúng nhu cầu, có sẵn trong Growth : Có sẵn thật, nhưng nó chọn **giờ gửi**, không chọn số lượng.
+V2 Metrics Guard đúng nhu cầu, phải mua thêm : Nó lọc lượt mở do máy tạo, và đã có sẵn.
+X Hỏi "uống mấy ly nước một ngày" thì đừng trả lời "uống lúc mấy giờ".
+M **Bao nhiêu** → Frequency (Advanced). **Mấy giờ** → Send Time.
+S ai
+
+#= einstein | scenario
+Q After Metrics Guard is turned on, the reported open rate at NTO falls from 42% to 30%. The number of orders stays the same. The manager is worried.
+What is the most likely explanation?
+R Opens made by machines are no longer counted, so the rate is more realistic
+1 Fewer emails are delivered, because Metrics Guard blocks suspicious addresses
+2 Customers lost interest, because Metrics Guard changes the sending time
+E {R} is correct. Metrics Guard leaves out opens and clicks created by mail apps and security programs. Stable orders support this reading. {1} is wrong because it does not block delivery. {2} is wrong because the sending time belongs to Send Time Optimization.
+VQ Sau khi bật **Metrics Guard**, tỷ lệ mở của NTO **giảm từ 42% xuống 30%**, còn **số đơn hàng không đổi**. Lý do dễ xảy ra nhất là gì?
+VR Lượt mở do máy tạo không còn được tính, nên tỷ lệ sát thực tế hơn : Một số app mail và phần mềm bảo mật **tự mở email**. ;; Đơn hàng không đổi cho thấy khách thật vẫn như cũ.
+V1 Ít email được gửi tới hơn vì địa chỉ đáng ngờ bị chặn : Metrics Guard không chặn việc gửi.
+V2 Khách mất hứng vì giờ gửi bị đổi : Giờ gửi là việc của Send Time Optimization.
+X Đếm khách vào quán mà thôi không đếm con mèo đi qua cửa: số giảm nhưng đúng hơn.
+M Bật Metrics Guard → open rate **giảm nhưng thật hơn**.
+S ai
+
+#= einstein | scenario
+Q Cloud Kicks has a flash sale that starts at 9:00 and ends at 12:00 today. A marketer plans to use Send Time Optimization for the announcement.
+What should the consultant advise?
+R Send it to everyone at a fixed time, because some people would get it too late
+1 Use Send Time Optimization, because it always sends within one hour
+2 Use Send Time Optimization, because it puts urgent messages first
+E {R} is correct. Send Time Optimization picks the hour that suits each person, which can be after the sale has ended. {1} and {2} describe behavior that the feature does not have: it looks at past engagement and does not know that a message is urgent.
+VQ Cloud Kicks có **flash sale từ 9 giờ đến 12 giờ hôm nay**. Marketer định dùng **Send Time Optimization** cho email thông báo. Nên khuyên gì?
+VR Gửi cho tất cả vào một giờ cố định, vì có người sẽ nhận quá muộn : Người hay đọc mail buổi tối sẽ nhận **sau khi sale đã hết**.
+V1 Dùng, vì luôn gửi trong vòng một giờ : Không có cam kết như vậy.
+V2 Dùng, vì tin gấp được gửi trước : Tính năng không biết tin nào gấp.
+X Báo cháy thì phải báo ngay, không đợi đến giờ mọi người hay đọc tin.
+M Tin **gấp** → đừng dùng Send Time Optimization.
+S ai thAi
+
+#= einstein | concept
+Q In the rule-based scoring of Marketing Cloud Next, what is the difference between an Engagement score and a Fit score?
+R Engagement rates what a person does; Fit rates who the person is
+1 Engagement is calculated by AI; Fit is entered by a sales person
+2 Engagement is used for accounts; Fit is used for individuals
+E {R} is correct. Actions such as opening or visiting count for Engagement, while details such as job or industry count for Fit. {1} is wrong because both follow rules set by the team. {2} is wrong because scores can be used for Unified Individuals and accounts.
+VQ Trong phần **chấm điểm theo quy tắc** của Marketing Cloud Next, điểm **Engagement** khác điểm **Fit** ở đâu?
+VR Engagement chấm việc khách làm; Fit chấm khách là ai : Engagement: mở mail, vào web. Fit: **chức vụ, ngành nghề**.
+V1 Engagement do AI tính; Fit do sales nhập : Cả hai theo **quy tắc do team đặt ra**, không phải AI.
+V2 Engagement cho account; Fit cho cá nhân : Điểm dùng được cho cả cá nhân và account.
+X Tuyển người: Fit là hồ sơ, Engagement là mức nhiệt tình khi phỏng vấn.
+M Engagement = **làm gì**; Fit = **là ai**.
+S score
+
+#= einstein | concept
+Q What does Personalized Paths in Flow do?
+R AI selects the branch of a journey for each person, based on the goal
+1 AI writes the content of each branch, so marketers prepare only the goal
+2 AI splits people at random, so that all branches get the same number
+E {R} is correct. The marketer builds the branches and the AI chooses the one that best serves the goal for each person. {1} is wrong because good content must still be prepared for every branch. {2} describes a random test split, not a personalized choice.
+VQ **Personalized Paths** trong Flow làm gì?
+VR AI chọn nhánh journey cho từng người, dựa trên mục tiêu : Bạn dựng các nhánh, **AI chọn nhánh hợp nhất**.
+V1 AI viết nội dung từng nhánh : Bạn vẫn phải **chuẩn bị nội dung cho mọi nhánh**.
+V2 AI chia ngẫu nhiên cho đều : Đó là chia để thử nghiệm, không phải cá nhân hóa.
+X App bản đồ chọn đường cho từng tài xế, nhưng đường thì phải có người xây trước.
+M Personalized Paths = **AI chọn nhánh**, không viết nội dung.
+S news
+
+#= einstein | scenario
+Q Universal Containers started with Marketing Cloud Engagement three days ago and turned on Einstein Engagement Scoring. No scores appear.
+What should the consultant explain?
+R Einstein needs at least 7 days of history, and 28 days are recommended
+1 Einstein needs at least 52 weeks of history, and two years are recommended
+2 Einstein needs no history, so the feature must be installed again
+E {R} is correct. Three days are not enough; 90 days give the best results. {1} is the data requirement of Meridian. {2} is wrong because the predictions are based on past behavior.
+VQ Universal Containers mới dùng **Marketing Cloud Engagement được ba ngày**, đã bật Einstein Engagement Scoring nhưng **chưa thấy điểm**. Nên giải thích thế nào?
+VR Einstein cần ít nhất 7 ngày dữ liệu, khuyên dùng 28 ngày : Ba ngày là **chưa đủ**. Tốt nhất là 90 ngày.
+V1 Cần ít nhất 52 tuần, khuyên dùng hai năm : Đây là yêu cầu của Meridian.
+V2 Không cần lịch sử, phải cài lại : Dự đoán dựa trên hành vi trước đây nên phải có dữ liệu.
+X Mới gặp ba ngày thì chưa đoán được thói quen của nhau.
+M MCE Einstein: **7 tối thiểu, 28 khuyên dùng, 90 tốt nhất**.
+S mceOver mceUse
+
+#= einstein | scenario
+Q A copywriter who uses Marketing Cloud Engagement has written a new subject line. The copywriter wants to check how it may perform before the email is sent.
+Which feature should be used?
+R Subject Line Tester
+1 Content Tagging
+2 Engagement Frequency
+E {R} is correct. The tester lets a marketer try a subject line before sending. {1} adds labels to images so that they are easier to find. {2} estimates how many messages a person should receive and does not look at wording.
+VQ Người viết nội dung dùng **Marketing Cloud Engagement** vừa viết **tiêu đề email mới**, muốn thử xem hiệu quả ra sao **trước khi gửi**. Dùng tính năng nào?
+VR Subject Line Tester : Cho **thử tiêu đề trước khi gửi**.
+V1 Content Tagging : Gắn nhãn cho ảnh để dễ tìm.
+V2 Engagement Frequency : Ước tính số lượng tin, không xem câu chữ.
+X Thử áo trong phòng thử đồ trước khi mặc ra đường.
+M Thử tiêu đề → **Subject Line Tester**.
+S mceOver mceUse
+
+#= einstein | concept
+Q In Marketing Cloud Engagement, when does Einstein Content Selection choose the image or block that a person sees?
+R When the person opens the email
+1 When the marketer saves the email
+2 When the monthly report is created
+E {R} is correct. The choice is made at open time, so it can reflect recent information. {1} is too early: at that point the marketer only provides the possible contents. {2} has nothing to do with showing an email.
+VQ Trong Marketing Cloud Engagement, **Einstein Content Selection** chọn ảnh hoặc khối nội dung cho khách **vào lúc nào**?
+VR Khi khách mở email : Chọn **lúc mở** nên nội dung có thể mới nhất.
+V1 Khi marketer lưu email : Lúc này mới chỉ đưa ra các nội dung để chọn.
+V2 Khi tạo báo cáo hằng tháng : Không liên quan tới việc hiển thị email.
+X Đầu bếp chỉ chọn món khi khách đã ngồi vào bàn.
+M Content Selection = chọn **lúc mở email**.
+S mceOver mceUse
+
+#= einstein | concept
+Q In Account Engagement, what does Einstein Behavior Scoring give to a sales team?
+R A score from 0 to 100 that shows how ready a person seems, based on engagement history
+1 A score from 0 to 100 that shows how well a person's job title and industry fit the company
+2 A list of points per action, set by hand, that is the same for all prospects
+E {R} is correct. The score comes from the activities stored in Engagement History. {1} describes fit, not behavior. {2} describes scoring with manual rules, while Behavior Scoring uses a model.
+VQ Trong Account Engagement, **Einstein Behavior Scoring** cho đội sales biết điều gì?
+VR Điểm từ 0 đến 100 cho thấy một người sẵn sàng tới đâu, dựa trên lịch sử tương tác : Lấy từ **Engagement History**.
+V1 Điểm từ 0 đến 100 về mức hợp của chức vụ và ngành : Đó là **fit**, không phải hành vi.
+V2 Bảng điểm đặt bằng tay cho từng hành động : Đó là chấm theo quy tắc; Behavior Scoring dùng model.
+X Khách xem bảng giá hai lần đáng gọi trước khách mới đọc một bài blog.
+M Behavior Scoring = **0–100, từ hành vi**.
+S ebs
+
+#= einstein | scenario
+Q A company has the Professional edition of Marketing Cloud Engagement and expects all Einstein features to be there. They cannot be found in Setup.
+What is the most likely reason?
+R In the Professional edition, Einstein is an add-on
+1 In the Professional edition, Einstein needs Data 360
+2 In the Professional edition, Einstein starts after 90 days
+E {R} is correct. With this edition Einstein has to be added to the contract. {1} is wrong because these features run on the data of Marketing Cloud Engagement itself. {2} confuses the recommended amount of history with availability: 90 days is the best amount of data, not a waiting period.
+VQ Công ty dùng **Marketing Cloud Engagement bản Professional**, nghĩ là có đủ tính năng Einstein, nhưng **không thấy trong Setup**. Lý do dễ xảy ra nhất là gì?
+VR Ở bản Professional, Einstein là add-on : Phải **mua thêm** vào hợp đồng.
+V1 Ở bản Professional, Einstein cần Data 360 : Các tính năng này chạy trên dữ liệu của chính Marketing Cloud Engagement.
+V2 Ở bản Professional, Einstein chỉ chạy sau 90 ngày : 90 ngày là lượng dữ liệu tốt nhất, không phải thời gian chờ.
+X Gói truyền hình cơ bản không có kênh bóng đá: phải mua thêm.
+M MCE Professional → Einstein là **add-on**.
+S mceOver
+
+#= context | concept
+Q What is the main purpose of Intelligent Context in Data 360?
+R To test and improve how documents are split, indexed and found for AI
+1 To store what customers said in earlier chats for later use by AI
+2 To show marketers which ad brought the most orders in a month
+E {R} is correct. Intelligent Context is a workspace where document processing is configured and checked before a search index is built. {1} is the purpose of Agent Memory. {2} is a reporting question for Marketing Intelligence.
+VQ Mục đích chính của **Intelligent Context** trong Data 360 là gì?
+VR Thử và cải thiện cách tài liệu được cắt, lập chỉ mục và tìm thấy cho AI : Chỉnh và kiểm tra **trước khi tạo search index**.
+V1 Lưu điều khách nói trong các lần chat trước : Việc của **Agent Memory**.
+V2 Cho biết quảng cáo nào ra nhiều đơn nhất : Câu hỏi cho Marketing Intelligence.
+X Trước khi giao sách cho trợ lý, bạn dán nhãn từng chương để tra cho nhanh.
+M Intelligent Context = **chuẩn bị tài liệu cho AI**.
+S ic icConfig
+
+#= context | scenario
+Q While creating an Intelligent Context configuration, a user wants to add 25 PDF files and 10 records as samples.
+What should the consultant advise?
+R Choose one kind: up to 30 files or up to 30 records, but not both
+1 Add them all, because the total of 35 samples is below the limit of 100
+2 Remove 20 files, because a configuration accepts no more than 5 files
+E {R} is correct. Files and records cannot be mixed, and the limit is 30 of one kind, with files of up to 20 MB each. {1} confuses the samples with the test questions, of which up to 100 can be loaded from a CSV file. {2} uses the old limit from before December 2026.
+VQ Khi tạo cấu hình **Intelligent Context**, người dùng muốn thêm **25 file PDF và 10 record** làm mẫu. Nên khuyên gì?
+VR Chọn một loại: tối đa 30 file hoặc tối đa 30 record, không trộn : Mỗi file tối đa **20 MB**.
+V1 Thêm hết, vì 35 mẫu vẫn dưới mức 100 : 100 là số **câu hỏi kiểm tra** nạp từ CSV.
+V2 Bỏ bớt 20 file, vì tối đa 5 file : 5 là giới hạn **cũ**, trước tháng 12/2026.
+X Làn xe chỉ cho một loại xe: hoặc xe máy, hoặc ô tô, không đi chung.
+M Mẫu: **30 file (20 MB) hoặc 30 record**.
+S rnIc icConfig
+
+#= context | scenario
+Q An Intelligent Context configuration is active. The team now wants to change how the documents are split.
+What is the correct way?
+R Copy the configuration, change and test the copy, then activate the copy
+1 Open the active configuration, change the setting and save it
+2 Delete the search index, because the setting then opens for editing
+E {R} is correct. An active configuration is locked, so changes are made in a copy. {1} is not possible for an active configuration. {2} would take the documents away from the assistant and still not unlock the configuration.
+VQ Cấu hình **Intelligent Context đã activate**. Team muốn **đổi cách cắt tài liệu**. Làm thế nào cho đúng?
+VR Copy cấu hình, sửa và thử bản copy, rồi activate bản copy : Cấu hình đang bật thì **bị khóa**.
+V1 Mở cấu hình đang bật, sửa rồi lưu : Không sửa được khi đã bật.
+V2 Xóa search index để mở khóa : Trợ lý mất nguồn tài liệu mà cấu hình vẫn khóa.
+X Hợp đồng đã ký thì không tẩy sửa: soạn bản mới rồi ký lại.
+M Đã activate → **copy rồi sửa**.
+S icConfig rnIc
+
+#= context | scenario
+Q NTO has tested and activated an Intelligent Context configuration, and the search index is ready. The agent still does not use the documents in its answers.
+Which step is most likely missing?
+R The index has not been connected to the agent through a data library
+1 The sample files have not been marked as approved by a marketing manager
+2 The documents have not been sent to the agent through the GetContext API
+E {R} is correct. After activation, the index must be connected to the agent by using a data library. {1} is not a step of the process. {2} mixes in Agent Memory: the GetContext API returns memory and customer data and does not send documents to an agent.
+VQ NTO đã thử và **activate** cấu hình Intelligent Context, **search index đã sẵn sàng**, nhưng **agent vẫn không dùng tài liệu** để trả lời. Dễ thiếu bước nào nhất?
+VR Chưa nối index với agent qua data library : Activate xong mới có index; phải **nối vào agent** thì agent mới dùng.
+V1 File mẫu chưa được marketing manager duyệt : Không có bước này.
+V2 Chưa gửi tài liệu qua GetContext API : API này thuộc Agent Memory, không dùng để gửi tài liệu.
+X Thư viện đã xếp sách xong nhưng chưa đưa thẻ cho nhân viên vào đọc.
+M Activate → index → **data library** → agent.
+S icConfig rnIc
+
+#= context | scenario
+Q A company wants to process 40 MB of documents. Intelligent Processing uses 600 credits per MB and Unstructured Processing uses 150 credits per MB at the base tier.
+How many credits does the company save by using Unstructured Processing where its quality is good enough?
+R 18,000 credits
+1 6,000 credits
+2 24,000 credits
+E {R} is correct. Intelligent Processing needs 40 × 600 = 24,000 credits and Unstructured Processing needs 40 × 150 = 6,000, so the difference is 18,000. {1} is the cost of the cheaper way, not the saving. {2} is the cost of the more expensive way.
+VQ Công ty cần xử lý **40 MB** tài liệu. Intelligent Processing tốn **600 credit/MB**, Unstructured Processing tốn **150 credit/MB** (bậc cơ bản). Dùng cách rẻ hơn, khi chất lượng vẫn đủ, thì **tiết kiệm được bao nhiêu**?
+VR 18.000 credit : 40 × 600 = 24.000 và 40 × 150 = 6.000. ;; 24.000 − 6.000 = **18.000**.
+V1 6.000 credit : Đây là **chi phí** của cách rẻ, không phải khoản tiết kiệm.
+V2 24.000 credit : Đây là chi phí của cách đắt.
+X Vé tàu nhanh 600, tàu thường 150: chỉ mua tàu nhanh cho đoạn thật sự cần.
+M **600 và 150 credit/MB**: chỉ dùng cách đắt khi cách rẻ không đủ tốt.
+S icBill unBill rate
+
+#= context | scenario
+Q A developer registered an agent for Agent Memory of Data 360 and its status is Active. Two days later, the assistant still remembers nothing about any customer.
+What should be checked first?
+R Whether the application really sends the conversations to Data 360
+1 Whether the agent has at least one published segment and a goal
+2 Whether the Marketing Performance Intelligence dashboards are installed
+E {R} is correct. Registering an agent does not fill its memory; the application has to send the conversations. Memory extraction should be checked as well. {1} lists needs of Agentic Campaigns. {2} concerns reports and has no effect on memory.
+VQ Developer đã đăng ký agent cho **Agent Memory của Data 360**, status **Active**. Hai ngày sau trợ lý vẫn **không nhớ gì** về khách. Kiểm tra gì trước?
+VR Ứng dụng có thật sự gửi các cuộc trò chuyện vào Data 360 không : **Đăng ký xong chưa có dữ liệu**, ứng dụng phải gửi vào. ;; Kiểm tra thêm memory extraction đã bật chưa.
+V1 Agent đã có segment published và goal chưa : Đó là yêu cầu của Agentic Campaigns.
+V2 Đã cài dashboard MPI chưa : Báo cáo không liên quan tới trí nhớ.
+X Mua sổ tay mới rồi để đó: không ai ghi thì sổ vẫn trắng.
+M Active ≠ có trí nhớ. Ứng dụng phải **gửi hội thoại**.
+S aceReg n415
+
+#= context | concept
+Q Which two entries should a team agree on before registering an agent for Agent Memory of Data 360, because they cannot be changed later?
+R Agent API Name and Data Space
+1 Agent Name and status
+2 Data Space and memory categories
+E {R} is correct. Both values are fixed once the agent is saved. {1} is wrong because the status is set by the system during setup, not agreed on by the team. {2} is only half right: the Data Space is fixed, but custom memory categories are configured separately.
+VQ Trước khi đăng ký agent cho **Agent Memory của Data 360**, team nên thống nhất **hai mục nào vì không sửa được về sau**?
+VR Agent API Name và Data Space : Lưu xong là **cố định**.
+V1 Agent Name và status : Status do hệ thống cập nhật, không phải thứ team chọn.
+V2 Data Space và memory category : Đúng một nửa. Memory category được cấu hình riêng.
+X Tên trên giấy khai sinh và nơi sinh: nghĩ kỹ rồi hãy ghi.
+M Không đổi được: **Agent API Name + Data Space**.
+S aceReg aceHome
+
+#= context | concept
+Q What does an application receive when it calls the GetContext API of Agent Memory in Data 360?
+R Relevant memories together with customer data that the user may see
+1 All stored conversations of the customer, whoever makes the request
+2 A finished answer that the assistant can send to the customer
+E {R} is correct. The API returns a prepared context, and access rules such as sharing and field security apply. {1} is wrong because the result is a selection and depends on access rights. {2} is wrong because the assistant still writes the answer, using the context.
+VQ Ứng dụng nhận được gì khi gọi **GetContext API** của Agent Memory trong Data 360?
+VR Các memory liên quan kèm dữ liệu khách mà người dùng được phép xem : Có áp dụng **quyền object, field, row và sharing**.
+V1 Toàn bộ hội thoại của khách, ai hỏi cũng được : Chỉ là phần **được chọn lọc**, và theo quyền.
+V2 Câu trả lời hoàn chỉnh để gửi cho khách : Trợ lý vẫn phải tự viết câu trả lời.
+X Thư ký đưa bạn tờ tóm tắt trước cuộc họp, còn nói gì là việc của bạn.
+M GetContext = **memory + dữ liệu khách, theo quyền**.
+S n415 aceBlog
+
+#= context | concept
+Q In Agent Memory of Data 360, how do preferences differ from facts?
+R Preferences grow stronger or fade over time; facts are kept without an end date
+1 Preferences are kept without an end date; facts are deleted after each chat
+2 Preferences are typed in by marketers; facts are bought from data providers
+E {R} is correct. A preference gains weight when it comes up again and slowly loses weight when it does not. A fact, such as family size, stays. {1} is wrong on both sides. {2} is wrong because both are taken from conversations.
+VQ Trong Agent Memory của Data 360, **preference** khác **fact** ở điểm nào?
+T preference = sở thích ;; fact = thông tin ít thay đổi
+VR Preference mạnh lên hoặc mờ dần theo thời gian; fact được giữ không thời hạn : Sở thích **có thể đổi**; số người trong nhà thì ít đổi.
+V1 Preference giữ mãi; fact bị xóa sau mỗi lần chat : Sai cả hai vế.
+V2 Preference do marketer nhập; fact mua từ bên ngoài : Cả hai đều rút ra từ **cuộc trò chuyện**.
+X "Nhà bốn người" thì nhớ luôn; "đang mê ba lô nhẹ" thì sang năm có thể đã khác.
+M Fact **ở lại**; preference **mạnh lên hoặc mờ đi**.
+S aceHome n422
+
+#= context | concept
+Q In Agent Memory of Agentforce, what happens when the memory of a user for one agent is full?
+R The oldest memory is replaced by the new one
+1 The agent stops until an admin deletes memories
+2 The new memory is moved to Marketing Intelligence
+E {R} is correct. There is room for 50 memories per user and agent, and the oldest one makes way for a new one. {1} is wrong because the agent keeps working. {2} is wrong because Marketing Intelligence is a reporting product and does not store memories.
+VQ Với **Agent Memory của Agentforce**, chuyện gì xảy ra khi bộ nhớ của một người dùng với một agent **đã đầy**?
+VR Memory cũ nhất bị thay bằng memory mới : Có chỗ cho **50 memory** mỗi người dùng, mỗi agent.
+V1 Agent dừng lại đợi admin xóa bớt : Agent vẫn chạy bình thường.
+V2 Memory mới chuyển sang Marketing Intelligence : MI là sản phẩm báo cáo, không lưu trí nhớ.
+X Kệ sách đủ 50 cuốn: thêm cuốn mới thì cất cuốn cũ nhất đi.
+M Đầy 50 → **thay cái cũ nhất**.
+S memCons
+
+#= agents | scenario
+Q A marketer built a segment for Agentic Campaigns and saved it. The data graph is current and the goal is linked to a conversion event, but the campaign agent cannot use the segment.
+What should the marketer do?
+R Publish the segment
+1 Rename the segment
+2 Export the segment as a CSV file
+E {R} is correct. Agentic Campaigns needs a published segment, and saving is not enough. {1} does not change the status of the segment. {2} is not part of the setup, because the agent reads the segment in Data 360.
+VQ Marketer đã tạo và **lưu** một segment cho **Agentic Campaigns**. Data graph đã cập nhật, goal đã nối với conversion event, nhưng **agent không dùng được segment**. Cần làm gì?
+VR Publish segment : Agentic Campaigns cần segment **đã publish**, chỉ lưu thì chưa đủ.
+V1 Đổi tên segment : Không làm thay đổi trạng thái.
+V2 Xuất segment ra CSV : Agent đọc thẳng segment trong Data 360.
+X Viết xong bài mà để ở bản nháp thì chưa ai đọc được.
+M Agentic Campaigns → segment phải **published**.
+S rnCampaign thCampaign
+
+#= agents | scenario
+Q At Universal Containers, any marketer may prepare campaigns with the campaign agent, but only the team lead may approve them.
+How should the admin set this up?
+R Assign Marketing Goals Approvals to the team lead only
+1 Assign Marketing Goals Agent User to the team lead only
+2 Assign Data Cloud Architect to all of the marketers
+E {R} is correct. Approving has its own permission set, separate from using the agent. {1} would stop the other marketers from preparing campaigns. {2} gives wide data rights that have nothing to do with approving a campaign.
+VQ Ở Universal Containers, **marketer nào cũng được soạn campaign** bằng agent, nhưng **chỉ trưởng nhóm được duyệt**. Admin thiết lập thế nào?
+VR Chỉ cấp Marketing Goals Approvals cho trưởng nhóm : Quyền **duyệt tách riêng** với quyền dùng agent.
+V1 Chỉ cấp Marketing Goals Agent User cho trưởng nhóm : Các marketer khác sẽ không soạn được.
+V2 Cấp Data Cloud Architect cho mọi marketer : Quyền dữ liệu quá rộng, không liên quan tới duyệt.
+X Ai cũng viết được đơn xin chi, nhưng chỉ kế toán trưởng có con dấu.
+M Duyệt campaign = **Marketing Goals Approvals**.
+S rnCampaign thCampaign
+
+#= agents | scenario
+Q A campaign at NTO has three flows. A marketer uses Generate Campaign Insights and reports the result as the result of the whole campaign.
+What is the problem?
+R The summary covers only the first flow of the campaign
+1 The summary covers only campaigns with paid ads
+2 The summary covers only campaigns older than one year
+E {R} is correct. Generate Campaign Insights looks at the first flow, so the other two must be checked separately. {1} and {2} name limits that do not exist for this action.
+VQ Một campaign của NTO có **ba flow**. Marketer dùng **Generate Campaign Insights** rồi báo cáo đó là kết quả của **cả campaign**. Vấn đề ở đâu?
+VR Bản tóm tắt chỉ xem flow đầu tiên của campaign : Hai flow còn lại phải **tự kiểm tra riêng**.
+V1 Chỉ xem campaign có quảng cáo : Không có giới hạn này.
+V2 Chỉ xem campaign cũ hơn một năm : Không có giới hạn này.
+X Đọc chương một rồi kể lại như đã đọc cả cuốn.
+M Generate Campaign Insights = **chỉ flow đầu tiên**.
+S insights
+
+#= agents | scenario
+Q A marketer asks the Data 360 Marketing Agent for "customers who bought recently". The agent creates a segment.
+What should the marketer do before publishing it?
+R Check the conditions, because "recently" may not mean the same period to the agent
+1 Publish it right away, because the agent asks a data analyst to check each segment
+2 Rewrite it in SQL, because segments made by the agent cannot be published
+E {R} is correct. Plain words can be unclear, so the conditions and the size of the segment need a look. {1} is wrong because there is no such automatic review by a person. {2} is wrong because segments made by the agent can be published.
+VQ Marketer yêu cầu **Data 360 Marketing Agent** tìm **"khách mua gần đây"**, agent tạo ra một segment. **Trước khi publish** nên làm gì?
+VR Kiểm tra điều kiện, vì "gần đây" có thể được hiểu khác : Với bạn là 7 ngày, với agent có thể là 30 ngày. ;; Xem luôn **số người** trong segment.
+V1 Publish ngay vì đã có chuyên viên dữ liệu kiểm tra : Không có bước kiểm tra tự động như vậy.
+V2 Viết lại bằng SQL vì segment của agent không publish được : Publish được bình thường.
+X Nhờ người đi chợ mua "một ít rau": về nhà mới biết "một ít" là ba ký.
+M Segment từ lời nói → **kiểm tra điều kiện và số lượng**.
+S d360Agent
+
+#= agents | scenario
+Q A company has Marketing Cloud Next Growth. It wants AI help to write a brief and first drafts for its channels. It does not need an agent that runs whole campaigns.
+What should the consultant recommend?
+R Agentic Content, which is available from the Growth edition
+1 Agentic Campaigns, because drafts are possible only with this agent
+2 An upgrade to Advanced, because Growth has no agent for content
+E {R} is correct. Agentic Content creates briefs and drafts and starts with Growth. {1} goes beyond the need and has further license requirements. {2} would add cost for something that the current edition already offers.
+VQ Công ty có **Marketing Cloud Next Growth**, muốn AI giúp **viết brief và bản nháp đầu tiên**, **không cần** agent chạy cả campaign. Nên đề xuất gì?
+VR Agentic Content, có từ edition Growth : Đúng nhu cầu **soạn nội dung**, không phải nâng cấp edition.
+V1 Agentic Campaigns, vì chỉ agent này mới soạn nháp : Thừa so với nhu cầu và đòi hỏi thêm license.
+V2 Nâng lên Advanced, vì Growth không có agent nội dung : Growth đã có rồi.
+X Cần người viết thiệp mời thì không phải thuê cả công ty tổ chức tiệc.
+M Soạn nội dung → **Agentic Content (từ Growth)**.
+S rnCampaign mcPrice
+
+#= agents | scenario
+Q An agent request runs 5 standard actions. Each standard action uses 20 Flex Credits, and 100,000 Flex Credits have a list price of $500.
+What is the list price of 1,000 such requests?
+R $500
+1 $100
+2 $50
+E {R} is correct. One request uses 5 × 20 = 100 credits, so 1,000 requests use 100,000 credits, which cost $500. {1} counts one action per request instead of five. {2} is ten times too low.
+VQ Mỗi yêu cầu cho agent chạy **5 standard action**, mỗi action tốn **20 Flex Credit**. **100.000 credit có giá niêm yết 500 USD**. Vậy **1.000 yêu cầu** tốn bao nhiêu?
+VR 500 USD : 5 × 20 = 100 credit mỗi yêu cầu. ;; 100 × 1.000 = 100.000 credit = **500 USD**.
+V1 100 USD : Tính nhầm mỗi yêu cầu chỉ có một action.
+V2 50 USD : Thấp hơn mười lần.
+X Mỗi lượt khách gọi năm món thì tính tiền năm món, không phải một.
+M Chi phí agent = **số action × 20 credit × số yêu cầu**.
+S rate afPrice
+
+#= agents | scenario
+Q A director wants to base next year's entire budget process on Budget Reallocation, which is marked as Beta in December 2026.
+What should the consultant recommend?
+R Test it with a small budget and keep the current process until it is generally available
+1 Move the whole process now, because a Beta feature does not change before its release
+2 Ignore it, because Beta features can be opened only by employees of Salesforce
+E {R} is correct. A Beta may be tried, but it can change or disappear, so nothing important should depend on it. {1} is wrong for the same reason. {2} is wrong because customers can try a Beta, often after accepting extra terms.
+VQ Giám đốc muốn dựa **toàn bộ quy trình ngân sách năm sau** vào **Budget Reallocation**, hiện là **Beta** (tháng 12/2026). Nên khuyên gì?
+T Beta = bản thử nghiệm ;; generally available (GA) = phát hành chính thức
+VR Thử với ngân sách nhỏ và giữ quy trình hiện tại cho tới khi GA : Beta **có thể thay đổi hoặc biến mất**.
+V1 Chuyển hết ngay, vì Beta không đổi nữa : Ngược lại, Beta vẫn có thể đổi.
+V2 Bỏ qua, vì chỉ nhân viên Salesforce mở được : Khách hàng vẫn thử được, thường phải chấp nhận thêm điều khoản.
+X Quán mới khai trương thử thì ghé ăn, đừng đặt tiệc cưới ở đó.
+M Beta → **thử nhỏ, đừng phụ thuộc**.
+S budget news

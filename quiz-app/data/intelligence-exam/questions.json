@@ -1,0 +1,1382 @@
+[
+ {
+  "id": 641,
+  "section": "Marketing Agents, Cost and Release Status",
+  "examSection": "agents",
+  "question": "At Universal Containers, any marketer may prepare campaigns with the campaign agent, but only the team lead may approve them.\nHow should the admin set this up?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Assign Marketing Goals Approvals to the team lead only"
+   },
+   {
+    "letter": "B",
+    "text": "Assign Marketing Goals Agent User to the team lead only"
+   },
+   {
+    "letter": "C",
+    "text": "Assign Data Cloud Architect to all of the marketers"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Assign Marketing Goals Approvals to the team lead only",
+  "explanation": "Option A is correct. Approving has its own permission set, separate from using the agent. Option B would stop the other marketers from preparing campaigns. Option C gives wide data rights that have nothing to do with approving a campaign.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nỞ Universal Containers, **marketer nào cũng được soạn campaign** bằng agent, nhưng **chỉ trưởng nhóm được duyệt**. Admin thiết lập thế nào?\n\n**Vì sao chọn \"Chỉ cấp Marketing Goals Approvals cho trưởng nhóm\":**\n- Quyền **duyệt tách riêng** với quyền dùng agent.\n\n**Vì sao loại các phương án khác:**\n- \"Chỉ cấp Marketing Goals Agent User cho trưởng nhóm\": Các marketer khác sẽ không soạn được.\n- \"Cấp Data Cloud Architect cho mọi marketer\": Quyền dữ liệu quá rộng, không liên quan tới duyệt.\n\n**Ví dụ dễ hiểu:** Ai cũng viết được đơn xin chi, nhưng chỉ kế toán trưởng có con dấu.\n\n**Ghi nhớ khi thi:** Duyệt campaign = **Marketing Goals Approvals**.\n\n📚 **Tài liệu:** [Help: Release note · Agentic Campaigns](https://help.salesforce.com/s/articleView?id=release-notes.rn_mktg_agentforce_AMGA.htm&release=264&type=5) · [Trailhead · Configure Agentic Campaigns](https://trailhead.salesforce.com/content/learn/modules/agentic-campaigns/configure-agentic-campaigns)"
+ },
+ {
+  "id": 642,
+  "section": "Ads, Budgets and Meridian",
+  "examSection": "budgets",
+  "question": "What does the Paid Media Optimization agent do?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Buys more ad space when an ad performs well"
+   },
+   {
+    "letter": "B",
+    "text": "Writes new ad texts when an ad has few clicks"
+   },
+   {
+    "letter": "C",
+    "text": "Pauses ads that fall below a threshold that was set"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Pauses ads that fall below a threshold that was set",
+  "explanation": "Option C is correct. The agent watches ad performance and pauses ads that fall below the limit. Option B is a content task and not the job of this agent. Option A is wrong because the agent stops weak ads and does not buy more space.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nAgent **Paid Media Optimization** làm việc gì?\n\n**Thuật ngữ trong đề:**\n- threshold = ngưỡng, mức tối thiểu đã đặt trước\n\n**Vì sao chọn \"Tạm dừng quảng cáo rơi xuống dưới ngưỡng đã đặt\":**\n- Bạn đặt **ngưỡng**, agent dừng quảng cáo yếu.\n\n**Vì sao loại các phương án khác:**\n- \"Mua thêm quảng cáo khi kết quả tốt\": Agent này chỉ dừng quảng cáo yếu.\n- \"Viết lại nội dung quảng cáo khi ít lượt bấm\": Đây là việc soạn nội dung.\n\n**Ví dụ dễ hiểu:** Cầu dao tự ngắt khi dòng điện vượt mức an toàn.\n\n**Ghi nhớ khi thi:** Paid Media Optimization = **dưới ngưỡng thì pause**.\n\n📚 **Tài liệu:** [Help: Agents and Data Usage](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_agents_and_data_usage.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 643,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "An agency manages 2,400 accounts on one ad platform and wants to load all of them into Marketing Intelligence.\nWhat does the consultant need to plan?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "At least three pipelines, because one pipeline takes up to 1,000 ad accounts"
+   },
+   {
+    "letter": "B",
+    "text": "One pipeline for each account, because a pipeline takes one ad account only"
+   },
+   {
+    "letter": "C",
+    "text": "A single pipeline, because the number of ad accounts per pipeline is not limited"
+   }
+  ],
+  "answer": "A",
+  "answerText": "At least three pipelines, because one pipeline takes up to 1,000 ad accounts",
+  "explanation": "Option A is correct. With a limit of 1,000 ad accounts per pipeline, 2,400 accounts need three pipelines. Option C ignores the documented limit. Option B would create 2,400 pipelines for no reason.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột agency quản lý **2.400 tài khoản** trên một nền tảng quảng cáo và muốn đưa hết vào Marketing Intelligence. Cần lên kế hoạch thế nào?\n\n**Vì sao chọn \"Ít nhất ba pipeline, vì mỗi pipeline nhận tối đa 1.000 tài khoản\":**\n- 2.400 ÷ 1.000 = 2,4 → **làm tròn lên 3**.\n\n**Vì sao loại các phương án khác:**\n- \"Mỗi tài khoản một pipeline\": Không cần, một pipeline nhận được rất nhiều tài khoản.\n- \"Một pipeline, vì không giới hạn\": Tài liệu ghi rõ giới hạn **1.000**.\n\n**Ví dụ dễ hiểu:** Xe 1.000 chỗ, khách 2.400 người: phải gọi ba xe.\n\n**Ghi nhớ khi thi:** **1.000 ad account / pipeline**.\n\n📚 **Tài liệu:** [Help: Limits in Marketing Intelligence](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_limits.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 644,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "A client on Marketing Cloud Next Growth asks whether using the Marketing Performance Intelligence dashboards will cost anything beyond the edition price.\nWhat is the correct answer?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "There is no cost at all, because included features never use credits"
+   },
+   {
+    "letter": "B",
+    "text": "There is a separate license, because only the Advanced edition includes MPI"
+   },
+   {
+    "letter": "C",
+    "text": "There is no separate license, but the dashboards consume Data 360 credits"
+   }
+  ],
+  "answer": "C",
+  "answerText": "There is no separate license, but the dashboards consume Data 360 credits",
+  "explanation": "Option C is correct. MPI is included in Growth and Advanced, and it still uses Data 360 credits. Option A confuses \"included\" with \"free of any usage\". Option B is wrong because Growth includes MPI too.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nKhách dùng **Marketing Cloud Next Growth** hỏi: dùng dashboard **MPI** có **tốn thêm gì ngoài giá edition** không?\n\n**Vì sao chọn \"Không cần license riêng, nhưng dashboard dùng credit Data 360\":**\n- MPI **có sẵn** trong Growth và Advanced, nhưng vẫn **tiêu credit**.\n\n**Vì sao loại các phương án khác:**\n- \"Hoàn toàn không tốn gì\": \"Có sẵn\" không có nghĩa là không dùng credit.\n- \"Phải mua license vì chỉ Advanced mới có MPI\": Growth cũng có MPI.\n\n**Ví dụ dễ hiểu:** Phòng khách sạn có sẵn máy lạnh, nhưng bật lên vẫn tốn điện.\n\n**Ghi nhớ khi thi:** **Included ≠ miễn phí hoàn toàn**: MPI vẫn dùng credit Data 360.\n\n📚 **Tài liệu:** [Help: Set Up Marketing Performance Intelligence](https://help.salesforce.com/s/articleView?id=mktg.mktg_admin_marketing_performance.htm&language=en_US&type=5) · [Marketing analytics pricing](https://www.salesforce.com/marketing/analytics/pricing/)"
+ },
+ {
+  "id": 645,
+  "section": "Ads, Budgets and Meridian",
+  "examSection": "budgets",
+  "question": "What kind of question is Meridian designed to answer?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Which campaign names do not follow the agreed pattern this week"
+   },
+   {
+    "letter": "B",
+    "text": "How much each channel added to sales over time, and how to split the next budget"
+   },
+   {
+    "letter": "C",
+    "text": "Which subject line a single customer is most likely to open tomorrow"
+   }
+  ],
+  "answer": "B",
+  "answerText": "How much each channel added to sales over time, and how to split the next budget",
+  "explanation": "Option B is correct. Meridian is an open-source marketing mix model by Google that compares spending and results over many weeks. Option C is about one person and one message, which a mix model does not look at. Option A is the job of Data Guardian.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\n**Meridian** được làm ra để trả lời loại câu hỏi nào?\n\n**Thuật ngữ trong đề:**\n- marketing mix model = mô hình ước tính đóng góp của từng kênh vào doanh số\n\n**Vì sao chọn \"Mỗi kênh đóng góp bao nhiêu vào doanh số, và chia ngân sách tới thế nào\":**\n- Là **marketing mix model** mã nguồn mở của Google.\n\n**Vì sao loại các phương án khác:**\n- \"Tuần này tên campaign nào sai mẫu\": Việc của Data Guardian.\n- \"Ngày mai một khách dễ mở tiêu đề nào\": Mô hình nhìn **tổng thể theo tuần**, không nhìn từng người.\n\n**Ví dụ dễ hiểu:** Nhìn cả mùa bóng để biết vị trí nào giúp đội thắng, không phải xem một cú sút.\n\n**Ghi nhớ khi thi:** Meridian = **marketing mix model**, lập kế hoạch ngân sách.\n\n📚 **Tài liệu:** [Help: Meridian](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_meridian.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 646,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "A manager wants to see in Marketing Intelligence whether new customers and regular customers react differently to the same campaign.\nWhat should the consultant set up?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Segment Intelligence, with the connector to Salesforce CRM data"
+   },
+   {
+    "letter": "B",
+    "text": "Anchor Campaigns, with one anchor for each customer group"
+   },
+   {
+    "letter": "C",
+    "text": "Campaign Summaries, with a separate prompt for each customer group"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Segment Intelligence, with the connector to Salesforce CRM data",
+  "explanation": "Option A is correct. Segment Intelligence shows results per customer group and needs the CRM connection. Option C writes a short text about a campaign and does not split the results by group. Option B groups campaigns across channels, not customers.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nQuản lý muốn xem trong Marketing Intelligence liệu **khách mới và khách quen phản ứng khác nhau** với cùng một campaign. Cần thiết lập gì?\n\n**Vì sao chọn \"Segment Intelligence, kèm connector tới dữ liệu CRM\":**\n- Xem kết quả **theo từng nhóm khách**, cần nối dữ liệu CRM.\n\n**Vì sao loại các phương án khác:**\n- \"Anchor Campaigns, mỗi nhóm một anchor\": Gộp **campaign**, không chia khách.\n- \"Campaign Summaries, mỗi nhóm một prompt\": Chỉ viết tóm tắt bằng chữ.\n\n**Ví dụ dễ hiểu:** Điểm trung bình cả lớp che mất chuyện nửa lớp giỏi, nửa lớp yếu.\n\n**Ghi nhớ khi thi:** Kết quả theo **nhóm khách** → **Segment Intelligence** (cần CRM).\n\n📚 **Tài liệu:** [Help: Marketing Intelligence in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_marketing_intelligence.htm&language=en_US&type=5) · [Marketing Intelligence product page](https://www.salesforce.com/marketing/analytics/)"
+ },
+ {
+  "id": 647,
+  "section": "Einstein Predictions and Scoring",
+  "examSection": "einstein",
+  "question": "A company has the Professional edition of Marketing Cloud Engagement and expects all Einstein features to be there. They cannot be found in Setup.\nWhat is the most likely reason?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "In the Professional edition, Einstein starts after 90 days"
+   },
+   {
+    "letter": "B",
+    "text": "In the Professional edition, Einstein needs Data 360"
+   },
+   {
+    "letter": "C",
+    "text": "In the Professional edition, Einstein is an add-on"
+   }
+  ],
+  "answer": "C",
+  "answerText": "In the Professional edition, Einstein is an add-on",
+  "explanation": "Option C is correct. With this edition Einstein has to be added to the contract. Option B is wrong because these features run on the data of Marketing Cloud Engagement itself. Option A confuses the recommended amount of history with availability: 90 days is the best amount of data, not a waiting period.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCông ty dùng **Marketing Cloud Engagement bản Professional**, nghĩ là có đủ tính năng Einstein, nhưng **không thấy trong Setup**. Lý do dễ xảy ra nhất là gì?\n\n**Vì sao chọn \"Ở bản Professional, Einstein là add-on\":**\n- Phải **mua thêm** vào hợp đồng.\n\n**Vì sao loại các phương án khác:**\n- \"Ở bản Professional, Einstein chỉ chạy sau 90 ngày\": 90 ngày là lượng dữ liệu tốt nhất, không phải thời gian chờ.\n- \"Ở bản Professional, Einstein cần Data 360\": Các tính năng này chạy trên dữ liệu của chính Marketing Cloud Engagement.\n\n**Ví dụ dễ hiểu:** Gói truyền hình cơ bản không có kênh bóng đá: phải mua thêm.\n\n**Ghi nhớ khi thi:** MCE Professional → Einstein là **add-on**.\n\n📚 **Tài liệu:** [Help: Einstein in Marketing Cloud Engagement: overview](https://help.salesforce.com/s/articleView?id=mktg.mc_ees_einstein_feature_overview.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 648,
+  "section": "Foundations and Product Names",
+  "examSection": "foundations",
+  "question": "What best describes the relationship between Intelligence tools and Agentforce?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Agentforce is the reporting part of Intelligence and is included in the same license"
+   },
+   {
+    "letter": "B",
+    "text": "Intelligence works out scores, reports and context; Agentforce reasons and carries out actions"
+   },
+   {
+    "letter": "C",
+    "text": "Intelligence only works after at least one Agentforce agent has been activated"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Intelligence works out scores, reports and context; Agentforce reasons and carries out actions",
+  "explanation": "Option B is correct. The two are separate: one produces insight, the other acts on it. Option A is wrong because they have separate licenses and separate ways of charging. Option C is wrong because dashboards and send time predictions work without any agent.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCâu nào mô tả đúng nhất **quan hệ giữa các công cụ Intelligence và Agentforce**?\n\n**Vì sao chọn \"Intelligence tính ra điểm số, báo cáo, ngữ cảnh; Agentforce suy luận và thực hiện\":**\n- Một bên **tìm ra**, một bên **làm**.\n\n**Vì sao loại các phương án khác:**\n- \"Agentforce là phần báo cáo của Intelligence, chung license\": License và cách tính tiền **tách riêng**.\n- \"Intelligence chỉ chạy khi đã bật một agent\": Dashboard và dự đoán giờ gửi vẫn chạy khi không có agent.\n\n**Ví dụ dễ hiểu:** Intelligence là người đọc bản đồ, Agentforce là người lái xe.\n\n**Ghi nhớ khi thi:** Intelligence = **tính ra**; Agentforce = **làm**.\n\n📚 **Tài liệu:** [Press release · Agentforce 360](https://www.salesforce.com/news/press-releases/2025/10/13/agentic-enterprise-announcement/) · [Help: AI in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=sf.mktg_einstein_main.htm&language=en_US&type=5) · [Agentforce pricing](https://www.salesforce.com/agentforce/pricing/)"
+ },
+ {
+  "id": 649,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "Which data does Marketing Performance Intelligence (MPI) report on?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "First-party data from the company's own Marketing Cloud Next channels"
+   },
+   {
+    "letter": "B",
+    "text": "Cost and click data from Google Ads, Meta Ads and other ad platforms"
+   },
+   {
+    "letter": "C",
+    "text": "First-party data together with market data bought from other companies"
+   }
+  ],
+  "answer": "A",
+  "answerText": "First-party data from the company's own Marketing Cloud Next channels",
+  "explanation": "Option A is correct. MPI shows campaign, content, goal, journey and ROI dashboards for first-party data. Option B needs Marketing Intelligence, because MPI has no ad connectors. Option C is wrong because MPI does not bring in data from other companies.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\n**Marketing Performance Intelligence (MPI)** báo cáo trên loại dữ liệu nào?\n\n**Thuật ngữ trong đề:**\n- first-party data = dữ liệu do chính công ty thu được từ kênh của mình\n\n**Vì sao chọn \"Dữ liệu first-party từ các kênh Marketing Cloud Next của công ty\":**\n- Có dashboard về **campaign, content, goals, journey, ROI**.\n\n**Vì sao loại các phương án khác:**\n- \"Chi phí và lượt bấm từ Google Ads, Meta Ads\": Phải có **Marketing Intelligence** mới lấy được.\n- \"First-party cộng dữ liệu thị trường mua ngoài\": MPI không lấy dữ liệu bên ngoài.\n\n**Ví dụ dễ hiểu:** MPI là sổ bán hàng của chính cửa hàng, không ghi chuyện ngoài phố.\n\n**Ghi nhớ khi thi:** MPI = **chỉ first-party, không có connector quảng cáo**.\n\n📚 **Tài liệu:** [Help: Compare MPI and MI](https://help.salesforce.com/s/articleView?id=mktg.mktg_marketing_performance_intelligence_compare.htm&language=en_US&type=5) · [Help: Set Up Marketing Performance Intelligence](https://help.salesforce.com/s/articleView?id=mktg.mktg_admin_marketing_performance.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 650,
+  "section": "Ads, Budgets and Meridian",
+  "examSection": "budgets",
+  "question": "Cloud Kicks advertises on Google Ads, Meta Ads and TikTok. It wants the Budget Reallocation agent to move money between all three.\nWhat should the consultant point out?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The agent supports every platform that has a Marketing Intelligence connector"
+   },
+   {
+    "letter": "B",
+    "text": "The agent moves money only within one channel, so three agents are needed"
+   },
+   {
+    "letter": "C",
+    "text": "The agent supports Google Ads and Meta Ads only, so TikTok must be handled separately"
+   }
+  ],
+  "answer": "C",
+  "answerText": "The agent supports Google Ads and Meta Ads only, so TikTok must be handled separately",
+  "explanation": "Option C is correct. As of December 2026, Budget Reallocation is a Beta for Google Ads and Meta Ads. Option A confuses reading data with changing budgets: a connector alone is not enough. Option B is wrong because the agent can propose changes within a channel and between channels.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCloud Kicks quảng cáo trên **Google Ads, Meta Ads và TikTok**, muốn agent **Budget Reallocation** chuyển tiền qua lại giữa cả ba. Cần lưu ý gì?\n\n**Vì sao chọn \"Agent chỉ hỗ trợ Google Ads và Meta Ads, TikTok phải xử lý riêng\":**\n- Tính đến tháng 12/2026, agent còn là **Beta** và chỉ có hai nền tảng này.\n\n**Vì sao loại các phương án khác:**\n- \"Hỗ trợ mọi nền tảng có connector\": Connector để **đọc số liệu**, không có nghĩa là sửa được ngân sách.\n- \"Chỉ chuyển tiền trong một kênh\": Agent đề xuất được cả **trong một kênh lẫn giữa các kênh**.\n\n**Ví dụ dễ hiểu:** Xem được số dư ở ba ngân hàng, nhưng mới chuyển khoản được ở hai nơi.\n\n**Ghi nhớ khi thi:** Budget Reallocation = **Google Ads + Meta Ads** (Beta).\n\n📚 **Tài liệu:** [Help: Budget Reallocation (Beta)](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_budget_reallocation_overview.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 651,
+  "section": "Marketing Agents, Cost and Release Status",
+  "examSection": "agents",
+  "question": "A marketer asks the Data 360 Marketing Agent for \"customers who bought recently\". The agent creates a segment.\nWhat should the marketer do before publishing it?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Check the conditions, because \"recently\" may not mean the same period to the agent"
+   },
+   {
+    "letter": "B",
+    "text": "Rewrite it in SQL, because segments made by the agent cannot be published"
+   },
+   {
+    "letter": "C",
+    "text": "Publish it right away, because the agent asks a data analyst to check each segment"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Check the conditions, because \"recently\" may not mean the same period to the agent",
+  "explanation": "Option A is correct. Plain words can be unclear, so the conditions and the size of the segment need a look. Option C is wrong because there is no such automatic review by a person. Option B is wrong because segments made by the agent can be published.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMarketer yêu cầu **Data 360 Marketing Agent** tìm **\"khách mua gần đây\"**, agent tạo ra một segment. **Trước khi publish** nên làm gì?\n\n**Vì sao chọn \"Kiểm tra điều kiện, vì \"gần đây\" có thể được hiểu khác\":**\n- Với bạn là 7 ngày, với agent có thể là 30 ngày.\n- Xem luôn **số người** trong segment.\n\n**Vì sao loại các phương án khác:**\n- \"Viết lại bằng SQL vì segment của agent không publish được\": Publish được bình thường.\n- \"Publish ngay vì đã có chuyên viên dữ liệu kiểm tra\": Không có bước kiểm tra tự động như vậy.\n\n**Ví dụ dễ hiểu:** Nhờ người đi chợ mua \"một ít rau\": về nhà mới biết \"một ít\" là ba ký.\n\n**Ghi nhớ khi thi:** Segment từ lời nói → **kiểm tra điều kiện và số lượng**.\n\n📚 **Tài liệu:** [Help: Release note · Data 360 Marketing Agent](https://help.salesforce.com/s/articleView?id=release-notes.rn_cdp_2026_winter_marketing_agent_waterfall_realtime.htm&release=264&type=5)"
+ },
+ {
+  "id": 652,
+  "section": "Marketing Agents, Cost and Release Status",
+  "examSection": "agents",
+  "question": "A director wants to base next year's entire budget process on Budget Reallocation, which is marked as Beta in December 2026.\nWhat should the consultant recommend?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Ignore it, because Beta features can be opened only by employees of Salesforce"
+   },
+   {
+    "letter": "B",
+    "text": "Test it with a small budget and keep the current process until it is generally available"
+   },
+   {
+    "letter": "C",
+    "text": "Move the whole process now, because a Beta feature does not change before its release"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Test it with a small budget and keep the current process until it is generally available",
+  "explanation": "Option B is correct. A Beta may be tried, but it can change or disappear, so nothing important should depend on it. Option C is wrong for the same reason. Option A is wrong because customers can try a Beta, often after accepting extra terms.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nGiám đốc muốn dựa **toàn bộ quy trình ngân sách năm sau** vào **Budget Reallocation**, hiện là **Beta** (tháng 12/2026). Nên khuyên gì?\n\n**Thuật ngữ trong đề:**\n- Beta = bản thử nghiệm\n- generally available (GA) = phát hành chính thức\n\n**Vì sao chọn \"Thử với ngân sách nhỏ và giữ quy trình hiện tại cho tới khi GA\":**\n- Beta **có thể thay đổi hoặc biến mất**.\n\n**Vì sao loại các phương án khác:**\n- \"Bỏ qua, vì chỉ nhân viên Salesforce mở được\": Khách hàng vẫn thử được, thường phải chấp nhận thêm điều khoản.\n- \"Chuyển hết ngay, vì Beta không đổi nữa\": Ngược lại, Beta vẫn có thể đổi.\n\n**Ví dụ dễ hiểu:** Quán mới khai trương thử thì ghé ăn, đừng đặt tiệc cưới ở đó.\n\n**Ghi nhớ khi thi:** Beta → **thử nhỏ, đừng phụ thuộc**.\n\n📚 **Tài liệu:** [Help: Budget Reallocation (Beta)](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_budget_reallocation_overview.htm&language=en_US&type=5) · [Marketing Cloud · What’s New](https://www.salesforce.com/marketing/whats-new/)"
+ },
+ {
+  "id": 653,
+  "section": "Ads, Budgets and Meridian",
+  "examSection": "budgets",
+  "question": "Data Guardian finds campaigns with wrong names on Google Ads and on LinkedIn. The team wants all of the names corrected.\nWhat should they expect?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The agent can rename the campaigns on both platforms after approval"
+   },
+   {
+    "letter": "B",
+    "text": "The agent can rename the Google Ads campaigns after approval; LinkedIn is corrected by hand"
+   },
+   {
+    "letter": "C",
+    "text": "The agent only lists wrong names and cannot rename campaigns on any platform"
+   }
+  ],
+  "answer": "B",
+  "answerText": "The agent can rename the Google Ads campaigns after approval; LinkedIn is corrected by hand",
+  "explanation": "Option B is correct. Data Guardian can rename campaigns on Google Ads and Meta Ads only. Option A goes too far, because LinkedIn is not supported for renaming. Option C does not go far enough, because renaming on Google Ads and Meta Ads is possible.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\n**Data Guardian** tìm thấy campaign đặt sai tên trên **Google Ads và LinkedIn**. Team muốn sửa hết. Kết quả sẽ thế nào?\n\n**Vì sao chọn \"Agent đổi tên được campaign Google Ads sau khi duyệt; LinkedIn phải sửa bằng tay\":**\n- Chỉ **Google Ads và Meta Ads** được đổi tên.\n\n**Vì sao loại các phương án khác:**\n- \"Đổi tên được ở cả hai nền tảng\": LinkedIn chưa được hỗ trợ.\n- \"Chỉ liệt kê, không đổi tên ở đâu cả\": Vẫn đổi được trên Google Ads và Meta Ads.\n\n**Ví dụ dễ hiểu:** Thầy giáo sửa được bài của lớp mình, còn bài lớp khác thì chỉ đánh dấu lỗi.\n\n**Ghi nhớ khi thi:** Data Guardian đổi tên: **chỉ Google Ads + Meta Ads**.\n\n📚 **Tài liệu:** [Help: Release note · Data Guardian](https://help.salesforce.com/s/articleView?id=release-notes.rn_mc_mi_data_guardian.htm&release=264&type=5)"
+ },
+ {
+  "id": 654,
+  "section": "Einstein Predictions and Scoring",
+  "examSection": "einstein",
+  "question": "Which Einstein features are available from the Growth edition of Marketing Cloud Next?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Send Time Optimization and Metrics Guard"
+   },
+   {
+    "letter": "B",
+    "text": "Copy Insights and Content Selection"
+   },
+   {
+    "letter": "C",
+    "text": "Engagement Scoring and Engagement Frequency"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Send Time Optimization and Metrics Guard",
+  "explanation": "Option A is correct. Both are part of Growth and Advanced. Option C needs the Advanced edition. Option B names features of Marketing Cloud Engagement, which is a different product.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTính năng Einstein nào **có từ edition Growth** của Marketing Cloud Next?\n\n**Vì sao chọn \"Send Time Optimization và Metrics Guard\":**\n- Có trong **cả Growth và Advanced**.\n\n**Vì sao loại các phương án khác:**\n- \"Copy Insights và Content Selection\": Tính năng của Marketing Cloud Engagement, sản phẩm khác.\n- \"Engagement Scoring và Engagement Frequency\": **Chỉ có ở Advanced**.\n\n**Ví dụ dễ hiểu:** Xe bản thường đã có định vị và cảm biến; bản cao cấp mới có thêm ghế massage.\n\n**Ghi nhớ khi thi:** Growth: **giờ gửi + lọc lượt mở ảo**. Advanced: thêm **điểm + tần suất**.\n\n📚 **Tài liệu:** [Help: AI in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=sf.mktg_einstein_main.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 655,
+  "section": "Foundations and Product Names",
+  "examSection": "foundations",
+  "question": "Cloud Kicks runs email in Marketing Cloud Next and buys ads on Google, Meta and TikTok. The marketing director wants one report that compares the results of all these channels.\nWhich product should the consultant recommend?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Marketing Performance Intelligence"
+   },
+   {
+    "letter": "B",
+    "text": "Intelligent Context"
+   },
+   {
+    "letter": "C",
+    "text": "Marketing Intelligence"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Marketing Intelligence",
+  "explanation": "Option C is correct. Marketing Intelligence has connectors for ad platforms and joins all channels in one data model. Option A covers only first-party channels and has no ad connectors. Option B prepares documents for AI and does not report on campaigns.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCloud Kicks gửi email bằng Marketing Cloud Next và mua quảng cáo trên **Google, Meta, TikTok**. Giám đốc marketing muốn **một báo cáo so sánh tất cả các kênh**. Nên đề xuất sản phẩm nào?\n\n**Vì sao chọn \"Marketing Intelligence\":**\n- Có **connector tới các nền tảng quảng cáo** và gộp mọi kênh vào một mô hình dữ liệu chung.\n\n**Vì sao loại các phương án khác:**\n- \"Marketing Performance Intelligence\": Chỉ xem được các kênh của chính công ty, **không có connector quảng cáo**.\n- \"Intelligent Context\": Dùng để chuẩn bị tài liệu cho AI, không phải báo cáo.\n\n**Ví dụ dễ hiểu:** MPI là sổ bán hàng của riêng cửa hàng; MI là sổ gộp cả tiền thuê biển quảng cáo ngoài phố.\n\n**Ghi nhớ khi thi:** Có **quảng cáo trả tiền** → **MI**. Chỉ kênh của mình → MPI.\n\n📚 **Tài liệu:** [Help: Marketing Intelligence in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_marketing_intelligence.htm&language=en_US&type=5) · [Help: Compare MPI and MI](https://help.salesforce.com/s/articleView?id=mktg.mktg_marketing_performance_intelligence_compare.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 656,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "A company sends email and SMS from Marketing Cloud Next Advanced and buys no ads. It asks whether it should add Marketing Intelligence to measure its campaigns.\nWhat is the best advice?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Buy Intelligence+, because the Advanced edition no longer includes any dashboards"
+   },
+   {
+    "letter": "B",
+    "text": "Start with the included MPI and look at MI again when paid ads become important"
+   },
+   {
+    "letter": "C",
+    "text": "Buy MI now, because MPI cannot show journeys or return on investment"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Start with the included MPI and look at MI again when paid ads become important",
+  "explanation": "Option B is correct. MPI covers first-party channels, and the main strength of MI is data from ad platforms. Option C is wrong because MPI has dashboards for journeys and ROI. Option A is wrong because MPI is part of both Growth and Advanced.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCông ty gửi email và SMS bằng **Marketing Cloud Next Advanced**, **không mua quảng cáo**. Có nên mua thêm Marketing Intelligence để đo campaign không?\n\n**Vì sao chọn \"Bắt đầu với MPI có sẵn, khi quảng cáo trở nên quan trọng thì xem lại MI\":**\n- MPI **đủ cho các kênh của mình**; MI mạnh ở dữ liệu quảng cáo.\n\n**Vì sao loại các phương án khác:**\n- \"Mua Intelligence+ vì Advanced không còn dashboard\": Sai, Advanced vẫn có MPI.\n- \"Mua MI ngay vì MPI không có journey và ROI\": Sai, MPI **có** dashboard journey và ROI.\n\n**Ví dụ dễ hiểu:** Nấu ăn cho hai người thì chưa cần bếp nhà hàng.\n\n**Ghi nhớ khi thi:** **Không chạy quảng cáo → MPI là đủ**.\n\n📚 **Tài liệu:** [Help: Compare MPI and MI](https://help.salesforce.com/s/articleView?id=mktg.mktg_marketing_performance_intelligence_compare.htm&language=en_US&type=5) · [Help: Set Up Marketing Performance Intelligence](https://help.salesforce.com/s/articleView?id=mktg.mktg_admin_marketing_performance.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 657,
+  "section": "Einstein Predictions and Scoring",
+  "examSection": "einstein",
+  "question": "What does Personalized Paths in Flow do?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "AI splits people at random, so that all branches get the same number"
+   },
+   {
+    "letter": "B",
+    "text": "AI selects the branch of a journey for each person, based on the goal"
+   },
+   {
+    "letter": "C",
+    "text": "AI writes the content of each branch, so marketers prepare only the goal"
+   }
+  ],
+  "answer": "B",
+  "answerText": "AI selects the branch of a journey for each person, based on the goal",
+  "explanation": "Option B is correct. The marketer builds the branches and the AI chooses the one that best serves the goal for each person. Option C is wrong because good content must still be prepared for every branch. Option A describes a random test split, not a personalized choice.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\n**Personalized Paths** trong Flow làm gì?\n\n**Vì sao chọn \"AI chọn nhánh journey cho từng người, dựa trên mục tiêu\":**\n- Bạn dựng các nhánh, **AI chọn nhánh hợp nhất**.\n\n**Vì sao loại các phương án khác:**\n- \"AI chia ngẫu nhiên cho đều\": Đó là chia để thử nghiệm, không phải cá nhân hóa.\n- \"AI viết nội dung từng nhánh\": Bạn vẫn phải **chuẩn bị nội dung cho mọi nhánh**.\n\n**Ví dụ dễ hiểu:** App bản đồ chọn đường cho từng tài xế, nhưng đường thì phải có người xây trước.\n\n**Ghi nhớ khi thi:** Personalized Paths = **AI chọn nhánh**, không viết nội dung.\n\n📚 **Tài liệu:** [Marketing Cloud · What’s New](https://www.salesforce.com/marketing/whats-new/)"
+ },
+ {
+  "id": 658,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "Which three items must be ready on the Prerequisites page before Marketing Intelligence is installed?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Data 360, Agentforce and Einstein Studio"
+   },
+   {
+    "letter": "B",
+    "text": "Tableau Next, Sales Cloud and Slack"
+   },
+   {
+    "letter": "C",
+    "text": "Data 360, Data Governance and Tableau Next"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Data 360, Data Governance and Tableau Next",
+  "explanation": "Option C is correct. Marketing Intelligence stores data in Data 360, uses Data Governance and shows dashboards with Tableau Next. Option A lists tools that other features use, for example Meridian in Einstein Studio. Option B leaves out Data 360, which is the base of the product.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrước khi cài **Marketing Intelligence**, ba mục nào phải sẵn sàng ở trang **Prerequisites**?\n\n**Vì sao chọn \"Data 360, Data Governance và Tableau Next\":**\n- Dữ liệu nằm ở **Data 360**, dashboard hiển thị bằng **Tableau Next**.\n\n**Vì sao loại các phương án khác:**\n- \"Data 360, Agentforce và Einstein Studio\": Agentforce không nằm trong danh sách này; Einstein Studio dùng cho Meridian.\n- \"Tableau Next, Sales Cloud và Slack\": Thiếu Data 360, là nền của cả sản phẩm.\n\n**Ví dụ dễ hiểu:** Muốn mở quán phải có kho hàng, nội quy và quầy trưng bày.\n\n**Ghi nhớ khi thi:** MI cần: **Data 360 + Data Governance + Tableau Next**.\n\n📚 **Tài liệu:** [Help: Set Up Marketing Intelligence](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_setup.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 659,
+  "section": "Einstein Predictions and Scoring",
+  "examSection": "einstein",
+  "question": "A company on Marketing Cloud Next Growth sees many unsubscribes and wants Einstein to find the right number of emails for each person.\nWhat should the consultant tell them?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Metrics Guard fits the need, but it must be bought as an add-on"
+   },
+   {
+    "letter": "B",
+    "text": "Send Time Optimization fits the need, and it is included in Growth"
+   },
+   {
+    "letter": "C",
+    "text": "Engagement Frequency fits the need, but it requires the Advanced edition"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Engagement Frequency fits the need, but it requires the Advanced edition",
+  "explanation": "Option C is correct. Engagement Frequency estimates how many messages suit a person, and it is available only in Advanced. Option B chooses the hour, not the number of emails. Option A removes machine opens and clicks from reports, and it is included.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCông ty dùng **Marketing Cloud Next Growth** bị nhiều người hủy đăng ký, muốn Einstein tìm **số lượng email vừa đủ** cho từng người. Nên trả lời thế nào?\n\n**Vì sao chọn \"Engagement Frequency đúng nhu cầu, nhưng cần edition Advanced\":**\n- Tính năng này lo **gửi bao nhiêu là vừa**.\n\n**Vì sao loại các phương án khác:**\n- \"Metrics Guard đúng nhu cầu, phải mua thêm\": Nó lọc lượt mở do máy tạo, và đã có sẵn.\n- \"Send Time Optimization đúng nhu cầu, có sẵn trong Growth\": Có sẵn thật, nhưng nó chọn **giờ gửi**, không chọn số lượng.\n\n**Ví dụ dễ hiểu:** Hỏi \"uống mấy ly nước một ngày\" thì đừng trả lời \"uống lúc mấy giờ\".\n\n**Ghi nhớ khi thi:** **Bao nhiêu** → Frequency (Advanced). **Mấy giờ** → Send Time.\n\n📚 **Tài liệu:** [Help: AI in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=sf.mktg_einstein_main.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 660,
+  "section": "Foundations and Product Names",
+  "examSection": "foundations",
+  "question": "What is the current name of the product that was once called Datorama?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Marketing Cloud Intelligence"
+   },
+   {
+    "letter": "B",
+    "text": "Marketing Performance Intelligence"
+   },
+   {
+    "letter": "C",
+    "text": "Marketing Intelligence"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Marketing Cloud Intelligence",
+  "explanation": "Option A is correct. Datorama became Marketing Cloud Intelligence (MCI), a separate platform. Option B is the new name of Marketing Performance, the dashboards included in Marketing Cloud Next. Option C is a newer product built on Data 360 and Tableau Next.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nSản phẩm trước đây tên là **Datorama** hiện nay tên là gì?\n\n**Vì sao chọn \"Marketing Cloud Intelligence\":**\n- Viết tắt là **MCI**, một nền tảng riêng.\n\n**Vì sao loại các phương án khác:**\n- \"Marketing Performance Intelligence\": Tên mới của Marketing Performance, là bộ dashboard có sẵn trong Marketing Cloud Next.\n- \"Marketing Intelligence\": Sản phẩm mới hơn, chạy trên Data 360 và Tableau Next.\n\n**Ví dụ dễ hiểu:** Ba tên chỉ khác nhau một chữ, giống ba anh em cùng họ: phải gọi đủ tên mới đúng người.\n\n**Ghi nhớ khi thi:** **Datorama → Marketing Cloud Intelligence (MCI)**.\n\n📚 **Tài liệu:** [Marketing analytics pricing](https://www.salesforce.com/marketing/analytics/pricing/) · [Help: Marketing Intelligence in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_marketing_intelligence.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 661,
+  "section": "Marketing Agents, Cost and Release Status",
+  "examSection": "agents",
+  "question": "A marketer built a segment for Agentic Campaigns and saved it. The data graph is current and the goal is linked to a conversion event, but the campaign agent cannot use the segment.\nWhat should the marketer do?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Publish the segment"
+   },
+   {
+    "letter": "B",
+    "text": "Rename the segment"
+   },
+   {
+    "letter": "C",
+    "text": "Export the segment as a CSV file"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Publish the segment",
+  "explanation": "Option A is correct. Agentic Campaigns needs a published segment, and saving is not enough. Option B does not change the status of the segment. Option C is not part of the setup, because the agent reads the segment in Data 360.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMarketer đã tạo và **lưu** một segment cho **Agentic Campaigns**. Data graph đã cập nhật, goal đã nối với conversion event, nhưng **agent không dùng được segment**. Cần làm gì?\n\n**Vì sao chọn \"Publish segment\":**\n- Agentic Campaigns cần segment **đã publish**, chỉ lưu thì chưa đủ.\n\n**Vì sao loại các phương án khác:**\n- \"Đổi tên segment\": Không làm thay đổi trạng thái.\n- \"Xuất segment ra CSV\": Agent đọc thẳng segment trong Data 360.\n\n**Ví dụ dễ hiểu:** Viết xong bài mà để ở bản nháp thì chưa ai đọc được.\n\n**Ghi nhớ khi thi:** Agentic Campaigns → segment phải **published**.\n\n📚 **Tài liệu:** [Help: Release note · Agentic Campaigns](https://help.salesforce.com/s/articleView?id=release-notes.rn_mktg_agentforce_AMGA.htm&release=264&type=5) · [Trailhead · Configure Agentic Campaigns](https://trailhead.salesforce.com/content/learn/modules/agentic-campaigns/configure-agentic-campaigns)"
+ },
+ {
+  "id": 662,
+  "section": "Ads, Budgets and Meridian",
+  "examSection": "budgets",
+  "question": "The legal team of a bank reviews the ad agents of Marketing Intelligence before a pilot. It asks what to check about data use.\nWhat should the consultant mention?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "These agents never process any data, because they work only with campaign names"
+   },
+   {
+    "letter": "B",
+    "text": "Beta features have no data terms, so a review can wait until general availability"
+   },
+   {
+    "letter": "C",
+    "text": "Data sent to these agents may be used to train models, so this must be cleared first"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Data sent to these agents may be used to train models, so this must be cleared first",
+  "explanation": "Option C is correct. Salesforce documents the data usage of these agents, and training of models can be part of it. Option A is wrong because the agents work with performance and budget data. Option B is wrong because Beta features often come with extra terms to accept first.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nPhòng pháp chế của một ngân hàng xem xét các **agent quảng cáo của Marketing Intelligence** trước khi chạy thử. Về **cách dùng dữ liệu**, cần nói rõ điều gì?\n\n**Vì sao chọn \"Dữ liệu gửi cho agent có thể được dùng để train model, nên phải làm rõ trước\":**\n- Salesforce có trang tài liệu riêng về **data usage** của các agent này.\n\n**Vì sao loại các phương án khác:**\n- \"Agent không xử lý dữ liệu nào\": Agent dùng số liệu hiệu quả và ngân sách.\n- \"Beta không có điều khoản dữ liệu, để sau cũng được\": Tính năng Beta thường có **thêm điều khoản** phải chấp nhận trước.\n\n**Ví dụ dễ hiểu:** Trước khi gửi hồ sơ cho đối tác, phải đọc xem họ được phép dùng vào việc gì.\n\n**Ghi nhớ khi thi:** Agent quảng cáo + dữ liệu nhạy cảm → **đọc data usage trước**.\n\n📚 **Tài liệu:** [Help: Agents and Data Usage](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_agents_and_data_usage.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 663,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "At NTO, customers often see an ad, open an email a week later and then buy. The report credits only the email, and the ads look useless.\nWhat should the consultant recommend?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Stop the ads, because the report shows that they bring no orders"
+   },
+   {
+    "letter": "B",
+    "text": "Use an attribution model that shares credit between several touchpoints"
+   },
+   {
+    "letter": "C",
+    "text": "Change to a new attribution model each month and keep the best result"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Use an attribution model that shares credit between several touchpoints",
+  "explanation": "Option B is correct. A model that looks only at the last step hides the part played by earlier contacts. Option A draws a conclusion from a one-sided view. Option C makes results impossible to compare, because each model shares the credit in a different way.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nKhách của NTO thường **thấy quảng cáo, tuần sau mở email rồi mới mua**. Báo cáo chỉ ghi công cho email nên quảng cáo trông vô dụng. Nên đề xuất gì?\n\n**Thuật ngữ trong đề:**\n- attribution = cách chia công cho các điểm chạm\n- touchpoint = điểm chạm\n\n**Vì sao chọn \"Dùng mô hình attribution chia công cho nhiều điểm chạm\":**\n- Chỉ tính bước cuối thì **che mất vai trò của bước đầu**.\n\n**Vì sao loại các phương án khác:**\n- \"Dừng quảng cáo\": Kết luận vội từ một cách tính lệch về bước cuối.\n- \"Mỗi tháng đổi mô hình, giữ kết quả đẹp nhất\": Các tháng sẽ **không so sánh được** với nhau.\n\n**Ví dụ dễ hiểu:** Chỉ khen người ghi bàn mà quên người chuyền bóng.\n\n**Ghi nhớ khi thi:** Chọn **một** mô hình attribution và giữ nguyên.\n\n📚 **Tài liệu:** [Help: Marketing Intelligence in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_marketing_intelligence.htm&language=en_US&type=5) · [Marketing Intelligence product page](https://www.salesforce.com/marketing/analytics/)"
+ },
+ {
+  "id": 664,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "A company does not use Sales Cloud and prefers not to deploy the Sales Data Kit while setting up Marketing Performance Intelligence.\nWhat can the admin do instead?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Create one pipeline for each ad platform in use"
+   },
+   {
+    "letter": "B",
+    "text": "Map the bounce fields of Contact Point Email manually"
+   },
+   {
+    "letter": "C",
+    "text": "Skip the Marketing data kits as well and press Install"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Map the bounce fields of Contact Point Email manually",
+  "explanation": "Option B is correct. The setup allows either the Sales Data Kit or a manual mapping of the bounce fields. Option C is wrong because the Marketing data kits are the first step and stay necessary. Option A is part of the Marketing Intelligence setup.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột công ty **không muốn deploy Sales Data Kit** khi thiết lập MPI. Admin có thể làm gì thay thế?\n\n**Thuật ngữ trong đề:**\n- bounce = email bị trả lại\n- mapping = nối field nguồn với field đích\n\n**Vì sao chọn \"Tự map các field bounce của Contact Point Email\":**\n- Tài liệu cho chọn **một trong hai cách**.\n\n**Vì sao loại các phương án khác:**\n- \"Tạo pipeline cho từng nền tảng quảng cáo\": Đây là bước của Marketing Intelligence.\n- \"Bỏ luôn Marketing data kit rồi bấm Install\": Marketing data kit là **bước đầu tiên, bắt buộc**.\n\n**Ví dụ dễ hiểu:** Không mua bộ lắp sẵn thì tự vặn từng con ốc, kết quả như nhau.\n\n**Ghi nhớ khi thi:** MPI: **Sales Data Kit hoặc map field bounce bằng tay**.\n\n📚 **Tài liệu:** [Help: Set Up Marketing Performance Intelligence](https://help.salesforce.com/s/articleView?id=mktg.mktg_admin_marketing_performance.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 665,
+  "section": "Intelligent Context and Agent Memory",
+  "examSection": "context",
+  "question": "In Agent Memory of Agentforce, what happens when the memory of a user for one agent is full?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The agent stops until an admin deletes memories"
+   },
+   {
+    "letter": "B",
+    "text": "The new memory is moved to Marketing Intelligence"
+   },
+   {
+    "letter": "C",
+    "text": "The oldest memory is replaced by the new one"
+   }
+  ],
+  "answer": "C",
+  "answerText": "The oldest memory is replaced by the new one",
+  "explanation": "Option C is correct. There is room for 50 memories per user and agent, and the oldest one makes way for a new one. Option A is wrong because the agent keeps working. Option B is wrong because Marketing Intelligence is a reporting product and does not store memories.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nVới **Agent Memory của Agentforce**, chuyện gì xảy ra khi bộ nhớ của một người dùng với một agent **đã đầy**?\n\n**Vì sao chọn \"Memory cũ nhất bị thay bằng memory mới\":**\n- Có chỗ cho **50 memory** mỗi người dùng, mỗi agent.\n\n**Vì sao loại các phương án khác:**\n- \"Agent dừng lại đợi admin xóa bớt\": Agent vẫn chạy bình thường.\n- \"Memory mới chuyển sang Marketing Intelligence\": MI là sản phẩm báo cáo, không lưu trí nhớ.\n\n**Ví dụ dễ hiểu:** Kệ sách đủ 50 cuốn: thêm cuốn mới thì cất cuốn cũ nhất đi.\n\n**Ghi nhớ khi thi:** Đầy 50 → **thay cái cũ nhất**.\n\n📚 **Tài liệu:** [Help: Agent Memory Considerations (Agentforce)](https://help.salesforce.com/s/articleView?id=ai.agent_memory_manage_considerations.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 666,
+  "section": "Foundations and Product Names",
+  "examSection": "foundations",
+  "question": "Northern Trail Outfitters (NTO) wants its AI assistant to answer questions from long PDF product manuals. The answers often miss half of a table. A colleague suggests Context Intelligence.\nWhich tool fits this need?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Agent Memory of Data 360, because it stores the manuals as long-term facts"
+   },
+   {
+    "letter": "B",
+    "text": "Intelligent Context, because it tunes how documents are read and searched"
+   },
+   {
+    "letter": "C",
+    "text": "Context Intelligence, because it cuts PDF files into passages for the assistant"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Intelligent Context, because it tunes how documents are read and searched",
+  "explanation": "Option B is correct. Intelligent Context in Data 360 is the workspace for testing and improving how documents are read. Option C confuses two names: Context Intelligence is an announced Marketing Intelligence feature. Option A is wrong because Agent Memory keeps information from conversations, not product manuals.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nNTO muốn trợ lý AI trả lời từ **file PDF hướng dẫn sản phẩm** dài, nhưng câu trả lời hay thiếu nửa bảng. Đồng nghiệp gợi ý Context Intelligence. Công cụ nào mới đúng?\n\n**Vì sao chọn \"Intelligent Context, vì nó tinh chỉnh cách đọc và tìm trong tài liệu\":**\n- Đây là nơi **thử và chỉnh cách cắt tài liệu** để AI tìm đúng đoạn.\n\n**Vì sao loại các phương án khác:**\n- \"Agent Memory của Data 360, vì nó lưu tài liệu làm fact\": Agent Memory nhớ **các lần trò chuyện**, không phải kho tài liệu.\n- \"Context Intelligence, vì nó cắt PDF thành đoạn\": Nhầm tên. Context Intelligence thuộc Marketing Intelligence, không xử lý tài liệu.\n\n**Ví dụ dễ hiểu:** Intelligent Context là người dạy trợ lý cách đọc sách; Agent Memory là cuốn sổ ghi khách đã nói gì.\n\n**Ghi nhớ khi thi:** **Tài liệu** → Intelligent Context. **Trò chuyện** → Agent Memory.\n\n📚 **Tài liệu:** [Help: Intelligent Context in Data 360](https://help.salesforce.com/s/articleView?id=data.c360_a_intelligent_context.htm&language=en_US&type=5) · [Help: Release note · Marketing Intelligence, Spring ’27](https://help.salesforce.com/s/articleView?id=release-notes.rn_mc_mi_marketing_intelligence.htm&release=266&type=5) · [Salesforce blog · Agent Context Engine](https://www.salesforce.com/blog/agent-context-engine-trusted-shared-context/)"
+ },
+ {
+  "id": 667,
+  "section": "Einstein Predictions and Scoring",
+  "examSection": "einstein",
+  "question": "In Account Engagement, what does Einstein Behavior Scoring give to a sales team?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "A score from 0 to 100 that shows how well a person's job title and industry fit the company"
+   },
+   {
+    "letter": "B",
+    "text": "A list of points per action, set by hand, that is the same for all prospects"
+   },
+   {
+    "letter": "C",
+    "text": "A score from 0 to 100 that shows how ready a person seems, based on engagement history"
+   }
+  ],
+  "answer": "C",
+  "answerText": "A score from 0 to 100 that shows how ready a person seems, based on engagement history",
+  "explanation": "Option C is correct. The score comes from the activities stored in Engagement History. Option A describes fit, not behavior. Option B describes scoring with manual rules, while Behavior Scoring uses a model.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrong Account Engagement, **Einstein Behavior Scoring** cho đội sales biết điều gì?\n\n**Vì sao chọn \"Điểm từ 0 đến 100 cho thấy một người sẵn sàng tới đâu, dựa trên lịch sử tương tác\":**\n- Lấy từ **Engagement History**.\n\n**Vì sao loại các phương án khác:**\n- \"Điểm từ 0 đến 100 về mức hợp của chức vụ và ngành\": Đó là **fit**, không phải hành vi.\n- \"Bảng điểm đặt bằng tay cho từng hành động\": Đó là chấm theo quy tắc; Behavior Scoring dùng model.\n\n**Ví dụ dễ hiểu:** Khách xem bảng giá hai lần đáng gọi trước khách mới đọc một bài blog.\n\n**Ghi nhớ khi thi:** Behavior Scoring = **0–100, từ hành vi**.\n\n📚 **Tài liệu:** [Help: Einstein Behavior Scoring considerations](https://help.salesforce.com/s/articleView?id=pardot_einstein_behavior_scoring_considerations.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 668,
+  "section": "Marketing Agents, Cost and Release Status",
+  "examSection": "agents",
+  "question": "An agent request runs 5 standard actions. Each standard action uses 20 Flex Credits, and 100,000 Flex Credits have a list price of $500.\nWhat is the list price of 1,000 such requests?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "$100"
+   },
+   {
+    "letter": "B",
+    "text": "$50"
+   },
+   {
+    "letter": "C",
+    "text": "$500"
+   }
+  ],
+  "answer": "C",
+  "answerText": "$500",
+  "explanation": "Option C is correct. One request uses 5 × 20 = 100 credits, so 1,000 requests use 100,000 credits, which cost $500. Option A counts one action per request instead of five. Option B is ten times too low.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMỗi yêu cầu cho agent chạy **5 standard action**, mỗi action tốn **20 Flex Credit**. **100.000 credit có giá niêm yết 500 USD**. Vậy **1.000 yêu cầu** tốn bao nhiêu?\n\n**Vì sao chọn \"500 USD\":**\n- 5 × 20 = 100 credit mỗi yêu cầu.\n- 100 × 1.000 = 100.000 credit = **500 USD**.\n\n**Vì sao loại các phương án khác:**\n- \"100 USD\": Tính nhầm mỗi yêu cầu chỉ có một action.\n- \"50 USD\": Thấp hơn mười lần.\n\n**Ví dụ dễ hiểu:** Mỗi lượt khách gọi năm món thì tính tiền năm món, không phải một.\n\n**Ghi nhớ khi thi:** Chi phí agent = **số action × 20 credit × số yêu cầu**.\n\n📚 **Tài liệu:** [Flex Credits rate card, 15 December 2026](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-12.15.2026.pdf) · [Agentforce pricing](https://www.salesforce.com/agentforce/pricing/)"
+ },
+ {
+  "id": 669,
+  "section": "Foundations and Product Names",
+  "examSection": "foundations",
+  "question": "A small outdoor shop uses Marketing Cloud Next Growth and has no Agentforce agents. The owner believes that the Intelligence features are useless without an agent.\nWhat should the consultant suggest first?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Buy Marketing Intelligence, because the included dashboards need an agent to load data"
+   },
+   {
+    "letter": "B",
+    "text": "Turn on Send Time Optimization and review the included MPI dashboards every week"
+   },
+   {
+    "letter": "C",
+    "text": "Wait until an agent is live, because Einstein predictions are delivered only by agents"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Turn on Send Time Optimization and review the included MPI dashboards every week",
+  "explanation": "Option B is correct. Both features come with the Growth edition and work without an agent. Option A is wrong because MPI does not need an agent, and a shop without ads has little use for Marketing Intelligence. Option C is wrong because send time predictions are used directly in a journey.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột shop nhỏ dùng **Marketing Cloud Next Growth**, **chưa có agent nào**. Chủ shop nghĩ các tính năng Intelligence vô dụng nếu không có agent. Nên gợi ý làm gì trước?\n\n**Vì sao chọn \"Bật Send Time Optimization và xem dashboard MPI hằng tuần\":**\n- Cả hai **có sẵn từ Growth** và chạy **không cần agent**.\n\n**Vì sao loại các phương án khác:**\n- \"Mua Marketing Intelligence vì dashboard có sẵn cần agent\": MPI không cần agent.\n- \"Đợi có agent vì dự đoán của Einstein chỉ đi qua agent\": Giờ gửi tốt nhất được dùng thẳng trong journey.\n\n**Ví dụ dễ hiểu:** Có đồng hồ và sổ bán hàng thì dùng được ngay, không cần chờ thuê thêm nhân viên.\n\n**Ghi nhớ khi thi:** **Dùng thứ đã có trước**: MPI + Send Time Optimization.\n\n📚 **Tài liệu:** [Help: AI in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=sf.mktg_einstein_main.htm&language=en_US&type=5) · [Help: Set Up Marketing Performance Intelligence](https://help.salesforce.com/s/articleView?id=mktg.mktg_admin_marketing_performance.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 670,
+  "section": "Einstein Predictions and Scoring",
+  "examSection": "einstein",
+  "question": "Universal Containers started with Marketing Cloud Engagement three days ago and turned on Einstein Engagement Scoring. No scores appear.\nWhat should the consultant explain?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Einstein needs at least 7 days of history, and 28 days are recommended"
+   },
+   {
+    "letter": "B",
+    "text": "Einstein needs at least 52 weeks of history, and two years are recommended"
+   },
+   {
+    "letter": "C",
+    "text": "Einstein needs no history, so the feature must be installed again"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Einstein needs at least 7 days of history, and 28 days are recommended",
+  "explanation": "Option A is correct. Three days are not enough; 90 days give the best results. Option B is the data requirement of Meridian. Option C is wrong because the predictions are based on past behavior.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nUniversal Containers mới dùng **Marketing Cloud Engagement được ba ngày**, đã bật Einstein Engagement Scoring nhưng **chưa thấy điểm**. Nên giải thích thế nào?\n\n**Vì sao chọn \"Einstein cần ít nhất 7 ngày dữ liệu, khuyên dùng 28 ngày\":**\n- Ba ngày là **chưa đủ**. Tốt nhất là 90 ngày.\n\n**Vì sao loại các phương án khác:**\n- \"Cần ít nhất 52 tuần, khuyên dùng hai năm\": Đây là yêu cầu của Meridian.\n- \"Không cần lịch sử, phải cài lại\": Dự đoán dựa trên hành vi trước đây nên phải có dữ liệu.\n\n**Ví dụ dễ hiểu:** Mới gặp ba ngày thì chưa đoán được thói quen của nhau.\n\n**Ghi nhớ khi thi:** MCE Einstein: **7 tối thiểu, 28 khuyên dùng, 90 tốt nhất**.\n\n📚 **Tài liệu:** [Help: Einstein in Marketing Cloud Engagement: overview](https://help.salesforce.com/s/articleView?id=mktg.mc_ees_einstein_feature_overview.htm&language=en_US&type=5) · [Help: Using Einstein in Marketing Cloud Engagement](https://help.salesforce.com/s/articleView?id=mktg.marketing_cloud_einstein.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 671,
+  "section": "Foundations and Product Names",
+  "examSection": "foundations",
+  "question": "How does Agent Memory of Data 360 differ from Agent Memory of Agentforce?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The Data 360 one is shared by several agents; the Agentforce one is turned on per agent"
+   },
+   {
+    "letter": "B",
+    "text": "They are one feature, shown under two names in two different Setup menus"
+   },
+   {
+    "letter": "C",
+    "text": "The Data 360 one stores only documents; the Agentforce one stores only campaign results"
+   }
+  ],
+  "answer": "A",
+  "answerText": "The Data 360 one is shared by several agents; the Agentforce one is turned on per agent",
+  "explanation": "Option A is correct. Agent Memory of Data 360 is a shared memory that applications outside Salesforce can use too. Agent Memory of Agentforce is a separate feature that is switched on for each agent. Option C describes neither feature. Option B is wrong because they have different setup, limits and release status.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\n**Agent Memory của Data 360** khác **Agent Memory của Agentforce** ở điểm nào?\n\n**Vì sao chọn \"Bản Data 360 dùng chung cho nhiều agent; bản Agentforce bật cho từng agent\":**\n- Bản Data 360 dùng được cả cho trợ lý **ngoài Salesforce**.\n\n**Vì sao loại các phương án khác:**\n- \"Là một tính năng với hai tên\": Cách thiết lập, giới hạn và trạng thái phát hành đều khác.\n- \"Một bên chỉ lưu tài liệu, một bên chỉ lưu kết quả campaign\": Cả hai đều không phải như vậy.\n\n**Ví dụ dễ hiểu:** Một bên là sổ chung cả phòng cùng đọc, bên kia là sổ tay riêng của từng nhân viên.\n\n**Ghi nhớ khi thi:** Data 360 = **dùng chung**; Agentforce = **từng agent**.\n\n📚 **Tài liệu:** [Salesforce blog · Agent Context Engine](https://www.salesforce.com/blog/agent-context-engine-trusted-shared-context/) · [Help: Release note · Agent Memory](https://help.salesforce.com/s/articleView?id=release-notes.rn_einstein_agent_memory.htm&release=264&type=5) · [Help: Agent Memory Considerations (Agentforce)](https://help.salesforce.com/s/articleView?id=ai.agent_memory_manage_considerations.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 672,
+  "section": "Marketing Agents, Cost and Release Status",
+  "examSection": "agents",
+  "question": "A campaign at NTO has three flows. A marketer uses Generate Campaign Insights and reports the result as the result of the whole campaign.\nWhat is the problem?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The summary covers only campaigns older than one year"
+   },
+   {
+    "letter": "B",
+    "text": "The summary covers only the first flow of the campaign"
+   },
+   {
+    "letter": "C",
+    "text": "The summary covers only campaigns with paid ads"
+   }
+  ],
+  "answer": "B",
+  "answerText": "The summary covers only the first flow of the campaign",
+  "explanation": "Option B is correct. Generate Campaign Insights looks at the first flow, so the other two must be checked separately. Option C and Option A name limits that do not exist for this action.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột campaign của NTO có **ba flow**. Marketer dùng **Generate Campaign Insights** rồi báo cáo đó là kết quả của **cả campaign**. Vấn đề ở đâu?\n\n**Vì sao chọn \"Bản tóm tắt chỉ xem flow đầu tiên của campaign\":**\n- Hai flow còn lại phải **tự kiểm tra riêng**.\n\n**Vì sao loại các phương án khác:**\n- \"Chỉ xem campaign cũ hơn một năm\": Không có giới hạn này.\n- \"Chỉ xem campaign có quảng cáo\": Không có giới hạn này.\n\n**Ví dụ dễ hiểu:** Đọc chương một rồi kể lại như đã đọc cả cuốn.\n\n**Ghi nhớ khi thi:** Generate Campaign Insights = **chỉ flow đầu tiên**.\n\n📚 **Tài liệu:** [Help: Generate Campaign Insights](https://help.salesforce.com/s/articleView?id=ai.agent_ref_generate_campaign_insights.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 673,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "An admin at Universal Containers has installed the data kits for Marketing Performance Intelligence, but is not able to press Install.\nWhat should be checked first?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Whether at least 52 weeks of campaign data are stored in Data 360"
+   },
+   {
+    "letter": "B",
+    "text": "Whether the admin has both Data Cloud Architect and Marketing Cloud Admin"
+   },
+   {
+    "letter": "C",
+    "text": "Whether the admin has a Marketing Intelligence permission set group"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Whether the admin has both Data Cloud Architect and Marketing Cloud Admin",
+  "explanation": "Option B is correct. The person who installs MPI needs both permission sets. Option C belongs to Marketing Intelligence, a different product. Option A is a data requirement of Meridian and has nothing to do with installing MPI.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nAdmin của Universal Containers đã cài data kit cho **MPI** nhưng **không bấm Install được**. Cần kiểm tra gì trước?\n\n**Vì sao chọn \"Admin đã có cả Data Cloud Architect và Marketing Cloud Admin chưa\":**\n- Người cài MPI cần **cả hai quyền**.\n\n**Vì sao loại các phương án khác:**\n- \"Data 360 đã có 52 tuần dữ liệu chưa\": Đây là yêu cầu của Meridian.\n- \"Admin có permission set group của Marketing Intelligence chưa\": Đó là quyền của sản phẩm khác.\n\n**Ví dụ dễ hiểu:** Két có hai ổ khóa: thiếu một chìa thì không mở được.\n\n**Ghi nhớ khi thi:** Cài MPI = **Data Cloud Architect + Marketing Cloud Admin**.\n\n📚 **Tài liệu:** [Help: Set Up Marketing Performance Intelligence](https://help.salesforce.com/s/articleView?id=mktg.mktg_admin_marketing_performance.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 674,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "A marketing manager at Cloud Kicks only needs to read the Marketing Performance Intelligence dashboards.\nWhich access should the admin give?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Tableau Next Included App Business User and Marketing Cloud Manager"
+   },
+   {
+    "letter": "B",
+    "text": "Data Cloud Architect and Marketing Cloud Admin"
+   },
+   {
+    "letter": "C",
+    "text": "MI Marketing Manager and Marketing Goals Approvals"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Tableau Next Included App Business User and Marketing Cloud Manager",
+  "explanation": "Option A is correct. A reader needs these two permissions, and one alone is not enough. Option B is the access for the person who installs MPI and gives far more rights than needed. Option C combines a Marketing Intelligence role with the approval permission of Agentic Campaigns.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột marketing manager chỉ cần **đọc** dashboard **MPI**. Admin nên cấp quyền nào?\n\n**Vì sao chọn \"Tableau Next Included App Business User và Marketing Cloud Manager\":**\n- Người đọc cần **đủ cả hai**, thiếu một là chưa xem được trọn vẹn.\n\n**Vì sao loại các phương án khác:**\n- \"Data Cloud Architect và Marketing Cloud Admin\": Quyền của **người cài đặt**, quá rộng cho người chỉ đọc.\n- \"MI Marketing Manager và Marketing Goals Approvals\": Một quyền của MI, một quyền duyệt của Agentic Campaigns.\n\n**Ví dụ dễ hiểu:** Khách vào xem phim cần vé và số ghế, không cần chìa khóa phòng máy.\n\n**Ghi nhớ khi thi:** Đọc MPI = **Tableau Next Included App Business User + Marketing Cloud Manager**.\n\n📚 **Tài liệu:** [Help: Set Up Marketing Performance Intelligence](https://help.salesforce.com/s/articleView?id=mktg.mktg_admin_marketing_performance.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 675,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "At NTO, the Marketing Performance Intelligence dashboards are empty for every user, although all permissions are correct. The admin finds out that MPI was installed before Winter '26.\nWhat should the admin do?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Uninstall the old version, install MPI again and assign access again"
+   },
+   {
+    "letter": "B",
+    "text": "Deploy the Sales Data Kit twice so that the old dashboards are replaced"
+   },
+   {
+    "letter": "C",
+    "text": "Keep the old version and only refresh the semantic data model"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Uninstall the old version, install MPI again and assign access again",
+  "explanation": "Option A is correct. Permissions are ruled out, and an installation from before Winter '26 has to be removed and installed again, so it helps to write down who has access first. Option C and Option B do not replace the old installation.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nỞ NTO, dashboard **MPI bị trống với mọi người dùng**, dù quyền đã đúng. Admin phát hiện MPI được **cài từ trước Winter '26**. Admin nên làm gì?\n\n**Vì sao chọn \"Gỡ bản cũ, cài lại MPI và cấp quyền lại\":**\n- Bản cài trước Winter '26 **phải cài lại**.\n- Trước khi gỡ nên ghi lại ai đang có quyền.\n\n**Vì sao loại các phương án khác:**\n- \"Deploy Sales Data Kit hai lần\": Data kit không thay thế dashboard cũ.\n- \"Giữ bản cũ, chỉ làm mới semantic data model\": Không thay được bản đã cài.\n\n**Ví dụ dễ hiểu:** Ứng dụng quá cũ không tự cập nhật được: phải xóa đi rồi cài lại.\n\n**Ghi nhớ khi thi:** MPI trước Winter '26 → **gỡ rồi cài lại**.\n\n📚 **Tài liệu:** [Help: Set Up Marketing Performance Intelligence](https://help.salesforce.com/s/articleView?id=mktg.mktg_admin_marketing_performance.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 676,
+  "section": "Einstein Predictions and Scoring",
+  "examSection": "einstein",
+  "question": "After Metrics Guard is turned on, the reported open rate at NTO falls from 42% to 30%. The number of orders stays the same. The manager is worried.\nWhat is the most likely explanation?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Fewer emails are delivered, because Metrics Guard blocks suspicious addresses"
+   },
+   {
+    "letter": "B",
+    "text": "Opens made by machines are no longer counted, so the rate is more realistic"
+   },
+   {
+    "letter": "C",
+    "text": "Customers lost interest, because Metrics Guard changes the sending time"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Opens made by machines are no longer counted, so the rate is more realistic",
+  "explanation": "Option B is correct. Metrics Guard leaves out opens and clicks created by mail apps and security programs. Stable orders support this reading. Option A is wrong because it does not block delivery. Option C is wrong because the sending time belongs to Send Time Optimization.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nSau khi bật **Metrics Guard**, tỷ lệ mở của NTO **giảm từ 42% xuống 30%**, còn **số đơn hàng không đổi**. Lý do dễ xảy ra nhất là gì?\n\n**Vì sao chọn \"Lượt mở do máy tạo không còn được tính, nên tỷ lệ sát thực tế hơn\":**\n- Một số app mail và phần mềm bảo mật **tự mở email**.\n- Đơn hàng không đổi cho thấy khách thật vẫn như cũ.\n\n**Vì sao loại các phương án khác:**\n- \"Ít email được gửi tới hơn vì địa chỉ đáng ngờ bị chặn\": Metrics Guard không chặn việc gửi.\n- \"Khách mất hứng vì giờ gửi bị đổi\": Giờ gửi là việc của Send Time Optimization.\n\n**Ví dụ dễ hiểu:** Đếm khách vào quán mà thôi không đếm con mèo đi qua cửa: số giảm nhưng đúng hơn.\n\n**Ghi nhớ khi thi:** Bật Metrics Guard → open rate **giảm nhưng thật hơn**.\n\n📚 **Tài liệu:** [Help: AI in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=sf.mktg_einstein_main.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 677,
+  "section": "Foundations and Product Names",
+  "examSection": "foundations",
+  "question": "Universal Containers has used Marketing Cloud Intelligence (MCI) for years. The team heard that Marketing Intelligence \"replaces\" it and fears a forced migration.\nWhat should the consultant explain?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "MCI stops working as soon as Marketing Intelligence is installed in the same company"
+   },
+   {
+    "letter": "B",
+    "text": "MCI was renamed Marketing Intelligence, so its dashboards already run on Data 360"
+   },
+   {
+    "letter": "C",
+    "text": "Salesforce states no plan to end MCI, and Intelligence+ lets a customer use both products"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Salesforce states no plan to end MCI, and Intelligence+ lets a customer use both products",
+  "explanation": "Option C is correct. MCI is still supported and Intelligence+ covers both products side by side. Option A is wrong because the two are separate platforms. Option B is wrong because Marketing Intelligence is a different, newer product and not a new name for MCI.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nUniversal Containers dùng **MCI** nhiều năm. Team nghe nói Marketing Intelligence sẽ **\"thay thế\"** MCI và sợ bị buộc phải chuyển. Consultant nên giải thích thế nào?\n\n**Vì sao chọn \"Salesforce không có kế hoạch ngừng MCI, và Intelligence+ cho dùng cả hai\":**\n- MCI vẫn được hỗ trợ.\n- Muốn dùng thêm sản phẩm mới thì có gói **Intelligence+**.\n\n**Vì sao loại các phương án khác:**\n- \"MCI ngừng chạy ngay khi cài Marketing Intelligence\": Hai nền tảng tách biệt, cài cái này không tắt cái kia.\n- \"MCI đã đổi tên thành Marketing Intelligence\": Đây là hai sản phẩm khác nhau, không phải đổi tên.\n\n**Ví dụ dễ hiểu:** Hãng ra mẫu xe mới nhưng vẫn bảo hành mẫu cũ; bạn có thể giữ cả hai trong gara.\n\n**Ghi nhớ khi thi:** Đừng nói \"MI thay thế Datorama\". Dùng cả hai → **Intelligence+**.\n\n📚 **Tài liệu:** [Marketing analytics pricing](https://www.salesforce.com/marketing/analytics/pricing/)"
+ },
+ {
+  "id": 678,
+  "section": "Einstein Predictions and Scoring",
+  "examSection": "einstein",
+  "question": "In Marketing Cloud Engagement, when does Einstein Content Selection choose the image or block that a person sees?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "When the monthly report is created"
+   },
+   {
+    "letter": "B",
+    "text": "When the marketer saves the email"
+   },
+   {
+    "letter": "C",
+    "text": "When the person opens the email"
+   }
+  ],
+  "answer": "C",
+  "answerText": "When the person opens the email",
+  "explanation": "Option C is correct. The choice is made at open time, so it can reflect recent information. Option B is too early: at that point the marketer only provides the possible contents. Option A has nothing to do with showing an email.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrong Marketing Cloud Engagement, **Einstein Content Selection** chọn ảnh hoặc khối nội dung cho khách **vào lúc nào**?\n\n**Vì sao chọn \"Khi khách mở email\":**\n- Chọn **lúc mở** nên nội dung có thể mới nhất.\n\n**Vì sao loại các phương án khác:**\n- \"Khi tạo báo cáo hằng tháng\": Không liên quan tới việc hiển thị email.\n- \"Khi marketer lưu email\": Lúc này mới chỉ đưa ra các nội dung để chọn.\n\n**Ví dụ dễ hiểu:** Đầu bếp chỉ chọn món khi khách đã ngồi vào bàn.\n\n**Ghi nhớ khi thi:** Content Selection = chọn **lúc mở email**.\n\n📚 **Tài liệu:** [Help: Einstein in Marketing Cloud Engagement: overview](https://help.salesforce.com/s/articleView?id=mktg.mc_ees_einstein_feature_overview.htm&language=en_US&type=5) · [Help: Using Einstein in Marketing Cloud Engagement](https://help.salesforce.com/s/articleView?id=mktg.marketing_cloud_einstein.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 679,
+  "section": "Einstein Predictions and Scoring",
+  "examSection": "einstein",
+  "question": "In the rule-based scoring of Marketing Cloud Next, what is the difference between an Engagement score and a Fit score?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Engagement is used for accounts; Fit is used for individuals"
+   },
+   {
+    "letter": "B",
+    "text": "Engagement rates what a person does; Fit rates who the person is"
+   },
+   {
+    "letter": "C",
+    "text": "Engagement is calculated by AI; Fit is entered by a sales person"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Engagement rates what a person does; Fit rates who the person is",
+  "explanation": "Option B is correct. Actions such as opening or visiting count for Engagement, while details such as job or industry count for Fit. Option C is wrong because both follow rules set by the team. Option A is wrong because scores can be used for Unified Individuals and accounts.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrong phần **chấm điểm theo quy tắc** của Marketing Cloud Next, điểm **Engagement** khác điểm **Fit** ở đâu?\n\n**Vì sao chọn \"Engagement chấm việc khách làm; Fit chấm khách là ai\":**\n- Engagement: mở mail, vào web. Fit: **chức vụ, ngành nghề**.\n\n**Vì sao loại các phương án khác:**\n- \"Engagement cho account; Fit cho cá nhân\": Điểm dùng được cho cả cá nhân và account.\n- \"Engagement do AI tính; Fit do sales nhập\": Cả hai theo **quy tắc do team đặt ra**, không phải AI.\n\n**Ví dụ dễ hiểu:** Tuyển người: Fit là hồ sơ, Engagement là mức nhiệt tình khi phỏng vấn.\n\n**Ghi nhớ khi thi:** Engagement = **làm gì**; Fit = **là ai**.\n\n📚 **Tài liệu:** [Help: Score People and Accounts](https://help.salesforce.com/s/articleView?id=mktg.mktg_data_scoring_parent.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 680,
+  "section": "Foundations and Product Names",
+  "examSection": "foundations",
+  "question": "In the first meeting, a client says: \"We already have Intelligence.\" The consultant must find out which product the client means.\nWhat is the best next step?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Assume it is Marketing Intelligence, because it is the newest of the products"
+   },
+   {
+    "letter": "B",
+    "text": "Ask where they open it, whether it shows ads, and which exact name is in the contract"
+   },
+   {
+    "letter": "C",
+    "text": "Ask how many emails they send each month, because the product depends on the volume"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Ask where they open it, whether it shows ads, and which exact name is in the contract",
+  "explanation": "Option B is correct. Several products share the word, and the place, the ad data and the contract name tell them apart. Option A is a guess that can be wrong: it may be MPI or MCI. Option C is wrong because email volume does not identify the product.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrong buổi họp đầu, khách nói: **\"Chúng tôi đã có Intelligence rồi.\"** Consultant cần biết khách đang nói tới sản phẩm nào. Bước tiếp theo tốt nhất là gì?\n\n**Vì sao chọn \"Hỏi mở nó ở đâu, có số liệu quảng cáo không, và tên chính xác trong hợp đồng\":**\n- Ba câu này đủ để **phân biệt MPI, MI và MCI**.\n\n**Vì sao loại các phương án khác:**\n- \"Coi như là Marketing Intelligence vì mới nhất\": Đoán mò. Có thể là MPI hoặc MCI.\n- \"Hỏi số email mỗi tháng\": Số email không cho biết đang dùng sản phẩm nào.\n\n**Ví dụ dễ hiểu:** Khách nói \"tôi đi xe Honda\": phải hỏi thêm là xe máy hay ô tô.\n\n**Ghi nhớ khi thi:** Nghe chữ \"Intelligence\" → **hỏi tên đầy đủ**.\n\n📚 **Tài liệu:** [Help: Compare MPI and MI](https://help.salesforce.com/s/articleView?id=mktg.mktg_marketing_performance_intelligence_compare.htm&language=en_US&type=5) · [Marketing analytics pricing](https://www.salesforce.com/marketing/analytics/pricing/)"
+ },
+ {
+  "id": 681,
+  "section": "Intelligent Context and Agent Memory",
+  "examSection": "context",
+  "question": "In Agent Memory of Data 360, how do preferences differ from facts?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Preferences are kept without an end date; facts are deleted after each chat"
+   },
+   {
+    "letter": "B",
+    "text": "Preferences grow stronger or fade over time; facts are kept without an end date"
+   },
+   {
+    "letter": "C",
+    "text": "Preferences are typed in by marketers; facts are bought from data providers"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Preferences grow stronger or fade over time; facts are kept without an end date",
+  "explanation": "Option B is correct. A preference gains weight when it comes up again and slowly loses weight when it does not. A fact, such as family size, stays. Option A is wrong on both sides. Option C is wrong because both are taken from conversations.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrong Agent Memory của Data 360, **preference** khác **fact** ở điểm nào?\n\n**Thuật ngữ trong đề:**\n- preference = sở thích\n- fact = thông tin ít thay đổi\n\n**Vì sao chọn \"Preference mạnh lên hoặc mờ dần theo thời gian; fact được giữ không thời hạn\":**\n- Sở thích **có thể đổi**; số người trong nhà thì ít đổi.\n\n**Vì sao loại các phương án khác:**\n- \"Preference giữ mãi; fact bị xóa sau mỗi lần chat\": Sai cả hai vế.\n- \"Preference do marketer nhập; fact mua từ bên ngoài\": Cả hai đều rút ra từ **cuộc trò chuyện**.\n\n**Ví dụ dễ hiểu:** \"Nhà bốn người\" thì nhớ luôn; \"đang mê ba lô nhẹ\" thì sang năm có thể đã khác.\n\n**Ghi nhớ khi thi:** Fact **ở lại**; preference **mạnh lên hoặc mờ đi**.\n\n📚 **Tài liệu:** [Agent Memory of Data 360 · Developer guide](https://developer.salesforce.com/docs/data/agentic-memory-context/guide/agentic-memory-context-home.md) · [SFMC Tips #422 · Custom Memory Categories](https://medium.com/@marketingcloudtips/agentforce-remember-custom-information-with-custom-memory-categories-f2b8e3fcc011)"
+ },
+ {
+  "id": 682,
+  "section": "Intelligent Context and Agent Memory",
+  "examSection": "context",
+  "question": "NTO has tested and activated an Intelligent Context configuration, and the search index is ready. The agent still does not use the documents in its answers.\nWhich step is most likely missing?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "The index has not been connected to the agent through a data library"
+   },
+   {
+    "letter": "B",
+    "text": "The documents have not been sent to the agent through the GetContext API"
+   },
+   {
+    "letter": "C",
+    "text": "The sample files have not been marked as approved by a marketing manager"
+   }
+  ],
+  "answer": "A",
+  "answerText": "The index has not been connected to the agent through a data library",
+  "explanation": "Option A is correct. After activation, the index must be connected to the agent by using a data library. Option C is not a step of the process. Option B mixes in Agent Memory: the GetContext API returns memory and customer data and does not send documents to an agent.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nNTO đã thử và **activate** cấu hình Intelligent Context, **search index đã sẵn sàng**, nhưng **agent vẫn không dùng tài liệu** để trả lời. Dễ thiếu bước nào nhất?\n\n**Vì sao chọn \"Chưa nối index với agent qua data library\":**\n- Activate xong mới có index; phải **nối vào agent** thì agent mới dùng.\n\n**Vì sao loại các phương án khác:**\n- \"Chưa gửi tài liệu qua GetContext API\": API này thuộc Agent Memory, không dùng để gửi tài liệu.\n- \"File mẫu chưa được marketing manager duyệt\": Không có bước này.\n\n**Ví dụ dễ hiểu:** Thư viện đã xếp sách xong nhưng chưa đưa thẻ cho nhân viên vào đọc.\n\n**Ghi nhớ khi thi:** Activate → index → **data library** → agent.\n\n📚 **Tài liệu:** [Help: Create an Intelligent Context Configuration](https://help.salesforce.com/s/articleView?id=data.c360_a_intelligent_context_create_configuration.htm&language=en_US&type=5) · [Help: Release note · Intelligent Context redesign](https://help.salesforce.com/s/articleView?id=release-notes.rn_cdp_2027_winter_intelligent_context_redesign.htm&release=264&type=5)"
+ },
+ {
+  "id": 683,
+  "section": "Einstein Predictions and Scoring",
+  "examSection": "einstein",
+  "question": "Cloud Kicks has a flash sale that starts at 9:00 and ends at 12:00 today. A marketer plans to use Send Time Optimization for the announcement.\nWhat should the consultant advise?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Send it to everyone at a fixed time, because some people would get it too late"
+   },
+   {
+    "letter": "B",
+    "text": "Use Send Time Optimization, because it always sends within one hour"
+   },
+   {
+    "letter": "C",
+    "text": "Use Send Time Optimization, because it puts urgent messages first"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Send it to everyone at a fixed time, because some people would get it too late",
+  "explanation": "Option A is correct. Send Time Optimization picks the hour that suits each person, which can be after the sale has ended. Option B and Option C describe behavior that the feature does not have: it looks at past engagement and does not know that a message is urgent.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCloud Kicks có **flash sale từ 9 giờ đến 12 giờ hôm nay**. Marketer định dùng **Send Time Optimization** cho email thông báo. Nên khuyên gì?\n\n**Vì sao chọn \"Gửi cho tất cả vào một giờ cố định, vì có người sẽ nhận quá muộn\":**\n- Người hay đọc mail buổi tối sẽ nhận **sau khi sale đã hết**.\n\n**Vì sao loại các phương án khác:**\n- \"Dùng, vì luôn gửi trong vòng một giờ\": Không có cam kết như vậy.\n- \"Dùng, vì tin gấp được gửi trước\": Tính năng không biết tin nào gấp.\n\n**Ví dụ dễ hiểu:** Báo cháy thì phải báo ngay, không đợi đến giờ mọi người hay đọc tin.\n\n**Ghi nhớ khi thi:** Tin **gấp** → đừng dùng Send Time Optimization.\n\n📚 **Tài liệu:** [Help: AI in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=sf.mktg_einstein_main.htm&language=en_US&type=5) · [Trailhead · AI in Marketing Cloud Next](https://trailhead.salesforce.com/content/learn/modules/ai-in-marketing-cloud-next/explore-ai-in-marketing-cloud-next)"
+ },
+ {
+  "id": 684,
+  "section": "Intelligent Context and Agent Memory",
+  "examSection": "context",
+  "question": "A company wants to process 40 MB of documents. Intelligent Processing uses 600 credits per MB and Unstructured Processing uses 150 credits per MB at the base tier.\nHow many credits does the company save by using Unstructured Processing where its quality is good enough?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "18,000 credits"
+   },
+   {
+    "letter": "B",
+    "text": "6,000 credits"
+   },
+   {
+    "letter": "C",
+    "text": "24,000 credits"
+   }
+  ],
+  "answer": "A",
+  "answerText": "18,000 credits",
+  "explanation": "Option A is correct. Intelligent Processing needs 40 × 600 = 24,000 credits and Unstructured Processing needs 40 × 150 = 6,000, so the difference is 18,000. Option B is the cost of the cheaper way, not the saving. Option C is the cost of the more expensive way.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCông ty cần xử lý **40 MB** tài liệu. Intelligent Processing tốn **600 credit/MB**, Unstructured Processing tốn **150 credit/MB** (bậc cơ bản). Dùng cách rẻ hơn, khi chất lượng vẫn đủ, thì **tiết kiệm được bao nhiêu**?\n\n**Vì sao chọn \"18.000 credit\":**\n- 40 × 600 = 24.000 và 40 × 150 = 6.000.\n- 24.000 − 6.000 = **18.000**.\n\n**Vì sao loại các phương án khác:**\n- \"6.000 credit\": Đây là **chi phí** của cách rẻ, không phải khoản tiết kiệm.\n- \"24.000 credit\": Đây là chi phí của cách đắt.\n\n**Ví dụ dễ hiểu:** Vé tàu nhanh 600, tàu thường 150: chỉ mua tàu nhanh cho đoạn thật sự cần.\n\n**Ghi nhớ khi thi:** **600 và 150 credit/MB**: chỉ dùng cách đắt khi cách rẻ không đủ tốt.\n\n📚 **Tài liệu:** [Help: Billing for Intelligent Context](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_intelligent_context.htm&language=en_US&type=5) · [Help: Billing for Unstructured Data and Search Index](https://help.salesforce.com/s/articleView?id=data.c360_a_unstructured_data_billing_considerations.htm&language=en_US&type=5) · [Flex Credits rate card, 15 December 2026](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-12.15.2026.pdf)"
+ },
+ {
+  "id": 685,
+  "section": "Ads, Budgets and Meridian",
+  "examSection": "budgets",
+  "question": "A retailer started measuring its marketing 30 weeks ago and wants to plan next year's channel budgets with Meridian.\nWhat should the consultant say?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Go ahead: Meridian needs only 28 days of data, and 90 days is better"
+   },
+   {
+    "letter": "B",
+    "text": "Go ahead: Meridian fills missing weeks with data from similar companies"
+   },
+   {
+    "letter": "C",
+    "text": "Wait: Meridian needs at least 52 weeks of data, and two years is better"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Wait: Meridian needs at least 52 weeks of data, and two years is better",
+  "explanation": "Option C is correct. Meridian needs at least 52 weeks of activity, spend and results. Option A quotes the history that Einstein in Marketing Cloud Engagement recommends. Option B invents a feature: the model is trained on the company's own data.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột nhà bán lẻ mới đo marketing được **30 tuần** và muốn dùng **Meridian** để lập ngân sách năm sau. Nên trả lời thế nào?\n\n**Vì sao chọn \"Chờ thêm: Meridian cần ít nhất 52 tuần dữ liệu, hai năm thì tốt hơn\":**\n- Cần đủ **hoạt động, chi phí và doanh thu hoặc chuyển đổi**.\n\n**Vì sao loại các phương án khác:**\n- \"Làm được: chỉ cần 28 ngày\": Đây là mức khuyên dùng của Einstein trong Marketing Cloud Engagement.\n- \"Làm được: tuần thiếu lấy từ công ty tương tự\": Không có tính năng này.\n\n**Ví dụ dễ hiểu:** Muốn biết quán bán chạy mùa nào thì phải theo dõi ít nhất đủ bốn mùa.\n\n**Ghi nhớ khi thi:** Meridian ≥ **52 tuần**.\n\n📚 **Tài liệu:** [Help: Configure Meridian](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_meridian_configure.htm&language=en_US&type=5) · [Help: Meridian](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_meridian.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 686,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "Universal Containers pays for ads in US dollars, euros and yen. It is about to set up Marketing Intelligence.\nWhat should the admin take care of before the semantic data model is deployed?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Convert all ad accounts to US dollars"
+   },
+   {
+    "letter": "B",
+    "text": "Turn on Multiple Currencies"
+   },
+   {
+    "letter": "C",
+    "text": "Create one data space per currency"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Turn on Multiple Currencies",
+  "explanation": "Option B is correct. Companies with several currencies turn on Multiple Currencies first; missing exchange rates can lead to errors in the dashboards. Option C would split the data and prevent one common report. Option A is not required and changes the accounts on the ad platforms.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nUniversal Containers trả tiền quảng cáo bằng **USD, EUR và JPY**, sắp thiết lập Marketing Intelligence. Trước khi deploy semantic data model, admin cần làm gì?\n\n**Vì sao chọn \"Bật Multiple Currencies\":**\n- Phải bật **trước**, và nhập đủ tỷ giá, nếu không dashboard dễ báo lỗi.\n\n**Vì sao loại các phương án khác:**\n- \"Đổi hết tài khoản quảng cáo sang USD\": Không cần, lại phải sửa trên từng nền tảng.\n- \"Tạo mỗi loại tiền một data space\": Dữ liệu bị tách ra, không còn báo cáo chung.\n\n**Ví dụ dễ hiểu:** Trước khi cộng hóa đơn ba nước, phải có bảng tỷ giá trên bàn.\n\n**Ghi nhớ khi thi:** Nhiều loại tiền → **bật Multiple Currencies trước**.\n\n📚 **Tài liệu:** [Help: Set Up Marketing Intelligence](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_setup.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 687,
+  "section": "Einstein Predictions and Scoring",
+  "examSection": "einstein",
+  "question": "A copywriter who uses Marketing Cloud Engagement has written a new subject line. The copywriter wants to check how it may perform before the email is sent.\nWhich feature should be used?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Content Tagging"
+   },
+   {
+    "letter": "B",
+    "text": "Subject Line Tester"
+   },
+   {
+    "letter": "C",
+    "text": "Engagement Frequency"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Subject Line Tester",
+  "explanation": "Option B is correct. The tester lets a marketer try a subject line before sending. Option A adds labels to images so that they are easier to find. Option C estimates how many messages a person should receive and does not look at wording.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nNgười viết nội dung dùng **Marketing Cloud Engagement** vừa viết **tiêu đề email mới**, muốn thử xem hiệu quả ra sao **trước khi gửi**. Dùng tính năng nào?\n\n**Vì sao chọn \"Subject Line Tester\":**\n- Cho **thử tiêu đề trước khi gửi**.\n\n**Vì sao loại các phương án khác:**\n- \"Content Tagging\": Gắn nhãn cho ảnh để dễ tìm.\n- \"Engagement Frequency\": Ước tính số lượng tin, không xem câu chữ.\n\n**Ví dụ dễ hiểu:** Thử áo trong phòng thử đồ trước khi mặc ra đường.\n\n**Ghi nhớ khi thi:** Thử tiêu đề → **Subject Line Tester**.\n\n📚 **Tài liệu:** [Help: Einstein in Marketing Cloud Engagement: overview](https://help.salesforce.com/s/articleView?id=mktg.mc_ees_einstein_feature_overview.htm&language=en_US&type=5) · [Help: Using Einstein in Marketing Cloud Engagement](https://help.salesforce.com/s/articleView?id=mktg.marketing_cloud_einstein.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 688,
+  "section": "Ads, Budgets and Meridian",
+  "examSection": "budgets",
+  "question": "A team trained a Meridian model in January. In July it wants the model to take the newest six months into account.\nWhat should the team do?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Train a new model that includes the recent data"
+   },
+   {
+    "letter": "B",
+    "text": "Do nothing, because the model learns every night"
+   },
+   {
+    "letter": "C",
+    "text": "Edit the existing model and add the new weeks"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Train a new model that includes the recent data",
+  "explanation": "Option A is correct. Training again means creating a new model, and training can take up to two hours. Option C is wrong because an existing model is not extended. Option B is wrong because the model does not learn by itself.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTeam đã train model **Meridian** vào tháng 1. Đến tháng 7 muốn model tính cả **sáu tháng gần nhất**. Cần làm gì?\n\n**Vì sao chọn \"Train một model mới có dữ liệu gần đây\":**\n- Train lại nghĩa là **tạo model mới**, mất tối đa khoảng 2 giờ.\n\n**Vì sao loại các phương án khác:**\n- \"Không làm gì, model tự học mỗi đêm\": Model không tự học thêm.\n- \"Sửa model cũ, thêm các tuần mới\": Model cũ không nối thêm dữ liệu được.\n\n**Ví dụ dễ hiểu:** Ảnh chụp tháng 1 không tự có thêm người của tháng 7: phải chụp tấm mới.\n\n**Ghi nhớ khi thi:** Train lại Meridian = **model mới**.\n\n📚 **Tài liệu:** [Help: Configure Meridian](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_meridian_configure.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 689,
+  "section": "Intelligent Context and Agent Memory",
+  "examSection": "context",
+  "question": "What is the main purpose of Intelligent Context in Data 360?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "To store what customers said in earlier chats for later use by AI"
+   },
+   {
+    "letter": "B",
+    "text": "To test and improve how documents are split, indexed and found for AI"
+   },
+   {
+    "letter": "C",
+    "text": "To show marketers which ad brought the most orders in a month"
+   }
+  ],
+  "answer": "B",
+  "answerText": "To test and improve how documents are split, indexed and found for AI",
+  "explanation": "Option B is correct. Intelligent Context is a workspace where document processing is configured and checked before a search index is built. Option A is the purpose of Agent Memory. Option C is a reporting question for Marketing Intelligence.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMục đích chính của **Intelligent Context** trong Data 360 là gì?\n\n**Vì sao chọn \"Thử và cải thiện cách tài liệu được cắt, lập chỉ mục và tìm thấy cho AI\":**\n- Chỉnh và kiểm tra **trước khi tạo search index**.\n\n**Vì sao loại các phương án khác:**\n- \"Lưu điều khách nói trong các lần chat trước\": Việc của **Agent Memory**.\n- \"Cho biết quảng cáo nào ra nhiều đơn nhất\": Câu hỏi cho Marketing Intelligence.\n\n**Ví dụ dễ hiểu:** Trước khi giao sách cho trợ lý, bạn dán nhãn từng chương để tra cho nhanh.\n\n**Ghi nhớ khi thi:** Intelligent Context = **chuẩn bị tài liệu cho AI**.\n\n📚 **Tài liệu:** [Help: Intelligent Context in Data 360](https://help.salesforce.com/s/articleView?id=data.c360_a_intelligent_context.htm&language=en_US&type=5) · [Help: Create an Intelligent Context Configuration](https://help.salesforce.com/s/articleView?id=data.c360_a_intelligent_context_create_configuration.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 690,
+  "section": "Intelligent Context and Agent Memory",
+  "examSection": "context",
+  "question": "What does an application receive when it calls the GetContext API of Agent Memory in Data 360?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "All stored conversations of the customer, whoever makes the request"
+   },
+   {
+    "letter": "B",
+    "text": "Relevant memories together with customer data that the user may see"
+   },
+   {
+    "letter": "C",
+    "text": "A finished answer that the assistant can send to the customer"
+   }
+  ],
+  "answer": "B",
+  "answerText": "Relevant memories together with customer data that the user may see",
+  "explanation": "Option B is correct. The API returns a prepared context, and access rules such as sharing and field security apply. Option A is wrong because the result is a selection and depends on access rights. Option C is wrong because the assistant still writes the answer, using the context.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nỨng dụng nhận được gì khi gọi **GetContext API** của Agent Memory trong Data 360?\n\n**Vì sao chọn \"Các memory liên quan kèm dữ liệu khách mà người dùng được phép xem\":**\n- Có áp dụng **quyền object, field, row và sharing**.\n\n**Vì sao loại các phương án khác:**\n- \"Toàn bộ hội thoại của khách, ai hỏi cũng được\": Chỉ là phần **được chọn lọc**, và theo quyền.\n- \"Câu trả lời hoàn chỉnh để gửi cho khách\": Trợ lý vẫn phải tự viết câu trả lời.\n\n**Ví dụ dễ hiểu:** Thư ký đưa bạn tờ tóm tắt trước cuộc họp, còn nói gì là việc của bạn.\n\n**Ghi nhớ khi thi:** GetContext = **memory + dữ liệu khách, theo quyền**.\n\n📚 **Tài liệu:** [SFMC Tips #415 · GetContext API and Memory API](https://medium.com/@marketingcloudtips/agentforce-retrieve-memory-using-the-getcontext-api-and-memory-api-0c739e1893e6) · [Salesforce blog · Agent Context Engine](https://www.salesforce.com/blog/agent-context-engine-trusted-shared-context/)"
+ },
+ {
+  "id": 691,
+  "section": "Intelligent Context and Agent Memory",
+  "examSection": "context",
+  "question": "While creating an Intelligent Context configuration, a user wants to add 25 PDF files and 10 records as samples.\nWhat should the consultant advise?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Remove 20 files, because a configuration accepts no more than 5 files"
+   },
+   {
+    "letter": "B",
+    "text": "Add them all, because the total of 35 samples is below the limit of 100"
+   },
+   {
+    "letter": "C",
+    "text": "Choose one kind: up to 30 files or up to 30 records, but not both"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Choose one kind: up to 30 files or up to 30 records, but not both",
+  "explanation": "Option C is correct. Files and records cannot be mixed, and the limit is 30 of one kind, with files of up to 20 MB each. Option B confuses the samples with the test questions, of which up to 100 can be loaded from a CSV file. Option A uses the old limit from before December 2026.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nKhi tạo cấu hình **Intelligent Context**, người dùng muốn thêm **25 file PDF và 10 record** làm mẫu. Nên khuyên gì?\n\n**Vì sao chọn \"Chọn một loại: tối đa 30 file hoặc tối đa 30 record, không trộn\":**\n- Mỗi file tối đa **20 MB**.\n\n**Vì sao loại các phương án khác:**\n- \"Bỏ bớt 20 file, vì tối đa 5 file\": 5 là giới hạn **cũ**, trước tháng 12/2026.\n- \"Thêm hết, vì 35 mẫu vẫn dưới mức 100\": 100 là số **câu hỏi kiểm tra** nạp từ CSV.\n\n**Ví dụ dễ hiểu:** Làn xe chỉ cho một loại xe: hoặc xe máy, hoặc ô tô, không đi chung.\n\n**Ghi nhớ khi thi:** Mẫu: **30 file (20 MB) hoặc 30 record**.\n\n📚 **Tài liệu:** [Help: Release note · Intelligent Context redesign](https://help.salesforce.com/s/articleView?id=release-notes.rn_cdp_2027_winter_intelligent_context_redesign.htm&release=264&type=5) · [Help: Create an Intelligent Context Configuration](https://help.salesforce.com/s/articleView?id=data.c360_a_intelligent_context_create_configuration.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 692,
+  "section": "Intelligent Context and Agent Memory",
+  "examSection": "context",
+  "question": "A developer registered an agent for Agent Memory of Data 360 and its status is Active. Two days later, the assistant still remembers nothing about any customer.\nWhat should be checked first?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Whether the application really sends the conversations to Data 360"
+   },
+   {
+    "letter": "B",
+    "text": "Whether the Marketing Performance Intelligence dashboards are installed"
+   },
+   {
+    "letter": "C",
+    "text": "Whether the agent has at least one published segment and a goal"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Whether the application really sends the conversations to Data 360",
+  "explanation": "Option A is correct. Registering an agent does not fill its memory; the application has to send the conversations. Memory extraction should be checked as well. Option C lists needs of Agentic Campaigns. Option B concerns reports and has no effect on memory.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nDeveloper đã đăng ký agent cho **Agent Memory của Data 360**, status **Active**. Hai ngày sau trợ lý vẫn **không nhớ gì** về khách. Kiểm tra gì trước?\n\n**Vì sao chọn \"Ứng dụng có thật sự gửi các cuộc trò chuyện vào Data 360 không\":**\n- **Đăng ký xong chưa có dữ liệu**, ứng dụng phải gửi vào.\n- Kiểm tra thêm memory extraction đã bật chưa.\n\n**Vì sao loại các phương án khác:**\n- \"Đã cài dashboard MPI chưa\": Báo cáo không liên quan tới trí nhớ.\n- \"Agent đã có segment published và goal chưa\": Đó là yêu cầu của Agentic Campaigns.\n\n**Ví dụ dễ hiểu:** Mua sổ tay mới rồi để đó: không ai ghi thì sổ vẫn trắng.\n\n**Ghi nhớ khi thi:** Active ≠ có trí nhớ. Ứng dụng phải **gửi hội thoại**.\n\n📚 **Tài liệu:** [Agent Registration](https://developer.salesforce.com/docs/data/agentic-memory-context/guide/agentic-memory-agent-registration.html) · [SFMC Tips #415 · GetContext API and Memory API](https://medium.com/@marketingcloudtips/agentforce-retrieve-memory-using-the-getcontext-api-and-memory-api-0c739e1893e6)"
+ },
+ {
+  "id": 693,
+  "section": "Marketing Agents, Cost and Release Status",
+  "examSection": "agents",
+  "question": "A company has Marketing Cloud Next Growth. It wants AI help to write a brief and first drafts for its channels. It does not need an agent that runs whole campaigns.\nWhat should the consultant recommend?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Agentic Content, which is available from the Growth edition"
+   },
+   {
+    "letter": "B",
+    "text": "An upgrade to Advanced, because Growth has no agent for content"
+   },
+   {
+    "letter": "C",
+    "text": "Agentic Campaigns, because drafts are possible only with this agent"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Agentic Content, which is available from the Growth edition",
+  "explanation": "Option A is correct. Agentic Content creates briefs and drafts and starts with Growth. Option C goes beyond the need and has further license requirements. Option B would add cost for something that the current edition already offers.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCông ty có **Marketing Cloud Next Growth**, muốn AI giúp **viết brief và bản nháp đầu tiên**, **không cần** agent chạy cả campaign. Nên đề xuất gì?\n\n**Vì sao chọn \"Agentic Content, có từ edition Growth\":**\n- Đúng nhu cầu **soạn nội dung**, không phải nâng cấp edition.\n\n**Vì sao loại các phương án khác:**\n- \"Nâng lên Advanced, vì Growth không có agent nội dung\": Growth đã có rồi.\n- \"Agentic Campaigns, vì chỉ agent này mới soạn nháp\": Thừa so với nhu cầu và đòi hỏi thêm license.\n\n**Ví dụ dễ hiểu:** Cần người viết thiệp mời thì không phải thuê cả công ty tổ chức tiệc.\n\n**Ghi nhớ khi thi:** Soạn nội dung → **Agentic Content (từ Growth)**.\n\n📚 **Tài liệu:** [Help: Release note · Agentic Campaigns](https://help.salesforce.com/s/articleView?id=release-notes.rn_mktg_agentforce_AMGA.htm&release=264&type=5) · [Marketing Cloud pricing](https://www.salesforce.com/marketing/pricing/)"
+ },
+ {
+  "id": 694,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "Why does Marketing Intelligence use one shared semantic data model?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "So that each ad platform can keep its own definition of cost"
+   },
+   {
+    "letter": "B",
+    "text": "So that customers receive the same message on every channel"
+   },
+   {
+    "letter": "C",
+    "text": "So that a measure such as cost means the same for every channel"
+   }
+  ],
+  "answer": "C",
+  "answerText": "So that a measure such as cost means the same for every channel",
+  "explanation": "Option C is correct. The model gives data from different platforms one common meaning, which makes channels comparable. Option A describes the problem that the model solves. Option B is about sending messages, which is not the job of a data model.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nVì sao Marketing Intelligence dùng **một semantic data model chung**?\n\n**Thuật ngữ trong đề:**\n- semantic data model = mô hình quy định ý nghĩa chung của từng số liệu\n\n**Vì sao chọn \"Để một số liệu như chi phí có cùng nghĩa ở mọi kênh\":**\n- Có **cùng định nghĩa** thì mới so sánh các kênh được.\n\n**Vì sao loại các phương án khác:**\n- \"Để mỗi nền tảng giữ định nghĩa chi phí riêng\": Đây chính là vấn đề mà mô hình giải quyết.\n- \"Để khách nhận cùng một tin ở mọi kênh\": Đó là chuyện gửi tin, không phải mô hình dữ liệu.\n\n**Ví dụ dễ hiểu:** Ba người đo bằng gang tay, thước và feet: phải đổi về mét mới so được.\n\n**Ghi nhớ khi thi:** Semantic model = **một nghĩa chung cho mọi kênh**; mỗi data space có **1 model**.\n\n📚 **Tài liệu:** [Help: Marketing Intelligence in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_marketing_intelligence.htm&language=en_US&type=5) · [Help: Limits in Marketing Intelligence](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_limits.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 695,
+  "section": "Intelligent Context and Agent Memory",
+  "examSection": "context",
+  "question": "Which two entries should a team agree on before registering an agent for Agent Memory of Data 360, because they cannot be changed later?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Agent Name and status"
+   },
+   {
+    "letter": "B",
+    "text": "Data Space and memory categories"
+   },
+   {
+    "letter": "C",
+    "text": "Agent API Name and Data Space"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Agent API Name and Data Space",
+  "explanation": "Option C is correct. Both values are fixed once the agent is saved. Option A is wrong because the status is set by the system during setup, not agreed on by the team. Option B is only half right: the Data Space is fixed, but custom memory categories are configured separately.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nTrước khi đăng ký agent cho **Agent Memory của Data 360**, team nên thống nhất **hai mục nào vì không sửa được về sau**?\n\n**Vì sao chọn \"Agent API Name và Data Space\":**\n- Lưu xong là **cố định**.\n\n**Vì sao loại các phương án khác:**\n- \"Agent Name và status\": Status do hệ thống cập nhật, không phải thứ team chọn.\n- \"Data Space và memory category\": Đúng một nửa. Memory category được cấu hình riêng.\n\n**Ví dụ dễ hiểu:** Tên trên giấy khai sinh và nơi sinh: nghĩ kỹ rồi hãy ghi.\n\n**Ghi nhớ khi thi:** Không đổi được: **Agent API Name + Data Space**.\n\n📚 **Tài liệu:** [Agent Registration](https://developer.salesforce.com/docs/data/agentic-memory-context/guide/agentic-memory-agent-registration.html) · [Agent Memory of Data 360 · Developer guide](https://developer.salesforce.com/docs/data/agentic-memory-context/guide/agentic-memory-context-home.md)"
+ },
+ {
+  "id": 696,
+  "section": "Foundations and Product Names",
+  "examSection": "foundations",
+  "question": "Which statement correctly matches the three kinds of \"Intelligence\" tools in Salesforce Marketing with their jobs?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Analytics shows what happened, Einstein estimates what is likely, context tells the AI what to know"
+   },
+   {
+    "letter": "B",
+    "text": "Analytics estimates what is likely, Einstein stores documents, context shows what happened"
+   },
+   {
+    "letter": "C",
+    "text": "Analytics sends the messages, Einstein approves the budgets, context replaces the customer data"
+   }
+  ],
+  "answer": "A",
+  "answerText": "Analytics shows what happened, Einstein estimates what is likely, context tells the AI what to know",
+  "explanation": "Option A is correct. Analytics tools report past results, Einstein models make predictions, and context tools give the AI documents and past conversations. Option B mixes up the three jobs. Option C is wrong because none of these tools sends messages or approves budgets by itself.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCâu nào ghép đúng **ba nhóm công cụ \"Intelligence\"** trong Salesforce Marketing với việc của từng nhóm?\n\n**Thuật ngữ trong đề:**\n- context = ngữ cảnh, tức thông tin đưa cho AI để trả lời cho hợp\n\n**Vì sao chọn \"Analytics cho biết chuyện đã xảy ra, Einstein ước tính điều dễ xảy ra, context cho AI biết điều cần biết\":**\n- Ba nhóm lần lượt là **số liệu**, **dự đoán** và **ngữ cảnh**.\n\n**Vì sao loại các phương án khác:**\n- \"Analytics ước tính, Einstein lưu tài liệu, context báo cáo quá khứ\": Đổi chỗ việc của ba nhóm.\n- \"Analytics gửi tin, Einstein duyệt ngân sách, context thay dữ liệu khách\": Các công cụ này không tự gửi tin và không duyệt ngân sách.\n\n**Ví dụ dễ hiểu:** Trong một cửa hàng: một người đọc sổ bán hàng, một người đoán khách sẽ mua gì, một người giữ sổ ghi chép.\n\n**Ghi nhớ khi thi:** Analytics = **đã xảy ra**; Einstein = **dễ xảy ra**; context = **AI cần biết gì**.\n\n📚 **Tài liệu:** [Help: Marketing Intelligence in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_marketing_intelligence.htm&language=en_US&type=5) · [Help: AI in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=sf.mktg_einstein_main.htm&language=en_US&type=5) · [Help: Intelligent Context in Data 360](https://help.salesforce.com/s/articleView?id=data.c360_a_intelligent_context.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 697,
+  "section": "Ads, Budgets and Meridian",
+  "examSection": "budgets",
+  "question": "When does a change proposed by the Budget Reallocation agent take effect?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "After a person approves it"
+   },
+   {
+    "letter": "B",
+    "text": "At the end of the month, together with the invoice"
+   },
+   {
+    "letter": "C",
+    "text": "At once, as soon as the agent has compared the ads"
+   }
+  ],
+  "answer": "A",
+  "answerText": "After a person approves it",
+  "explanation": "Option A is correct. The agent compares ads every day and makes suggestions, and a person decides on them. Option C is wrong because nothing changes without approval. Option B is wrong because the suggestions are daily and are not tied to an invoice.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nKhi nào thay đổi do agent **Budget Reallocation** đề xuất **có hiệu lực**?\n\n**Vì sao chọn \"Sau khi có người duyệt\":**\n- Agent chỉ **đề xuất hằng ngày**, con người quyết định.\n\n**Vì sao loại các phương án khác:**\n- \"Cuối tháng, cùng lúc với hóa đơn\": Đề xuất đưa ra mỗi ngày, không gắn với hóa đơn.\n- \"Ngay khi agent so sánh xong\": Không có gì thay đổi nếu chưa duyệt.\n\n**Ví dụ dễ hiểu:** Trợ lý soạn sẵn lệnh chi, sếp ký thì tiền mới chuyển.\n\n**Ghi nhớ khi thi:** Ngân sách: **agent đề xuất, người duyệt**.\n\n📚 **Tài liệu:** [Help: Budget Reallocation (Beta)](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_budget_reallocation_overview.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 698,
+  "section": "Marketing Analytics: MPI and MI",
+  "examSection": "analytics",
+  "question": "Cloud Kicks ran its summer sale by email, on Google Ads and on Meta Ads. Each platform shows it as a separate campaign. The manager wants to see one total result.\nWhich Marketing Intelligence feature should be used?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Data Guardian"
+   },
+   {
+    "letter": "B",
+    "text": "Segment Intelligence"
+   },
+   {
+    "letter": "C",
+    "text": "Anchor Campaigns"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Anchor Campaigns",
+  "explanation": "Option C is correct. An anchor campaign groups the campaigns of several channels into one, with up to 15 campaigns when grouped by hand. Option B compares how customer groups react. Option A checks whether campaign names follow a pattern and does not add up results.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCloud Kicks chạy **khuyến mãi hè** qua email, Google Ads và Meta Ads; mỗi nơi hiện thành một campaign riêng. Quản lý muốn xem **một kết quả chung**. Dùng tính năng nào?\n\n**Vì sao chọn \"Anchor Campaigns\":**\n- **Gộp campaign của nhiều kênh thành một**. Gộp bằng tay thì tối đa 15 campaign.\n\n**Vì sao loại các phương án khác:**\n- \"Data Guardian\": Kiểm tra cách đặt tên, không cộng kết quả.\n- \"Segment Intelligence\": So sánh phản ứng của các nhóm khách.\n\n**Ví dụ dễ hiểu:** Ba hóa đơn của cùng một bữa tiệc, kẹp chung vào một ghim.\n\n**Ghi nhớ khi thi:** Nhiều kênh, một chiến dịch → **Anchor Campaign**.\n\n📚 **Tài liệu:** [Help: Marketing Intelligence in Marketing Cloud Next](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_marketing_intelligence.htm&language=en_US&type=5) · [Help: Limits in Marketing Intelligence](https://help.salesforce.com/s/articleView?id=mktg.mc_mi_limits.htm&language=en_US&type=5)"
+ },
+ {
+  "id": 699,
+  "section": "Intelligent Context and Agent Memory",
+  "examSection": "context",
+  "question": "An Intelligent Context configuration is active. The team now wants to change how the documents are split.\nWhat is the correct way?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Delete the search index, because the setting then opens for editing"
+   },
+   {
+    "letter": "B",
+    "text": "Open the active configuration, change the setting and save it"
+   },
+   {
+    "letter": "C",
+    "text": "Copy the configuration, change and test the copy, then activate the copy"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Copy the configuration, change and test the copy, then activate the copy",
+  "explanation": "Option C is correct. An active configuration is locked, so changes are made in a copy. Option B is not possible for an active configuration. Option A would take the documents away from the assistant and still not unlock the configuration.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nCấu hình **Intelligent Context đã activate**. Team muốn **đổi cách cắt tài liệu**. Làm thế nào cho đúng?\n\n**Vì sao chọn \"Copy cấu hình, sửa và thử bản copy, rồi activate bản copy\":**\n- Cấu hình đang bật thì **bị khóa**.\n\n**Vì sao loại các phương án khác:**\n- \"Xóa search index để mở khóa\": Trợ lý mất nguồn tài liệu mà cấu hình vẫn khóa.\n- \"Mở cấu hình đang bật, sửa rồi lưu\": Không sửa được khi đã bật.\n\n**Ví dụ dễ hiểu:** Hợp đồng đã ký thì không tẩy sửa: soạn bản mới rồi ký lại.\n\n**Ghi nhớ khi thi:** Đã activate → **copy rồi sửa**.\n\n📚 **Tài liệu:** [Help: Create an Intelligent Context Configuration](https://help.salesforce.com/s/articleView?id=data.c360_a_intelligent_context_create_configuration.htm&language=en_US&type=5) · [Help: Release note · Intelligent Context redesign](https://help.salesforce.com/s/articleView?id=release-notes.rn_cdp_2027_winter_intelligent_context_redesign.htm&release=264&type=5)"
+ },
+ {
+  "id": 700,
+  "section": "Foundations and Product Names",
+  "examSection": "foundations",
+  "question": "An article from November 2026 describes the Agent Context Engine (ACE). Under which name should a reader look for this feature today?",
+  "options": [
+   {
+    "letter": "A",
+    "text": "Intelligent Context"
+   },
+   {
+    "letter": "B",
+    "text": "Context Intelligence"
+   },
+   {
+    "letter": "C",
+    "text": "Agent Memory of Data 360"
+   }
+  ],
+  "answer": "C",
+  "answerText": "Agent Memory of Data 360",
+  "explanation": "Option C is correct. Agent Context Engine was renamed Agent Memory in Data 360 in December 2026. Option B is a Marketing Intelligence feature previewed for Spring '27. Option A is the Data 360 workspace that tunes how documents are read and searched.\n\n**Giải thích (Tiếng Việt):**\n**Dịch đề bài:**\nMột bài viết tháng 11/2026 nói về **Agent Context Engine (ACE)**. Hiện nay phải tìm tính năng này dưới tên nào?\n\n**Vì sao chọn \"Agent Memory của Data 360\":**\n- ACE được **đổi tên từ tháng 12/2026**.\n\n**Vì sao loại các phương án khác:**\n- \"Intelligent Context\": Không gian làm việc với tài liệu trong Data 360.\n- \"Context Intelligence\": Tính năng của Marketing Intelligence, mới là preview cho Spring '27.\n\n**Ví dụ dễ hiểu:** Quán quen đổi biển hiệu: món vẫn vậy, nhưng tìm theo tên cũ thì không ra.\n\n**Ghi nhớ khi thi:** **ACE → Agent Memory (Data 360)**.\n\n📚 **Tài liệu:** [Help: Release note · Context Packs for Agent Memory](https://help.salesforce.com/s/articleView?id=release-notes.rn_cdp_2027_winter_context_packs_for_agent_memory.htm&release=264&type=5) · [Salesforce blog · Agent Context Engine](https://www.salesforce.com/blog/agent-context-engine-trusted-shared-context/)"
+ }
+]

@@ -22,6 +22,13 @@ window.LESSONS = [
   "description": "60 self-written questions, concepts and scenarios. Not an official exam."
  },
  {
+  "key": "intelligence-exam",
+  "kind": "exam",
+  "title": "Salesforce Marketing Intelligence (Practice)",
+  "label": "Practice",
+  "description": "60 self-written questions, concepts and scenarios. Not an official exam."
+ },
+ {
   "key": "personalization",
   "kind": "study",
   "title": "Salesforce Personalization",

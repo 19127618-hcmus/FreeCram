@@ -1,4 +1,4 @@
-# The 60 self-written Personalization practice questions. Read by personalization_to_quiz.py.
+# The 60 self-written Personalization practice questions. Read by practice_to_quiz.py.
 # #= section | type (concept, scenario)   Q question   R right option   1 2 wrong options
 # E explanation, {R} {1} {2} = the option letters   VQ question in Vietnamese   T terms
 # VR right option : why   V1 V2 wrong options : why   X example   M to remember   S source keys

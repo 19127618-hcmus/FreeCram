@@ -35,6 +35,20 @@ PAGES = [  # og: the link preview (picture from build_thumbnails.sh); a page wit
                   "colored rows. Click a tile to zoom into a topic, then a section. Includes search and sources.",
         "covers": [0, 2, 10, 7, 11, 14, 12, 9, 8, 16, 5, 13, 1, 4, 3, 15, 6],  # the engine's book covers, in the order of this map
     },
+    {
+        "page": "learn/braze.html",
+        "og": ("Braze", "A study map of seventeen topics: customer data, segments, journeys, channels, AI and the exam.",
+               "og-braze.png?v=1", "Braze study map: listen, understand, act, learn"),
+        "content": "braze",
+        "name": ("Braze zoom map", "Bản đồ Braze"),
+        "heading": "Braze",
+        "intro": ("Customer data, journeys, channels and AI in Braze, in plain words. Click any tile to zoom in.",
+                  "Dữ liệu khách hàng, hành trình, kênh gửi và AI trong Braze, giải thích dễ hiểu. Bấm vào một ô để xem chi tiết."),
+        "search": "A zoomable knowledge map (mind map) of Braze: user profiles, segments, campaigns, Canvas, channels, Liquid, "
+                  "BrazeAI, testing, the Practitioner exam and the planned purchase by Salesforce. Seventeen topics sit in five "
+                  "colored rows. Click a tile to zoom into a topic, then a section. Includes search and sources.",
+        "covers": [0, 11, 7, 8, 10, 2, 1, 12, 6, 5, 3, 9, 13, 14, 4, 15, 16],
+    },
 ]
 HEAD = """<meta name="theme-color" content="#0c0f15">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">

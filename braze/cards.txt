@@ -1,0 +1,652 @@
+# What opens behind each picture of the Braze study map, read by scripts/build_study_pages.py.
+# @n: topic, by its number in pages.js. ~ Title: the picture, in the order of that page.
+# + text, - point, * step, = A > B > C, % name:value, > example, ! warning. Each line is "English | Vietnamese".
+@0
+~ Bring data together
++ Braze first has to hear about your customers. Data comes in from several places and ends up on one card per person. | Trước hết Braze phải nghe được về khách của bạn. Dữ liệu tới từ nhiều nơi và gom lại trên một thẻ cho mỗi người.
+- From the app or website: by itself, as people use it. | Từ app hoặc website: tự động, ngay khi khách dùng.
+- From your servers: orders, payments, deliveries. | Từ server của bạn: đơn hàng, thanh toán, giao hàng.
+- From a data warehouse: on a schedule. | Từ kho dữ liệu: theo lịch.
+> Lan looks at a tent in the app and buys a lamp in the shop. Both end up on Lan’s card. | Lan xem lều trong app và mua đèn ở cửa hàng. Cả hai đều vào thẻ của Lan.
+~ Put it to use
++ Data is only useful when it changes what you send. | Dữ liệu chỉ có ích khi nó làm thay đổi điều bạn gửi.
+= Data > Group of customers > Fitting message | Dữ liệu > Nhóm khách > Tin nhắn phù hợp
+- Choose people with segments. | Chọn người nhận bằng segment.
+- Write for each person with Liquid and catalogs. | Viết riêng cho từng người bằng Liquid và catalog.
+- Start a message the moment something happens. | Gửi tin ngay khi có chuyện xảy ra.
+~ Pass it on
++ What people do with your messages is valuable elsewhere too. | Việc khách phản hồi tin nhắn cũng có giá trị ở nơi khác.
+- Currents sends opens, clicks and more to your warehouse all the time. | Currents liên tục gửi lượt mở, lượt bấm và nhiều thứ khác tới kho dữ liệu.
+- Exports give you a file when you need one. | Export cho bạn một file khi cần.
+> The finance team wants to compare messages with sales. They read the data from the warehouse, not from Braze. | Đội tài chính muốn so tin nhắn với doanh thu. Họ đọc dữ liệu từ kho, không cần vào Braze.
+~ Workspace
++ Everything in Braze lives in a workspace: users, segments, campaigns, Canvases. Two workspaces cannot see each other. | Mọi thứ trong Braze đều nằm trong một workspace: user, segment, campaign, Canvas. Hai workspace không nhìn thấy nhau.
+- One workspace: iOS, Android and web versions of the same app. | Chung một workspace: bản iOS, Android và web của cùng một app.
+- Separate workspaces: different brands, or test and real. | Tách workspace: các thương hiệu khác nhau, hoặc bản thử và bản thật.
+! In a shared workspace, unsubscribing in one app counts for all apps in it. | Khi chung workspace, hủy đăng ký ở một app là hủy ở mọi app trong đó.
+~ App instance
++ Each version of your app on each platform is registered on its own. | Mỗi phiên bản app trên mỗi nền tảng được đăng ký riêng.
+> A free and a paid app, both on iOS and Android: that makes four app instances. | Một app miễn phí và một app trả phí, đều có trên iOS và Android: thành bốn app instance.
+- They can still share one workspace, and one card per customer. | Chúng vẫn có thể chung một workspace, và mỗi khách vẫn một thẻ.
+~ Testing workspace
++ Braze advises a second workspace for practice, without real customers. | Braze khuyên có workspace thứ hai để tập làm, không có khách thật.
+- Mistakes there reach nobody. | Làm sai ở đó không ảnh hưởng tới ai.
+- New colleagues can learn safely. | Người mới có thể học an toàn.
+! Set it up before the real one. | Nên tạo nó trước workspace thật.
+~ Credits today
++ Since Spring 2025, new contracts no longer count data points. Usage is counted in credits instead. | Từ mùa xuân 2025, hợp đồng mới không còn tính data point. Mức dùng được tính bằng credit.
+- Different channels use different amounts. | Mỗi kênh tốn một mức khác nhau.
+- Agents need credits as well. | Agent cũng cần credit.
+- Follow it under Settings, Billing. | Xem trong Settings, Billing.
+! The exact ratios are in your contract, not in this lesson. | Tỷ lệ cụ thể nằm trong hợp đồng của bạn, bài này không có.
+~ Data points before
++ Older contracts count each update on a customer’s card: an attribute, an event, a purchase, a session. | Hợp đồng cũ tính mỗi lần cập nhật trên thẻ khách: một attribute, một event, một purchase, một session.
+- Not counted: opens, clicks, push tokens, device data. | Không tính: lượt mở, lượt bấm, push token, dữ liệu thiết bị.
+- Not counted: changes to the subscription state. | Không tính: thay đổi trạng thái subscription.
+! Many articles, and some overview pages of Braze, still explain data points as if they applied to everyone. | Nhiều bài viết, và cả vài trang tổng quan của Braze, vẫn giải thích data point như thể áp dụng cho mọi người.
+@1
+~ Signed
++ Salesforce and Braze signed on 19 October 2026 and announced it the next day. | Salesforce và Braze ký ngày 19/10/2026 và công bố vào hôm sau.
+- Price: $47.50 for each share, in cash. | Giá: $47,50 cho mỗi cổ phiếu, trả bằng tiền mặt.
+- Value of the company: about $5.66 billion. | Giá trị doanh nghiệp: khoảng 5,66 tỷ USD.
+! Signed is not closed. Until then they are two separate companies. | Ký chưa phải là hoàn tất. Cho tới lúc đó, đây vẫn là hai công ty riêng.
+~ Vote
++ The owners of Braze vote on 12 January 2027. | Cổ đông Braze bỏ phiếu ngày 12/01/2027.
+- Competition authorities must agree too. | Cơ quan quản lý cạnh tranh cũng phải đồng ý.
+- The request in the USA was to be filed again around 16 December 2026, which starts the 30-day wait anew. | Hồ sơ ở Mỹ được báo là sẽ nộp lại vào khoảng 16/12/2026, nên 30 ngày chờ tính lại từ đầu.
+~ Closing
++ Salesforce expects to finish in its fiscal year 2028. That runs from February 2027 to January 2028. | Salesforce dự kiến hoàn tất trong năm tài chính 2028, tức từ 02/2027 đến 01/2028.
+= Signed > Vote and approvals > Closing > Shared plans | Ký > Bỏ phiếu và phê duyệt > Hoàn tất > Kế hoạch chung
+! Dates like these can move. | Các mốc này có thể thay đổi.
+~ Nothing is decided yet
++ Braze told its customers that nothing has been decided about combining the products. | Braze nói với khách hàng rằng chưa có quyết định nào về việc kết hợp sản phẩm.
+- Not known: whether Braze replaces anything in Marketing Cloud. | Chưa biết: Braze có thay thứ gì trong Marketing Cloud không.
+- Not known: new prices or new exams. | Chưa biết: giá mới hoặc kỳ thi mới.
+! “Braze replaces Marketing Cloud” is a guess, whoever writes it. | “Braze sẽ thay Marketing Cloud” chỉ là phỏng đoán, dù ai viết đi nữa.
+~ What stays useful
++ These ideas exist in both worlds. Learn them once and use them twice. | Những ý tưởng này có ở cả hai bên. Học một lần, dùng hai nơi.
+- Events: what happened, when, with which details. | Sự kiện: chuyện gì, lúc nào, chi tiết ra sao.
+- Identity: which records belong to one person. | Định danh: hồ sơ nào thuộc về cùng một người.
+- Consent: who said yes to what. | Sự đồng ý: ai đồng ý nhận gì.
+- Journeys: entry, waiting, branches, exit, goal. | Hành trình: vào, chờ, rẽ nhánh, ra, mục tiêu.
+@2
+~ Who they are
++ Attributes describe a person as they are now. | Attribute mô tả một người ở thời điểm hiện tại.
+- Braze has fields ready for name, email, city, language and more. | Braze có sẵn các field như tên, email, thành phố, ngôn ngữ.
+- You add your own, such as loyalty tier or shoe size. | Bạn thêm field riêng, như hạng thành viên hoặc cỡ giày.
+> Lan: Hanoi, Vietnamese, gold member. | Lan: Hà Nội, tiếng Việt, hạng vàng.
+! A new value replaces the old one. The profile does not remember what was there before. | Giá trị mới thay giá trị cũ. Profile không nhớ trước đó là gì.
+~ What they do
++ An event is one action at one moment. Events start journeys and fill segments. | Event là một hành động tại một thời điểm. Event mở đầu hành trình và đưa khách vào segment.
+- By itself: app opened, app closed, push tapped. | Tự động: mở app, đóng app, bấm push.
+- Defined by you: added to cart, finished a lesson. | Do bạn định nghĩa: thêm vào giỏ, học xong một bài.
+! Report only what you will use. A long list of unused events helps nobody. | Chỉ báo những gì bạn sẽ dùng. Danh sách dài event không ai dùng thì vô ích.
+~ What they buy
++ Purchases have a place of their own because so many messages depend on them. | Purchase có chỗ riêng vì rất nhiều tin nhắn phụ thuộc vào nó.
+- Braze adds up how much each person has spent. | Braze cộng tổng số tiền mỗi người đã chi.
+- You can start a message after a purchase. | Bạn có thể gửi tin sau khi khách mua.
+> Bought a tent yesterday: send tips for setting it up, not another tent offer. | Hôm qua mua lều: gửi mẹo dựng lều, đừng mời mua lều nữa.
+~ What they received
++ Braze keeps track of the messages sent to each person and what they did with them. | Braze ghi lại tin đã gửi cho từng người và họ làm gì với tin đó.
+- Useful for a second try: “got the email but did not open it”. | Hữu ích khi thử lại: “đã nhận email nhưng chưa mở”.
+- Useful when someone asks: “Why did I get this?” | Hữu ích khi có người hỏi: “Sao tôi nhận tin này?”
+~ Standard
++ Once the SDK is in the app, some data arrives without any extra work. | Khi app đã có SDK, một số dữ liệu tự chảy về, không cần làm gì thêm.
+- Sessions, device, country, language. | Session, thiết bị, quốc gia, ngôn ngữ.
+> On the first day you can already build “opened the app in the last week”. | Ngay ngày đầu, bạn đã tạo được nhóm “mở app trong tuần qua”.
+~ Custom
++ Braze cannot guess what matters in your business. You define it, developers build it in. | Braze không đoán được điều gì quan trọng với công ty bạn. Bạn định nghĩa, lập trình viên gắn vào.
+* Write down the message you want to send. | Viết ra tin nhắn bạn muốn gửi.
+* Ask what must be known to send it. | Hỏi: cần biết gì mới gửi được?
+* Turn that into an event or attribute, with one fixed spelling. | Biến điều đó thành event hoặc attribute, với một cách viết cố định.
+! “Home_City” and “home_city” are two different attributes. | “Home_City” và “home_city” là hai attribute khác nhau.
+~ Event properties
++ An event says that something happened. Its properties say what exactly. | Event cho biết có chuyện xảy ra. Property cho biết cụ thể là gì.
+> Event: added to cart. Properties: product “tent”, size “4 people”, color “blue”. | Event: thêm vào giỏ. Property: sản phẩm “lều”, cỡ “4 người”, màu “xanh”.
+- They can go straight into the message: “your blue tent”. | Có thể đưa thẳng vào tin: “chiếc lều xanh của bạn”.
+! They are not kept on the customer’s card by default. Need it for longer? Store it as an attribute, or use a Segment Extension. | Mặc định chúng không nằm trên thẻ khách. Muốn dùng lâu hơn thì lưu thành attribute, hoặc dùng Segment Extension.
+@3
+~ A stranger visits
++ Someone opens your website without logging in. Braze still opens a card, without a name. | Có người vào website mà không đăng nhập. Braze vẫn mở một thẻ, chưa có tên.
+- It collects what this visitor does. | Thẻ ghi lại người này làm gì.
+- You can already send messages, for example an in-app message. | Bạn đã có thể gửi tin, ví dụ in-app message.
+> “First time here? 10% off your first order.” | “Lần đầu ghé shop? Giảm 10% cho đơn đầu tiên.”
+~ They log in
++ Now your app knows who it is. It passes your customer number to Braze. | Lúc này app biết đó là ai. App chuyển mã khách hàng của bạn cho Braze.
+- Developers do this with the command changeUser. | Lập trình viên làm việc này bằng lệnh changeUser.
+! Without this step, every device stays a separate stranger. | Thiếu bước này, mỗi thiết bị mãi là một khách lạ riêng.
+~ One card
++ Two cases are possible. | Có hai trường hợp.
+- The customer is new to Braze: the anonymous card gets the ID and keeps everything. | Khách chưa có trong Braze: thẻ ẩn danh nhận mã và giữ nguyên mọi thứ.
+- The customer exists already: only empty fields are filled in from the anonymous card. | Khách đã có sẵn: chỉ những field trống được điền từ thẻ ẩn danh.
+> The known card says “Lan”, the anonymous one says “Lannie”. The name stays “Lan”. | Thẻ đã có ghi “Lan”, thẻ ẩn danh ghi “Lannie”. Tên vẫn là “Lan”.
+~ braze_id
++ Braze gives every card its own number. You mostly do not need it. | Braze cấp cho mỗi thẻ một mã riêng. Phần lớn thời gian bạn không cần dùng tới.
+- It helps when a person has no external_id yet. | Có ích khi khách chưa có external_id.
+~ external_id
++ This is your own number for a customer, the same on every device. | Đây là mã của bạn cho một khách, giống nhau trên mọi thiết bị.
+- Phone, tablet and website then lead to one card. | Nhờ vậy điện thoại, máy tính bảng và website đều dẫn về một thẻ.
+- Good: a customer number that never changes. | Nên dùng: mã khách hàng không bao giờ đổi.
+! “User_123” and “user_123” are two people for Braze. | Với Braze, “User_123” và “user_123” là hai người.
+~ User alias
++ Sometimes you know something about a visitor, but not their customer number. An alias fills the gap. | Có lúc bạn biết đôi điều về khách nhưng chưa có mã khách hàng. Alias lấp chỗ trống đó.
+- It has two parts: a label and a name. | Gồm hai phần: label và name.
+> A guest checks out without an account. Label “order”, name “A-1001”. | Khách mua mà không tạo tài khoản. Label “order”, name “A-1001”.
+~ Do not use email as the ID
++ It looks handy, but it is risky. | Trông tiện, nhưng có rủi ro.
+- An email address is easy to guess. Someone could pretend to be another person. | Địa chỉ email dễ đoán. Ai đó có thể giả làm người khác.
+- People change their email address. | Khách có thể đổi email.
+* Use a random or internal customer number instead. | Hãy dùng mã ngẫu nhiên hoặc mã nội bộ.
+~ Merging is final
++ Two cards for one person can be joined. One stays, the other disappears. | Hai thẻ của một người có thể gộp lại. Một thẻ ở lại, thẻ kia biến mất.
+- Empty fields are filled from the card that goes. | Field trống được điền từ thẻ bị bỏ.
+- In a conflict, the card you keep wins. | Khi mâu thuẫn, giữ theo thẻ ở lại.
+! There is no undo. Try the rule on a few cards first. | Không hoàn tác được. Hãy thử quy tắc trên vài thẻ trước.
+@4
+~ SDK
++ The SDK is a ready-made piece of code. Your developers put it into the app and website once. | SDK là đoạn mã làm sẵn. Lập trình viên gắn vào app và website một lần.
+- It reports what people do, right away. | Báo lại khách làm gì, ngay lập tức.
+- It also shows in-app messages, Content Cards and Banners. | Cũng chính nó hiển thị in-app message, Content Card và Banner.
+! Without the SDK you can still send email, but nothing can appear inside your app. | Không có SDK vẫn gửi được email, nhưng không hiện được gì trong app.
+~ API
++ Your servers talk to Braze directly. Good for things that do not happen in the app. | Server của bạn nói chuyện trực tiếp với Braze. Hợp với những việc không xảy ra trong app.
+> An order is paid at the counter. The cash register system reports it to Braze. | Đơn hàng trả tiền tại quầy. Hệ thống thu ngân báo cho Braze.
+- The usual address is /users/track. It takes attributes, events and purchases. | Địa chỉ hay dùng là /users/track. Nhận attribute, event và purchase.
+~ Cloud Data Ingestion
++ Many companies keep all data in a warehouse such as Snowflake or BigQuery. CDI fetches new rows from there. | Nhiều công ty giữ toàn bộ dữ liệu trong kho như Snowflake hoặc BigQuery. CDI lấy các dòng mới từ đó.
+- You choose the schedule. | Bạn chọn lịch chạy.
+- It can fill profiles and catalogs, or start a Canvas. | Có thể nạp profile, catalog, hoặc kích hoạt Canvas.
+- With Canvas triggers, details go into the message without being kept on the card. | Với Canvas trigger, chi tiết được đưa vào tin mà không lưu trên thẻ khách.
+! It is not instant. For “right now”, use the SDK or the API. | Không phải tức thì. Cần “ngay bây giờ” thì dùng SDK hoặc API.
+~ CSV file
++ A simple table that you upload yourself. | Một bảng đơn giản do bạn tự tải lên.
+* Put the customer ID in the first column. | Đặt mã khách hàng ở cột đầu.
+* Name the other columns exactly like your attributes. | Đặt tên các cột còn lại đúng như attribute của bạn.
+* Upload a small test file first. | Tải thử một file nhỏ trước.
+! Fine for one time. Every week? Then ask for CDI or the API. | Làm một lần thì ổn. Tuần nào cũng làm? Hãy dùng CDI hoặc API.
+~ Currents
++ Every send, open and click can flow on to your own systems, all the time. | Mỗi lượt gửi, mở, bấm có thể chảy liên tục về hệ thống của bạn.
+= Lan opens an email > Currents > Your warehouse > Your report | Lan mở email > Currents > Kho dữ liệu > Báo cáo của bạn
+! It depends on your package, and each connector belongs to one workspace. | Tùy gói mua, và mỗi connector thuộc về một workspace.
+~ Exports
++ For a single question you do not need a stream. | Chỉ có một câu hỏi lẻ thì không cần dòng dữ liệu liên tục.
+- Export the people in a segment as a file. | Xuất danh sách khách trong một segment thành file.
+- Export the results of a campaign or Canvas. | Xuất kết quả của một campaign hoặc Canvas.
+! Such files contain personal data. Delete them when you are done. | Các file này có dữ liệu cá nhân. Dùng xong hãy xóa.
+@5
+~ Name it
++ In a year there will be hundreds of segments. A good name saves everyone time. | Một năm nữa sẽ có hàng trăm segment. Tên rõ ràng giúp mọi người đỡ mất thời gian.
+> Good: “Viewed tent 7 days, no purchase”. Not good: “Test new 2”. | Tốt: “Xem lều 7 ngày, chưa mua”. Chưa tốt: “Test mới 2”.
+- Tags and a short description help too. | Tag và mô tả ngắn cũng giúp ích.
+~ Add filters
++ A filter is one condition. A segment has at least one. | Filter là một điều kiện. Segment có ít nhất một filter.
+- About the person: city, language, tier. | Về con người: thành phố, ngôn ngữ, hạng.
+- About behavior: opened the app, bought, viewed. | Về hành vi: mở app, mua hàng, xem.
+- About messages: received, opened, clicked. | Về tin nhắn: đã nhận, đã mở, đã bấm.
+~ Combine
++ Filters sit in groups. Inside one group you use either AND or OR, not both. | Filter nằm trong các nhóm. Trong một nhóm chỉ dùng AND hoặc OR, không trộn.
+> Group 1: Hanoi OR Hue. Group 2: gold member. Join the groups with AND: gold members in Hanoi or Hue. | Nhóm 1: Hà Nội OR Huế. Nhóm 2: hạng vàng. Nối hai nhóm bằng AND: khách hạng vàng ở Hà Nội hoặc Huế.
+! Need both AND and OR? Make a second group. | Cần cả AND lẫn OR? Hãy tạo nhóm thứ hai.
+~ Check the size
++ Look at the number before you send. It is the cheapest test there is. | Xem con số trước khi gửi. Đây là cách kiểm tra rẻ nhất.
+- Far too big: a filter is missing, or OR should be AND. | Lớn quá mức: thiếu filter, hoặc OR đáng ra là AND.
+- Zero: a name is misspelled, or no data arrives. | Bằng không: gõ sai tên, hoặc dữ liệu không về.
+- Open one or two people and check them by eye. | Mở thử một hai người và kiểm tra bằng mắt.
+~ “Less than 1 day ago”
++ For most time fields Braze counts back 24 hours from now. | Với phần lớn field thời gian, Braze đếm lùi 24 giờ từ lúc này.
+> It is Tuesday, 10:00. “Less than 1 day ago” also includes Monday, 11:00. | Đang là thứ Ba, 10 giờ. “Less than 1 day ago” gồm cả thứ Hai, 11 giờ.
+- “X times in Y days” is different: it counts calendar days, in world time (UTC). | “X lần trong Y ngày” thì khác: đếm theo ngày lịch, giờ quốc tế (UTC).
+~ Moving or fixed?
++ People enter and leave a normal segment all the time. What counts is who is in it when the message goes out. | Khách vào ra segment thường liên tục. Điều quan trọng là ai đang ở trong nhóm lúc tin được gửi.
+- For a list that must not change, use a Segment Extension and switch refresh off. | Cần danh sách không đổi, hãy dùng Segment Extension và tắt refresh.
+> “Everyone who was a member on 1 December” is a fixed list. | “Tất cả ai là thành viên vào ngày 1/12” là danh sách cố định.
+~ Archiving
++ Archive a segment, and the campaigns and Canvases that use it are archived as well. | Archive một segment thì các campaign và Canvas đang dùng nó cũng bị archive.
+* Look up where the segment is used. | Xem segment đang được dùng ở đâu.
+* Replace it there. | Thay bằng segment khác ở những nơi đó.
+* Archive it afterwards. | Sau đó mới archive.
+@6
+~ Opted-in
++ The person actively agreed, for example by ticking a box or confirming an email. | Khách chủ động đồng ý, ví dụ tích vào ô hoặc xác nhận qua email.
+- The strongest form of consent for email. | Mức đồng ý mạnh nhất với email.
+- These people are more likely to want your messages. | Những người này thường thật sự muốn nhận tin.
+! What the law asks for depends on the country. Check with your legal team. | Luật yêu cầu gì thì tùy từng nước. Hãy hỏi bộ phận pháp lý.
+~ Subscribed
++ This is the starting state. It only means that the person has not said no. | Đây là trạng thái ban đầu. Nó chỉ có nghĩa là khách chưa từ chối.
+! Subscribed is not the same as “agreed”. In some countries you may only write to people who opted in. | Subscribed không giống “đã đồng ý”. Ở một số nước, bạn chỉ được gửi cho người đã opted-in.
+~ Unsubscribed
++ A no counts for all marketing email, whatever group the person is in. | Khách đã từ chối thì áp dụng cho mọi email marketing, dù họ ở nhóm nào.
+- A click on the unsubscribe link sets it by itself. | Bấm vào link hủy đăng ký là tự chuyển trạng thái.
+- A wrong address is something else: Braze stops sending, but the state stays. | Địa chỉ sai là chuyện khác: Braze ngừng gửi, nhưng trạng thái giữ nguyên.
+~ Subscription groups
++ Not all or nothing: let people choose the topics. | Không phải nhận hết hoặc bỏ hết: hãy để khách chọn chủ đề.
+> Lan wants “Order updates”, but not “Offers”. | Lan muốn nhận “Tin đơn hàng”, không nhận “Khuyến mãi”.
+- For email they are optional. | Với email, nhóm là tùy chọn.
+- For SMS, WhatsApp and LINE you cannot send without one. | Với SMS, WhatsApp và LINE, không có nhóm thì không gửi được.
+~ Frequency capping
++ You decide how many messages one person may get in a certain time. Braze skips the rest. | Bạn quyết định một người được nhận bao nhiêu tin trong một khoảng thời gian. Phần dư Braze bỏ qua.
+> No more than 1 push a day and 3 a week. | Tối đa 1 push mỗi ngày và 3 push mỗi tuần.
+- It covers push, email, SMS, WhatsApp and webhooks. Not in-app messages, not Content Cards. | Áp dụng cho push, email, SMS, WhatsApp và webhook. Không áp dụng cho in-app message và Content Card.
+! Switch it off for order confirmations and the like. They must always arrive. | Hãy tắt với các tin như xác nhận đơn hàng. Những tin đó phải luôn tới nơi.
+~ Quiet hours
++ A message that falls into the quiet time waits until it is over. | Tin rơi vào giờ yên tĩnh sẽ chờ tới khi hết giờ.
+= Due at 5:30 > Quiet until 6:00 > Sent at 6:00 | Đến hạn 5 giờ 30 > Yên tĩnh tới 6 giờ > Gửi lúc 6 giờ
+- The clock of each customer counts, not yours. | Tính theo giờ của từng khách, không phải giờ của bạn.
+! A “last two hours” offer may arrive too late. Think about such cases. | Tin “chỉ còn hai giờ” có thể tới quá muộn. Hãy tính trước các trường hợp này.
+~ Rate limiting
++ This limits the whole send, not one person. | Giới hạn này áp dụng cho cả lượt gửi, không phải cho một người.
+- By speed: so many messages a minute, so that your shop stays reachable. | Theo tốc độ: bao nhiêu tin mỗi phút, để shop của bạn không bị quá tải.
+- By number: so many messages in total. | Theo số lượng: tổng cộng bao nhiêu tin.
+! Rate limiting comes first, frequency capping second. People who drop out are not replaced. | Rate limit chạy trước, frequency capping chạy sau. Người bị loại không được bù.
+~ Message Prioritization
++ Lan may get only one more message today. Which one? You rank the topics, Braze keeps the place free. | Hôm nay Lan chỉ còn được nhận một tin. Tin nào đây? Bạn xếp hạng chủ đề, Braze giữ chỗ.
+> “Points expire tomorrow” beats “New partner offer”, even if the offer was due earlier. | “Điểm hết hạn ngày mai” được ưu tiên hơn “Ưu đãi từ đối tác”, dù tin ưu đãi tới giờ gửi trước.
+- It works on top of frequency capping. | Nó chạy trên nền frequency capping.
+! It has to be switched on for your company. | Công ty bạn phải được bật tính năng này.
+~ Global Control Group
++ A small share of customers gets nothing at all. Compare them with the others to see what your messages really bring. | Một phần nhỏ khách không nhận gì cả. So họ với số còn lại để biết tin nhắn thật sự mang lại gì.
+- Braze chooses them by chance. | Braze chọn ngẫu nhiên.
+- API campaigns still reach them, except for Content Cards. | API campaign vẫn tới họ, trừ Content Card.
+! Wondering why a colleague never gets test messages? They may be in this group. | Thắc mắc sao đồng nghiệp không bao giờ nhận tin? Có thể họ nằm trong nhóm này.
+~ Suppression list
++ A list of people to leave out, whatever campaign is running. | Danh sách người cần loại ra, dù campaign nào đang chạy.
+> Everyone with an open complaint gets no advertising. | Ai đang có khiếu nại chưa xử lý thì không nhận quảng cáo.
+- You define it with filters, like a segment. | Định nghĩa bằng filter, giống segment.
+- Exceptions are possible with tags. | Có thể đặt ngoại lệ bằng tag.
+@7
+~ Write
++ Choose the channel first, because it decides how much room you have. | Chọn kênh trước, vì kênh quyết định bạn có bao nhiêu chỗ để viết.
+- One message, one idea, one button. | Một tin, một ý, một nút.
+- Operator can write a first draft. | Operator có thể viết bản nháp đầu tiên.
+~ Choose when
++ Ask: does a clock start this message, or a customer? | Hãy hỏi: đồng hồ hay khách hàng làm tin này bắt đầu?
+- A clock: scheduled. | Đồng hồ: scheduled.
+- A customer: action-based. | Khách hàng: action-based.
+- Your own system: API-triggered. | Hệ thống của bạn: API-triggered.
+~ Choose who
++ Add your segments, then look at how many people can really be reached. | Thêm segment, rồi xem thật sự gửi được cho bao nhiêu người.
+% In the segment:1000, Reachable by push:600 | Trong segment:1000, Gửi push được:600
+> Made-up numbers. The other 400 did not allow push. Email may reach them. | Số minh họa. 400 người còn lại không cho phép push. Có thể gửi email cho họ.
+~ Choose the goal
++ The goal is called a conversion event. Braze counts who does it in time. | Mục tiêu gọi là conversion event. Braze đếm ai làm việc đó trong hạn.
+> Message: “Tents 20% off”. Goal: buys something within three days. | Tin: “Lều giảm 20%”. Mục tiêu: mua hàng trong ba ngày.
+- Up to four goals. The first is the main one. | Tối đa bốn mục tiêu. Cái đầu tiên là chính.
+! Choose something close to the message. “Opens the app within 30 days” would happen anyway. | Chọn việc gần với nội dung tin. “Mở app trong 30 ngày” thì đằng nào cũng xảy ra.
+~ Test and launch
++ Read the message as your customer would. | Hãy đọc tin như khách hàng của bạn.
+* Look at the preview as several different people. | Xem thử dưới vai vài khách khác nhau.
+* Send it to your own phone and inbox. | Gửi tới điện thoại và hộp thư của mình.
+* Tap every link. | Bấm thử mọi link.
+* Check the number of people once more. | Kiểm tra lại số người nhận.
+* Launch. | Chạy.
+~ Scheduled
++ You set the time: once, daily, weekly or monthly. | Bạn đặt giờ: một lần, hằng ngày, hằng tuần hoặc hằng tháng.
+- Everyone at the same moment, or each person at their own local time. | Mọi người cùng lúc, hoặc mỗi người theo giờ địa phương.
+- Or let Intelligent Timing choose the hour. | Hoặc để Intelligent Timing chọn giờ.
+~ Action-based
++ The message waits for the customer to do something. | Tin nhắn chờ khách làm một việc gì đó.
+> Signs up: send a welcome. Leaves the cart: send a reminder after one hour. | Đăng ký: gửi lời chào. Bỏ giỏ hàng: một giờ sau gửi lời nhắc.
+- You can set a delay, and an action that cancels the message. | Bạn đặt được thời gian chờ, và một hành động để hủy tin.
+! It only reacts to actions after the launch, not to old ones. | Chỉ phản ứng với hành động sau khi chạy, không tính hành động cũ.
+~ API-triggered
++ Your system gives the signal. The text stays in Braze, where marketers can change it. | Hệ thống của bạn ra tín hiệu. Nội dung nằm trong Braze, người làm marketing sửa được.
+= Parcel delivered > Your server calls Braze > Lan gets the message | Hàng đã giao > Server gọi Braze > Lan nhận tin
+! Do not mix it up with an API campaign. There the text comes from your server too. | Đừng nhầm với API campaign. Ở đó cả nội dung cũng đến từ server của bạn.
+~ Re-eligibility
++ At first, a person gets a campaign only once, even if they qualify again. | Ban đầu, mỗi người chỉ nhận một campaign một lần, kể cả khi lại đủ điều kiện.
+- Switch re-eligibility on and set the waiting time. | Bật re-eligibility và đặt thời gian chờ.
+> Birthday wishes: once a year. Cart reminder: again after 7 days. Order confirmation: every time. | Chúc sinh nhật: mỗi năm một lần. Nhắc giỏ hàng: sau 7 ngày được nhận lại. Xác nhận đơn: lần nào cũng gửi.
+@8
+~ Enter
++ Decide what opens the door, and who may go through. | Quyết định điều gì mở cửa, và ai được đi vào.
+- The door: a date, an action, or your server. | Cánh cửa: một ngày giờ, một hành động, hoặc server của bạn.
+- Who: a segment or filters. | Ai: một segment hoặc các filter.
+- Again? Decide whether people may come back later. | Vào lại? Quyết định khách có được quay lại sau này không.
+~ Get a message
++ A Message step can use any of your channels, or several. | Bước Message dùng được mọi kênh bạn có, hoặc nhiều kênh cùng lúc.
+- Someone who cannot be sent a message because of the frequency cap still goes on to the next step. | Người không được gửi vì frequency capping vẫn đi tiếp sang bước sau.
+! Do not write “as we told you yesterday”. The person may not have got yesterday’s message. | Đừng viết “như hôm qua đã báo”. Có thể khách chưa nhận tin hôm qua.
+~ Wait
++ The Delay step gives people time. Without it, all messages come at once. | Bước Delay cho khách thời gian. Thiếu nó, mọi tin tới cùng một lúc.
+- “1 day” is 24 hours from now. | “1 day” là 24 giờ kể từ bây giờ.
+- “1 calendar day at 9” is tomorrow at 9. | “1 calendar day at 9” là 9 giờ sáng mai.
+> Monday, 21:00. “1 day”: Tuesday, 21:00. “1 calendar day at 9”: Tuesday, 9:00. | Thứ Hai, 21 giờ. “1 day”: thứ Ba, 21 giờ. “1 calendar day at 9”: thứ Ba, 9 giờ.
+~ Branch
++ Not everyone needs the same next step. | Không phải ai cũng cần cùng một bước tiếp theo.
+= Opened the email? > Yes: show the tents > No: try a push | Đã mở email? > Có: giới thiệu lều > Không: thử push
+! Draw it on paper first. Three clear roads beat ten clever ones. | Hãy vẽ ra giấy trước. Ba nhánh rõ ràng tốt hơn mười nhánh cầu kỳ.
+~ Leave
++ Exit criteria take people out as soon as the message no longer fits. | Exit criteria đưa khách ra ngay khi tin nhắn không còn phù hợp.
+> A journey that sells tents: whoever buys a tent leaves. | Hành trình bán lều: ai mua lều thì rời đi.
+! Someone in a Delay is marked at once, but still shows up in the numbers until the delay ends. | Khách đang ở bước Delay được đánh dấu ngay, nhưng vẫn hiện trong số liệu tới khi hết thời gian chờ.
+~ Action Paths
++ People wait here while Braze watches what they do. | Khách chờ ở đây trong lúc Braze theo dõi họ làm gì.
+- The first matching action decides the road. | Hành động khớp đầu tiên quyết định nhánh.
+- Nothing happens in time: the road “Everyone Else”. | Hết giờ mà không làm gì: nhánh “Everyone Else”.
+- The waiting time is one day at first, 31 days at most. | Thời gian chờ mặc định một ngày, tối đa 31 ngày.
+! With ranking switched on, everyone waits until the end. | Nếu bật ranking, mọi người đều phải chờ tới hết giờ.
+~ Audience Paths
++ Braze looks at the customer’s card at this moment and sends them on at once. | Braze xem thẻ của khách ngay lúc này rồi cho đi tiếp luôn.
+- It checks from top to bottom. The first match wins. | Kiểm tra từ trên xuống. Khớp nhóm nào trước thì vào nhóm đó.
+> Order: 1. gold member, 2. bought before, 3. everyone else. | Thứ tự: 1. hạng vàng, 2. đã từng mua, 3. còn lại.
+! Put the most important group first. A Delay before this step gives the data time to arrive. | Đặt nhóm quan trọng nhất lên đầu. Thêm Delay trước bước này để dữ liệu kịp về.
+~ Decision Split
++ The simplest branch: a question with two answers. | Cách rẽ nhánh đơn giản nhất: một câu hỏi, hai câu trả lời.
+> “Has the person allowed push?” Yes: push. No: email. | “Khách có cho phép push không?” Có: gửi push. Không: gửi email.
+- More than two groups? Take Audience Paths. | Hơn hai nhóm? Dùng Audience Paths.
+~ Experiment Paths
++ Braze spreads people by chance and shows which road does better. | Braze chia khách ngẫu nhiên và cho biết nhánh nào tốt hơn.
+- Up to four roads and a control group. | Tối đa bốn nhánh và một control group.
+- Winning Path sends later people down the best road. | Winning Path đưa những người vào sau theo nhánh tốt nhất.
+! The Canvas needs a conversion event, and you can only add it before the launch. | Canvas phải có conversion event, và chỉ thêm được trước khi chạy.
+~ User Update
++ This step writes on the customer’s card. | Bước này ghi thông tin lên thẻ của khách.
+> After the last lesson: set “onboarding” to “done”. | Sau bài học cuối: đặt “onboarding” thành “done”.
+- Other campaigns and segments can use it from then on. | Từ đó campaign và segment khác dùng được.
+~ Context
++ This step remembers something only while the journey lasts. | Bước này chỉ nhớ thông tin trong lúc hành trình diễn ra.
+> Two flights booked: each journey remembers its own departure time. | Đặt hai chuyến bay: mỗi hành trình nhớ giờ bay riêng.
+- To keep it for good, use User Update. | Muốn lưu lâu dài thì dùng User Update.
+! Not every workspace has it yet. | Chưa phải workspace nào cũng có.
+@9
+~ Email
++ Email has room for pictures, several products and longer texts. People read it when they have time. | Email đủ chỗ cho hình ảnh, nhiều sản phẩm và nội dung dài. Khách đọc khi có thời gian.
+- Good for newsletters, receipts, stories. | Hợp với bản tin, hóa đơn, câu chuyện.
+- Your domain has to be verified first. | Phải xác thực domain trước.
+~ Push
++ A short note on the phone or in the browser. It is seen quickly, and quickly gone. | Một dòng ngắn trên điện thoại hoặc trình duyệt. Thấy nhanh và cũng trôi nhanh.
+- Good for things that matter now. | Hợp với chuyện cần biết ngay.
+- Braze suggests about 30 to 40 characters a line. | Braze gợi ý khoảng 30 tới 40 ký tự mỗi dòng.
+! No permission, no push. Too many pushes, and people switch them off. | Không có phép thì không gửi được. Gửi quá nhiều thì khách tắt luôn.
+~ SMS and WhatsApp
++ These arrive between messages from friends and family. Use them with care. | Tin này nằm cạnh tin của bạn bè, gia đình. Hãy dùng cẩn thận.
+- The person must agree first. | Khách phải đồng ý trước.
+- WhatsApp needs approved templates when you write first. | WhatsApp cần mẫu tin được duyệt khi bạn là người nhắn trước.
+> SMS without accents: 160 characters. With accents: 70. | SMS không dấu: 160 ký tự. Có dấu: 70.
+! In Vietnam many people use Zalo. It is not in Braze’s list of channels, so it would need an extra connection, for example by webhook. | Ở Việt Nam nhiều người dùng Zalo. Zalo không có trong danh sách kênh của Braze, nên phải nối thêm, ví dụ bằng webhook.
+~ Webhook
++ Not a message to a person, but a signal to another system. | Không phải tin gửi cho người, mà là tín hiệu gửi cho hệ thống khác.
+> Lan reaches gold: tell the loyalty system to add 100 points. | Lan lên hạng vàng: báo hệ thống thành viên cộng 100 điểm.
+- It can be a step in a Canvas. | Có thể là một bước trong Canvas.
+~ In-app message
++ Appears while someone is using the app, over the page. | Hiện ra khi khách đang dùng app, đè lên trang.
+- Three sizes: a strip, a window, the full screen. | Ba cỡ: một dải, một cửa sổ, toàn màn hình.
+- No permission needed. | Không cần xin phép.
+! It never reaches people who do not open the app. | Không bao giờ tới được người không mở app.
+~ Content Card
++ A card in a list inside your app. It stays until it expires or the person removes it. | Một thẻ trong danh sách ngay trong app. Nó ở đó tới khi hết hạn hoặc khách bỏ đi.
+- Good after a push: the offer can still be found later. | Hợp để đi sau push: khách vẫn tìm lại được ưu đãi.
+- Braze removes it after 30 days at the latest. | Braze gỡ muộn nhất sau 30 ngày.
+~ Banner
++ A fixed place in your page that shows each person something else. | Một vị trí cố định trong trang, mỗi người thấy một nội dung khác.
+> Top of the start page: new visitors see “Welcome”, gold members see “Your points”. | Đầu trang chủ: khách mới thấy “Chào mừng”, khách hạng vàng thấy “Điểm của bạn”.
+- Developers create the place once. After that, marketers fill it. | Lập trình viên tạo vị trí một lần. Sau đó người làm marketing tự điền nội dung.
+~ IP warming
++ Mail providers do not trust a new sender. You earn trust by starting small. | Nhà cung cấp mail không tin người gửi mới. Bạn tạo lòng tin bằng cách bắt đầu từ ít.
+= Few emails > A little more every day > Full amount | Ít email > Mỗi ngày tăng một chút > Đủ số lượng
+- Start with people who often open your emails. | Bắt đầu với người hay mở email của bạn.
+- Below 2 to 3 million emails a day it should take 30 days or less. | Dưới 2 tới 3 triệu email mỗi ngày thì mất khoảng 30 ngày trở xuống.
+! Do not skip days, and do not skip this step. | Đừng bỏ ngày nào, và đừng bỏ qua bước này.
+~ Push primer
++ The phone asks for permission only once. So explain the benefit first, in your own words. | Điện thoại chỉ hỏi xin phép một lần. Vì vậy hãy giải thích lợi ích trước, bằng lời của bạn.
+= In-app message > “Yes, please” > The phone’s own question | In-app message > “Đồng ý” > Câu hỏi của điện thoại
+> “Shall we tell you when your parcel arrives?” | “Bạn có muốn được báo khi hàng tới không?”
+@10
+~ The profile
++ Liquid is a small language for blanks in a text. A blank points to a field on the customer’s card. | Liquid là ngôn ngữ nhỏ để tạo chỗ trống trong văn bản. Mỗi chỗ trống trỏ tới một field trên thẻ khách.
+- A field Braze already has: {{${first_name}}} | Field Braze có sẵn: {{${first_name}}}
+- A field of your own: {{custom_attribute.${tier}}} | Field của riêng bạn: {{custom_attribute.${tier}}}
+- It can also decide: “if gold member, then …”. | Liquid cũng biết xét điều kiện: “nếu hạng vàng thì …”.
+~ A catalog
++ A table of things, not people: products, shops, events. | Bảng về đồ vật, không phải về người: sản phẩm, cửa hàng, sự kiện.
+> The card says “likes product 1234”. The catalog knows: 1234 is a blue tent, $80, in stock. | Thẻ khách ghi “thích sản phẩm 1234”. Catalog biết: 1234 là lều xanh, $80, còn hàng.
+- It can also tell people when something is back in stock or cheaper. | Cũng dùng để báo khi có hàng lại hoặc giảm giá.
+~ Another system
++ Connected Content asks another system while the message is being prepared. | Connected Content hỏi hệ thống khác ngay lúc chuẩn bị tin.
+> “It will rain in Da Lat on Saturday. Take a rain cover.” | “Thứ Bảy Đà Lạt có mưa. Nhớ mang áo mưa.”
+! There can be more questions than recipients. Tell the owner of that system before a big send. | Số lần hỏi có thể nhiều hơn số người nhận. Hãy báo cho người quản lý hệ thống đó trước một đợt gửi lớn.
+~ The event itself
++ What started the message can appear in it. | Điều làm tin nhắn bắt đầu có thể xuất hiện ngay trong tin.
+> Event: added to cart, product “tent”. Message: “Your tent is still here.” | Event: thêm vào giỏ, sản phẩm “lều”. Tin: “Chiếc lều của bạn vẫn còn đây.”
+- Nothing has to be stored on the card for this. | Không cần lưu gì lên thẻ khách.
+~ You write
++ You write the text once and put in blanks. | Bạn viết nội dung một lần và chừa chỗ trống.
+- The button for personalization writes the code for you. | Nút personalization viết mã giúp bạn.
+! Spelling counts, also upper and lower case. | Phải viết đúng từng chữ, kể cả hoa thường.
+~ Braze looks it up
++ For each person, Braze replaces the blank with the value on the card. | Với mỗi người, Braze thay chỗ trống bằng giá trị trên thẻ.
+- This happens when the message goes out, so the value is up to date. | Việc này diễn ra lúc gửi tin, nên giá trị là mới nhất.
+~ Lan reads
++ Lan sees an ordinary message. The code is gone. | Lan thấy một tin nhắn bình thường. Không còn mã nữa.
+* Before the launch, use the preview with several people. | Trước khi chạy, xem thử với vài người khác nhau.
+* Take one whose card is almost empty. | Chọn cả một người có thẻ gần như trống.
+~ Set a default
++ Not every card has a name. The default steps in. | Không phải thẻ nào cũng có tên. Giá trị mặc định sẽ thay vào.
+- Without a default the place stays empty: “Hi ,”. | Không có giá trị mặc định thì chỗ đó để trống: “Chào ,”.
+- With a default: “Hi friend,”. | Có giá trị mặc định: “Chào bạn,”.
+! It does not help when the field contains only a space. Then the data has to be cleaned. | Không có tác dụng khi field chỉ chứa dấu cách. Lúc đó phải dọn dữ liệu.
+~ Do not send
++ Sometimes no message is better than a wrong one. | Có lúc không gửi còn hơn gửi sai.
+> “Your last visit was to …” makes no sense without a visit. Abort. | “Lần gần nhất bạn ghé …” sẽ vô nghĩa nếu khách chưa từng ghé. Hãy abort.
+- In a Canvas the person still goes on to the next step. | Trong Canvas, khách vẫn đi tiếp sang bước sau.
+- An aborted message does not count toward the frequency cap. | Tin bị abort không tính vào frequency capping.
+~ Content Blocks
++ Write a part once, use it in many messages. | Viết một phần một lần, dùng trong nhiều tin.
+> The shop has a new address: change one block instead of forty emails. | Shop đổi địa chỉ: sửa một block thay vì bốn mươi email.
+! Choose the name well. It cannot be changed later. | Hãy chọn tên cẩn thận. Sau này không đổi được.
+~ Promotion codes
++ Braze takes a new code from your list for each person. | Với mỗi người, Braze lấy một mã mới trong danh sách của bạn.
+- One list holds up to 20 million codes. | Một danh sách chứa tối đa 20 triệu mã.
+! A code is used up even when the message fails, and usually in tests as well. Upload more than you need. | Tin gửi lỗi vẫn mất mã, gửi thử thường cũng vậy. Hãy nạp dư ra.
+@11
+~ Intelligent Timing
++ Braze looks at when each person opened and clicked before, and sends at that hour. | Braze xem trước đây mỗi người mở và bấm lúc nào, rồi gửi vào giờ đó.
+> Lan reads email in the morning, but uses the app in the evening. Her email comes early, her push late. | Lan đọc email buổi sáng nhưng dùng app buổi tối. Email tới sớm, push tới muộn.
+- You set a fallback time for people with no history. | Bạn đặt giờ dự phòng cho người chưa có dữ liệu.
+! Not for urgent news, and not together with rate limiting or IP warming. | Không dùng cho tin gấp, và không dùng chung với rate limit hay IP warming.
+~ Intelligent Channel
++ A filter that finds people whose best channel is, for example, push. | Một filter tìm những người có kênh tốt nhất là push chẳng hạn.
+- It compares how often they react on each channel. | Nó so mức phản hồi trên từng kênh.
+- It needs at least three messages on each of two channels. | Cần ít nhất ba tin trên mỗi kênh, với hai kênh.
+! New customers land in “Not enough data”. Plan something for them too. | Khách mới sẽ rơi vào “Not enough data”. Hãy chuẩn bị cả cho họ.
+~ Operator
++ You ask in plain words, Operator answers or prepares a draft. | Bạn hỏi bằng lời, Operator trả lời hoặc soạn nháp.
+> “Make a segment of people who left a cart in the last 7 days.” | “Tạo segment gồm người bỏ giỏ hàng trong 7 ngày qua.”
+- It proposes, you approve. | Nó đề xuất, bạn duyệt.
+! It helps you build. It does not write for each customer. That is the job of Braze Agents. | Nó giúp bạn dựng. Nó không viết riêng cho từng khách. Đó là việc của Braze Agents.
+~ Predictions
++ You say what “leaving” means for you. Braze learns from the past and gives everyone a score. | Bạn định nghĩa thế nào là “rời bỏ”. Braze học từ quá khứ và cho mỗi người một điểm.
+% Lan:20, Minh:85 | Lan:20, Minh:85
+> Made-up scores. Minh is likely to leave: send something special now. | Điểm minh họa. Minh dễ rời bỏ: gửi ngay điều gì đó đặc biệt.
+! Predictive Churn is meant for large apps, typically with 300,000 active users a month. | Predictive Churn dành cho app lớn, thường từ 300.000 người dùng mỗi tháng.
+~ Item recommendations
++ Picks products from your catalog that fit a person. | Chọn sản phẩm trong catalog hợp với từng người.
+- By behavior, by popularity or by newest. | Theo hành vi, theo độ phổ biến hoặc theo mới nhất.
+> Bought a tent: show sleeping bags. | Đã mua lều: gợi ý túi ngủ.
+~ Braze Agents
++ You write the instructions once. The agent then works for every person who comes by. | Bạn viết hướng dẫn một lần. Sau đó agent làm việc với từng người đi qua.
+> A customer writes a long complaint. The agent sorts it: delivery, product or price. | Khách viết một lời phàn nàn dài. Agent phân loại: giao hàng, sản phẩm hay giá.
+- It is a step in a Canvas, or fills a field in a catalog. | Agent là một bước trong Canvas, hoặc điền một field trong catalog.
+! It uses credits, and it does not learn whether its answer worked. | Agent tốn credit, và không học được câu trả lời có hiệu quả không.
+~ Decisioning Studio
++ An A/B test finds one winner for everyone. Decisioning Studio finds the best choice for each person. | A/B test tìm một bản tốt nhất cho tất cả. Decisioning Studio tìm lựa chọn tốt nhất cho từng người.
+- You give the options, the AI tries them and learns. | Bạn đưa các lựa chọn, AI thử và học.
+- A group that gets random choices shows how much the AI adds. | Một nhóm nhận lựa chọn ngẫu nhiên để thấy AI giúp thêm bao nhiêu.
+- Go: only recurring email; a segment of at least 20,000 people is recommended. | Go: chỉ email định kỳ, nên có segment từ 20.000 người.
+! Pro was called OfferFit before. Older articles use that name. | Pro trước đây tên là OfferFit. Bài viết cũ dùng tên đó.
+~ Agentic Standards
++ You write down your rules. Before the launch, AI checks the campaign or Canvas against them. | Bạn ghi ra các quy tắc. Trước khi chạy, AI đối chiếu campaign hoặc Canvas với quy tắc đó.
+> Rule: every offer names its end date. The check finds one without. | Quy tắc: ưu đãi nào cũng phải ghi ngày kết thúc. Bản kiểm tra tìm ra một tin thiếu.
+- Free: 25 checks a month in each workspace. | Miễn phí: 25 lượt kiểm tra mỗi tháng cho mỗi workspace.
+! A person still has to read the message. | Vẫn phải có người đọc lại tin.
+~ Still in beta
++ Beta means: you can ask to try it, but it may change. | Beta nghĩa là: bạn có thể xin dùng thử, nhưng nó còn có thể thay đổi.
+- Conversational Agent: talks with customers by SMS, RCS, WhatsApp and web. | Conversational Agent: trò chuyện với khách qua SMS, RCS, WhatsApp và web.
+- Operator Connect: work in Braze from tools like Claude or ChatGPT. | Operator Connect: làm việc trong Braze từ công cụ như Claude hoặc ChatGPT.
+- Content Optimizer: writes and tests many versions. | Content Optimizer: viết và thử nhiều phiên bản.
+! Operator Connect does not ask before each step. Use an account with few rights. | Operator Connect không hỏi trước từng bước. Hãy dùng tài khoản ít quyền.
+@12
+~ A/B test
++ Two versions, two groups chosen by chance. The better one wins. | Hai phiên bản, hai nhóm chia ngẫu nhiên. Bản tốt hơn thắng.
+- Change one thing: it is an A/B test. Change several: it is multivariate. | Đổi một yếu tố: A/B test. Đổi nhiều yếu tố: multivariate.
+- One channel per test, up to eight versions. | Mỗi lần thử một kênh, tối đa tám phiên bản.
+> A: “Tents 20% off”. B: “Your next weekend outdoors”. Everything else is the same. | A: “Lều giảm 20%”. B: “Cuối tuần tới ra ngoài trời”. Mọi thứ khác giữ nguyên.
+! Do not change the campaign during the test. | Đừng sửa campaign khi đang thử.
+~ Experiment Paths
++ Here you compare whole roads, not just texts. | Ở đây bạn so sánh cả con đường, không chỉ câu chữ.
+> Road 1: email only. Road 2: email, then push. | Nhánh 1: chỉ email. Nhánh 2: email rồi tới push.
+- Also good for testing how long to wait. | Cũng hợp để thử nên chờ bao lâu.
+~ Control group
++ Some people get nothing. If they buy just as much, the message did not help. | Một số người không nhận gì. Nếu họ vẫn mua như thế thì tin nhắn không giúp được gì.
+% Got the message:12, Got nothing:9 | Có nhận tin:12, Không nhận gì:9
+> Buyers out of 100, made-up numbers. The message brought 3, not 12. | Số người mua trên 100, số minh họa. Tin nhắn mang lại 3 người, không phải 12.
+~ Choose the action
++ Take the action your message is about. | Chọn đúng hành động mà tin nhắn nhắm tới.
+- A purchase, a session, or an event of your own. | Một lần mua, một session, hoặc event riêng của bạn.
+! In a Canvas you must choose before the launch. | Trong Canvas phải chọn trước khi chạy.
+~ Set a deadline
++ How long may it take until the action still counts? | Trong bao lâu thì hành động vẫn được tính?
+- Quick offers: hours or a day. | Ưu đãi nhanh: vài giờ hoặc một ngày.
+- Expensive things: several days. | Món đắt tiền: vài ngày.
+- In a Canvas, Braze adds the longest road to your deadline. | Trong Canvas, Braze cộng thêm con đường dài nhất vào thời hạn.
+~ Read the rate
++ The rate is the number of conversions divided by the people reached. | Tỷ lệ là số conversion chia cho số người nhận tin.
+- Two purchases in time still count as one conversion for that goal. | Mua hai lần trong hạn vẫn tính là một conversion cho mục tiêu đó.
+> 1,000 people reached, 30 bought: 3%. | 1.000 người nhận, 30 người mua: 3%.
+~ Machine opens
++ Some mail programs load emails by themselves. That looks like an open. | Một số chương trình mail tự tải email. Trông giống như có người mở.
+- Braze shows them separately. | Braze hiển thị riêng loại này.
+! For decisions, clicks are more reliable than opens. | Khi cần quyết định, lượt bấm đáng tin hơn lượt mở.
+~ Influenced opens
++ Lan sees the push, does not tap it, but opens the app soon after. The push probably helped. | Lan thấy push, không bấm, nhưng ít lâu sau mở app. Có lẽ push đã có tác dụng.
+- Direct open: tapped the push. | Direct open: bấm vào push.
+- Influenced open: opened the app without tapping. | Influenced open: mở app mà không bấm.
+- Together they are the total opens. | Cộng lại là tổng lượt mở.
+~ More than 100%
++ When a campaign uses several channels, each channel can have its own conversion for the same person. | Khi campaign dùng nhiều kênh, mỗi kênh có thể có một conversion riêng cho cùng một người.
+- People who get a campaign again can convert again as well. | Người được nhận lại campaign cũng có thể convert thêm lần nữa.
+! Before you celebrate, check how many different people it was. | Trước khi ăn mừng, hãy xem thật ra là bao nhiêu người khác nhau.
+@13
+~ Get the study guide
++ Braze writes the topics and their weight into the study guide of each exam. | Braze ghi các chủ đề và tỷ trọng trong study guide của từng kỳ thi.
+* Open the Braze Certification page, linked under Sources. | Mở trang Braze Certification, có link ở phần Nguồn.
+* Choose Practitioner and open its study guide. | Chọn Practitioner rồi mở study guide.
+* Give the most time to the heaviest topics. | Dành nhiều thời gian nhất cho phần có tỷ trọng cao.
+! We could not read the guide for this lesson, so no weights are shown here. | Khi soạn bài này chưa đọc được study guide, nên ở đây không ghi tỷ trọng.
+~ Take the free path
++ Braze offers a free learning path for this exam. | Braze có lộ trình học miễn phí cho kỳ thi này.
+- According to Braze Docs you need no special account for it. | Theo Braze Docs, bạn không cần tài khoản đặc biệt.
+- Read this map first, then the courses go faster. | Đọc bản đồ này trước thì học các khóa sẽ nhanh hơn.
+- The bootcamp covers data, segments, campaigns, journeys and BrazeAI. | Bootcamp gồm dữ liệu, segment, campaign, hành trình và BrazeAI.
+~ Learn the pairs
++ Someone who can tell similar things apart has understood them. | Ai phân biệt được những thứ giống nhau thì mới thật sự hiểu.
+* Cover the right side of the list on this page. | Che cột bên phải của danh sách trong trang này.
+* Say the answer and one example out loud. | Nói to đáp án và một ví dụ.
+* Repeat after two days. | Hai ngày sau làm lại.
+~ Book the exam
++ You register on Certiverse and take the exam online. | Bạn đăng ký trên Certiverse và thi online.
+- A proctor watches by camera. | Có giám sát qua camera.
+- After registering you have 7 days to take it. | Sau khi đăng ký, bạn có 7 ngày để thi.
+! Check your computer and a quiet room first. Look at the language too: we found no Vietnamese version. | Kiểm tra máy tính và chỗ ngồi yên tĩnh trước. Xem cả ngôn ngữ: chưa thấy bản tiếng Việt.
+~ The cart
++ Answer: a Canvas with an action-based entry, a Delay and exit criteria. | Đáp án: một Canvas với action-based entry, bước Delay và exit criteria.
+= Added to cart > Delay, one hour > Message | Thêm vào giỏ > Delay một giờ > Gửi tin
+- Exit criteria: placed an order. Buyers leave before the message. | Exit criteria: đã đặt hàng. Người đã mua rời đi trước khi tin được gửi.
+- A campaign works too if one message is enough: delay one hour, with the purchase as exception. | Nếu chỉ cần một tin, campaign cũng làm được: chờ một giờ, đặt việc mua hàng làm ngoại lệ.
+~ The blue tent
++ Answer: a Segment Extension. | Đáp án: Segment Extension.
+- A normal count of events looks back 30 days at most. | Segment thường chỉ đếm event trong tối đa 30 ngày.
+- The extension reaches back two years and can filter by color. | Extension xem lại được hai năm và lọc được theo màu.
+~ The missing 200
++ Answer: rate limiting ran first and picked 500 people. Then frequency capping removed 200. | Đáp án: rate limit chạy trước và chọn 500 người. Sau đó frequency capping loại 200.
+% Chosen:500, Sent:300 | Được chọn:500, Đã gửi:300
+- Braze does not look for 200 others. | Braze không tìm 200 người khác thay vào.
+- Need 500? Set a higher limit. | Cần đủ 500? Đặt giới hạn cao hơn.
+~ The new phone
++ Answer: at first the new phone is a stranger. After the login it belongs to Lan’s card. | Đáp án: ban đầu điện thoại mới là khách lạ. Sau khi đăng nhập, nó thuộc về thẻ của Lan.
+- Only empty fields are filled in. What the card already knew stays. | Chỉ field trống được điền. Điều thẻ đã biết thì giữ nguyên.
+- The push address of the new phone comes along, so Lan gets pushes there too. | Push token của máy mới được chuyển theo, nên Lan cũng nhận push trên máy đó.
+~ Trying again
++ A failed attempt is not the end. | Trượt một lần chưa phải là hết.
+- Wait 14 days. | Chờ 14 ngày.
+- Three attempts at most in 365 days. | Tối đa ba lần trong 365 ngày.
+- Each attempt costs the full price. | Mỗi lần thi trả đủ phí.
+~ After you pass
++ You get a digital badge from Credly for your profile. | Bạn nhận huy hiệu số từ Credly để gắn vào hồ sơ.
+- It is valid for three years. | Có hiệu lực ba năm.
+- Renewal is free. | Gia hạn miễn phí.
+! Names and exams may change once Salesforce owns Braze. Nothing has been announced. | Tên và kỳ thi có thể đổi khi Salesforce sở hữu Braze. Hiện chưa công bố gì.
+@14
+~ Someone did not get the message
++ Open this person’s profile. It answers most questions. | Mở hồ sơ của người đó. Phần lớn câu trả lời nằm ở đấy.
+* Is the person subscribed, and in the right subscription group? | Khách có đang subscribed, và ở đúng subscription group không?
+* Were they in the segment when the message went out? | Lúc gửi, khách có nằm trong segment không?
+* Did they get the campaign before? Then re-eligibility is off. | Trước đó đã nhận campaign chưa? Nếu rồi thì do re-eligibility đang tắt.
+* Did they reach the frequency cap? | Đã chạm frequency capping chưa?
+* Are they in the Global Control Group? | Có nằm trong Global Control Group không?
+~ Fewer sends than expected
++ Between the segment and the inbox there are several gates. | Giữa segment và hộp thư có nhiều cánh cửa.
+= Segment > Reachable > Rate limit > Frequency cap > Sent | Segment > Gửi được > Rate limit > Frequency cap > Đã gửi
+* Compare the numbers from left to right. | So các con số từ trái sang phải.
+* Look for messages stopped by Liquid. | Tìm tin bị Liquid dừng.
+! Ask Braze Support within 30 days. The logs are not kept longer. | Hỏi Braze Support trong vòng 30 ngày. Log không giữ lâu hơn.
+~ “Hi ,” without a name
++ The field was empty and there was no default. | Field bị trống và không có giá trị mặc định.
+* Add a default value to every blank. | Thêm giá trị mặc định cho mọi chỗ trống.
+* Preview with someone who has no name. | Xem thử với người không có tên.
+* Still empty? The field may contain only a space. | Vẫn trống? Có thể field chỉ chứa dấu cách.
+~ One person, two profiles
++ Mostly the app does not say who is logged in, or two systems write the ID differently. | Thường là app không báo ai đang đăng nhập, hoặc hai hệ thống viết mã khác nhau.
+* Compare the external_id of both cards, letter by letter. | So external_id của hai thẻ, từng chữ một.
+* Ask the developers whether changeUser runs at every login. | Hỏi lập trình viên xem changeUser có chạy mỗi lần đăng nhập không.
+* Fix the cause first, merge afterwards. | Sửa nguyên nhân trước, gộp sau.
+! Merging cannot be undone. | Gộp rồi thì không hoàn tác được.
+~ People are stuck in a Canvas
++ Usually they are not stuck. They are waiting. | Thường thì không phải kẹt. Họ đang chờ.
+- Delay: until the time is over, even after an exit. | Delay: tới hết thời gian, kể cả khi đã đủ điều kiện exit.
+- Action Paths with ranking: until the end of the window. | Action Paths có bật ranking: tới hết khung chờ.
+- Quiet hours: until the morning. | Quiet hours: tới sáng.
+~ Emails land in spam
++ Mail providers judge you by how people react. | Nhà cung cấp mail đánh giá bạn qua phản ứng của người nhận.
+* Check that IP warming was done without gaps. | Kiểm tra IP warming có làm đủ, không ngắt quãng.
+* Stop writing to people who have not opened anything for months. | Ngừng gửi cho người nhiều tháng không mở gì.
+* Make unsubscribing easy. | Để việc hủy đăng ký thật dễ.
+- A healthy bounce rate is about 1% at most. | Tỷ lệ bounce tốt là khoảng 1% trở xuống.
+~ Agree on names
++ Braze takes names literally. | Braze hiểu tên theo đúng từng chữ.
+> added_to_cart, viewed_product, finished_lesson: small letters, past tense. | added_to_cart, viewed_product, finished_lesson: chữ thường, thì quá khứ.
+- Keep one list with all events and attributes, and what each is for. | Giữ một danh sách mọi event và attribute, kèm công dụng.
+~ Try it on yourself
++ A minute of testing saves an apology to 100,000 people. | Một phút thử giúp bạn khỏi phải xin lỗi 100.000 người.
+* Put your team into a Content Test Group. | Đưa team vào một Content Test Group.
+* Send the test and open it on a real phone. | Gửi thử và mở trên điện thoại thật.
+! Testing an in-app message or Content Card needs a phone that allows push. | Thử in-app message hoặc Content Card cần máy đã cho phép push.
+~ Set the goal first
++ Conversion events cannot be added to a running Canvas. | Không thể thêm conversion event vào Canvas đang chạy.
+* Before you build, finish this sentence: “It worked if …”. | Trước khi dựng, hãy viết nốt câu: “Thành công nếu …”.
+* Forgot it? Make a copy of the Canvas and launch that one. | Lỡ quên? Tạo bản sao Canvas rồi chạy bản đó.
+~ Copy, do not repair
++ In a running Canvas some people already have the next message in line. They may not see your change. | Trong Canvas đang chạy, có người đã được xếp hàng cho tin tiếp theo. Họ có thể không nhận thay đổi của bạn.
+- Small text change: usually fine. | Sửa chữ nhỏ: thường ổn.
+- New structure: make a copy. | Đổi cấu trúc: tạo bản sao.
+! The copy checks everyone from the start. People may get a message twice. | Bản sao xét lại mọi người từ đầu. Có người có thể nhận tin hai lần.
+@15
+@16
+~ Listen
++ Braze cannot react to what it does not hear. That is why every project begins with data. | Braze không thể phản ứng với điều nó không nghe thấy. Vì vậy dự án nào cũng bắt đầu từ dữ liệu.
+- The SDK listens in the app and on the website. | SDK lắng nghe trong app và trên website.
+- Your servers report the rest. | Server của bạn báo phần còn lại.
+> Event: added to cart. Who: Lan. What: tent for four. When: 20:05. | Event: thêm vào giỏ. Ai: Lan. Cái gì: lều 4 người. Lúc nào: 20 giờ 05.
+~ Understand
++ The news goes onto Lan’s card, and her groups are worked out again. | Thông tin mới vào thẻ của Lan, và nhóm của Lan được tính lại.
+= New event > Lan’s card > Lan’s segments | Event mới > Thẻ của Lan > Các segment của Lan
+- This takes moments, not a night. | Việc này diễn ra trong chốc lát, không phải chờ qua đêm.
+~ Act
++ A campaign or Canvas was waiting for exactly this. | Một campaign hoặc Canvas đang chờ đúng việc này.
+- It checks: is Lan allowed to get this, is it the right hour, is it not too much? | Nó kiểm tra: Lan có được nhận không, giờ này có hợp không, có quá nhiều không?
+- Then it fills in the blanks and sends. | Rồi điền vào chỗ trống và gửi.
+~ Learn
++ Opened, clicked, bought, or ignored: all of it comes back. | Mở, bấm, mua, hay bỏ qua: tất cả đều quay về.
+- Lan’s card is up to date again. | Thẻ của Lan lại được cập nhật.
+- Reports show what worked for everyone. | Báo cáo cho thấy điều gì hiệu quả với mọi người.
+- Tests show which version to keep. | Thử nghiệm cho thấy nên giữ bản nào.

@@ -13,3 +13,4 @@ shot() {
 shot home og-image.png
 shot personalization og-personalization.png
 shot intelligence og-intelligence.png
+shot braze og-braze.png

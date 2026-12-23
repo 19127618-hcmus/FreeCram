@@ -42,5 +42,13 @@
   "label": "Study map",
   "description": "Seventeen topics on reports, predictions, AI context and agents, in plain words.",
   "pageUrl": "learn/intelligence.html"
+ },
+ {
+  "key": "braze",
+  "kind": "study",
+  "title": "Braze",
+  "label": "Study map",
+  "description": "Seventeen topics, from customer data to journeys, BrazeAI and the Practitioner exam.",
+  "pageUrl": "learn/braze.html"
  }
 ]

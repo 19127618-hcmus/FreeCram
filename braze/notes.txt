@@ -1,0 +1,285 @@
+# Technical notes of the Braze study map, read by scripts/build_study_pages.py.
+# Two spaces of indent = one level down. "English :: subtitle => Vietnamese :: subtitle {sources}".
+# {profile caps} = keys of S in pages.js; a line without any takes its parent's. {tl} = no source to check against.
+# A line without "=>" is the same in both languages. Checked against Braze Docs on 2026-12-23, not on a Braze account.
+
+What Braze is :: Listen, understand, act => Braze là gì :: Lắng nghe, hiểu, hành động
+  Core idea => Ý chính {start}
+    Customer engagement platform: listens to behavior, then sends the right message on the right channel at the right time => Nền tảng tương tác khách hàng: theo dõi hành vi, rồi gửi đúng tin, đúng kênh, đúng lúc
+    Campaign: one messaging step, on one or more channels => Campaign: một bước gửi tin, trên một hoặc nhiều kênh
+    Canvas: a journey with several steps => Canvas: hành trình gồm nhiều bước
+  Braze Data Platform {bdp}
+    Unify: SDK, API, Cloud Data Ingestion, Data Transformation
+    Activate: user profiles, segments, catalogs => Activate: user profile, segment, catalog
+    Distribute: Currents, exports => Distribute: Currents, export
+  Workspaces => Workspace {workspace}
+    A workspace is a closed box of data: users, segments, campaigns and Canvases are not shared => Mỗi workspace là một hộp dữ liệu kín: user, segment, campaign và Canvas không dùng chung
+    One app instance for each version of the app on each platform => Mỗi phiên bản app trên mỗi nền tảng là một app instance
+    Keep a separate workspace for testing => Nên có workspace riêng để test
+    Same workspace: only versions of the same or a very similar app => Chung workspace: chỉ các phiên bản của cùng một app hoặc app rất giống nhau
+  Billing => Tính phí {points billing}
+    New customers are no longer billed by data points since Spring 2025 => Từ mùa xuân 2025, khách mới không còn bị tính phí theo data point
+    Current contracts use credits; data points remain on older multi-year contracts => Hợp đồng hiện nay dùng credit; data point chỉ còn ở hợp đồng nhiều năm ký trước đó
+
+Braze and Salesforce :: Familiar ideas, other names => Braze và Salesforce :: Ý tưởng quen, tên gọi khác
+  Closest terms, not an official table => Thuật ngữ gần nhất, không phải bảng chính thức {tl}
+    Canvas ≈ Journey Builder (MCE) ≈ Flow (MC Next)
+    Segment ≈ data extension with filter or SQL (MCE) ≈ segment in Data 360 => Segment ≈ data extension kèm filter hoặc SQL (MCE) ≈ segment trong Data 360
+    Liquid ≈ AMPscript (MCE) ≈ Handlebars, merge fields (MC Next) => Liquid ≈ AMPscript (MCE) ≈ Handlebars, merge field (MC Next)
+    Connected Content ≈ HTTPGet in AMPscript => Connected Content ≈ HTTPGet trong AMPscript
+    Catalog ≈ data extension read with Lookup => Catalog ≈ data extension đọc bằng Lookup
+    Currents ≈ data extracts and data views, but as a continuous stream => Currents ≈ data extract và data view, nhưng chảy liên tục
+    external_id ≈ Contact Key / Subscriber Key
+  The acquisition, as of 23 December 2026 => Thương vụ, tính đến 23/12/2026 {deal proxy}
+    Signed 19 October 2026, announced 20 October => Ký ngày 19/10/2026, công bố ngày 20/10
+    $47.50 per share in cash, about $5.66 billion enterprise value => $47,50 mỗi cổ phiếu, trả tiền mặt, giá trị doanh nghiệp khoảng 5,66 tỷ USD
+    Braze stockholders vote on 12 January 2027 => Cổ đông Braze bỏ phiếu ngày 12/01/2027
+    Expected to close in Salesforce’s fiscal year 2028: February 2027 to January 2028 => Dự kiến hoàn tất trong năm tài chính 2028 của Salesforce: 02/2027 đến 01/2028
+    No joint product roadmap has been published => Chưa công bố lộ trình sản phẩm chung
+  Connecting the two today => Nối hai bên hiện nay {sales}
+    Braze webhooks can create and update leads in Sales Cloud => Webhook của Braze tạo và cập nhật được lead trong Sales Cloud
+    That guide is a community integration, not supported by Braze => Hướng dẫn này do cộng đồng đóng góp, Braze không hỗ trợ trực tiếp
+
+User profiles :: What Braze knows about one person => User profile :: Braze biết gì về một người
+  Attributes => Attribute {users attrs}
+    Standard: first name, email, country, language, time zone => Standard: tên, email, quốc gia, ngôn ngữ, múi giờ
+    Custom: defined by you, for example loyalty tier => Custom: do bạn định nghĩa, ví dụ hạng thành viên
+    Names are case-sensitive: `Home_City` and `home_city` are two attributes => Tên phân biệt hoa thường: `Home_City` và `home_city` là hai attribute
+    Only the current value is kept on the profile, not its history => Profile chỉ giữ giá trị hiện tại, không giữ lịch sử
+  Events => Event {users props}
+    Standard: session start, session end, push click => Standard: mở app, đóng app, bấm push
+    Custom: for example `added_to_cart` => Custom: ví dụ `added_to_cart`
+    Event properties describe one occurrence, up to 256 per event => Event property mô tả một lần xảy ra, tối đa 256 mỗi event
+    Properties are not stored on the profile by default => Mặc định property không được lưu trên profile
+  Purchases => Purchase {purchase}
+    Product ID, currency, price; properties and quantity are possible => Product ID, tiền tệ, giá; có thể thêm property và số lượng
+    Used for lifetime value, segments, triggers and personalization => Dùng cho lifetime value, segment, trigger và cá nhân hóa
+  Seen on one profile => Xem trên một profile {profile}
+    Event history: past 30 days, up to the 100 most recent => Lịch sử event: 30 ngày gần nhất, tối đa 100 event mới nhất
+
+Who is who :: Strangers, customers and duplicates => Ai là ai :: Khách lạ, khách quen và hồ sơ trùng
+  Identifiers => Định danh {lifecycle}
+    braze_id: assigned by Braze, cannot be edited => braze_id: Braze tự gán, không sửa được
+    external_id: your own user ID, case-sensitive, up to 987 bytes => external_id: user ID của bạn, phân biệt hoa thường, tối đa 987 byte
+    User alias: a label and a name, for people without external_id => User alias: gồm label và name, cho người chưa có external_id
+    Using an email address as external_id is a privacy risk => Dùng email làm external_id là một rủi ro về quyền riêng tư
+  Anonymous to identified => Từ ẩn danh thành đã định danh {lifecycle anon}
+    `changeUser` sets the external_id at login => `changeUser` gán external_id khi đăng nhập
+    New external_id: the anonymous profile becomes the identified one and keeps its history => external_id mới: profile ẩn danh trở thành profile định danh, giữ nguyên lịch sử
+    Existing external_id: only fields that are empty on the known profile are filled in => external_id đã có: chỉ điền vào các field còn trống của profile đã biết
+    In a conflict, the known profile wins => Khi mâu thuẫn, giữ giá trị của profile đã biết
+  Merging duplicates => Gộp hồ sơ trùng {merge mergeApi}
+    One by one, in bulk by rules, or with the API => Từng cái, hàng loạt theo quy tắc, hoặc qua API
+    A merge cannot be undone => Gộp rồi thì không hoàn tác được
+    Users in the Global Control Group are not merged => User trong Global Control Group không được gộp
+
+Getting data in and out :: SDK, API, warehouse, Currents => Đưa dữ liệu vào và ra :: SDK, API, kho dữ liệu, Currents
+  In => Vào {bdp import cdi transform}
+    SDK in the app or website: sessions, devices, events => SDK trong app hoặc web: session, thiết bị, event
+    REST API: `/users/track` for attributes, events and purchases => REST API: `/users/track` cho attribute, event và purchase
+    CSV: up to 500 MB for attributes, 50 MB for custom events => CSV: tối đa 500 MB cho attribute, 50 MB cho custom event
+    Cloud Data Ingestion (CDI): Snowflake, Redshift, BigQuery, Databricks, Fabric, file storage => Cloud Data Ingestion (CDI): Snowflake, Redshift, BigQuery, Databricks, Fabric, kho file
+    CDI schedule: from every 15 minutes in the dashboard (5 minutes on request) to once a month => Lịch CDI: từ 15 phút một lần trên dashboard (5 phút nếu yêu cầu) tới mỗi tháng một lần
+    Data Transformation: turns a webhook from another tool into Braze updates => Data Transformation: biến webhook từ công cụ khác thành cập nhật trong Braze
+  Without storing it => Không lưu lại {zero}
+    Canvas triggers through CDI pass fields to a Canvas without keeping them on the profile => Canvas trigger qua CDI đưa field vào Canvas mà không lưu trên profile
+  Out => Ra {currents export}
+    Currents: continuous stream of engagement events to a warehouse or partner => Currents: dòng event tương tác liên tục tới kho dữ liệu hoặc đối tác
+    Currents connectors belong to one workspace and depend on the package => Connector Currents thuộc về một workspace và tùy gói mua
+    CSV and API exports for single questions => Export CSV và API cho nhu cầu lẻ
+
+Segments :: Groups that update themselves => Segment :: Nhóm khách tự cập nhật
+  Building => Tạo segment {segment segFilter}
+    Filters inside a group share AND or OR; groups are joined by AND or OR => Các filter trong một nhóm dùng chung AND hoặc OR; các nhóm nối với nhau bằng AND hoặc OR
+    Membership updates in real time => Thành viên cập nhật theo thời gian thực
+    A segment that uses Segment Membership cannot be nested again => Segment đã dùng filter Segment Membership thì không lồng tiếp được
+    Archiving a segment also archives the campaigns and Canvases that use it => Archive một segment thì các campaign và Canvas dùng nó cũng bị archive
+  Looking back => Xem lại quá khứ {segment ext}
+    “X times in the last Y days”: up to 30 days => “X lần trong Y ngày qua”: tối đa 30 ngày
+    Segment Extensions: up to 730 days, with event properties => Segment Extension: tối đa 730 ngày, có event property
+    50 active Segment Extensions per workspace by default => Mặc định 50 Segment Extension đang bật mỗi workspace
+    With refresh off, an extension is a fixed snapshot => Tắt refresh thì extension là ảnh chụp cố định
+  Date details => Chi tiết về ngày {semantics}
+    “Less than 1 day ago” means the last 24 hours, not today => “Less than 1 day ago” là 24 giờ qua, không phải hôm nay
+    “X in Y days” counts calendar days in UTC => “X in Y days” đếm theo ngày lịch, giờ UTC
+
+Permission and pressure :: Who may be messaged, and how often => Quyền gửi và tần suất :: Được gửi cho ai, bao nhiêu là vừa
+  Subscription => Subscription {subs groups}
+    Email, global: opted-in, subscribed (default), unsubscribed => Email, toàn cục: opted-in, subscribed (mặc định), unsubscribed
+    Email groups are optional; SMS, WhatsApp and LINE groups are required => Nhóm email là tùy chọn; nhóm SMS, WhatsApp và LINE là bắt buộc
+    Globally unsubscribed beats every email group => Unsubscribed toàn cục mạnh hơn mọi nhóm email
+    A hard bounce marks the address invalid; it does not unsubscribe the user => Hard bounce đánh dấu địa chỉ không hợp lệ, không chuyển user sang unsubscribed
+  Limits => Giới hạn {caps rate quiet}
+    Frequency capping: how often one user is messaged, up to 15 rules per workspace => Frequency capping: một user nhận bao nhiêu tin, tối đa 15 quy tắc mỗi workspace
+    Caps do not apply to in-app messages and Content Cards => Cap không áp dụng cho in-app message và Content Card {know}
+    Caps count calendar days in the user’s time zone => Cap đếm theo ngày lịch, múi giờ của user {know}
+    Rate limiting is applied first, then frequency capping; missing users are not replaced => Rate limit áp trước, frequency capping sau; không bù user bị loại
+    Quiet hours hold the message until the window ends, in local time => Quiet hours giữ tin tới khi hết khung giờ, theo giờ địa phương
+  Special groups => Nhóm đặc biệt {gcg suppress priority}
+    Global Control Group: gets no campaigns or Canvases, except API campaigns => Global Control Group: không nhận campaign hay Canvas nào, trừ API campaign
+    Suppression list: excluded by segment filters => Suppression list: loại ra theo segment filter
+    Message Prioritization: the important message wins the last place under the cap => Message Prioritization: tin quan trọng giành suất cuối dưới mức cap
+
+Campaigns :: One message, well aimed => Campaign :: Một tin, đúng người
+  Types => Loại {campaigns}
+    Regular, A/B or multivariate, API, Transactional Email => Regular, A/B hoặc multivariate, API, Transactional Email
+  Delivery => Cách gửi {delivery trigger}
+    Scheduled: at launch, at a set time, or Intelligent Timing => Scheduled: ngay khi launch, theo giờ định sẵn, hoặc Intelligent Timing
+    Action-based: after an event, at once or with a delay => Action-based: sau một event, gửi ngay hoặc chờ
+    API-triggered: your server starts it, the content stays in Braze => API-triggered: server của bạn kích hoạt, nội dung nằm trong Braze
+  Re-eligibility {reelig}
+    Off by default: each user gets a campaign once => Mặc định tắt: mỗi user nhận một campaign một lần
+    Up to 720 days between two sends => Khoảng cách giữa hai lần gửi tối đa 720 ngày
+  Conversion events => Conversion event {conv}
+    Up to four per campaign, each with its own deadline => Tối đa bốn mỗi campaign, mỗi cái có hạn riêng
+    Counting starts when the message is received or the user enters the control group => Bắt đầu tính khi nhận tin hoặc khi vào control group
+
+Canvas :: A journey with several steps => Canvas :: Hành trình nhiều bước
+  Setup => Cài đặt {canvasNew canvasBasics}
+    1. Name, tags and conversion events => 1. Đặt tên, tag và conversion event
+    2. Entry: scheduled, action-based or API-triggered => 2. Entry: scheduled, action-based hoặc API-triggered
+    3. Target audience, re-entry and exit criteria => 3. Target audience, cho vào lại, exit criteria
+    4. Send settings: subscription, frequency capping, quiet hours => 4. Send settings: subscription, frequency capping, quiet hours
+    5. Build the steps, preview the paths, launch => 5. Dựng các bước, xem thử đường đi, launch
+    Up to eight variants plus a control group => Tối đa tám variant cộng một control group
+  Steps => Các bước {steps action audience delay experiment update context}
+    Action Paths: by what people do, window up to 31 days => Action Paths: theo việc khách làm, chờ tối đa 31 ngày
+    Audience Paths: by who people are at that moment, up to eight groups => Audience Paths: theo khách là ai ngay lúc đó, tối đa tám nhóm
+    Decision Split: yes or no => Decision Split: có hoặc không
+    Delay: up to two years (730 days) => Delay: tối đa hai năm (730 ngày)
+    Experiment Paths: random, up to four paths plus control, needs a conversion event => Experiment Paths: ngẫu nhiên, tối đa bốn nhánh cộng control, cần có conversion event
+    User Update: changes the profile · Context: values for this journey only => User Update: sửa profile · Context: giá trị chỉ dùng trong hành trình này
+  After launch => Sau khi launch {canvasEdit exit}
+    Steps and variants can be added or deleted; conversion events cannot change => Thêm, xóa được step và variant; không đổi được conversion event
+    Control group share can only go down => Tỷ lệ control group chỉ có thể giảm
+    Exit during a Delay: the user is marked at once and leaves when the delay ends => Exit trong lúc Delay: user bị đánh dấu ngay, rời hẳn khi hết delay
+
+Channels :: Where the message appears => Kênh gửi :: Tin nhắn hiện ở đâu
+  Outside the app => Ngoài app {push email sms whatsapp line}
+    Push needs permission; payload up to 4 KB on most services => Push cần được cho phép; payload tối đa 4 KB ở đa số dịch vụ
+    Email needs a verified domain and IP warming => Email cần xác thực domain và IP warming
+    SMS: 160 characters, or 70 with Unicode such as Vietnamese accents => SMS: 160 ký tự, hoặc 70 nếu có Unicode như dấu tiếng Việt
+    SMS, WhatsApp and LINE always need a subscription group => SMS, WhatsApp và LINE luôn cần subscription group
+    Zalo is not in the list of channels; webhooks are the general way to reach other services => Zalo không có trong danh sách kênh; webhook là cách chung để nối dịch vụ khác {campaigns webhook}
+  Inside the app or website => Trong app hoặc web {iam cards banners}
+    In-app messages: slide-up, modal, fullscreen; no permission needed => In-app message: slide-up, modal, fullscreen; không cần xin phép
+    Content Cards: stay in a feed for up to 30 days => Content Card: nằm trong feed tối đa 30 ngày
+    Banners: fixed places in the page, refreshed at the start of a session or on request => Banner: vị trí cố định trong trang, làm mới khi bắt đầu session hoặc khi app yêu cầu
+  Add-ons depending on the package => Add-on tùy gói mua {campaigns}
+    SMS, WhatsApp, Banners, Content Cards
+
+Personal content :: Each person reads their own version => Nội dung cá nhân hóa :: Mỗi người đọc một bản riêng
+  Liquid {liquid fallback abort}
+    `{{${first_name}}}` for a standard attribute, `{{custom_attribute.${tier}}}` for a custom one => `{{${first_name}}}` cho standard attribute, `{{custom_attribute.${tier}}}` cho custom attribute
+    The `default` filter fills in empty values, but not values made of spaces => Filter `default` thay giá trị rỗng, nhưng không thay giá trị chỉ có khoảng trắng
+    `abort_message` stops the send; in a Canvas the user still goes on => `abort_message` dừng gửi; trong Canvas user vẫn đi tiếp
+    Aborted messages do not count toward frequency capping => Tin bị abort không tính vào frequency capping
+  Catalogs => Catalog {catalog catNew selection}
+    Data that is not about users: products, shops, events => Dữ liệu không phải về user: sản phẩm, cửa hàng, sự kiện
+    Filled by CSV, API or CDI; objects and lists only by API or CDI => Nạp bằng CSV, API hoặc CDI; object và danh sách chỉ qua API hoặc CDI
+    Up to 30 selections per catalog, 10 filters each => Tối đa 30 selection mỗi catalog, mỗi selection 10 filter
+  Connected Content {cc ccRetry ccCache}
+    Calls an API while the message is prepared => Gọi API trong lúc chuẩn bị tin
+    There can be more calls than recipients => Số lần gọi có thể nhiều hơn số người nhận
+    `:retry` tries up to five times; not for in-app messages or Banners => `:retry` thử lại tối đa năm lần; không dùng cho in-app message hay Banner
+  Reusable parts => Phần dùng lại {blocks promo}
+    Content Blocks: up to 50 KB, the name is final => Content Block: tối đa 50 KB, tên không đổi được
+    Promotion codes: one is used up even when the message fails => Promotion code: tin gửi lỗi vẫn mất một mã
+
+BrazeAI :: Which tool for which job => BrazeAI :: Việc nào dùng công cụ nào
+  Learns from results => Học từ kết quả {ai timing channel churn events}
+    Intelligent Timing: best hour for each user => Intelligent Timing: giờ tốt nhất cho từng user
+    Intelligent Channel: at least three messages on each of two channels => Intelligent Channel: ít nhất ba tin trên mỗi kênh, với hai kênh
+    Predictive Churn and Predictive Events: a score from 0 to 100 => Predictive Churn và Predictive Events: điểm từ 0 tới 100
+    Item recommendations: from a catalog => Item recommendations: lấy từ catalog
+  Reasons and writes => Suy luận và viết {operator agents standards}
+    Operator: helps you in the dashboard; you approve its actions by default => Operator: giúp bạn trong dashboard; mặc định bạn duyệt từng hành động
+    Braze Agents: work for each user at send time, cost credits, do not learn from results => Braze Agents: chạy cho từng user lúc gửi, tốn credit, không tự học từ kết quả
+    Agentic Standards: check a campaign or Canvas before launch, 25 free runs a month => Agentic Standards: kiểm tra campaign hoặc Canvas trước khi launch, 25 lượt miễn phí mỗi tháng
+  Decisioning Studio {go pro}
+    Go: recurring email, optimizes clicks, at least 20,000 users recommended => Go: email định kỳ, tối ưu lượt bấm, nên có ít nhất 20.000 user
+    Pro (formerly OfferFit): any channel and business metric, with a Braze team => Pro (trước là OfferFit): mọi kênh và mọi chỉ số kinh doanh, có đội Braze hỗ trợ
+  Still in beta => Còn beta {conversation connect optimizer}
+    Conversational Agent, Operator Connect, Content Optimizer
+
+Testing and results :: Did the message really help? => Thử nghiệm và kết quả :: Tin nhắn có thật sự hiệu quả?
+  A/B tests => A/B test {ab abOpt abRead}
+    Campaigns on one channel, up to eight variants => Campaign một kênh, tối đa tám variant
+    A/B changes one thing, multivariate two or more => A/B đổi một yếu tố, multivariate đổi từ hai yếu tố
+    Changing the campaign while the test runs ends the experiment => Sửa campaign khi test đang chạy sẽ làm hỏng thử nghiệm
+    “Winner” label: better than all others with 95% confidence => Nhãn “Winner”: hơn mọi bản khác với độ tin cậy 95%
+  Reports => Báo cáo {canvasRep funnel query influenced}
+    Funnel report: steps within 1 to 30 days after entry => Funnel report: các bước trong 1 tới 30 ngày sau khi vào
+    Query Builder: SQL on Braze data in Snowflake => Query Builder: SQL trên dữ liệu Braze trong Snowflake
+    Influenced open: the app is opened without tapping the push => Influenced open: mở app mà không bấm vào push
+  Reading them right => Đọc cho đúng {conv gcg}
+    Before the deadline, repeated purchases count as one conversion => Trước hạn, mua nhiều lần vẫn tính là một conversion
+    Multichannel campaigns can show more than 100% conversion => Campaign nhiều kênh có thể có tỷ lệ conversion trên 100%
+    Global Control Group: compares people with and without messages => Global Control Group: so người nhận tin với người không nhận
+
+The Practitioner exam :: What to expect, what to learn => Kỳ thi Practitioner :: Thi thế nào, học những gì
+  Facts => Thông tin {cert credly}
+    30 questions, 60 minutes, pass mark 70% => 30 câu, 60 phút, đậu từ 70%
+    $50, online with a proctor on Certiverse => $50, thi online có giám sát trên Certiverse
+    Valid for three years, renewal is free => Hiệu lực ba năm, gia hạn miễn phí
+    After a fail: wait 14 days; at most three attempts in 365 days => Trượt thì chờ 14 ngày; tối đa ba lần trong 365 ngày
+    No exam in Vietnamese was found => Chưa thấy đề tiếng Việt
+  Where the weights are => Xem tỷ trọng ở đâu {certDocs}
+    The official study guide has the blueprint and topic weights => Study guide chính thức có blueprint và tỷ trọng từng phần
+    This page could not read that guide, so it lists no weights => Trang này chưa đọc được study guide nên không ghi tỷ trọng {tl}
+  Topics of the bootcamp for this exam => Chủ đề của bootcamp cho kỳ thi này {bootcamp}
+    Data integration · audience segmentation => Tích hợp dữ liệu · phân nhóm khách
+    Campaign orchestration · cross-channel journeys => Dựng campaign · hành trình đa kênh
+    Braze AI features => Các tính năng AI của Braze
+
+Tips and troubleshooting :: Something wrong? Look here => Mẹo và xử lý sự cố :: Có vấn đề? Xem ở đây
+  Before launch => Trước khi launch {know test}
+    Send a test to yourself and preview as several users => Gửi test cho mình và xem thử với vài user khác nhau
+    Test in-app messages and Content Cards need a push token => Test in-app message và Content Card cần có push token
+    Transactional messages: switch frequency capping off => Tin giao dịch: tắt frequency capping
+  When asking Braze Support => Khi hỏi Braze Support {know}
+    Write within 30 days: diagnostic logs are kept that long => Hỏi trong vòng 30 ngày: log chẩn đoán chỉ giữ chừng đó
+  Editing a live Canvas => Sửa Canvas đang chạy {canvasEdit}
+    Best avoided; users already queued may not get the change => Nên tránh; user đã vào hàng đợi có thể không nhận thay đổi
+
+Learning path and sources :: What to read first => Lộ trình học và nguồn :: Đọc gì trước
+  Start here => Bắt đầu từ đây
+    Braze overview => Tổng quan Braze {start}
+    Users and segments => User và segment {users}
+    Campaigns and Canvases => Campaign và Canvas {campaigns}
+    Workspaces => Workspace {workspace}
+  Data => Dữ liệu
+    Braze Data Platform {bdp}
+    User profile lifecycle {lifecycle}
+    Anonymous users {anon}
+    Cloud Data Ingestion {cdi}
+    Custom attributes {attrs}
+    Currents {currents}
+    Data points (legacy billing) {points}
+  Audience => Audience
+    Create a segment {segment}
+    Segment Extensions {ext}
+    Subscription status {subs}
+    Global Control Group {gcg}
+  Messaging => Gửi tin
+    Delivery and entry types {delivery}
+    Create a Canvas {canvasNew}
+    Canvas components {steps}
+    Frequency capping {caps}
+    Quiet hours {quiet}
+    Conversion events {conv}
+    Liquid {liquid}
+    Connected Content {cc}
+    Catalogs {catalog}
+    Know before you send {know}
+  BrazeAI
+    Choose a BrazeAI feature => Chọn tính năng BrazeAI {ai}
+    Intelligent Timing {timing}
+    Decisioning Studio Go {go}
+  Exam and news => Kỳ thi và tin mới
+    Braze Certification {cert}
+    Practitioner learning path (free) => Lộ trình học Practitioner (miễn phí) {path}
+    Braze release notes => Release notes của Braze {release}
+    Salesforce press release on the acquisition => Thông cáo của Salesforce về thương vụ {deal}
+
+How it works :: Someone does something, Braze answers => Cách hoạt động :: Khách làm gì đó, Braze đáp lại

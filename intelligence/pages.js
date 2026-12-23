@@ -14,7 +14,7 @@ const S = {
   miPerm:['help','Marketing Intelligence Roles and Permissions',H('mktg.mc_mi_permissions.htm')],
   miLimits:['help','Limits in Marketing Intelligence',H('mktg.mc_mi_limits.htm')],
   miAgents:['help','Agents and Data Usage',H('mktg.mc_mi_agents_and_data_usage.htm')],
-  miPage:['ext','Marketing Intelligence product page',W('marketing/intelligence/')],
+  miPage:['ext','Marketing Intelligence product page',W('marketing/analytics/')],
   budget:['help','Budget Reallocation (Beta)',H('mktg.mc_mi_budget_reallocation_overview.htm')],
   meridian:['help','Meridian',H('mktg.mc_mi_meridian.htm')],
   meridianSet:['help','Configure Meridian',H('mktg.mc_mi_meridian_configure.htm')],

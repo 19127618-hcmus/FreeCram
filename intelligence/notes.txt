@@ -194,7 +194,7 @@ Real-life scenarios :: Who uses what, and why => Tình huống thực tế :: Ai
 Release status and limits :: What is ready, what is not => Trạng thái và giới hạn :: Cái gì đã sẵn sàng, cái gì chưa
   Status on 23 December 2026 => Trạng thái ngày 23/12/2026 {news miRn guardian budget}
     GA: Agentic Campaigns, Account Discovery, Personalized Paths, Agent Memory of Agentforce => GA: Agentic Campaigns, Account Discovery, Personalized Paths, Agent Memory của Agentforce
-    Beta: Budget Optimization, Data Guardian, Patterns, Goals
+    Beta: Budget Reallocation, Data Guardian, Patterns, Goals
     No label: Agent Memory of Data 360, Intelligent Context, Meridian => Không ghi nhãn: Agent Memory của Data 360, Intelligent Context, Meridian
   Recent changes => Thay đổi gần đây {rnIc rnPacks rnLog}
     December 2026: Intelligent Context redesigned, samples from 5 to 30 files => 12/2026: Intelligent Context thiết kế lại, mẫu từ 5 lên 30 file

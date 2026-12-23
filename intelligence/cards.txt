@@ -1,0 +1,593 @@
+# What opens behind each picture of the Intelligence study map, read by scripts/build_study_pages.py.
+# @n: topic, by its number in pages.js. ~ Title: the picture, in the order of that page.
+# + text, - point, * step, = A > B > C, % name:value, > example, ! warning. Each line is "English | Vietnamese".
+@0
+~ Numbers
++ Reports tell you what already happened. They do not decide anything; they help you decide. | Báo cáo cho biết chuyện đã xảy ra. Nó không quyết định thay bạn, mà giúp bạn quyết định.
+- Your own channels: Marketing Performance Intelligence, included. | Các kênh của bạn: Marketing Performance Intelligence, có sẵn.
+- Your channels plus ads: Marketing Intelligence, bought separately. | Kênh của bạn cộng quảng cáo: Marketing Intelligence, mua riêng.
+- Companies with Datorama can keep using it. Its current name is Marketing Cloud Intelligence. | Công ty đang dùng Datorama vẫn dùng tiếp được. Tên hiện nay là Marketing Cloud Intelligence.
+> “The tent campaign: 10,000 emails, 3,000 opens, 40 orders.” (Made-up numbers.) | “Chiến dịch lều: 10.000 email, 3.000 lượt mở, 40 đơn hàng.” (Số minh họa.)
+~ Predictions
++ Einstein looks at past behavior and estimates what each person will do next. | Einstein xem hành vi trước đây và ước tính mỗi người sẽ làm gì tiếp theo.
+= Past opens and clicks > Pattern > Prediction for one person | Lượt mở, lượt bấm trước đây > Quy luật > Dự đoán cho một người
+- It does not write or send anything. It gives a time or a score. | Nó không viết, không gửi. Nó đưa ra giờ gửi hoặc điểm số.
+- You use the result in a journey or to choose a group of customers. | Bạn dùng kết quả trong journey hoặc để chọn nhóm khách.
+! A prediction is a chance, not a promise. People with little history get weaker predictions. | Dự đoán là khả năng, không phải chắc chắn. Khách có ít dữ liệu thì dự đoán kém chính xác hơn.
+~ Context
++ An AI assistant knows general things, but not your company. Context is what you hand to it so its answers fit. | Trợ lý AI biết những điều chung, nhưng không biết công ty bạn. Ngữ cảnh là thứ bạn đưa cho nó để câu trả lời đúng với bạn.
+- Documents: brand guide, catalog, rules. Prepared with Intelligent Context. | Tài liệu: hướng dẫn thương hiệu, catalog, quy định. Chuẩn bị bằng Intelligent Context.
+- Past conversations: kept by Agent Memory of Data 360. | Các lần trò chuyện trước: do Agent Memory của Data 360 giữ.
+- Customer data: name, orders, interests, from Data 360. | Dữ liệu khách: tên, đơn hàng, sở thích, lấy từ Data 360.
+> Without context: “We have many tents.” With context: “For a family of four, look at this tent.” | Không có ngữ cảnh: “Shop có nhiều lều.” Có ngữ cảnh: “Nhà bốn người thì xem thử chiếc lều này.”
+~ Already included
++ Before buying anything, look at what came with your Marketing Cloud Next edition. | Trước khi mua thêm, hãy xem edition Marketing Cloud Next của bạn đã có gì.
+- Growth: reports on your own channels, best time to send, filtering of machine opens. | Growth: báo cáo các kênh của bạn, giờ gửi tốt nhất, lọc lượt mở do máy.
+- Advanced: also interest scores and the right number of emails. | Advanced: thêm điểm quan tâm và số email vừa phải.
+! Included does not mean without any cost: the reports still use Data 360 credits. | Có sẵn không có nghĩa là không tốn gì: báo cáo vẫn dùng Data 360 credits.
+~ Bought separately
++ Marketing Intelligence is a package of its own, at a list price of $10,000 a month. | Marketing Intelligence là một gói riêng, giá list $10.000 mỗi tháng.
+- Worth a look if you pay for ads on several platforms. | Đáng xem nếu bạn chạy quảng cáo trên nhiều nền tảng.
+- Datorama customers have Intelligence+, which covers both the old and the new product. | Khách dùng Datorama có gói Intelligence+, gồm cả sản phẩm cũ và mới.
+~ Paid by use
++ Some tools have no monthly price. You pay each time they work. | Một số công cụ không có giá theo tháng. Mỗi lần chạy là một lần trả tiền.
+- Reading documents: by size, in megabytes. | Đọc tài liệu: tính theo dung lượng, đơn vị MB.
+- Memory: each time an application asks for it. The price is not published yet. | Trí nhớ: tính mỗi lần ứng dụng hỏi tới. Giá chưa được công bố.
+! Try a small amount first and look at the credits used the next day. | Hãy thử một lượng nhỏ trước, hôm sau xem đã tốn bao nhiêu credit.
+@1
+~ Products get new names
++ Salesforce changes names often. The tool is the same, but searching for it gets harder. | Salesforce hay đổi tên. Công cụ vẫn vậy, nhưng tìm tài liệu khó hơn.
+- Datorama became Marketing Cloud Intelligence. | Datorama đổi thành Marketing Cloud Intelligence.
+- Marketing Performance became Marketing Performance Intelligence. | Marketing Performance đổi thành Marketing Performance Intelligence.
+- Agent Context Engine became Agent Memory of Data 360, in December 2026. | Agent Context Engine đổi thành Agent Memory của Data 360, vào tháng 12/2026.
+> Reading an article about “ACE” from November 2026? It is about today’s Agent Memory of Data 360. | Đọc bài viết về “ACE” từ tháng 11/2026? Đó chính là Agent Memory của Data 360 ngày nay.
+~ Old products stay
++ A new product does not always replace the old one. Salesforce writes that it has no plan to end Marketing Cloud Intelligence (Datorama). | Sản phẩm mới không phải lúc nào cũng thay sản phẩm cũ. Salesforce ghi rõ không có kế hoạch dừng Marketing Cloud Intelligence (Datorama).
+- Companies can stay on it. | Công ty có thể tiếp tục dùng.
+- With Intelligence+ they can use the old and the new product side by side. | Với Intelligence+, họ dùng song song cả sản phẩm cũ và mới.
+! Do not say “Marketing Intelligence replaces Datorama”. That is a common mistake. | Đừng nói “Marketing Intelligence thay thế Datorama”. Đây là lỗi hay gặp.
+~ Always say the full name
++ “We have Intelligence” can mean four different things. Ask which one. | “Bên mình có Intelligence” có thể mang bốn nghĩa khác nhau. Hãy hỏi lại là cái nào.
+* Ask where they open it: in Marketing Cloud Next, or on a separate website? | Hỏi họ mở nó ở đâu: trong Marketing Cloud Next hay trên một trang riêng?
+* Ask whether it shows ads from Google or Meta. | Hỏi nó có hiện quảng cáo Google hay Meta không.
+* Look at the exact name in the contract. | Xem tên chính xác trong hợp đồng.
+> Inside Marketing Cloud Next and no ads: most likely Marketing Performance Intelligence. | Nằm trong Marketing Cloud Next và không có quảng cáo: nhiều khả năng là Marketing Performance Intelligence.
+@2
+~ Collect the data
++ Data 360 is the base. It joins what the website, the shop and the emails know about one person. | Data 360 là nền. Nó ghép những gì website, cửa hàng và email biết về cùng một người.
+- Marketing agents need it. | Các agent marketing đều cần nó.
+- The better the data, the better every prediction and every draft. | Dữ liệu càng tốt thì dự đoán và bản nháp càng tốt.
+! Start here. Buying an agent before the data is ready leads to disappointment. | Hãy bắt đầu từ đây. Mua agent khi dữ liệu chưa sẵn sàng thì dễ thất vọng.
+~ Work it out
++ This is the Intelligence part. It turns many records into something short that can be used. | Đây là phần Intelligence. Nó biến rất nhiều dữ liệu thành thứ ngắn gọn, dùng được ngay.
+- A number: “Ad B costs twice as much for each order.” | Một con số: “Quảng cáo B tốn gấp đôi cho mỗi đơn.”
+- A score: “Lan is very interested.” | Một điểm số: “Lan đang rất quan tâm.”
+- A passage: “Our brand guide says: friendly.” | Một đoạn văn: “Tài liệu thương hiệu ghi: thân thiện.”
+~ Do it
++ Agentforce uses those results to carry out a task. | Agentforce dùng các kết quả đó để làm một việc.
+= A goal > A plan > An action | Mục tiêu > Kế hoạch > Hành động
+- It can draft an email, build a group of customers, or suggest a budget. | Nó có thể soạn email, tạo nhóm khách hoặc đề xuất ngân sách.
+- A standard action costs 20 Flex Credits. | Một hành động thông thường tốn 20 Flex Credits.
+~ Check it
++ AI can be wrong. Decide in advance which steps a person must approve. | AI có thể sai. Hãy quyết định trước những bước nào phải có người duyệt.
+- Budget suggestions always wait for a person. | Đề xuất ngân sách luôn chờ người duyệt.
+- Campaigns use a separate permission for approving. | Chiến dịch có một quyền riêng cho người duyệt.
+> The agent may draft at any time. Only the team lead may approve what goes to customers. | Agent soạn nháp lúc nào cũng được. Chỉ trưởng nhóm được duyệt nội dung gửi cho khách.
+~ Without an agent
++ You do not need Agentforce to profit from Intelligence. | Không cần Agentforce vẫn dùng được Intelligence.
+- Dashboards are read by people. | Dashboard là để người đọc.
+- The best time to send works by itself inside a journey. | Giờ gửi tốt nhất tự chạy ngay trong journey.
+> A small shop switches on Send Time Optimization, reads one dashboard each week, and has no agent. That is a good start. | Một shop nhỏ bật Send Time Optimization, mỗi tuần xem một dashboard, không dùng agent. Vậy là khởi đầu tốt.
+~ With an agent
++ An agent saves work, and adds needs of its own. | Agent giúp đỡ việc, nhưng cũng có yêu cầu riêng.
+- Data 360 with up-to-date customer data. | Data 360 với dữ liệu khách mới nhất.
+- A supply of Flex Credits. | Có sẵn Flex Credits.
+- For some agents, a higher Salesforce edition. | Với một số agent, cần edition Salesforce cao hơn.
+! Check these three before you show it to your manager. | Kiểm tra ba điều này trước khi trình cho sếp.
+@3
+~ Campaigns and content
++ See which campaigns and which pieces of content people respond to. | Xem khách phản hồi với chiến dịch nào, nội dung nào.
+- Compare campaigns with each other. | So sánh các chiến dịch với nhau.
+- Find the content that is worth using again. | Tìm nội dung đáng dùng lại.
+> Two emails about tents. The one with a family photo gets more clicks: use that style again. | Hai email về lều. Email có ảnh gia đình được bấm nhiều hơn: lần sau dùng lại kiểu đó.
+! Many opens do not mean many sales. Look at the orders too. | Mở nhiều không có nghĩa là bán nhiều. Hãy xem cả đơn hàng.
+~ Journeys
++ A journey is a series of messages. The report shows how people move through it. | Journey là một chuỗi tin nhắn. Báo cáo cho thấy khách đi qua chuỗi đó thế nào.
+= Welcome > Second email > Order | Chào mừng > Email thứ hai > Đặt hàng
+- A step where many people stop deserves attention. | Bước nào nhiều người dừng lại thì cần xem kỹ.
+> Most people stop after the second email. Maybe it comes too early, or is too long. | Đa số dừng sau email thứ hai. Có thể nó đến quá sớm, hoặc quá dài.
+~ Goals and return
++ You set a goal, and the dashboard shows how far you are and what came back for the money. | Bạn đặt mục tiêu, dashboard cho biết đã đi tới đâu và tiền bỏ ra thu về được gì.
+- Choose one main goal for each campaign. | Mỗi chiến dịch chọn một mục tiêu chính.
+- Define early what counts as success: an order, a sign-up, a visit. | Xác định sớm thế nào là thành công: một đơn hàng, một lượt đăng ký, một lượt ghé.
+~ Add the data kits
++ A data kit is a ready-made package that tells Data 360 how to store marketing data. | Data kit là gói làm sẵn, cho Data 360 biết cách lưu dữ liệu marketing.
+* Install the Marketing data kits. | Cài các Marketing data kit.
+* Add the Sales data kit, or link the fields for returned emails by hand. | Thêm Sales Data Kit, hoặc tự nối các field về email bị trả lại.
+~ Press Install
++ The installation is one button, but not everyone may press it. | Cài đặt chỉ là một nút bấm, nhưng không phải ai cũng bấm được.
+- Needed: Data Cloud Architect and Marketing Cloud Admin. | Cần có: Data Cloud Architect và Marketing Cloud Admin.
+! If the button is missing, check the permissions first. | Nếu không thấy nút, hãy kiểm tra quyền trước.
+~ Give access
++ A person who only reads the reports needs two permissions. | Người chỉ xem báo cáo cũng cần hai quyền.
+- Tableau Next Included App Business User. | Tableau Next Included App Business User.
+- Marketing Cloud Manager. | Marketing Cloud Manager.
+! With only one of the two, access is not complete. | Chỉ có một trong hai thì chưa đủ quyền.
+~ Before Winter ’26
++ Salesforce asks for a new installation if yours is from before Winter ’26. | Nếu bạn cài từ trước Winter ’26, Salesforce yêu cầu cài lại.
+* Write down who has access. | Ghi lại ai đang có quyền.
+* Remove the old version. | Gỡ bản cũ.
+* Install it again and give access again. | Cài lại rồi cấp lại quyền.
+@4
+~ Collect
++ Every ad platform keeps its own numbers. A connector brings them to one place. | Mỗi nền tảng quảng cáo giữ số liệu riêng. Connector đưa chúng về một chỗ.
+- Examples: Google Ads, Meta, LinkedIn, TikTok, Amazon. | Ví dụ: Google Ads, Meta, LinkedIn, TikTok, Amazon.
+- One pipeline can take up to 1,000 ad accounts. | Một pipeline nhận tối đa 1.000 ad account.
+! Salesforce gives different numbers of connectors in different places. Ask about the platforms you really use, above all local ones. | Mỗi nơi Salesforce ghi một số lượng connector khác nhau. Hãy hỏi về đúng nền tảng bạn dùng, nhất là nền tảng trong nước.
+~ Tidy up
++ “Tent_Sale”, “tent-sale” and “TS01” may be the same campaign. This step makes them match. | “Tent_Sale”, “tent-sale” và “TS01” có thể là cùng một chiến dịch. Bước này làm cho chúng khớp nhau.
+= Three spellings > One name > One line in the report | Ba cách viết > Một tên > Một dòng trong báo cáo
+- AI can read the country or product out of a campaign name. | AI có thể đọc ra quốc gia hoặc sản phẩm từ tên chiến dịch.
+! It is easier to agree on names beforehand than to repair them later. | Thống nhất tên từ đầu dễ hơn nhiều so với sửa về sau.
+~ Join
++ Ads count clicks, the shop counts orders. A shared structure lets you compare them. | Quảng cáo đếm lượt bấm, cửa hàng đếm đơn hàng. Một cấu trúc chung giúp so sánh được hai bên.
+- Salesforce calls it a semantic data model. | Salesforce gọi đó là semantic data model.
+- “Cost” then means the same thing for every channel. | Khi đó “chi phí” có cùng một nghĩa ở mọi kênh.
+- There is one such model in each data space. | Mỗi data space có một model như vậy.
+~ Read
++ You get ready-made dashboards. Asking questions in plain words was announced for June 2026; check whether your org has it. | Bạn có sẵn các dashboard. Tính năng hỏi bằng lời được công bố cho tháng 6/2026; hãy xem org của bạn đã có chưa.
+> “Which channel brought the most orders last month?” | “Tháng trước kênh nào mang về nhiều đơn nhất?”
+! Several currencies? Enter the exchange rates first, or the dashboards show errors. | Dùng nhiều tiền tệ? Hãy nhập tỷ giá trước, nếu không dashboard sẽ báo lỗi.
+~ Anchor Campaign
++ A summer sale runs on email, Google and Meta. An anchor campaign shows all three as one. | Đợt sale hè chạy trên email, Google và Meta. Anchor campaign gộp cả ba thành một.
+= Email + Google + Meta > Summer sale > One result | Email + Google + Meta > Sale hè > Một kết quả
+- When you group by hand, up to 15 campaigns fit into one. | Khi tự gộp bằng tay, mỗi nhóm chứa tối đa 15 chiến dịch.
+~ Attribution
++ Before buying, a customer often meets you several times. Attribution shares the credit between those moments. | Trước khi mua, khách thường gặp bạn nhiều lần. Attribution chia công cho các lần đó.
+= Sees an ad > Opens an email > Buys | Thấy quảng cáo > Mở email > Mua
+- Credit only the last step, and the ad looks useless. | Chỉ tính bước cuối thì quảng cáo trông như vô ích.
+- Credit all steps, and you see what each one adds. | Tính mọi bước thì thấy mỗi bước đóng góp gì.
+! Different ways of sharing give different answers. Choose one and stay with it. | Mỗi cách chia cho một kết quả khác. Hãy chọn một cách và giữ nguyên.
+~ Segment Intelligence
++ A campaign can go well with one group and badly with another. This view shows both. | Một chiến dịch có thể tốt với nhóm này nhưng kém với nhóm khác. Góc nhìn này cho thấy cả hai.
+> New customers buy little, regular customers buy a lot. The average hides that. | Khách mới mua ít, khách quen mua nhiều. Con số trung bình che mất điều đó.
+! It needs the connector to your Salesforce customer data (CRM). | Cần có connector tới dữ liệu khách trong Salesforce (CRM).
+~ Campaign Summaries
++ AI writes a short text about how the campaign went. Good for people who do not read dashboards. | AI viết một đoạn ngắn về kết quả chiến dịch. Hợp với người không quen đọc dashboard.
+- It is switched on in the advanced settings. | Bật trong phần cài đặt nâng cao.
+! Check the figures against the dashboard before you pass the text on. | Đối chiếu con số với dashboard trước khi gửi cho người khác.
+~ A good fit
++ The more you spend on ads, the more a small improvement is worth. | Càng chi nhiều cho quảng cáo, mỗi cải thiện nhỏ càng đáng giá.
+- Several ad platforms, reports made by hand. | Nhiều nền tảng quảng cáo, báo cáo làm bằng tay.
+- Nobody knows which channel really brings orders. | Không ai biết kênh nào thật sự mang đơn về.
+> Spending $200,000 a month on ads: saving 10% is $20,000, twice the list price. (An example, not a promise.) | Chi $200.000 mỗi tháng cho quảng cáo: tiết kiệm 10% là $20.000, gấp đôi giá list. (Ví dụ, không phải cam kết.)
+~ Probably not
++ If you hardly buy ads, you would pay for parts you never open. | Nếu hầu như không mua quảng cáo, bạn sẽ trả tiền cho những phần không bao giờ mở.
+- For your own channels, MPI is included. | Với các kênh của bạn, MPI đã có sẵn.
+- Come back when ads become important. | Hãy xem lại khi quảng cáo trở nên quan trọng.
+@5
+~ Stops weak ads
++ You set a limit. When an ad falls below it, the agent pauses the ad. | Bạn đặt một mức. Quảng cáo nào xuống dưới mức đó thì agent tạm dừng.
+= Ad runs > Falls below the limit > Paused | Quảng cáo chạy > Xuống dưới mức > Tạm dừng
+> Your limit: at least 2 orders for every $100. An ad with none is paused. (Made-up numbers.) | Mức của bạn: ít nhất 2 đơn cho mỗi $100. Quảng cáo không có đơn nào sẽ bị dừng. (Số minh họa.)
+! Still being tested (Beta or pilot). Data sent to this agent may be used to train AI models; ask about it first. | Còn đang thử nghiệm (Beta hoặc pilot). Dữ liệu gửi vào agent có thể được dùng để huấn luyện AI; hãy hỏi rõ trước.
+~ Moves the budget
++ The agent compares your ads every day and suggests a better split of the same money. | Mỗi ngày agent so sánh các quảng cáo và đề xuất cách chia tốt hơn cho cùng số tiền.
+- Within one channel, or between channels. | Trong một kênh, hoặc giữa các kênh.
+- For now only Google Ads and Meta Ads. | Hiện chỉ có Google Ads và Meta Ads.
+- Nothing changes until a person approves. | Không có gì thay đổi cho tới khi có người duyệt.
+! It is a Beta: rules and screens can still change. | Đây là Beta: quy tắc và màn hình còn có thể đổi.
+~ Checks the names
++ Reports are only right when campaign names follow a pattern. Data Guardian finds those that do not. | Báo cáo chỉ đúng khi tên chiến dịch theo một mẫu chung. Data Guardian tìm những tên không theo mẫu.
+> The pattern: country_product_month. “VN_tent_07” is fine, “new campaign 2” is marked. | Mẫu: quốc gia_sản phẩm_tháng. “VN_tent_07” là đúng, “new campaign 2” bị đánh dấu.
+- In Google Ads and Meta Ads it can correct the name after you agree. | Với Google Ads và Meta Ads, nó sửa tên được sau khi bạn đồng ý.
+- Elsewhere you correct it yourself. | Ở nơi khác, bạn phải tự sửa.
+! Also a Beta. | Cũng đang là Beta.
+~ Compare the ads
++ First the agent looks at what each ad costs and what it brings. | Đầu tiên agent xem mỗi quảng cáo tốn bao nhiêu và mang về gì.
+% Orders from ad A:12, Orders from ad B:4 | Đơn từ quảng cáo A:12, Đơn từ quảng cáo B:4
+> Both ads cost the same. A brings three times as many orders. (Made-up numbers.) | Hai quảng cáo tốn như nhau. A mang về gấp ba số đơn. (Số minh họa.)
+~ Suggest a change
++ You get a concrete suggestion, not just a chart. | Bạn nhận một đề xuất cụ thể, không chỉ là biểu đồ.
+- What to change, and by how much. | Đổi cái gì, đổi bao nhiêu.
+! The agent sees numbers, not plans. It does not know that ad B is for a product coming next week. | Agent thấy con số, không thấy kế hoạch. Nó không biết quảng cáo B là cho sản phẩm tuần sau mới ra.
+~ You decide
++ Approve it, or leave it. Each suggestion is decided on its own. | Duyệt hoặc bỏ qua. Mỗi đề xuất được quyết định riêng.
+* Read the suggestion and the reason. | Đọc đề xuất và lý do.
+* Think of what the agent cannot know: stock, holidays, launches. | Nghĩ tới điều agent không biết: tồn kho, ngày lễ, ra mắt sản phẩm.
+* Approve, then look again after a few days. | Duyệt, rồi xem lại sau vài ngày.
+~ Meridian
++ Some effects cannot be seen in clicks. Meridian compares weeks of spending with weeks of sales and estimates what each channel added. | Có những tác động không thấy được qua lượt bấm. Meridian so chi tiêu từng tuần với doanh thu từng tuần, rồi ước tính mỗi kênh đóng góp bao nhiêu.
+= Two years of data > The model learns > A plan for next year | Hai năm dữ liệu > Mô hình học > Kế hoạch năm sau
+- Plan for a fixed budget, or for a return you want to reach. | Lập kế hoạch theo ngân sách cố định, hoặc theo mức hiệu quả muốn đạt.
+- To train it again, you make a new model. | Muốn huấn luyện lại thì tạo mô hình mới.
+! Less than 52 weeks of data is not enough. | Dưới 52 tuần dữ liệu thì chưa đủ.
+@6
+~ Best time to send
++ Everyone reads at a different hour. Einstein learns it from earlier opens and sends each email then. | Mỗi người đọc vào một giờ khác nhau. Einstein học từ các lần mở trước và gửi đúng giờ đó.
+> One email, sent on Friday. Minh gets it at 7 in the morning, Lan at 8 in the evening. | Cùng một email, gửi thứ Sáu. Minh nhận lúc 7 giờ sáng, Lan nhận lúc 8 giờ tối.
+- Included from Growth. | Có từ Growth.
+! Not for urgent news. A sale that ends at noon should not wait until the evening. | Không dùng cho tin gấp. Đợt giảm giá kết thúc buổi trưa thì không thể chờ tới tối.
+~ Real opens only
++ Some mail apps and security programs open emails by themselves. Those are not readers. | Một số ứng dụng mail và phần mềm bảo mật tự mở email. Đó không phải người đọc.
+% All opens:100, Real readers:60 | Tổng lượt mở:100, Người đọc thật:60
+- Metrics Guard leaves those opens and clicks out of the report. | Metrics Guard loại các lượt mở, lượt bấm này khỏi báo cáo.
+> The numbers above are made up, but the effect is real: the open rate falls, and becomes honest. | Số ở trên là minh họa, nhưng tác dụng là thật: tỷ lệ mở giảm xuống và đúng thực tế hơn.
+~ Who is interested?
++ Each person gets a score for how likely they are to open, click, stay or buy. | Mỗi người có điểm cho biết họ dễ mở, bấm, ở lại hoặc mua tới đâu.
+- Use it to send different messages to different people. | Dùng để gửi thông điệp khác nhau cho từng nhóm.
+- Use it to write less often to people who have lost interest. | Dùng để gửi thưa hơn cho người đã bớt quan tâm.
+! Only in the Advanced edition. | Chỉ có ở edition Advanced.
+~ How many is too many?
++ Too few emails and people forget you. Too many and they unsubscribe. Einstein looks for the middle. | Gửi quá ít thì khách quên, gửi quá nhiều thì khách hủy đăng ký. Einstein tìm mức ở giữa.
+> Lan is happy with 4 emails a week. Minh stops opening after 2. (Made-up numbers.) | Lan thấy 4 email mỗi tuần là ổn. Minh thì sau 2 email là không mở nữa. (Số minh họa.)
+! Only in the Advanced edition. | Chỉ có ở edition Advanced.
+~ A path for each person
++ Normally you draw the branches of a journey and set the conditions. Here AI chooses the branch that best serves your goal. | Bình thường bạn vẽ các nhánh của journey và đặt điều kiện. Ở đây AI chọn nhánh hợp nhất với mục tiêu của bạn.
+= Your goal > AI compares the branches > One branch per person | Mục tiêu của bạn > AI so sánh các nhánh > Mỗi người một nhánh
+- Available since October 2026. | Có từ tháng 10/2026.
+! You still have to prepare good content for every branch. | Bạn vẫn phải chuẩn bị nội dung tốt cho mọi nhánh.
+~ Points by your own rules
++ This one is not a prediction. You decide what counts and how much. | Đây không phải dự đoán. Bạn quyết định cái gì được tính và tính bao nhiêu.
+- Engagement: what someone does, such as opening or visiting. | Engagement: khách làm gì, ví dụ mở email, ghé trang.
+- Fit: who someone is, such as job or industry. | Fit: khách là ai, ví dụ chức vụ, ngành nghề.
+> Downloading a price list: 10 points. The right industry: 20 points. (Example values.) | Tải bảng giá: 10 điểm. Đúng ngành: 20 điểm. (Mức ví dụ.)
+- A version with AI is planned as a preview for Spring ’27. | Bản có AI đang được giới thiệu trước cho Spring ’27.
+@7
+~ Score, time, frequency
++ The names are the same as in Marketing Cloud Next, but it is a different system with its own data. | Tên giống ở Marketing Cloud Next, nhưng đây là hệ thống khác, có dữ liệu riêng.
+- Works with email, push messages and Journey Builder. | Dùng với email, push và Journey Builder.
+! Changing systems? Do not expect the history to move along by itself. Plan for it. | Sắp chuyển hệ thống? Đừng nghĩ dữ liệu cũ tự chuyển theo. Hãy lên kế hoạch cho việc này.
+~ Better subject lines
++ It looks at your earlier subject lines and shows which words go with better results. | Nó xem các tiêu đề cũ và cho biết từ ngữ nào đi cùng kết quả tốt hơn.
+- The Subject Line Tester lets you try a line before sending. | Subject Line Tester cho bạn thử tiêu đề trước khi gửi.
+> “Last days” works better than “Discount”? Use that knowledge in the next email. | “Những ngày cuối” hiệu quả hơn “Giảm giá”? Hãy áp dụng cho email sau.
+~ Picks the picture
++ You give several pictures or blocks. When a person opens the email, Einstein chooses one. | Bạn đưa vài hình hoặc khối nội dung. Khi khách mở email, Einstein chọn một.
+- Because it happens at the opening, the choice can be fresh. | Vì chọn lúc mở nên nội dung có thể mới nhất.
+- Pictures can be labeled automatically, with up to 25 labels each. | Hình có thể được gắn nhãn tự động, tối đa 25 nhãn mỗi hình.
+~ Tells you when things change
++ You cannot watch every email. Einstein marks those that did much better or worse than usual. | Bạn không thể theo dõi mọi email. Einstein đánh dấu những email tốt hơn hoặc kém hơn hẳn bình thường.
+> A birthday email suddenly gets far fewer clicks. The mark sends you there, and you find a broken link. | Email sinh nhật bỗng ít lượt bấm hẳn. Dấu hiệu dẫn bạn tới đó, và bạn thấy một đường dẫn hỏng.
+~ Who is ready to talk?
++ Selling to companies takes time. The score shows who is getting warmer. | Bán cho doanh nghiệp mất nhiều thời gian. Điểm số cho biết ai đang quan tâm hơn.
+% Read three articles:35, Visited the price page twice:80 | Đọc ba bài viết:35, Xem trang giá hai lần:80
+> Sales calls the person with 80 first. (Made-up numbers.) | Đội bán hàng gọi người 80 điểm trước. (Số minh họa.)
+! Needs the Advanced edition of Account Engagement. | Cần edition Advanced của Account Engagement.
+~ Who may become a customer?
++ Einstein compares new leads with those that became customers in the past. | Einstein so lead mới với những lead từng thành khách hàng.
+- A high score means: similar to earlier customers. | Điểm cao nghĩa là: giống các khách trước đây.
+! If your past customers were all from one industry, new industries get low scores. | Nếu khách cũ đều cùng một ngành, lead từ ngành mới sẽ bị điểm thấp.
+~ Why did it work?
++ Two tools explain results after a campaign. | Hai công cụ giải thích kết quả sau chiến dịch.
+- Campaign Insights: which kind of person or region responded. | Campaign Insights: nhóm người hoặc khu vực nào phản hồi.
+- Attribution: how much each campaign contributed to sales. | Attribution: mỗi chiến dịch đóng góp bao nhiêu vào doanh thu.
+! Both need Connected Campaigns. Attribution also needs Customizable Campaign Influence. | Cả hai cần Connected Campaigns. Attribution cần thêm Customizable Campaign Influence.
+~ Which companies first?
++ It sorts companies into levels, based on earlier deals, so sales and marketing work on the same ones. | Nó xếp công ty theo các bậc, dựa trên thương vụ trước đây, để bán hàng và marketing cùng tập trung một nhóm.
+> 500 companies in the list, 40 at the top level: start with these 40. (Made-up numbers.) | Danh sách có 500 công ty, 40 ở bậc cao nhất: bắt đầu từ 40 công ty này. (Số minh họa.)
+@8
+~ Add samples
++ Choose a few documents that are typical, not the prettiest ones. | Chọn vài tài liệu tiêu biểu, không phải file đẹp nhất.
+- Up to 30 files of 20 MB each, or 30 records. Do not mix the two. | Tối đa 30 file, mỗi file 20 MB, hoặc 30 record. Không trộn hai loại.
+- Include difficult ones: with tables, two columns or many pages. | Thêm cả file khó: có bảng, chia hai cột hoặc nhiều trang.
+~ Check the questions
++ You test the reading with questions. Good questions sound like real people. | Bạn kiểm tra việc đọc bằng câu hỏi. Câu hỏi tốt là câu giống người thật hỏi.
+> Not “product specifications tent”, but “Is this tent OK in heavy rain?” | Không phải “thông số kỹ thuật lều”, mà là “Lều này chịu được mưa to không?”
+- You can load up to 100 questions from a CSV file. | Có thể nạp tối đa 100 câu hỏi từ file CSV.
+~ Adjust the reading
++ A document is cut into passages. If the cut is wrong, half of the answer is missing. | Tài liệu được chia thành từng đoạn. Chia sai thì mất nửa câu trả lời.
+= Document > Passages > The right passage | Tài liệu > Các đoạn > Đúng đoạn cần tìm
+- Salesforce calls this “chunking”. | Salesforce gọi việc này là “chunking”.
+- Extra information, such as the document title, helps to find the right one. | Thông tin thêm, như tên tài liệu, giúp tìm đúng đoạn hơn.
+~ Test
++ Look at the score, but read some answers yourself. | Xem điểm số, nhưng cũng tự đọc vài câu trả lời.
+* Is the answer right? | Câu trả lời có đúng không?
+* Does it point to the right page? | Có dẫn tới đúng trang không?
+* If not, change one thing and test again. | Nếu không, đổi một thứ rồi thử lại.
+~ Switch it on
++ Now Salesforce builds the search index, the list that lets the assistant find passages quickly. | Lúc này Salesforce tạo search index, danh mục giúp trợ lý tìm đoạn văn thật nhanh.
+- Then connect it to your agent through a data library. | Sau đó nối với agent qua một data library.
+! Each time you switch on a configuration, it costs credits. Finish testing first. | Mỗi lần bật một cấu hình là một lần tốn credit. Hãy thử xong rồi mới bật.
+~ Samples are only samples
++ According to a Salesforce article from July 2026, the sample files do not go into the index. | Theo một bài của Salesforce từ tháng 7/2026, file mẫu không được đưa vào index.
+- The assistant cannot answer from them. | Trợ lý không trả lời dựa trên các file đó.
+- Bring the real documents in as a data source. | Hãy đưa tài liệu thật vào như một nguồn dữ liệu.
+! The screens changed in December 2026. Test whether this is still so. | Giao diện đã đổi vào tháng 12/2026. Hãy thử xem điều này còn đúng không.
+~ Locked once it is on
++ A configuration that is switched on cannot be edited. | Cấu hình đã bật thì không sửa được nữa.
+* Make a copy. | Tạo bản sao.
+* Change and test the copy. | Sửa và thử trên bản sao.
+* Switch on the copy. | Bật bản sao.
+~ Small change, full bill
++ Changing one field or one attachment can make the system read all attachments again. | Đổi một field hoặc một file đính kèm có thể khiến hệ thống đọc lại toàn bộ file.
+% Simple reading:150, Advanced reading:600 | Đọc thường:150, Đọc nâng cao:600
+- The numbers are credits for each MB. | Các con số là credit cho mỗi MB.
+- Collect changes and make them together. | Gom các thay đổi lại rồi làm một lần.
+- Use the advanced reading only where the simple one fails. | Chỉ dùng cách đọc nâng cao khi cách thường không đủ.
+@9
+~ A conversation
++ A customer writes in the chat. Your application passes the conversation on to Data 360. | Khách nhắn trong khung chat. Ứng dụng của bạn chuyển cuộc trò chuyện sang Data 360.
+- The conversation is linked to the customer’s unified record. | Cuộc trò chuyện được gắn với hồ sơ hợp nhất của khách.
+! Tell customers that conversations are stored, and follow your privacy rules. | Hãy cho khách biết hội thoại được lưu, và tuân theo quy định về quyền riêng tư.
+~ Keep what matters
++ Nobody needs every word. AI picks out what will be useful later. | Không ai cần từng chữ. AI chọn ra điều sau này còn hữu ích.
+= “Hi, we are four, two kids…” > What matters > “Family of four” | “Chào shop, nhà mình bốn người, hai bé…” > Điều quan trọng > “Nhà bốn người”
+! In a test by the author of SFMC Tips, the memory looked more like a summary than the exact detail asked for. Try it with your own conversations. | Trong bài thử của tác giả SFMC Tips, trí nhớ giống bản tóm tắt hơn là đúng chi tiết cần lấy. Hãy thử với hội thoại của chính bạn.
+~ Prepare the summary
++ When the assistant needs to know something, it asks, and gets memory and customer data together. | Khi trợ lý cần biết điều gì, nó hỏi và nhận về cả trí nhớ lẫn dữ liệu khách.
+- The question is called the GetContext API. | Lời hỏi đó gọi là GetContext API.
+- What comes back depends on what the asking user may see. | Kết quả trả về tùy theo quyền xem của người đang hỏi.
+~ Answer better
++ The customer does not have to start again, even in another channel. | Khách không phải bắt đầu lại, kể cả ở kênh khác.
+> Monday, on the website: Lan asks about tents for four. Thursday, on WhatsApp: the assistant continues from there. | Thứ Hai, trên website: Lan hỏi lều cho bốn người. Thứ Năm, trên WhatsApp: trợ lý nói tiếp từ đó.
+! Do not show too much. “I remember everything” can feel uncomfortable. | Đừng thể hiện quá nhiều. “Tôi nhớ hết mọi thứ” có thể làm khách khó chịu.
+~ Summaries
++ A few sentences for each conversation. | Vài câu cho mỗi cuộc trò chuyện.
+> “Asked about a tent for four, found the price too high, wants to wait for the sale.” | “Hỏi lều cho bốn người, thấy giá cao, muốn chờ đợt giảm giá.”
+- Kept without an end date. | Được giữ không thời hạn.
+~ Facts
++ Things that stay true for a long time. | Những điều đúng trong thời gian dài.
+- Family size, city, shoe size. | Số người trong nhà, thành phố, cỡ giày.
+- Kept without an end date. | Được giữ không thời hạn.
+! Facts can become wrong. Think about how to correct them. | Thông tin có thể không còn đúng. Hãy nghĩ trước cách sửa.
+~ Preferences
++ What someone likes, which may change. | Điều khách thích, và có thể thay đổi.
+- Grows stronger when it comes up again. | Đậm hơn khi được nhắc lại.
+- Fades slowly when it does not. | Mờ dần khi không được nhắc.
+> Lan talked about light backpacks all spring, then never again. By winter it counts for less. | Cả mùa xuân Lan nói về balo nhẹ, rồi không nhắc nữa. Tới mùa đông, sở thích đó bớt quan trọng.
+~ Two names are final
++ When you register an agent, two entries cannot be changed later. | Khi đăng ký agent, có hai mục về sau không sửa được.
+- Agent API Name. | Agent API Name.
+- Data Space. | Data Space.
+! Agree on both with your team before you save. | Hãy thống nhất cả hai với team trước khi lưu.
+~ A developer is needed
++ Registering the agent is a form. The rest is code. | Đăng ký agent chỉ là điền form. Phần còn lại là viết code.
+* The application sends the conversations. | Ứng dụng gửi hội thoại sang.
+* The application asks for the context. | Ứng dụng hỏi lấy ngữ cảnh.
+* The answer goes into the assistant’s instructions. | Kết quả được đưa vào chỉ dẫn của trợ lý.
+- It also works with assistants built outside Salesforce. | Dùng được cả với trợ lý xây ngoài Salesforce.
+~ Memory needs rules
++ Remembering customers is a responsibility. | Ghi nhớ về khách là một trách nhiệm.
+- The access rules of Salesforce apply to the memory too. | Quy định truy cập của Salesforce cũng áp dụng cho trí nhớ.
+- Memories can be checked by a person before other agents use them. | Có thể để người kiểm tra trước khi agent khác dùng.
+* Decide what may never be stored. | Quyết định điều gì không bao giờ được lưu.
+* Decide who checks. | Quyết định ai kiểm tra.
+@10
+~ Set a goal
++ The clearer the goal, the better the result. | Mục tiêu càng rõ, kết quả càng tốt.
+> Weak: “Do something for tents.” Better: “50 tent orders from earlier customers by the end of July.” | Yếu: “Làm gì đó cho lều đi.” Tốt hơn: “50 đơn lều từ khách cũ trước cuối tháng 7.”
+- The goal has to be linked to something that can be counted, such as an order. | Mục tiêu phải gắn với thứ đếm được, ví dụ đơn hàng.
+~ It prepares
++ The agent suggests who to write to, what to say and where. | Agent đề xuất gửi cho ai, nói gì và gửi ở đâu.
+= Goal > Group of customers > Draft messages | Mục tiêu > Nhóm khách > Tin nhắn nháp
+- It relies on customer groups and results you already have. | Nó dựa vào nhóm khách và kết quả bạn đã có.
+~ You approve
++ Read it as if a new colleague had written it. | Hãy đọc như thể một đồng nghiệp mới viết.
+* Are prices and dates right? | Giá và ngày có đúng không?
+* Does it sound like your brand? | Có đúng giọng thương hiệu không?
+* Is it the right group? | Có đúng nhóm khách không?
+- Approving has its own permission: Marketing Goals Approvals. | Duyệt có quyền riêng: Marketing Goals Approvals.
+~ It runs
++ While the campaign runs, the agent watches the results and adjusts. | Khi chiến dịch chạy, agent theo dõi kết quả và điều chỉnh.
+- It can use the best time to send for each person. | Nó dùng được giờ gửi tốt nhất cho từng người.
+- Letting the audience adapt by itself is still a Beta. | Việc tự điều chỉnh nhóm khách vẫn đang là Beta.
+! Look at it often in the first weeks. | Mấy tuần đầu nên xem thường xuyên.
+~ Writes the content
++ It turns a short description into a brief and first drafts for your channels. | Nó biến vài dòng mô tả thành brief và bản nháp cho các kênh.
+- Available from the Growth edition. | Có từ edition Growth.
+! Give it your brand guide. Without one, texts sound like everybody else’s. | Hãy đưa tài liệu thương hiệu cho nó. Nếu không, nội dung sẽ giống của mọi người khác.
+~ Runs campaigns
++ This is the big one: from goal to running campaign. Available since late October 2026. | Đây là agent lớn nhất: từ mục tiêu tới chiến dịch đang chạy. Có từ cuối tháng 10/2026.
+- Salesforce Enterprise or Unlimited, with Foundations. | Salesforce Enterprise hoặc Unlimited, kèm Foundations.
+- And Marketing Cloud Next Advanced, or a matching Account Engagement or Engagement+ package. | Và Marketing Cloud Next Advanced, hoặc gói Account Engagement hay Engagement+ tương ứng.
+- And Data 360 with a published group of customers. | Và Data 360 có nhóm khách đã publish.
+! It also asks for a “Marketing Performance App”. The documents do not say clearly whether the included reports are enough. Ask Salesforce. | Nó còn yêu cầu “Marketing Performance App”. Tài liệu chưa nói rõ bộ báo cáo có sẵn đã đủ chưa. Hãy hỏi Salesforce.
+~ Finds the audience
++ You write who you are looking for; the agent builds the group. | Bạn viết mình cần tìm ai, agent tạo nhóm đó.
+> “Customers in Hanoi who bought a backpack this year but no tent.” | “Khách ở Hà Nội năm nay đã mua balo nhưng chưa mua lều.”
+* Check the number of people. | Xem số lượng người.
+* Check the conditions it made. | Xem các điều kiện nó tạo ra.
+* Then publish the group. | Rồi publish nhóm.
+! Words can be unclear. “Recent” may mean 7 days to you and 30 to the agent. | Lời nói có thể mơ hồ. “Gần đây” với bạn là 7 ngày, với agent có thể là 30.
+~ Explains the results
++ It collects opens, clicks and unsubscribes and tells you what stands out. | Nó gom lượt mở, lượt bấm, lượt hủy đăng ký rồi nói điều gì đáng chú ý.
+! It looks only at the first flow of a campaign. If your campaign has several, look at the others yourself. | Nó chỉ xét flow đầu tiên của chiến dịch. Nếu có nhiều flow, bạn phải tự xem các flow còn lại.
+~ Finds companies
++ It looks for companies, and groups of people in them, that may want to buy. | Nó tìm những công ty, và nhóm người trong đó, có thể muốn mua.
+- Available since October 2026. | Có từ tháng 10/2026.
+- Sales and marketing then agree on the list together. | Sau đó bán hàng và marketing cùng chốt danh sách.
+~ Talks to buyers
++ It keeps in touch with business buyers before your sales team takes over. | Nó giữ liên lạc với người mua doanh nghiệp trước khi đội bán hàng tiếp nhận.
+- It can sign people up for a webinar. | Nó đăng ký webinar cho khách được.
+- Text messages (SMS) are planned for January 2027. | Kênh SMS dự kiến có vào tháng 1/2027.
+! It needs its own summary sheet of buyer data, a data graph. | Nó cần một tờ tóm tắt riêng về dữ liệu người mua, gọi là data graph.
+@11
+~ The package
++ The monthly price opens the door. It does not cover everything you do inside. | Giá theo tháng là để mở cửa. Nó không gồm mọi việc bạn làm bên trong.
+% Growth:1500, Advanced:3250, MI:10000 | Growth:1500, Advanced:3250, MI:10000
+- In US dollars, per month and org. MI is Marketing Intelligence. | Tính bằng USD, mỗi tháng, mỗi org. MI là Marketing Intelligence.
+! These are list prices in the US. Your country and contract may differ. | Đây là giá list tại Mỹ. Nước bạn và hợp đồng của bạn có thể khác.
+~ Agent work
++ Each action of an agent costs Flex Credits. | Mỗi hành động của agent tốn Flex Credits.
+% Standard action:20, Voice action:30 | Hành động thường:20, Hành động bằng giọng nói:30
+- 100,000 credits cost $500 at list price. | 100.000 credit giá list là $500.
+- One request can need several actions. | Một yêu cầu có thể cần nhiều hành động.
+> A chat with 5 actions: 100 credits, or $0.50. | Một cuộc chat có 5 hành động: 100 credit, tức $0,50.
+~ Data use
++ Bringing in, joining and searching data costs Data 360 credits. | Đưa dữ liệu vào, ghép và tìm kiếm đều tốn Data 360 credits.
+- Joining customer records is by far the most expensive: 75,000 credits per million rows. | Ghép hồ sơ khách tốn nhất: 75.000 credit cho mỗi triệu dòng.
+- Building groups is cheap: 50 credits per million rows. | Tạo nhóm khách thì rẻ: 50 credit cho mỗi triệu dòng.
+- The more you use in a month, the lower the price for each further unit. | Trong tháng dùng càng nhiều thì đơn giá phần dùng thêm càng thấp.
+! These are prices of the lowest level. The count starts again on the first of each month. | Đây là mức giá của bậc thấp nhất. Ngày 1 hằng tháng tính lại từ đầu.
+~ Included
++ Use these first. They need setting up, but no new contract. | Hãy dùng những thứ này trước. Chỉ cần cài đặt, không cần hợp đồng mới.
+- Growth: MPI, best time to send, real opens only. | Growth: MPI, giờ gửi tốt nhất, chỉ tính lượt mở thật.
+- Advanced: also Engagement Scoring and Engagement Frequency. | Advanced: thêm Engagement Scoring và Engagement Frequency.
+~ Extra
++ These need a decision, and usually a budget. | Những thứ này cần quyết định, và thường cần ngân sách.
+- Marketing Intelligence or Intelligence+. | Marketing Intelligence hoặc Intelligence+.
+- Salesforce Personalization, from $8,000 a month. | Salesforce Personalization, từ $8.000 mỗi tháng.
+- Flex Credits and Data 360 credits beyond what you already have. | Flex Credits và Data 360 credits vượt quá phần đã có.
+~ Before asking for a price
++ With these answers, an estimate becomes much more exact. | Có các câu trả lời này, ước tính sẽ chính xác hơn nhiều.
+* Which Salesforce products and editions do you have? | Bạn đang có sản phẩm và edition Salesforce nào?
+* How many customer records, from how many sources? | Có bao nhiêu hồ sơ khách, từ bao nhiêu nguồn?
+* Which ad platforms, and how many accounts? | Dùng nền tảng quảng cáo nào, bao nhiêu tài khoản?
+* How many agent actions a month? | Mỗi tháng bao nhiêu hành động của agent?
+* How many megabytes of documents? | Bao nhiêu MB tài liệu?
+* How many people read the reports? | Bao nhiêu người xem báo cáo?
+@12
+~ Everyone gets the same email
++ Split the readers by interest and write to each group differently. | Chia người nhận theo mức quan tâm và viết khác nhau cho từng nhóm.
+* Join customer data in Data 360. | Ghép dữ liệu khách trong Data 360.
+* Use Engagement Scoring to form groups. | Dùng Engagement Scoring để chia nhóm.
+* Let the agent draft one version for each group. | Để agent soạn mỗi nhóm một bản.
+* Compare the results in MPI. | So sánh kết quả trong MPI.
+- You need: Marketing Cloud Next Advanced and Data 360. | Bạn cần: Marketing Cloud Next Advanced và Data 360.
+~ Emails arrive at a bad time
++ The easiest improvement on this page. | Cải thiện dễ nhất trong trang này.
+* Switch on Send Time Optimization and Metrics Guard. | Bật Send Time Optimization và Metrics Guard.
+* Use the time in your next journey. | Dùng giờ gửi đó trong journey tiếp theo.
+* Compare with an earlier email. | So với một email trước đây.
+- You need: Marketing Cloud Next Growth. | Bạn cần: Marketing Cloud Next Growth.
+~ Small team, many campaigns
++ Let the agent prepare, and keep the approval for yourself. | Để agent chuẩn bị, còn bạn giữ quyền duyệt.
+* Link one goal to one thing you can count. | Gắn một mục tiêu với một thứ đếm được.
+* Let the agent prepare one campaign. | Để agent chuẩn bị một chiến dịch.
+* Approve, run it, read the summary. | Duyệt, chạy, đọc bản tóm tắt.
+- You need: the package for Agentic Campaigns, Data 360 and Flex Credits. | Bạn cần: gói cho Agentic Campaigns, Data 360 và Flex Credits.
+! No published results with numbers were found yet; the feature is new. | Chưa tìm thấy kết quả công bố có số liệu, vì tính năng còn mới.
+~ Too many ads, no overview
++ First bring order into the names, then join the numbers, and only then use agents. | Trước hết sắp xếp lại tên, rồi nối số liệu, sau đó mới dùng agent.
+* Agree on names for campaigns. | Thống nhất cách đặt tên chiến dịch.
+* Connect the ad accounts. | Kết nối các tài khoản quảng cáo.
+* Read the dashboards for a few weeks. | Đọc dashboard trong vài tuần.
+* Then try the budget suggestions. | Rồi mới thử đề xuất ngân sách.
+- You need: Marketing Intelligence, Data 360 and Tableau Next. | Bạn cần: Marketing Intelligence, Data 360 và Tableau Next.
+~ Sales says the leads are poor
++ Agree on what “good” means, and let a score show it. | Thống nhất “tốt” nghĩa là gì, rồi để điểm số thể hiện điều đó.
+* Marketing and sales choose the signs together. | Marketing và bán hàng cùng chọn các dấu hiệu.
+* Hand over only leads above an agreed score. | Chỉ chuyển lead trên mức điểm đã thống nhất.
+* Meet each month and adjust the score. | Mỗi tháng họp một lần để chỉnh lại mức điểm.
+> CMES Robotics in Korea cut the time to hand over a lead from 2.5 days to 0.5, with Account Engagement and without agents. | CMES Robotics ở Hàn Quốc giảm thời gian chuyển lead từ 2,5 ngày còn 0,5 ngày, dùng Account Engagement và không dùng agent.
+~ Waiting for the data team
++ Marketers can build simple groups themselves by describing them. | Người làm marketing có thể tự tạo nhóm đơn giản bằng cách mô tả.
+* Describe the group in one sentence. | Mô tả nhóm trong một câu.
+* Check the conditions and the number. | Kiểm tra điều kiện và số lượng.
+* Publish it and use it in a campaign. | Publish rồi dùng trong chiến dịch.
+- You need: Data 360 and its Marketing Agent. | Bạn cần: Data 360 và Marketing Agent của nó.
+! Let the data team check the first few groups. | Vài nhóm đầu nên nhờ đội dữ liệu xem lại.
+~ The assistant forgets
++ Give the assistant a memory, with rules. | Cho trợ lý một trí nhớ, kèm quy tắc.
+* Decide what may be remembered. | Quyết định điều gì được ghi nhớ.
+* Register the agent and connect your application. | Đăng ký agent và kết nối ứng dụng.
+* Test with a few customers before opening it to all. | Thử với vài khách trước khi mở cho tất cả.
+- You need: Data 360, Agentforce or another assistant, and a developer. | Bạn cần: Data 360, Agentforce hoặc trợ lý khác, và lập trình viên.
+~ AI texts sound wrong
++ The AI has never read your brand guide. Give it the guide in a form it can read. | AI chưa từng đọc tài liệu thương hiệu của bạn. Hãy đưa cho nó ở dạng nó đọc được.
+* Write down clear rules, with good and bad examples. | Viết quy tắc rõ ràng, kèm ví dụ nên và không nên.
+* Test the reading in Intelligent Context. | Thử cách đọc trong Intelligent Context.
+* Connect it to the agent and compare the drafts. | Nối với agent rồi so sánh các bản nháp.
+! No guide, or an unclear one? Write it first. No tool can replace that. | Chưa có tài liệu, hoặc còn mơ hồ? Hãy viết trước. Không công cụ nào thay được việc đó.
+@13
+~ GA
++ “Generally available”: anyone with the right license can use it for real work. | “Generally available”: ai có đúng license đều dùng được cho công việc thật.
+- Safe to put into a plan. | Đưa vào kế hoạch được.
+! GA does not mean included. Check edition and credits. | GA không có nghĩa là có sẵn. Hãy xem edition và credit.
+~ Beta
++ You may try it, but do not build something important on it. | Bạn thử được, nhưng đừng dựng việc quan trọng trên đó.
+- It can change or disappear. | Nó có thể thay đổi hoặc biến mất.
+- You often have to accept extra terms first. | Thường phải chấp nhận thêm điều khoản.
+> Budget Reallocation is a Beta: try it with a small budget. | Budget Reallocation đang là Beta: hãy thử với ngân sách nhỏ.
+~ Preview
++ Release notes for the next version appear before the version itself. | Release notes của bản sau được đăng trước khi bản đó có thật.
+- Good for planning, not for promising. | Tốt để lên kế hoạch, không phải để hứa.
+~ No label
++ Sometimes the documents do not state a status. Then you do not know. | Đôi khi tài liệu không ghi trạng thái. Khi đó là chưa biết.
+> Agent Memory of Data 360: a blog in October 2026 wrote “preview”, a community article wrote “limited GA”, today’s documents write nothing. | Agent Memory của Data 360: blog tháng 10/2026 ghi “preview”, một bài cộng đồng ghi “limited GA”, tài liệu hiện nay không ghi gì.
+* Ask your contact at Salesforce. | Hỏi đầu mối của bạn ở Salesforce.
+* Keep the answer in writing. | Giữ câu trả lời bằng văn bản.
+~ Coming in Spring ’27
++ What Salesforce has announced so far. | Những gì Salesforce đã công bố tới nay.
+- AI Scoring for people and companies, in Advanced. | AI Scoring cho người và công ty, ở Advanced.
+- AI that recommends content for emails. | AI gợi ý nội dung cho email.
+- New overview and more data sources in Marketing Intelligence. | Trang tổng quan mới và thêm nguồn dữ liệu trong Marketing Intelligence.
+! All of it can still change. | Tất cả đều còn có thể thay đổi.
+~ Taken back
++ In November 2026 the notes announced that a flow could set engagement scores back to zero. In December the entry was removed. | Tháng 11/2026, release notes công bố flow có thể đưa điểm engagement về 0. Tới tháng 12, mục này bị gỡ.
+- Older articles still describe it. | Bài viết cũ vẫn còn mô tả nó.
+! Look at the change log of the release notes before you rely on something new. | Hãy xem mục thay đổi của release notes trước khi dựa vào tính năng mới.
+@14
+~ The dashboard is empty or shows an error
++ Check from the simplest cause to the hardest. | Kiểm tra từ nguyên nhân đơn giản tới phức tạp.
+* Ask someone else to open it. If it works for them, it is a permission. | Nhờ người khác mở thử. Họ mở được thì là do quyền.
+* MPI from before Winter ’26: remove it and install it again. | MPI cài trước Winter ’26: gỡ ra rồi cài lại.
+* Marketing Intelligence with several currencies: enter the exchange rates. | Marketing Intelligence có nhiều tiền tệ: nhập tỷ giá.
+* Check in Setup that Data 360 and Tableau Next are on. | Vào Setup xem Data 360 và Tableau Next đã bật chưa.
+~ Einstein shows no scores
++ Most often there is simply not enough history. | Thường gặp nhất là chưa đủ dữ liệu cũ.
+* Check the edition: scores and frequency need Advanced in Marketing Cloud Next. | Xem edition: điểm và tần suất cần Advanced trong Marketing Cloud Next.
+* Check in Setup that the feature is on. | Vào Setup xem tính năng đã bật chưa.
+* Marketing Cloud Engagement: wait for at least 7 days of data, better 28. | Marketing Cloud Engagement: chờ ít nhất 7 ngày dữ liệu, tốt hơn là 28.
+~ The campaign agent will not start
++ The agent needs a prepared ground. One missing piece is enough to stop it. | Agent cần nền chuẩn bị sẵn. Thiếu một mảnh là không chạy.
+* Is the group of customers published, not just saved? | Nhóm khách đã publish chưa, hay mới chỉ lưu?
+* Is the customer sheet (data graph) up to date? | Tờ thông tin khách (data graph) có mới nhất không?
+* Is the goal linked to a conversion event? | Mục tiêu đã gắn với conversion event chưa?
+* Does the user have the permission Marketing Goals Agent User? | Người dùng có quyền Marketing Goals Agent User chưa?
+* Are there Flex Credits left? | Còn Flex Credits không?
+~ The assistant does not remember
++ Registering an agent does not fill its memory. | Đăng ký agent xong thì trí nhớ vẫn trống.
+* Check that your application really sends the conversations. | Xem ứng dụng có thật sự gửi hội thoại không.
+* Check that the status is Active. | Xem trạng thái có phải Active không.
+* Check that memory extraction is on. It is off when the agent was registered through the API. | Xem đã bật trích memory chưa. Nếu đăng ký agent qua API thì mặc định là tắt.
+* Allow some time: new conversations are not processed at once. | Chờ thêm: hội thoại mới không được xử lý ngay.
+~ The bill is higher than expected
++ Look first at what runs often, then at what is large. | Xem thứ chạy nhiều lần trước, rồi tới thứ có dung lượng lớn.
+* Documents: were they read again? Was the advanced reading needed? | Tài liệu: có bị đọc lại không? Có cần cách đọc nâng cao không?
+* Customer records: joining them is the most expensive data step. | Hồ sơ khách: ghép hồ sơ là bước tốn nhất về dữ liệu.
+* Agents: count the actions for each request. | Agent: đếm số hành động cho mỗi yêu cầu.
+- Digital Wallet is the place to follow credits. | Digital Wallet là nơi để theo dõi credit.
+~ Start with what you own
++ Many teams buy new tools while the included ones are still off. | Nhiều team mua công cụ mới trong khi thứ có sẵn vẫn chưa bật.
+* Open the MPI dashboard. | Mở dashboard MPI.
+* Switch on the best time to send. | Bật giờ gửi tốt nhất.
+* Work with them for a month, then see what is missing. | Dùng một tháng, rồi xem còn thiếu gì.
+~ Keep a person in charge
++ For every agent, write down one name: who is responsible? | Với mỗi agent, hãy ghi rõ một cái tên: ai chịu trách nhiệm?
+- Money: every budget change is approved. | Tiền: mọi thay đổi ngân sách đều phải duyệt.
+- Messages: every new text is read. | Tin nhắn: mọi nội dung mới đều được đọc.
+~ Agree on names
++ One pattern for all campaigns, agencies included. | Một mẫu tên cho mọi chiến dịch, kể cả của agency.
+= Country > Product > Month | Quốc gia > Sản phẩm > Tháng
+> VN_tent_07, VN_backpack_08 | VN_tent_07, VN_backpack_08
+~ Try it on a small scale
++ A small test shows both quality and cost. | Thử nhỏ cho thấy cả chất lượng lẫn chi phí.
+* Choose one campaign, or 10 MB of documents. | Chọn một chiến dịch, hoặc 10 MB tài liệu.
+* Note the credits before. | Ghi lại số credit trước khi chạy.
+* Look again after 24 hours. | Xem lại sau 24 giờ.
+* Multiply to estimate the real use. | Nhân lên để ước tính mức dùng thật.
+@15
+@16
+~ Measure
++ Everything begins with an honest look at what happened. | Mọi thứ bắt đầu từ việc nhìn thẳng vào chuyện đã xảy ra.
+- Your own channels: the included reports, MPI. | Các kênh của bạn: báo cáo có sẵn, MPI.
+- With ads: Marketing Intelligence. | Có quảng cáo: Marketing Intelligence.
+> Many clicks, few orders. So the email is fine; perhaps the product page is the problem. | Nhiều lượt bấm, ít đơn. Vậy email ổn, có thể vấn đề nằm ở trang sản phẩm.
+~ Predict
++ Then the system estimates, for each person, what is likely. | Sau đó hệ thống ước tính điều dễ xảy ra với từng người.
+- When do they read? | Họ đọc lúc nào?
+- How interested are they? | Họ quan tâm tới đâu?
+- How many emails are fine? | Bao nhiêu email là vừa?
+! With little history, predictions are rough. They get better with time. | Ít dữ liệu cũ thì dự đoán còn thô. Theo thời gian sẽ tốt hơn.
+~ Act
++ Numbers alone change nothing. Someone has to act: you, a journey, or an agent. | Chỉ có con số thì chưa thay đổi gì. Phải có ai đó hành động: bạn, một journey, hoặc một agent.
+= Score > Decision > Message | Điểm số > Quyết định > Tin nhắn
+- An agent also needs context: your documents and earlier conversations. | Agent còn cần ngữ cảnh: tài liệu của bạn và các lần trò chuyện trước.
+- A person approves what goes out. | Con người duyệt những gì gửi đi.
+~ Improve
++ Each campaign teaches something for the next one. | Mỗi chiến dịch dạy ta điều gì đó cho lần sau.
+* Compare with last time. | So với lần trước.
+* Keep what worked. | Giữ điều hiệu quả.
+* Change one thing only, so you know why the result is different. | Chỉ đổi một thứ, để biết vì sao kết quả khác đi.

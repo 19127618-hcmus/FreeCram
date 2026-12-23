@@ -27,5 +27,13 @@
   "label": "Study map",
   "description": "Seventeen topics, from how it works to measuring results, with links to the sources.",
   "pageUrl": "learn/personalization.html"
+ },
+ {
+  "key": "intelligence",
+  "kind": "study",
+  "title": "Salesforce Marketing Intelligence tools",
+  "label": "Study map",
+  "description": "Seventeen topics on reports, predictions, AI context and agents, in plain words.",
+  "pageUrl": "learn/intelligence.html"
  }
 ]

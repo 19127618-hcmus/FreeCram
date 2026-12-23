@@ -1,0 +1,259 @@
+# Technical notes of the Intelligence study map, read by scripts/build_study_pages.py.
+# Two spaces of indent = one level down. "English :: subtitle => Vietnamese :: subtitle {sources}".
+# {375 schema} = keys of S in pages.js; a line without any takes its parent's. {tl} = no source yet.
+# A line without "=>" is the same in both languages. Checked against the sources on 2026-12-23, not on an org.
+
+Three kinds of intelligence :: Numbers, predictions and context => Ba loại Intelligence :: Số liệu, dự đoán và ngữ cảnh
+  Analytics: what happened => Analytics: chuyện gì đã xảy ra {mi mpiSetup anPrice}
+    Marketing Intelligence (MI): add-on on Data 360 and Tableau Next => Marketing Intelligence (MI): add-on trên Data 360 và Tableau Next
+    Marketing Performance Intelligence (MPI): included in Marketing Cloud Next Growth and Advanced => Marketing Performance Intelligence (MPI): có sẵn trong Marketing Cloud Next Growth và Advanced
+    Marketing Cloud Intelligence (MCI, once Datorama): a separate platform, still supported => Marketing Cloud Intelligence (MCI, trước là Datorama): nền tảng riêng, vẫn được hỗ trợ
+  Context: what the AI should know => Context: AI cần biết gì {ic aceBlog}
+    Intelligent Context: tunes how documents are read and searched => Intelligent Context: tinh chỉnh cách đọc và tìm trong tài liệu
+    Agent Memory of Data 360: shared memory for agents => Agent Memory của Data 360: bộ nhớ dùng chung cho các agent
+  Predictions: what is likely => Predictive: điều gì dễ xảy ra {ai mceOver}
+    Einstein models in Marketing Cloud Next, Marketing Cloud Engagement and Account Engagement => Các model Einstein trong Marketing Cloud Next, Marketing Cloud Engagement và Account Engagement
+    Examples: send time, engagement score, sending frequency => Ví dụ: giờ gửi, điểm engagement, tần suất gửi
+
+Names that are easy to mix up :: Same words, different products => Những tên dễ nhầm :: Chữ giống nhau, sản phẩm khác nhau
+  Four “context” and “memory” names => Bốn tên có chữ “context” và “memory” {ic rnPacks rnMemory rnMi27}
+    Intelligent Context: a workspace in Data 360 for documents => Intelligent Context: workspace cho tài liệu trong Data 360
+    Agent Memory of Data 360: the name of Agent Context Engine (ACE) since December 2026 => Agent Memory của Data 360: tên của Agent Context Engine (ACE) từ tháng 12/2026
+    Agent Memory of Agentforce: a different feature, switched on per agent, GA since September 2026 => Agent Memory của Agentforce: tính năng khác, bật theo từng agent, GA từ tháng 9/2026
+    Context Intelligence: a Marketing Intelligence feature previewed for Spring ’27 => Context Intelligence: tính năng của Marketing Intelligence, đang preview cho Spring ’27
+  Earlier names => Tên cũ {anPrice mpiSetup aceBlog}
+    Datorama → Marketing Cloud Intelligence (MCI)
+    Marketing Performance → Marketing Performance Intelligence (MPI)
+    Agentic Memory and Context → Agent Context Engine (ACE) → Agent Memory (Data 360)
+  Datorama and its future => Tương lai của Datorama {anPrice}
+    Salesforce states no end-of-life plan for MCI => Salesforce ghi rõ không có kế hoạch end-of-life cho MCI
+    Intelligence+ lets a customer use both MI and MCI => Intelligence+ cho phép dùng cả MI và MCI
+
+Intelligence and Agentforce :: One works it out, the other does it => Intelligence và Agentforce :: Một bên tính toán, một bên hành động
+  Two separate things => Hai thứ tách biệt {press ai afPrice}
+    Intelligence outputs dashboards, scores, send times and context => Intelligence cho ra dashboard, điểm số, giờ gửi và context
+    Agentforce reasons and carries out actions => Agentforce suy luận và thực hiện action
+    Separate licenses, separate ways of charging => License riêng, cách tính phí riêng
+  Four layers of Agentforce 360 => Bốn lớp của Agentforce 360 {press}
+    Agentforce 360 Platform
+    Data 360
+    Customer 360 Apps, including Agentforce Marketing => Customer 360 Apps, trong đó có Agentforce Marketing
+    Slack
+  What each agent depends on => Mỗi agent phụ thuộc vào gì {rnCampaign guardian d360Agent rnBuyer}
+    Agentic Campaigns: data graph, published segment, conversion event, Marketing Performance App => Agentic Campaigns: data graph, segment đã publish, conversion event, Marketing Performance App
+    Budget agent and Data Guardian: Marketing Intelligence => Agent ngân sách và Data Guardian: Marketing Intelligence
+    Data 360 Marketing Agent: Data 360
+    Buyer Engagement Agent: its own Buyer Engagement data graph => Buyer Engagement Agent: cần data graph Buyer Engagement riêng
+
+Marketing Performance Intelligence :: The dashboards you already have => Marketing Performance Intelligence :: Dashboard bạn đã có sẵn
+  Scope => Phạm vi {mpiCompare mpiSetup}
+    First-party data only: no ad connectors => Chỉ dữ liệu first-party: không có connector quảng cáo
+    No agents => Không có agent
+    Dashboards for campaign, content, goals, journey and ROI => Dashboard cho campaign, content, goals, journey và ROI
+    Included in Growth and Advanced, uses Data 360 credits => Có sẵn trong Growth và Advanced, tốn Data 360 credits
+  Installation => Cài đặt {mpiSetup}
+    1. Install the Marketing data kits => 1. Cài các Marketing data kit
+    2. Deploy the Sales Data Kit, or map the bounce fields of Contact Point Email => 2. Deploy Sales Data Kit, hoặc map field bounce của Contact Point Email
+    3. Press Install, as Data Cloud Architect and Marketing Cloud Admin => 3. Bấm Install, với quyền Data Cloud Architect và Marketing Cloud Admin
+    4. Give users Tableau Next Included App Business User and Marketing Cloud Manager => 4. Gán Tableau Next Included App Business User và Marketing Cloud Manager cho user
+    Installed before Winter ’26: uninstall, then install again => Đã cài trước Winter ’26: gỡ ra rồi cài lại
+
+Marketing Intelligence :: All channels in one report => Marketing Intelligence :: Mọi kênh trong một báo cáo
+  Parts => Thành phần {mi miPage}
+    Data Pipelines and connectors for ad platforms => Data Pipelines và connector tới các nền tảng quảng cáo
+    One shared semantic data model => Một semantic data model dùng chung
+    Data enrichment, Patterns (Beta) => Data enrichment, Patterns (Beta)
+    Anchor Campaigns, attribution, Segment Intelligence => Anchor Campaigns, attribution, Segment Intelligence
+  Setup => Cài đặt {miSetup miPerm}
+    1. Setup → Marketing Intelligence → Prerequisites: Data 360, Data Governance, Tableau Next
+    2. Several currencies: switch on Multiple Currencies first => 2. Dùng nhiều tiền tệ: bật Multiple Currencies trước
+    3. Installation Requirements: deploy the Semantic Data Model, switch on MI => 3. Installation Requirements: deploy Semantic Data Model, bật MI
+    4. Assign a permission set group: MI Admin, MI Data Specialist or MI Marketing Manager => 4. Gán permission set group: MI Admin, MI Data Specialist hoặc MI Marketing Manager
+    5. Create a connection and a pipeline for each ad platform => 5. Tạo connection và pipeline cho từng nền tảng quảng cáo
+  Limits => Giới hạn {miLimits miSetup}
+    1 semantic model per data space => 1 semantic model mỗi data space
+    1,000 ad accounts per pipeline => 1.000 ad account mỗi pipeline
+    Data can be reprocessed for up to 1 year => Reprocess dữ liệu tối đa 1 năm
+    15 campaigns in one manual anchor campaign => 15 campaign trong một manual anchor campaign
+    Connector count differs by source: 13 prebuilt (March 2025), “more than 170” (product page) => Số connector khác nhau theo nguồn: 13 prebuilt (3/2025), “hơn 170” (trang sản phẩm)
+
+Ads and budgets :: Less waste, better planning => Quảng cáo và ngân sách :: Bớt lãng phí, lên kế hoạch tốt hơn
+  Agents, all in Beta or pilot => Các agent, đều đang Beta hoặc pilot {budget guardian miAgents}
+    Paid Media Optimization pauses ads below a threshold => Paid Media Optimization pause các ads dưới ngưỡng
+    Budget Reallocation proposes daily changes within or between channels => Budget Reallocation đề xuất thay đổi hằng ngày trong hoặc giữa các kênh
+    Budget Reallocation supports Google Ads and Meta Ads => Budget Reallocation hỗ trợ Google Ads và Meta Ads
+    Data Guardian checks naming; it can rename only Google Ads and Meta Ads campaigns => Data Guardian kiểm tra naming; chỉ tự đổi tên được campaign Google Ads và Meta Ads
+    Data sent to these agents may be used to train models => Dữ liệu gửi vào các agent này có thể được dùng để train model
+  Meridian {meridian meridianSet}
+    Open-source marketing mix model by Google, trained in Einstein Studio => Marketing mix model mã nguồn mở của Google, train trong Einstein Studio
+    At least 52 weeks of activity, spend and revenue or conversions; 2 years is better => Ít nhất 52 tuần dữ liệu activity, spend và doanh thu hoặc conversion; nên có 2 năm
+    Plans by fixed budget, target ROI or marginal ROI => Lập kế hoạch theo ngân sách cố định, target ROI hoặc marginal ROI
+    Training takes up to 2 hours; training again means a new model => Train tối đa 2 giờ; muốn train lại phải tạo model mới
+
+Einstein in Marketing Cloud Next :: Small predictions inside your journeys => Einstein trong Marketing Cloud Next :: Những dự đoán nhỏ trong journey
+  By edition => Theo edition {ai}
+    Growth and Advanced: Send Time Optimization, Metrics Guard => Growth và Advanced: Send Time Optimization, Metrics Guard
+    Advanced only: Engagement Scoring, Engagement Frequency => Chỉ Advanced: Engagement Scoring, Engagement Frequency
+    Each one is switched on in Salesforce Setup => Bật từng tính năng trong Salesforce Setup
+  Scoring with rules, not AI => Chấm điểm bằng rule, không phải AI {score rnScore}
+    Engagement and Fit scores on Unified Individual or Account => Điểm Engagement và Fit trên Unified Individual hoặc Account
+    AI Scoring for people and accounts: preview for Spring ’27, Advanced only => AI Scoring cho người và account: preview ở Spring ’27, chỉ Advanced
+  Personalized Paths in Flow {news}
+    AI picks the branch of the journey for each person => AI chọn nhánh journey cho từng người
+    GA since October 2026, edition not stated => GA từ tháng 10/2026, chưa rõ cần edition nào
+
+Einstein in the older products :: Marketing Cloud Engagement and Account Engagement => Einstein trong các sản phẩm đời trước :: Marketing Cloud Engagement và Account Engagement
+  Marketing Cloud Engagement {mceOver mceUse}
+    Engagement Scoring, Send Time Optimization, Engagement Frequency
+    Copy Insights, Subject Line Tester, Content Selection
+    Content Testing; Content Tagging: up to 25 tags per image => Content Testing; Content Tagging: tối đa 25 tag mỗi ảnh
+    History needed: 7 days at least, 28 recommended, 90 best => Lịch sử cần có: tối thiểu 7 ngày, khuyến nghị 28, tốt nhất 90
+    Professional edition: Einstein is an add-on => Edition Professional: Einstein là add-on
+  Account Engagement {ebs aePrice}
+    Behavior Scoring: 0–100 from Engagement History => Behavior Scoring: 0–100 dựa trên Engagement History
+    Lead Scoring, Campaign Insights, Attribution, Key Accounts Identification
+    Campaign Insights and Attribution need Connected Campaigns => Campaign Insights và Attribution cần Connected Campaigns
+    Attribution also needs Customizable Campaign Influence => Attribution cần thêm Customizable Campaign Influence
+    Attribution and Key Accounts: from a Trailhead page read on 24 November 2026, no longer online => Attribution và Key Accounts: theo một trang Trailhead đọc ngày 24/11/2026, nay không còn
+
+Intelligent Context :: Teach the AI to read your documents => Intelligent Context :: Dạy AI đọc tài liệu của bạn
+  Before you start => Trước khi bắt đầu {icConfig icKb}
+    Agentforce and Einstein Generative AI on, permission set Data Cloud Architect => Bật Agentforce và Einstein Generative AI, permission set Data Cloud Architect
+    Needs a Data 360 license; a CDP license does not work => Cần license Data 360; license CDP không dùng được
+    Not on Government Cloud yet => Chưa có trên Government Cloud
+  Configuration => Cấu hình {rnIc icConfig}
+    1. Choose the use case, add up to 30 files (20 MB each) or 30 records, not both => 1. Chọn use case, thêm tối đa 30 file (20 MB mỗi file) hoặc 30 record, không trộn hai loại
+    2. Review the test questions; up to 100 from a CSV => 2. Duyệt câu hỏi kiểm thử; tối đa 100 câu từ CSV
+    3. Optional: optimization, lens, harmonized citations => 3. Tùy chọn: optimization, lens, harmonized citations
+    4. Test and look at the quality score => 4. Test và xem điểm chất lượng
+    5. Activate to build the search index, then connect it through a data library => 5. Kích hoạt để build search index, rồi nối qua data library
+  Cost => Chi phí {icBill unBill rate}
+    Intelligent Processing: 600 credits per MB, base tier => Intelligent Processing: 600 credit mỗi MB, mức Base
+    Unstructured Processing: 150 credits per MB => Unstructured Processing: 150 credit mỗi MB
+    Changing a DMO field or one attachment indexes all attachments again => Đổi một field của DMO hoặc một attachment sẽ index lại toàn bộ attachment
+
+Agent Memory of Data 360 :: Formerly Agent Context Engine (ACE) => Agent Memory của Data 360 :: Tên cũ: Agent Context Engine (ACE)
+  How it is set up => Cách cài đặt {aceReg aceSetup aceHome}
+    1. Data Space and Identity Resolution ready => 1. Data Space và Identity Resolution đã sẵn sàng
+    2. Data 360 → Agent Config → New → Configure Agent
+    3. Enter Agent Name, Agent API Name, Data Space => 3. Nhập Agent Name, Agent API Name, Data Space
+    4. Wait for the status Active => 4. Chờ trạng thái Active
+    5. Your application sends conversations and calls the GetContext API => 5. Ứng dụng của bạn gửi hội thoại và gọi GetContext API
+  Limits => Giới hạn {aceHome n422}
+    20 data needs per context pack => 20 data need mỗi context pack
+    10 custom memory categories per Data Space (community test) => 10 custom memory category mỗi Data Space (theo bài test cộng đồng)
+    Agent API Name and Data Space cannot be changed later => Agent API Name và Data Space không đổi được về sau
+  Security and billing => Bảo mật và tính phí {aceBlog aceBill}
+    Object, field and row security, sharing rules and data classification apply => Áp dụng bảo mật object, field, row, sharing rules và data classification
+    Charged per Get Context API call; price not published => Tính theo mỗi lần gọi Get Context API; chưa công bố giá
+  Agent Memory of Agentforce, for comparison => Agent Memory của Agentforce, để so sánh {memCons rnMemory}
+    50 memories per user and agent, plus 50 for the user => 50 memory mỗi user và agent, cộng 50 cấp user
+    When full, the oldest is replaced => Khi đầy, memory cũ nhất bị thay
+
+Marketing agents :: Helpers that draft, find and report => Các agent marketing :: Trợ lý soạn thảo, tìm kiếm và báo cáo
+  Campaign Agent {rnCampaign thCampaign mcPrice}
+    Agentic Content: from Growth => Agentic Content: từ Growth
+    Agentic Campaigns: GA since late October 2026 => Agentic Campaigns: GA từ cuối tháng 10/2026
+    Needs Salesforce Enterprise or Unlimited, Foundations, and one of: MCN Advanced; Account Engagement Plus or higher; Engagement+ Corporate or higher => Cần Salesforce Enterprise hoặc Unlimited, Foundations, và một trong các gói: MCN Advanced; Account Engagement Plus trở lên; Engagement+ Corporate trở lên
+    Setup: Marketing Goals Agent maps a goal to a conversion event => Cài đặt: Marketing Goals Agent map goal với conversion event
+    Approvals need the permission set Marketing Goals Approvals => Duyệt cần permission set Marketing Goals Approvals
+  Audience and buyers => Audience và buyer {d360Agent rnBuyer news}
+    Data 360 Marketing Agent: segments in plain words, waterfall and real-time segments since December 2026 => Data 360 Marketing Agent: tạo segment bằng lời, thêm waterfall và real-time segment từ tháng 12/2026
+    Account Discovery Agent: GA October 2026, edition not stated => Account Discovery Agent: GA tháng 10/2026, chưa rõ cần edition nào
+    Buyer Engagement Agent: B2B, webinar sign-up since November 2026 => Buyer Engagement Agent: B2B, đăng ký webinar từ tháng 11/2026
+  Reporting => Báo cáo {insights rnConv}
+    Generate Campaign Insights looks only at the first flow of a campaign => Generate Campaign Insights chỉ xét flow đầu tiên của campaign
+    Conversation Insights measures two-way campaigns => Conversation Insights đo các campaign hội thoại hai chiều
+
+Cost and licenses :: List prices of December 2026, in US dollars => Chi phí và license :: Giá list tháng 12/2026, bằng USD
+  Monthly packages, billed yearly => Gói theo tháng, trả theo năm {mcPrice anPrice}
+    MCN Growth $1,500 · MCN Advanced $3,250 per org => MCN Growth $1.500 · MCN Advanced $3.250 mỗi org
+    Marketing Intelligence $10,000 · Intelligence+ $11,000 per org => Marketing Intelligence $10.000 · Intelligence+ $11.000 mỗi org
+    Engagement+ $2,000 per org => Engagement+ $2.000 mỗi org
+    Personalization $8,000 · Personalization+ $15,000 per org => Personalization $8.000 · Personalization+ $15.000 mỗi org
+  Credits {rate afPrice}
+    Flex Credits: $500 for 100,000 => Flex Credits: $500 cho 100.000
+    Standard or custom action: 20 · Voice action: 30 => Standard hoặc custom action: 20 · Voice action: 30
+    Prompts: 2, 4 or 16 => Prompt: 2, 4 hoặc 16
+    Segmentation: 50 per 1M rows · Activation: 60 => Segmentation: 50 mỗi 1M rows · Activation: 60
+    Unification: 75,000 per 1M rows => Unification: 75.000 mỗi 1M rows
+    Tiers start again on the first day of each month => Tier được tính lại từ ngày 1 hằng tháng
+  Included or extra => Có sẵn hay tính thêm {ai mpiSetup anPrice}
+    Included: MPI; Send Time Optimization and Metrics Guard; Engagement Scoring and Frequency in Advanced => Có sẵn: MPI; Send Time Optimization và Metrics Guard; Engagement Scoring và Frequency ở Advanced
+    Extra: Marketing Intelligence, Personalization, Flex Credits, Data 360 credits => Tính thêm: Marketing Intelligence, Personalization, Flex Credits, Data 360 credits
+
+Real-life scenarios :: Who uses what, and why => Tình huống thực tế :: Ai dùng gì, vì sao
+  Published results => Kết quả đã công bố {vpoint f1 cmes}
+    V Point (Japan, loyalty): open rate up to 80% in some scenarios, pilot => V Point (Nhật, loyalty): open rate tối đa 80% ở một số kịch bản, giai đoạn thử nghiệm
+    Formula One: click-through rate +22%, activation from 8 weeks to 2 days => Formula One: click-through rate +22%, activation từ 8 tuần còn 2 ngày
+    CMES Robotics (Korea, B2B): handing over leads from 2.5 days to 0.5, inquiries +155% => CMES Robotics (Hàn Quốc, B2B): chuyển lead từ 2,5 ngày còn 0,5, inquiry +155%
+  Read them with care => Đọc cẩn thận {tl}
+    The combinations in this topic are suggestions, not Salesforce reference architectures => Các cách kết hợp trong chủ đề này là gợi ý, không phải kiến trúc mẫu của Salesforce
+    No published numbers were found for the budget agents or Agentic Campaigns => Chưa tìm thấy số liệu công bố cho các agent ngân sách và Agentic Campaigns
+
+Release status and limits :: What is ready, what is not => Trạng thái và giới hạn :: Cái gì đã sẵn sàng, cái gì chưa
+  Status on 23 December 2026 => Trạng thái ngày 23/12/2026 {news miRn guardian budget}
+    GA: Agentic Campaigns, Account Discovery, Personalized Paths, Agent Memory of Agentforce => GA: Agentic Campaigns, Account Discovery, Personalized Paths, Agent Memory của Agentforce
+    Beta: Budget Optimization, Data Guardian, Patterns, Goals
+    No label: Agent Memory of Data 360, Intelligent Context, Meridian => Không ghi nhãn: Agent Memory của Data 360, Intelligent Context, Meridian
+  Recent changes => Thay đổi gần đây {rnIc rnPacks rnLog}
+    December 2026: Intelligent Context redesigned, samples from 5 to 30 files => 12/2026: Intelligent Context thiết kế lại, mẫu từ 5 lên 30 file
+    December 2026: Agent Context Engine renamed, context packs added => 12/2026: Agent Context Engine đổi tên, thêm context pack
+    Week of 14 December: resetting engagement scores with a flow removed from the release notes => Tuần 14/12: mục reset điểm engagement bằng flow bị gỡ khỏi release notes
+  Preview for Spring ’27 => Preview cho Spring ’27 {rnMi27 n458 rnScore}
+    MI: Context Intelligence, Performance Overview, more scheduled sources => MI: Context Intelligence, Performance Overview, thêm nguồn dữ liệu theo lịch
+    MCN: AI Scoring, AI Recommended Content for email, Buyer Engagement by SMS => MCN: AI Scoring, AI Recommended Content cho email, Buyer Engagement qua SMS
+
+Tips and troubleshooting :: Something wrong? Look here => Mẹo và xử lý sự cố :: Có vấn đề? Xem ở đây
+  Check in the org => Kiểm tra trên org {miSetup mpiSetup ai}
+    Company Information: edition and permission set licenses => Company Information: edition và permission set license
+    Marketing Intelligence → Prerequisites: Data 360, Data Governance and Tableau Next are on => Marketing Intelligence → Prerequisites: Data 360, Data Governance và Tableau Next đã bật
+    Feature Manager: which Beta features are offered => Feature Manager: có những tính năng Beta nào
+    MCN → Marketing Analytics: the MPI dashboards have data => MCN → Marketing Analytics: dashboard MPI có dữ liệu
+  Questions for Salesforce => Câu hỏi cho Salesforce {tl}
+    Is the “Marketing Performance App” that Agentic Campaigns needs MPI or the paid MI? => “Marketing Performance App” mà Agentic Campaigns cần là MPI hay MI trả phí?
+    What does one Get Context API call cost? => Một lần gọi Get Context API tốn bao nhiêu?
+    Which ad connectors are available in your country? => Có những connector quảng cáo nào ở nước bạn?
+    When will the Beta agents become GA? => Khi nào các agent Beta sẽ GA?
+
+Learning path and sources :: What to read first => Lộ trình học và nguồn :: Đọc gì trước
+  Analytics and budgets => Analytics và ngân sách
+    Marketing Intelligence in Marketing Cloud Next {mi}
+    Set Up Marketing Intelligence {miSetup}
+    Set Up Marketing Performance Intelligence {mpiSetup}
+    Compare MPI and MI => So sánh MPI và MI {mpiCompare}
+    Budget Reallocation (Beta) {budget}
+    Meridian {meridian}
+    Marketing Intelligence limits => Giới hạn của Marketing Intelligence {miLimits}
+  Einstein
+    AI in Marketing Cloud Next {ai}
+    Score People and Accounts {score}
+    Einstein in Marketing Cloud Engagement {mceOver}
+    Einstein Behavior Scoring {ebs}
+    Trailhead: AI in Marketing Cloud Next {thAi}
+  Context and memory => Context và memory
+    Intelligent Context in Data 360 {ic}
+    Create an Intelligent Context configuration => Tạo cấu hình Intelligent Context {icConfig}
+    Agent Memory of Data 360: developer guide => Agent Memory của Data 360: developer guide {aceHome}
+    Blog: Agent Context Engine {aceBlog}
+    SFMC Tips #396: How Agent Memory works => SFMC Tips #396: Agent Memory hoạt động thế nào {n396}
+    SFMC Tips #414: Agent Context Engine in the UI => SFMC Tips #414: Cấu hình Agent Context Engine trên giao diện {n414}
+    SFMC Tips #415: GetContext API and Memory API => SFMC Tips #415: GetContext API và Memory API {n415}
+    SFMC Tips #422: Custom memory categories => SFMC Tips #422: Custom memory category {n422}
+  Agents => Agent
+    Release note: Agentic Campaigns {rnCampaign}
+    Trailhead: Configure Agentic Campaigns {thCampaign}
+    Release note: Data 360 Marketing Agent {d360Agent}
+    Release note: Buyer Engagement Agent {rnBuyer}
+    Generate Campaign Insights {insights}
+    SFMC Tips #265: Journey Decisioning Agent {n265}
+  Prices and news => Giá và tin mới
+    Marketing Cloud pricing => Giá Marketing Cloud {mcPrice}
+    Marketing analytics pricing => Giá Marketing analytics {anPrice}
+    Agentforce pricing => Giá Agentforce {afPrice}
+    Flex Credits rate card, 15 December 2026 => Bảng giá Flex Credits, 15/12/2026 {rate}
+    Marketing Cloud: What’s New {news}
+    Release notes: Marketing, Winter ’27 {miRn}
+    SFMC Tips #458: Spring ’27 highlights => SFMC Tips #458: Điểm mới Spring ’27 {n458}
+
+How it works :: Numbers go in, better decisions come out => Cách hoạt động :: Số liệu đi vào, quyết định tốt hơn đi ra

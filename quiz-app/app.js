@@ -144,7 +144,7 @@
     DECKS = decksInMode(examKey);
     EXAM_META = EXAMS[examKey].meta || { blueprint: [], examInfo: {} };
     try { localStorage.setItem(EXAM_STORAGE_KEY, examKey); } catch (e) { /* ignore */ }
-    // Keep the address on the exam that is open (resuming a quiz can switch exams).
+    // Keep the address on the exam that is open (it may come from the last visit).
     var url = "exam.html?exam=" + encodeURIComponent(examKey);
     if (location.search !== url.slice(url.indexOf("?"))) history.replaceState(null, "", url);
     document.title = (EXAMS[examKey].title || examKey) + " · PassForce";
@@ -206,7 +206,10 @@
     heatSel: null, // heatmap: { deck, qid } of the question whose details are open
   };
 
-  // ---- Persistent "wrong answers" bank, grouped by deck, stored in localStorage ----
+  // Exams use the same deck keys (practice1, q15_mix_1): what is stored per deck needs both.
+  function examDeckKey(examKey, deckKey) { return examKey + ":" + deckKey; }
+
+  // ---- Persistent "wrong answers" bank, stored in localStorage: "examKey:deckKey" -> qid -> true ----
   function loadWrongStore() {
     try {
       var raw = localStorage.getItem(WRONG_STORAGE_KEY);
@@ -226,8 +229,7 @@
   }
 
   function wrongIdsForDeck(deckKey) {
-    var store = loadWrongStore();
-    return store[deckKey] ? Object.keys(store[deckKey]).map(Number) : [];
+    return Object.keys(loadWrongStore()[examDeckKey(currentExam, deckKey)] || {}).map(Number);
   }
 
   function wrongCountForDeck(deckKey) {
@@ -236,7 +238,7 @@
 
   function clearWrongForDeck(deckKey) {
     var store = loadWrongStore();
-    delete store[deckKey];
+    delete store[examDeckKey(currentExam, deckKey)];
     saveWrongStore(store);
   }
 
@@ -305,14 +307,14 @@
 
   function recordQuizResults() {
     if (!state.selectedDeck) return;
-    var deckKey = state.selectedDeck;
-    var store = loadWrongStore(), wrong = store[deckKey] || {};
+    var key = examDeckKey(currentExam, state.selectedDeck);
+    var store = loadWrongStore(), wrong = store[key] || {};
     state.questions.forEach(function (q, idx) {
       if (state.answers[idx] === q.answer) delete wrong[q.id];
       else wrong[q.id] = true;
     });
-    if (Object.keys(wrong).length) store[deckKey] = wrong;
-    else delete store[deckKey];
+    if (Object.keys(wrong).length) store[key] = wrong;
+    else delete store[key];
     saveWrongStore(store);
   }
 
@@ -337,35 +339,32 @@
 
   function recordTopicStats() {
     if (!state.selectedDeck) return;
-    var deckKey = state.selectedDeck;
+    var key = examDeckKey(currentExam, state.selectedDeck);
     var store = loadTopicStats();
-    if (!store[deckKey]) store[deckKey] = {};
+    if (!store[key]) store[key] = {};
     state.questions.forEach(function (q, idx) {
       if (!q.examSection) return;
       var isCorrect = state.answers[idx] === q.answer;
-      if (!store[deckKey][q.examSection]) store[deckKey][q.examSection] = { correct: 0, total: 0 };
-      store[deckKey][q.examSection].total++;
-      if (isCorrect) store[deckKey][q.examSection].correct++;
+      if (!store[key][q.examSection]) store[key][q.examSection] = { correct: 0, total: 0 };
+      store[key][q.examSection].total++;
+      if (isCorrect) store[key][q.examSection].correct++;
     });
     saveTopicStats(store);
   }
 
   function topicStatsForDeck(deckKey) {
-    var store = loadTopicStats();
-    return store[deckKey] || {};
+    return loadTopicStats()[examDeckKey(currentExam, deckKey)] || {};
   }
 
   function clearTopicStatsForDeck(deckKey) {
     var store = loadTopicStats();
-    delete store[deckKey];
+    delete store[examDeckKey(currentExam, deckKey)];
     saveTopicStats(store);
   }
 
   // ---- Per-question answer stats, across ALL attempts ever made (drives the heatmap) ----
   // { "examKey:deckKey": { qid: { n: times answered, w: times wrong, h: "1001" (last results, newest
   //   last, 1 = correct), a: last answer ("" = blank), t: when it was last answered (epoch ms) } } }
-  function qstatsKey(examKey, deckKey) { return examKey + ":" + deckKey; }
-
   function loadQStats() { return loadJson(QSTATS_STORAGE_KEY, {}); }
 
   function saveQStats(store) {
@@ -387,7 +386,7 @@
   function recordQStats() {
     if (!state.selectedDeck) return;
     var store = loadQStats();
-    var key = qstatsKey(currentExam, state.selectedDeck);
+    var key = examDeckKey(currentExam, state.selectedDeck);
     var now = Date.now();
     state.questions.forEach(function (q, idx) {
       var chosen = state.answers[idx] || "";
@@ -397,12 +396,12 @@
   }
 
   function qstatsForDeck(deckKey) {
-    return loadQStats()[qstatsKey(currentExam, deckKey)] || {};
+    return loadQStats()[examDeckKey(currentExam, deckKey)] || {};
   }
 
   function clearQStatsForDeck(deckKey) {
     var store = loadQStats();
-    delete store[qstatsKey(currentExam, deckKey)];
+    delete store[examDeckKey(currentExam, deckKey)];
     saveQStats(store);
   }
 
@@ -412,12 +411,99 @@
     var store = loadQStats();
     loadHistory().forEach(function (r) {
       (r.answers || []).forEach(function (a) {
-        addQResult(store, qstatsKey(r.examKey, r.deckKey), a.q, a.a, !!a.c, r.finishedAt || 0);
+        addQResult(store, examDeckKey(r.examKey, r.deckKey), a.q, a.a, !!a.c, r.finishedAt || 0);
       });
     });
     saveJson(QSTATS_STORAGE_KEY, store);
     saveJson(QSTATS_INIT_STORAGE_KEY, true);
     if (Object.keys(store).length > 0) touchState();
+  }
+
+  // The wrong-answer bank and the section scores were once stored by deck key alone, so exams with
+  // the same deck key shared them. Returns the state document with both stored per exam.
+  // attempts: the history that belongs to the document.
+  function scopeByExam(doc, attempts) {
+    function oldKeys(map) {
+      return Object.keys(map || {}).filter(function (k) { return k.indexOf(":") < 0 && ownersOf(k).length > 0; });
+    }
+    function ownersOf(deckKey) {
+      return Object.keys(EXAMS).filter(function (e) { return EXAMS[e].decks[deckKey]; });
+    }
+    function deckHas(examKey, deckKey, test) { return EXAMS[examKey].decks[deckKey].questions.some(test); }
+
+    var wrongKeys = oldKeys(doc.wrong), topicKeys = oldKeys(doc.topicStats);
+    if (!wrongKeys.length && !topicKeys.length) return doc;
+    var out = Object.assign({}, doc);
+
+    out.wrong = Object.assign({}, doc.wrong);
+    wrongKeys.forEach(function (deckKey) {
+      var owners = ownersOf(deckKey);
+      delete out.wrong[deckKey];
+      Object.keys(doc.wrong[deckKey]).forEach(function (qid) {
+        var to = owners;
+        if (owners.length > 1) {
+          // The per-question stats were always per exam: they tell where the last answer was wrong.
+          var last = function (e) {
+            var st = ((doc.qstats || {})[examDeckKey(e, deckKey)] || {})[qid];
+            return st ? String(st.h).slice(-1) : "";
+          };
+          var having = owners.filter(function (e) {
+            return deckHas(e, deckKey, function (q) { return String(q.id) === qid; });
+          });
+          to = having.filter(function (e) { return last(e) === "0"; });
+          if (!to.length) to = having.filter(function (e) { return last(e) === ""; });
+        }
+        to.forEach(function (e) {
+          var key = examDeckKey(e, deckKey);
+          out.wrong[key] = Object.assign({}, out.wrong[key]);
+          out.wrong[key][qid] = true;
+        });
+      });
+    });
+
+    out.topicStats = Object.assign({}, doc.topicStats);
+    topicKeys.forEach(function (deckKey) {
+      var owners = ownersOf(deckKey);
+      delete out.topicStats[deckKey];
+      Object.keys(doc.topicStats[deckKey]).forEach(function (sec) {
+        var having = owners.length === 1 ? owners : owners.filter(function (e) {
+          return deckHas(e, deckKey, function (q) { return q.examSection === sec; });
+        });
+        having.forEach(function (e) {
+          var key = examDeckKey(e, deckKey);
+          var stats = out.topicStats[key] = Object.assign({}, out.topicStats[key]);
+          var sum = { correct: 0, total: 0 };
+          function add(x) { if (x) { sum.correct += x.correct || 0; sum.total += x.total || 0; } }
+          if (having.length === 1) {
+            add(stats[sec]);
+            add(doc.topicStats[deckKey][sec]);
+          } else { // a section name that several of the exams use: count again from the history
+            attempts.forEach(function (r) {
+              if (r.examKey === e && r.deckKey === deckKey) add((r.sections || {})[sec]);
+            });
+          }
+          if (sum.total) stats[sec] = sum;
+          if (!Object.keys(stats).length) delete out.topicStats[key];
+        });
+      });
+    });
+    return out;
+  }
+
+  // At start-up. The sync base changes the same way, or the next sync would take this for new answers.
+  function initScopedStores() {
+    var history = loadHistory();
+    var doc = { wrong: loadWrongStore(), topicStats: loadTopicStats(), qstats: loadQStats() };
+    var scoped = scopeByExam(doc, history);
+    if (scoped !== doc) {
+      saveJson(WRONG_STORAGE_KEY, scoped.wrong);
+      saveJson(TOPIC_STATS_STORAGE_KEY, scoped.topicStats);
+    }
+    var base = loadJson(BASE_STORAGE_KEY, null);
+    if (base) {
+      var scopedBase = scopeByExam(base, history);
+      if (scopedBase !== base) saveJson(BASE_STORAGE_KEY, scopedBase);
+    }
   }
 
   function mergeQStats(a, b) {
@@ -508,11 +594,14 @@
     if (removed) touchState();
   }
 
+  // The saves shown on screen: those of the open exam, in the current set mode.
+  function isShownSave(snap) { return snap.examKey === currentExam && inSetMode(snap.deckKey); }
+
   function savesList() {
     var map = loadSaves();
     return Object.keys(map)
       .map(function (slot) { return map[slot]; })
-      .filter(function (snap) { return inSetMode(snap.deckKey); })
+      .filter(isShownSave)
       .sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); });
   }
 
@@ -550,10 +639,10 @@
     touchState();
   }
 
-  // Only the saves of the set mode on screen.
+  // Only the saves on screen: other exams and the other set mode keep theirs.
   function clearAllSaves() {
     var map = loadSaves();
-    Object.keys(map).forEach(function (slot) { if (inSetMode(map[slot].deckKey)) delete map[slot]; });
+    Object.keys(map).forEach(function (slot) { if (isShownSave(map[slot])) delete map[slot]; });
     writeSaves(map);
     touchState();
   }
@@ -576,7 +665,6 @@
 
   function resumeInProgress(slot) {
     var snap = loadInProgress(slot);
-    if (snap && snap.examKey && EXAMS[snap.examKey]) setExam(snap.examKey);
     var questions = snap && DECKS[snap.deckKey] ? refreshQuestions(snap.questions, DECKS[snap.deckKey]) : null;
     if (!questions) { clearInProgress(slot); render(); return; }
     state.selectedDeck = snap.deckKey;
@@ -1135,7 +1223,9 @@
         var remoteTs = Number(remote.updated_at) || 0;
         var remoteAttempts = remote.attempts || [];
 
-        var remoteState = remote.state || {};
+        var storedState = remote.state || {};
+        // Written by an older version of the app, perhaps: see scopeByExam.
+        var remoteState = scopeByExam(storedState, filterCleared(remoteAttempts, storedState.cleared || {}));
         var local = localSyncedState();
         // No state document although this browser synced before: it was deleted after 1 month without
         // activity. Upload what is here again instead of taking it for "deleted on another device".
@@ -1174,7 +1264,7 @@
           upload = pushPending(user);
         }
         if (adopted) render(); // shows the other device's answers (and saves the run with them)
-        if (same(merged, remoteState)) return upload;
+        if (same(merged, storedState)) return upload;
         var ts = Math.max(Date.now(), remoteTs + 1);
         return upload.then(function () { return CloudApi.putState(user, merged, ts); }).then(function (res) {
           if (currentUser() !== user) return;
@@ -2063,7 +2153,7 @@
         el("h2", {
           class: "section-title",
           title: "Saves are removed automatically after 30 days (after 1 day if nothing was answered), and only the newest " +
-            SAVE_MAX_COUNT + " are kept.",
+            SAVE_MAX_COUNT + " across all exams are kept.",
         }, ["Unfinished Quizzes (" + saves.length + ")"]),
         saves.length > 1
           ? el("button", {
@@ -2078,15 +2168,13 @@
     var list = el("div", { class: "save-list" });
     saves.forEach(function (snap) {
       var deck = savedProgressDeck(snap);
-      var exam = EXAMS[snap.examKey];
       var total = snap.questions.length;
       var answered = answeredCount(snap);
       list.appendChild(
         el("div", { class: "save-row" }, [
           el("div", { class: "meta" }, [
             el("div", { class: "name" }, [
-              (Object.keys(EXAMS).length > 1 && exam.label ? exam.label + " · " : "") +
-                deck.label + runKindLabel(snap.runKind || (snap.isWrongReview ? "review" : "")),
+              deck.label + runKindLabel(snap.runKind || (snap.isWrongReview ? "review" : "")),
             ]),
             el("div", { class: "count" }, [
               answered + "/" + total + " answered · at question " + ((snap.current || 0) + 1) +
@@ -2938,6 +3026,7 @@
 
   runSavesCleanup();
   initQStats();
+  initScopedStores();
   initSyncBase();
   render();
   if (currentUser()) syncNow();

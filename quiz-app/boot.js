@@ -98,7 +98,7 @@
       window.EXAMS_SOURCE = "bundled";
       return loadScript("data.js").then(function () { writeOut(window.EXAMS); });
     })
-    .then(function () { return loadScript("app.js?v=6"); })
+    .then(function () { return loadScript("app.js?v=7"); })
     .catch(function (err) {
       document.getElementById("app").innerHTML =
         '<p class="boot-msg">Could not load the questions. Please reload the page.</p>';

@@ -413,7 +413,8 @@ footer.hint { text-align: center; color: var(--text-dim); font-size: 0.82rem; ma
 .tag.source { color: var(--text-dim); background: var(--panel-2); }
 .tag.new { background: var(--accent-fill); color: #fff; }
 
-.question-text { font-size: 1.12rem; line-height: 1.6; margin-bottom: 22px; max-width: 75ch; }
+/* As wide as the options below it: a line that ends earlier looks like a wrong line break. */
+.question-text { font-size: 1.12rem; line-height: 1.6; margin-bottom: 22px; }
 .question-text ul { margin: 4px 0 10px; padding-left: 20px; }
 .question-text li { margin: 4px 0; }
 .question-text strong { color: var(--strong); }

@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Source of the pictures shown when a link to the site is shared (1200x630).
-     Render: scripts/build_thumbnails.sh. ?page=home, ?page=personalization, ?page=intelligence or ?page=braze -->
+     Render: scripts/build_thumbnails.sh. ?page=home, ?page=personalization, ?page=intelligence, ?page=braze or ?page=together -->
 <meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=block">
 <style>
@@ -8,7 +8,7 @@
 body{width:1200px;height:630px;overflow:hidden;background:#0c0f15;color:#eceef2;font-family:"Be Vietnam Pro",sans-serif}
 section{display:none;width:1200px;height:630px;padding:0 80px}
 .home #home{display:flex;align-items:center;gap:64px}
-.personalization #personalization,.intelligence #intelligence,.braze #braze{display:flex;flex-direction:column;justify-content:center}
+.personalization #personalization,.intelligence #intelligence,.braze #braze,.together #together{display:flex;flex-direction:column;justify-content:center}
 h1{font-weight:700;letter-spacing:-.03em;line-height:1.1}
 b{color:#7ea2ff;font-weight:700}
 p{color:#a7aebb}
@@ -18,6 +18,9 @@ p{color:#a7aebb}
 .map h1{font-size:76px;margin:30px 0 10px}
 .map p{font-size:32px}
 #intelligence h1{font-size:58px}
+#together h1{font-size:62px}
+#together ol{grid-template-columns:repeat(3,1fr)}
+#together small{display:block;font-size:26px;font-weight:500;color:#a7aebb}
 ol{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;padding:0;margin-top:42px}
 li{border:2px solid var(--c);border-radius:22px;background:color-mix(in srgb,var(--c) 14%,#0c0f15);color:var(--c);padding:24px;font-size:34px;font-weight:700}
 li svg{display:block;width:76px;height:76px;margin-bottom:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -56,6 +59,15 @@ li svg{display:block;width:76px;height:76px;margin-bottom:14px;fill:none;stroke:
     <li style="--c:#e08593"><svg viewBox="0 0 24 24"><circle class="f" cx="12" cy="7.5" r="4.5"/><path class="f" d="M3.5 22c0-5 3.500-8.500 8.500-8.500s8.500 3.500 8.500 8.500z"/></svg>Understand</li>
     <li style="--c:#d0a36c"><svg viewBox="0 0 24 24"><rect x="2" y="4.500" width="20" height="15" rx="2.500"/><path d="M3 6.500l9 7 9-7"/></svg>Act</li>
     <li style="--c:#ab95e6"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.700L21 8M21 3v5h-5"/><path d="M8.500 12.500l2.500 2.500 4.500-5"/></svg>Learn</li>
+  </ol>
+</section>
+<section id="together" class="map">
+  <div class="brand"><img src="../quiz-app/icons/icon.svg" width="64" height="64" alt=""><span>Pass<b>Force</b></span></div>
+  <h1>One talks, one chooses, one counts</h1><p>How three Salesforce products work together on Data 360</p>
+  <ol>
+    <li style="--c:#82a7ff"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4.500 4v-4H4z"/><path d="M8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"/></svg>Agentforce<small>talks and acts</small></li>
+    <li style="--c:#ff8fa3"><svg viewBox="0 0 24 24"><path d="M4 4h7.500l8.500 8.500-7.500 7.500L4 11.500z"/><circle cx="8.200" cy="8.200" r="1.300"/></svg>Personalization<small>chooses</small></li>
+    <li style="--c:#f0b44c"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M8.500 16v-4M12.500 16V7M16.500 16v-6"/></svg>Intelligence<small>counts</small></li>
   </ol>
 </section>
 <script>document.body.className = new URLSearchParams(location.search).get("page") || "home";</script>

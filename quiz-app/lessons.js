@@ -29,6 +29,14 @@ window.LESSONS = [
   "description": "60 self-written questions, concepts and scenarios. Not an official exam."
  },
  {
+  "key": "together",
+  "kind": "study",
+  "title": "Agentforce, Intelligence and Personalization together",
+  "label": "Visual guide",
+  "description": "Interactive diagrams of how the three products work with each other, and where they do not.",
+  "pageUrl": "learn/together.html"
+ },
+ {
   "key": "personalization",
   "kind": "study",
   "title": "Salesforce Personalization",

@@ -7,7 +7,8 @@ The Personalization map is a ready-made page; the other maps reuse its engine (s
 turning) and bring only their own content: notes.txt, cards.txt and pages.js in a folder of their own.
 Every page also gets what ties it to the site: a link back to the start page, the site's icon, link preview,
 light/dark menu and offline support, and its look (quiz-app/base.css and learn/learn.css).
-Edit the source files, never the pages in quiz-app/learn/.
+Edit the source files, never the pages in quiz-app/learn/. The exception is learn/together.html, which is written
+by hand together with together.css and together.js, and not touched here.
 """
 import html
 import re

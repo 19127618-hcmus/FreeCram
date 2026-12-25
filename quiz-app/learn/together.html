@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- A hand-written page, not built by scripts/build_study_pages.py. Texts: English here, Vietnamese in data-vi;
+     texts of the moving parts are in together.js. Facts come from the sources at the end of the page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentforce, Intelligence and Personalization together · PassForce</title>
+<meta name="description" content="How Agentforce, Marketing Intelligence and Personalization work together, in interactive diagrams.">
+<meta name="theme-color" content="#0c0f15">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PassForce">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PassForce">
+<meta property="og:title" content="Agentforce, Intelligence and Personalization together · PassForce">
+<meta property="og:description" content="Interactive diagrams: who talks, who chooses, who counts, and what runs between them.">
+<meta property="og:image" content="https://sfexamtest.vercel.app/icons/og-together.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agentforce talks, Personalization chooses, Intelligence counts, all on Data 360">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sfexamtest.vercel.app/icons/og-together.png?v=1">
+<script src="../theme.js?v=2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../base.css?v=2">
+<link rel="stylesheet" href="together.css?v=1">
+</head>
+<body>
+<header id="top">
+  <a id="home" href="../index.html"><img src="../icons/icon.svg" alt="" width="36" height="36"><span data-vi="Tất cả bài học">All lessons</span></a>
+  <button id="lang"><span lang="en">EN</span><span lang="vi">VI</span></button>
+</header>
+<main>
+  <section id="map">
+    <div class="say">
+      <h1 data-vi="Một bên nói, một bên chọn, một bên đếm">One talks, one chooses, one counts</h1>
+      <p data-vi="Agentforce, Personalization và Marketing Intelligence là ba sản phẩm riêng, cùng làm việc quanh dữ liệu khách trong Data 360. Bấm vào một đỉnh núi hoặc một con đường.">Agentforce, Personalization and Marketing Intelligence are separate products that work around the same customer data, in Data 360. Tap a peak or a trail.</p>
+    </div>
+    <div class="land">
+      <div id="ground"><canvas aria-hidden="true"></canvas></div>
+      <div id="about" aria-live="polite"></div>
+    </div>
+    <p class="key"><span><i class="solid"></i><span data-vi="Nối trực tiếp">Direct link</span></span><span><i class="dash"></i><span data-vi="Chỉ gặp nhau qua Data 360 và con người">Meet only through Data 360 and people</span></span></p>
+  </section>
+
+  <section id="chat">
+    <div class="say">
+      <h2 data-vi="Lan hỏi mua lều cho em trai">Lan asks for a tent for her brother</h2>
+      <p data-vi="Màn hình là thứ người ta nhìn thấy. Sơ đồ mũi tên là chuyện diễn ra phía sau. Shop và con số chỉ để minh họa.">The screen is what people see. The arrows are what happens behind it. The shop and its numbers are made up.</p>
+    </div>
+    <div class="stage">
+      <figure class="phone"><figcaption></figcaption><div class="screen"></div></figure>
+      <div class="back">
+        <div class="now" aria-live="polite"></div>
+        <div class="lanes"></div>
+        <div class="ctl"><button id="prev"></button><button id="play"></button><button id="next"></button><input id="seek" type="range" min="0" value="0"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="loops">
+    <div class="say">
+      <h2 data-vi="Hai vòng lặp, hai tốc độ">Two loops, two speeds</h2>
+      <p data-vi="Vòng trong chạy trong từng cuộc trò chuyện. Vòng ngoài chạy theo tuần, và luôn có người duyệt. Cả hai cùng lấy và trả dữ liệu ở Data 360.">The inner loop runs within each conversation. The outer one takes weeks, and a person always approves. Both take from Data 360 and give back to it.</p>
+    </div>
+    <div class="spin">
+      <svg id="rings" viewBox="0 0 400 400" aria-hidden="true"></svg>
+      <div class="legend"></div>
+    </div>
+    <div class="days"><label for="day"></label><input id="day" type="range" min="1" max="28" value="14">
+      <div class="tape fast"><b></b><i></i></div><div class="tape slow"><b></b><i></i></div>
+    </div>
+  </section>
+
+  <section id="off">
+    <div class="say">
+      <h2 data-vi="Tắt bớt một bên thì sao?">What if you switch one off?</h2>
+      <p data-vi="Bấm công tắc rồi xem Lan và đội marketing mất gì.">Flip a switch and see what Lan and the marketing team lose.</p>
+    </div>
+    <div class="switches"></div>
+    <p id="verdict" aria-live="polite"></p>
+    <div class="views"><figure class="phone"><figcaption></figcaption><div class="screen"></div></figure><figure class="desk"><figcaption></figcaption><div class="screen"></div></figure></div>
+  </section>
+
+  <section id="flow">
+    <div class="say">
+      <h2 data-vi="Cái gì đi vào, cái gì đi ra">What goes in, what comes out</h2>
+      <p data-vi="Bấm vào một ô để lần theo đường đi. Kết quả có hai màu là kết quả cần hai sản phẩm.">Tap a box to follow its path. A result with two colors needs two products.</p>
+    </div>
+    <div class="river"><svg aria-hidden="true"></svg><div class="cols"></div></div>
+    <p id="path" aria-live="polite"></p>
+  </section>
+
+  <section id="proof">
+    <div class="say">
+      <h2 data-vi="Đường nào có thật, đường nào không">Which links are real</h2>
+      <p data-vi="Theo tài liệu Salesforce, đọc trong các ngày 23–25/12/2026. Chưa thử trên org.">From Salesforce documents, read between 23 and 25 December 2026. Not tested in an org.</p>
+    </div>
+    <div class="links"></div>
+    <h3 data-vi="Hai tên dễ nhầm">Two names that are easy to mix up</h3>
+    <div class="twins"></div>
+    <h3 data-vi="Mua riêng từng thứ">Each one is paid for separately</h3>
+    <div class="price"></div>
+    <h3 data-vi="Học tiếp">Go deeper</h3>
+    <p class="more"></p>
+  </section>
+</main>
+<script src="../ui.js?v=3"></script>
+<script src="together.js?v=1"></script>
+<script src="../pwa.js"></script>
+</body>
+</html>

@@ -215,8 +215,8 @@ button:is(.pics>*,.fixes>*,.box):hover{background:color-mix(in srgb,var(--c) 20%
 .chain .node{animation:m-node 6s ease-in-out infinite}.chain .node:nth-child(2){animation-delay:.9s}.chain .node:nth-child(3){animation-delay:1.8s}.chain .node:nth-child(4){animation-delay:2.7s}
 @keyframes m-node{0%,22%,100%{box-shadow:0 0 0 0 transparent}8%,14%{box-shadow:0 0 0 3px var(--c)}}
 .pic.away g,.pic.away path,.chain.away .node{animation-play-state:paused!important}
-.calm :is(.pic g,.pic path,.chain .node),.tile:not(:hover,:focus-visible) .pic :is(g,path){animation:none!important}
-.calm .m-draw path,.tile:not(:hover,:focus-visible) .m-draw path{stroke-dasharray:none}
+.calm :is(.pic g,.pic path,.chain .node),.rest :is(g,path,.node),.tile:not(:hover,:focus-visible) .pic :is(g,path){animation:none!important}
+.calm .m-draw path,.rest .m-draw path,.tile:not(:hover,:focus-visible) .m-draw path{stroke-dasharray:none}
 /* what opens behind a picture */
 .see{display:block;margin-top:10px;font-size:14px;font-weight:600;color:var(--t)}.box .see{padding-top:2px}
 .fixes>button{width:100%;text-align:left}
@@ -341,7 +341,7 @@ li>ul{margin:2px 0 4px}li.p>.x{font-weight:600}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../base.css?v=2">
 <link rel="stylesheet" href="learn.css?v=4">
-<link rel="stylesheet" href="play.css?v=2">
+<link rel="stylesheet" href="play.css?v=3">
 </head>
 <body>
 <header id="top">
@@ -4495,8 +4495,12 @@ const moveBtn = () => `<button class="mo" type="button" aria-label="${moving ? L
 document.documentElement.classList.toggle('calm', !moving);
 document.addEventListener('click', e => { const b = e.target.closest('.mo'); if (!b) return; moving = !moving; forget(); prepare(cur); document.documentElement.classList.toggle('calm', !moving); b.outerHTML = moveBtn(); document.querySelector('.v:last-child .mo')?.focus();
   try { localStorage.setItem(MOVE_KEY, moving ? 'on' : 'off'); } catch (x) { /* ignore */ } });
-const seen = new IntersectionObserver(a => a.forEach(x => x.target.classList.toggle('away', !x.isIntersecting))); // pictures out of sight stand still
-const watchPics = v => { seen.disconnect(); v.querySelectorAll('.pic,.chain').forEach(x => seen.observe(x)); };
+// Pictures out of sight stand still. One in sight plays five times, then shows its finished drawing until it is scrolled to again:
+// moving on and on would warm up a phone while its owner reads. 29.5 s: just before the fifth round fades out.
+const rests = new Map(), rested = e => { clearTimeout(rests.get(e)); rests.delete(e); };
+const seen = new IntersectionObserver(a => a.forEach(({target:e, isIntersecting:on}) => { e.classList.toggle('away', !on); rested(e);
+  if (on) rests.set(e, setTimeout(() => { rests.delete(e); e.classList.add('rest'); }, 29500)); else e.classList.remove('rest'); }));
+const watchPics = v => { seen.disconnect(); [...rests.keys()].forEach(rested); v.querySelectorAll('.pic,.chain').forEach(x => seen.observe(x)); };
 
 /* ---- the building blocks of the pages; every text is 'English|Vietnamese' ---- */
 const t = s => s.split('|')[lang === 'vi' ? 1 : 0] ?? s;
@@ -5113,6 +5117,6 @@ addEventListener('hashchange', route); route();
 </script><script src="../ui.js?v=3"></script>
 <script src="learn.js?v=4"></script>
 <script src="../pwa.js"></script>
-<script src="play.js?v=2"></script>
-<script src="personalization-play.js?v=2"></script>
+<script src="play.js?v=3"></script>
+<script src="personalization-play.js?v=3"></script>
 </body></html>

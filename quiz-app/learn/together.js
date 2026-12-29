@@ -29,14 +29,16 @@
   var NAME = { af: "Agentforce", p: "Personalization", mi: "Marketing Intelligence", d: "Data 360", lan: "Lan" };
   var SHORT = { af: "Agentforce", p: "Personalization", mi: "Intelligence", d: "Data 360", lan: "Lan" };
 
-  // Runs draw(seconds since the last frame) only while the element is on screen.
+  // Runs draw(seconds since the last frame) only while the element is on screen: at most 30 times a second, which keeps
+  // a phone cool, or at the screen's own speed for as long as draw returns true. The timer matters: Safari does the work
+  // of a whole frame for every requestAnimationFrame, even when nothing is drawn in it.
   function whileSeen(element, draw) {
-    var seen = false, last = 0, asked = 0;
+    var seen = false, last = 0, asked = 0, wait = 0;
     function frame(now) {
       asked = 0;
-      draw(Math.max(0, Math.min(0.05, (now - last) / 1000))); // the first frame can carry an earlier time
+      var fast = draw(Math.max(0, Math.min(0.05, (now - last) / 1000))); // the first frame can carry an earlier time
       last = now;
-      ask();
+      if (fast) ask(); else { clearTimeout(wait); wait = setTimeout(ask, 22); }
     }
     function ask() { if (seen && !calm.matches && !asked) asked = requestAnimationFrame(frame); }
     new IntersectionObserver(function (e) {
@@ -83,7 +85,9 @@
   var height = { af: 0.7, mi: 0.7, p: 0.7, d: 0.4 };
   var KEYS = ["af", "mi", "p", "d"];
   var GRID = 72, SPAN = 1.06, SIDE = GRID + 1, field = new Float32Array(SIDE * SIDE), owner = new Uint8Array(field.length);
-  var loops = [], paths3d = {}, settled = false;
+  var edgeOne = new Int32Array(field.length * 2), edgeTwo = new Int32Array(field.length * 2);
+  var loops = [], paths3d = {}, unseen = {}, settled = false;
+  var photo = document.createElement("canvas"), photoOf = ""; // the land without its walkers, kept while it stands still
   var turnBy = 0.7, turnTo = 0, grab = null, dragged = false; // how far the island is turned, in radians
 
   function readColors() {
@@ -117,7 +121,7 @@
   // An edge of the grid is numbered 2n (to the right of point n) or 2n + 1 (down from point n).
   function contours() {
     loops = [];
-    var one = new Int32Array(field.length * 2), two = new Int32Array(field.length * 2);
+    var one = edgeOne, two = edgeTwo;
     for (var n = 1; n <= 19; n++) {
       var level = n * 0.07, used = [];
       one.fill(-1); two.fill(-1);
@@ -197,7 +201,7 @@
   function trails() {
     Object.keys(TRAILS).forEach(function (id) {
       var tr = TRAILS[id], on = picked === id, a = along(id, 0), b = along(id, 1), pen = false;
-      var behind = paths3d[id].map(hidden);
+      var behind = unseen[id] = paths3d[id].map(hidden);
       ctx.beginPath();
       for (var j = 0; j <= 48; j++) {
         var q = along(id, j / 48);
@@ -210,6 +214,11 @@
       paint.addColorStop(0, tint[tr.a]); paint.addColorStop(1, tint[tr.b]);
       ctx.strokeStyle = paint; ctx.lineWidth = on ? 4.5 : 2.5; ctx.setLineDash(tr.dash ? [7, 9] : []); ctx.stroke();
       ctx.setLineDash([]);
+    });
+  }
+  function walkers() {
+    Object.keys(TRAILS).forEach(function (id) {
+      var tr = TRAILS[id], on = picked === id, behind = unseen[id];
       if (tr.dash) return; // nobody walks where there is no trail
       for (var i = 0; i < 6; i++) { // walkers in both directions, in the color of who sent them
         var back = i % 2, s = (clock * (on ? 0.22 : 0.1) + i / 6) % 1, p = along(id, back ? 1 - s : s);
@@ -220,8 +229,8 @@
       }
     });
   }
-  function drawLand(dt) {
-    if (!W) return;
+  function drawLand(dt) { // returns true while the land itself moves
+    if (!W) return false;
     clock += dt;
     var moved = !settled;
     KEYS.forEach(function (k) {
@@ -231,12 +240,27 @@
       moved = true;
     });
     if (!grab) turnBy = calm.matches ? turnTo : turnBy + (turnTo - turnBy) * Math.min(1, dt * 4.5);
+    if (!grab && Math.abs(turnTo - turnBy) < 0.0005) turnBy = turnTo;
     if (moved) { survey(); contours(); settled = true; }
-    look();
+    // Drawing the land takes most of the work. Once it stands still, a photo of it is enough.
+    var scene = [turnBy, W, H, canvas.width, picked, lang].concat(KEYS.map(function (k) { return tint[k]; }), tint.bg).join();
+    var same = !moved && scene === photoOf;
     ctx.clearRect(0, 0, W, H);
-    layers();
-    trails();
-    placeButtons();
+    if (same) ctx.drawImage(photo, 0, 0, W, H);
+    else {
+      look();
+      layers();
+      trails();
+      placeButtons();
+      photoOf = "";
+      if (!moved && !grab && turnBy === turnTo) {
+        photo.width = canvas.width; photo.height = canvas.height;
+        photo.getContext("2d").drawImage(canvas, 0, 0);
+        photoOf = scene;
+      }
+    }
+    walkers();
+    return !same;
   }
   function placeButtons() {
     $$("button", ground).forEach(function (b) {
@@ -301,6 +325,7 @@
     KEYS.forEach(function (k) { add(k, "peak " + k, '<span class="disc">' + ic(k) + "</span><b>" + NAME[k] + "</b>"); });
     Object.keys(TRAILS).forEach(function (k) { add(k, "trail", t(TRAILS[k].text)); });
     renderAbout();
+    photoOf = ""; // the new labels need their places
     drawLand(0);
   }
   function renderAbout() {
@@ -330,6 +355,7 @@
     ctx.setTransform(r, 0, 0, r, 0, 0);
     drawLand(0);
   }).observe(ground);
+  if (document.fonts) document.fonts.addEventListener("loadingdone", function () { photoOf = ""; if (calm.matches) drawLand(0); }); // labels change width
   new MutationObserver(function () { readColors(); drawLand(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   /* ---- Things on the screens, used by the chat and by the switches ---- */
@@ -574,7 +600,8 @@
     { r: 88, speed: 0.3, title: "The fast loop: one customer|Vòng nhanh: một khách", stops: [["af", "The customer asks, Agentforce understands|Khách hỏi, Agentforce hiểu ý"], ["p", "Personalization chooses|Personalization chọn"], ["d", "Data 360 records the reaction|Data 360 ghi lại phản ứng"]] },
     { r: 164, speed: 0.035, title: "The slow loop: the whole business|Vòng chậm: cả doanh nghiệp", stops: [["d", "Data 360 collects orders and ad costs|Data 360 gom đơn hàng và chi phí quảng cáo"], ["mi", "Intelligence compares|Intelligence so sánh"], ["af", "An agent proposes a change|Agent đề xuất thay đổi"], ["ok", "A person approves|Con người duyệt"]] },
   ];
-  var turned = [0, 0], lit = [-1, -1];
+  var turned = [0, 0], lit = [-1, -1], runners = $$("#wheel i"), wheel = 0; // wheel: how large the 400 units of the drawing are
+  new ResizeObserver(function () { wheel = $("#wheel").clientWidth / 400; turn(0); }).observe($("#wheel"));
   function polar(r, part) { var a = part * 2 * Math.PI - Math.PI / 2; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)]; }
   function renderLoops() {
     $("#rings").innerHTML = LOOPS.map(function (l, n) {
@@ -583,7 +610,7 @@
           var at = polar(l.r, i / l.stops.length);
           return '<g data-l="' + n + '" data-s="' + i + '" class="' + s[0] + '" style="color:var(--c,var(--good))"><circle class="stop" cx="' + at[0] + '" cy="' + at[1] + '" r="27"/>' +
             '<svg class="ic" x="' + (at[0] - 13) + '" y="' + (at[1] - 13) + '" width="26" height="26" viewBox="0 0 24 24">' + ICON[s[0]] + "</svg></g>";
-        }).join("") + '<circle id="run' + n + '" r="8" fill="var(--text)" stroke="var(--bg)" stroke-width="3"/>';
+        }).join("");
     }).join("");
     $(".legend").innerHTML = LOOPS.map(function (l, n) {
       return "<div><h3>" + t(l.title) + "</h3><ol>" + l.stops.map(function (s, i) {
@@ -597,8 +624,8 @@
   function turn(dt) {
     LOOPS.forEach(function (l, n) {
       turned[n] = (turned[n] + dt * l.speed) % 1;
-      var at = polar(l.r, turned[n]), run = $("#run" + n), now = Math.floor(turned[n] * l.stops.length + 0.12) % l.stops.length;
-      run.setAttribute("cx", at[0]); run.setAttribute("cy", at[1]);
+      var at = polar(l.r, turned[n]), now = Math.floor(turned[n] * l.stops.length + 0.12) % l.stops.length;
+      runners[n].style.transform = "translate(" + (at[0] * wheel).toFixed(1) + "px," + (at[1] * wheel).toFixed(1) + "px)";
       if (now === lit[n]) return;
       lit[n] = now;
       $$("li", $$(".legend ol")[n]).forEach(function (li, i) { li.classList.toggle("on", i === now); });
@@ -713,7 +740,7 @@
       var x1 = box(s[0]).right - o.left, x2 = box(s[1]).left - o.left, y1 = slot(s[0], 0), y2 = slot(s[1], 1), m = (x1 + x2) / 2;
       var product = COLUMNS[1].indexOf(s[0]) >= 0 ? s[0] : s[1];
       var d = '" d="M' + x1 + " " + y1 + "C" + m + " " + y1 + " " + m + " " + y2 + " " + x2 + " " + y2 + '"/>', lit = hit[i] ? "on" : "";
-      return '<path class="' + lit + '" stroke="var(--' + product + ')" stroke-width="' + thick + d + '<path class="drops ' + lit + '" style="animation-delay:-' + i * 0.37 + 's' + d;
+      return '<path class="' + lit + '" stroke="var(--' + product + ')" stroke-width="' + thick + d + '<path class="drops ' + lit + d;
     }).join("");
     markSums();
     river.classList.toggle("pick", !!chosen);
@@ -721,6 +748,7 @@
       b.classList.toggle("on", !!hit[b.dataset.k]);
       b.setAttribute("aria-pressed", String(b.dataset.k === chosen));
     });
+    flowOn(0);
     $("#path").textContent = chosen ? t(BOX[chosen][1]) : t("All of this passes through Data 360 where it is customer data. The width of a stream has no meaning.|Phần nào là dữ liệu khách thì đều đi qua Data 360. Độ dày của dòng chảy không mang ý nghĩa gì.");
   }
   river.onclick = function (e) {
@@ -729,6 +757,15 @@
     drawRiver();
   };
   new ResizeObserver(drawRiver).observe(river);
+  var flowed = 0;
+  function flowOn(dt) { // not a CSS animation: that one runs at full speed, also when the river is far off the screen
+    flowed = (flowed + dt * 21) % 34.1; // one gap between two drops
+    $$(".drops", river).forEach(function (p, i) { p.style.strokeDashoffset = -((flowed + i * 7.9) % 34.1).toFixed(1); });
+  }
+  // The dots of someone typing stop when the chat is scrolled away.
+  new IntersectionObserver(function (list) {
+    list.forEach(function (x) { x.target.classList.toggle("away", !x.isIntersecting); });
+  }).observe($("#chat .screen"));
 
   /* ---- 8. Who does it? ---- */
   var CREW = ["af", "p", "mi", "man"];
@@ -922,4 +959,5 @@
   render();
   whileSeen(ground, drawLand);
   whileSeen($("#rings"), turn);
+  whileSeen(river, flowOn);
 })();

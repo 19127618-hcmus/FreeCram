@@ -19,6 +19,8 @@
     ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
     tent: '<path d="M12 4.500L2.500 19.500h19zM12 11l-3.500 8.500M12 11l3.500 8.500"/>',
     pack: '<path d="M6 10a6 6 0 0 1 12 0v10.500H6zM9.500 4.500a2.500 2.500 0 0 1 5 0M9 14h6v6.500M9 14v6.500M9.500 9.500h5"/>',
+    coat: '<path d="M9 4.500a3 3 0 0 1 6 0l5 4-2 4-1.500-1v9h-9v-9l-1.500 1-2-4zM12 7.500v13"/>',
+    stove: '<path d="M4 11h16v8.500H4zM7 11V8.500h10V11"/><circle cx="12" cy="15.200" r="2"/><path d="M10 5.500c0-1.500 2-1.500 2-3M14 5.500c0-1 1-1.200 1-2.200"/>',
     lamp: '<path d="M9 6h6l1.500 12h-9zM8 21h8M10 6a2 2 0 0 1 4 0"/>',
     prev: '<path d="M14.500 6l-6 6 6 6"/>', next: '<path d="M9.500 6l6 6-6 6"/>',
     play: '<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>', pause: '<path d="M9 6v12M15 6v12"/>',
@@ -32,7 +34,7 @@
     var seen = false, last = 0, asked = 0;
     function frame(now) {
       asked = 0;
-      draw(Math.min(0.05, (now - last) / 1000));
+      draw(Math.max(0, Math.min(0.05, (now - last) / 1000))); // the first frame can carry an earlier time
       last = now;
       ask();
     }
@@ -46,12 +48,13 @@
     calm.addEventListener("change", ask);
   }
 
-  /* ---- 1. The land: Data 360 is the ground, each product a peak, each link a trail ---- */
-  var PEAKS = { af: [0.5, 0.15], mi: [0.18, 0.66], p: [0.82, 0.66], d: [0.5, 0.52] };
+  /* ---- 1. The land: Data 360 is the ground, each product a peak, each link a trail. Drag to turn it ---- */
+  // Places on the round island: the center is 0, 0 and the shore is about 1 away.
+  var PEAKS = { af: [0, -0.62], mi: [-0.537, 0.31], p: [0.537, 0.31], d: [0, 0] };
   var TRAILS = {
-    "af-p": { a: "af", b: "p", bend: [0.8, 0.25], chip: [0.76, 0.37], text: "Asks, gets a choice|Hỏi, nhận gợi ý" },
-    "mi-af": { a: "mi", b: "af", bend: [0.2, 0.25], chip: [0.24, 0.37], text: "Finds, proposes|Phát hiện, đề xuất" },
-    "mi-p": { a: "mi", b: "p", bend: [0.5, 1.12], chip: [0.5, 0.89], text: "No direct link|Không nối trực tiếp", dash: true },
+    "af-p": { a: "af", b: "p", bend: [1.12, -0.645], text: "Asks, gets a choice|Hỏi, nhận gợi ý" },
+    "mi-af": { a: "mi", b: "af", bend: [-1.12, -0.645], text: "Finds, proposes|Phát hiện, đề xuất" },
+    "mi-p": { a: "mi", b: "p", bend: [0, 1.29], text: "No direct link|Không nối trực tiếp", dash: true },
   };
   var ABOUT = {
     af: ["Agentforce talks and acts|Agentforce nói chuyện và làm việc", "It understands what someone asks, then does something: answers, looks things up, drafts, proposes.|Nó hiểu người ta đang nhờ gì rồi bắt tay làm: trả lời, tra cứu, soạn nháp, đề xuất.",
@@ -78,77 +81,139 @@
   var ground = $("#ground"), canvas = $("canvas", ground), ctx = canvas.getContext("2d");
   var picked = "af-p", W = 0, H = 0, clock = 0, tint = {};
   var height = { af: 0.7, mi: 0.7, p: 0.7, d: 0.4 };
-  var COLS = 84, ROWS = 56, field = new Float32Array((COLS + 1) * (ROWS + 1)), owner = new Uint8Array(field.length);
   var KEYS = ["af", "mi", "p", "d"];
+  var GRID = 72, SPAN = 1.06, SIDE = GRID + 1, field = new Float32Array(SIDE * SIDE), owner = new Uint8Array(field.length);
+  var loops = [], paths3d = {}, settled = false;
+  var turnBy = 0.7, turnTo = 0, grab = null, dragged = false; // how far the island is turned, in radians
 
   function readColors() {
     var css = getComputedStyle(document.documentElement);
     KEYS.concat("bg").forEach(function (k) { tint[k] = css.getPropertyValue("--" + k).trim(); });
   }
   function wanted(k) {
-    if (picked === k) return 1.25;
+    if (picked === k) return k === "d" ? 0.7 : 1.25; // a higher middle would cover the peak behind it
     return picked.split("-").indexOf(k) >= 0 ? 1.0 : k === "d" ? 0.42 : 0.62;
   }
-  function shore(x) { return 1 - Math.exp(-x * x / 0.006); }
-  function survey() { // the height of the ground on a grid, and which peak is nearest
-    for (var y = 0; y <= ROWS; y++) for (var x = 0; x <= COLS; x++) {
-      var u = x / COLS, v = y / ROWS, sum = 0, best = 0, who = 3;
+  function survey() { // the height of the round island on a grid, and which peak is nearest
+    for (var y = 0; y < SIDE; y++) for (var x = 0; x < SIDE; x++) {
+      var u = (x / GRID * 2 - 1) * SPAN, v = (y / GRID * 2 - 1) * SPAN, sum = 0.12, best = 0, who = 3;
       for (var i = 0; i < 4; i++) {
-        var at = PEAKS[KEYS[i]], dx = (u - at[0]) * 1.15, dy = v - at[1];
-        var h = height[KEYS[i]] * Math.exp(-(dx * dx + dy * dy) / 0.034);
+        var at = PEAKS[KEYS[i]], dx = u - at[0], dy = v - at[1], h = height[KEYS[i]] * Math.exp(-(dx * dx + dy * dy) / 0.082);
         sum += h;
         if (h > best) { best = h; who = i; }
       }
-      var edge = shore(u) * shore(1 - u) * shore(v) * shore(1 - v); // the lines close before the edge
-      sum += 0.07 * Math.sin(u * 13 + 1.7 * Math.sin(v * 7)) + 0.06 * Math.cos(v * 11 + 2 * Math.sin(u * 6)) + 0.1;
-      field[y * (COLS + 1) + x] = sum * edge;
-      owner[y * (COLS + 1) + x] = who;
+      sum += 0.06 * Math.sin(u * 7 + 1.7 * Math.sin(v * 4)) + 0.05 * Math.cos(v * 6 + 2 * Math.sin(u * 3));
+      var in_ = 1 - Math.sqrt(u * u + v * v) * (1 + 0.05 * Math.sin(3 * Math.atan2(v, u) + 1));
+      field[y * SIDE + x] = in_ > 0 ? sum * (1 - Math.exp(-in_ * in_ / 0.012)) : 0;
+      owner[y * SIDE + x] = who;
     }
   }
-  function contours() { // marching squares
-    var sx = W / COLS, sy = H / ROWS, w = COLS + 1;
-    for (var n = 1; n <= 13; n++) {
-      var level = n * 0.095;
-      var paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
-      for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
-        var i = y * w + x, a = field[i] - level, b = field[i + 1] - level, c = field[i + w + 1] - level, d = field[i + w] - level;
-        var pts = [];
-        if (a * b < 0) pts.push(x + a / (a - b), y);
-        if (b * c < 0) pts.push(x + 1, y + b / (b - c));
-        if (d * c < 0) pts.push(x + d / (d - c), y + 1);
-        if (a * d < 0) pts.push(x, y + a / (a - d));
-        for (var k = 0; k + 3 < pts.length; k += 4) {
-          paths[owner[i]].moveTo(pts[k] * sx, pts[k + 1] * sy);
-          paths[owner[i]].lineTo(pts[k + 2] * sx, pts[k + 3] * sy);
-        }
+  function heightAt(u, v) {
+    var x = Math.max(0, Math.min(GRID - 0.001, (u / SPAN + 1) / 2 * GRID)), y = Math.max(0, Math.min(GRID - 0.001, (v / SPAN + 1) / 2 * GRID));
+    var i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, n = j * SIDE + i;
+    return (field[n] * (1 - a) + field[n + 1] * a) * (1 - b) + (field[n + SIDE] * (1 - a) + field[n + SIDE + 1] * a) * b;
+  }
+  // Marching squares, with the pieces joined into closed loops, so that each layer can be filled.
+  // An edge of the grid is numbered 2n (to the right of point n) or 2n + 1 (down from point n).
+  function contours() {
+    loops = [];
+    var one = new Int32Array(field.length * 2), two = new Int32Array(field.length * 2);
+    for (var n = 1; n <= 19; n++) {
+      var level = n * 0.07, used = [];
+      one.fill(-1); two.fill(-1);
+      var join = function (p, q) {
+        if (one[p] < 0) { one[p] = q; used.push(p); } else two[p] = q;
+        if (one[q] < 0) { one[q] = p; used.push(q); } else two[q] = p;
+      };
+      for (var y = 0; y < GRID; y++) for (var x = 0; x < GRID; x++) {
+        var i = y * SIDE + x, a = field[i] > level, b = field[i + 1] > level, c = field[i + SIDE + 1] > level, d = field[i + SIDE] > level;
+        if (a === b && b === c && c === d) continue;
+        var cut = [];
+        if (a !== b) cut.push(2 * i);
+        if (b !== c) cut.push(2 * (i + 1) + 1);
+        if (c !== d) cut.push(2 * (i + SIDE));
+        if (d !== a) cut.push(2 * i + 1);
+        for (var k = 0; k + 1 < cut.length; k += 2) join(cut[k], cut[k + 1]);
       }
-      paths.forEach(function (path, who) {
-        ctx.strokeStyle = n < 4 ? tint.d : tint[KEYS[who]];
-        ctx.globalAlpha = n < 4 ? 0.3 : Math.min(0.75, 0.22 + n * 0.045);
-        ctx.lineWidth = n % 4 === 0 ? 1.7 : 1;
-        ctx.stroke(path);
+      used.forEach(function (start) {
+        if (one[start] < 0) return;
+        var pts = [], at = start, whose = -1;
+        while (at >= 0 && one[at] >= 0) {
+          var g = at >> 1, far = at & 1 ? g + SIDE : g + 1, s = (level - field[g]) / (field[far] - field[g]);
+          pts.push(((g % SIDE + (at & 1 ? 0 : s)) / GRID * 2 - 1) * SPAN, ((Math.floor(g / SIDE) + (at & 1 ? s : 0)) / GRID * 2 - 1) * SPAN);
+          whose = whose < 0 || whose === owner[g] ? owner[g] : 3; // a line around two peaks belongs to the ground
+          var to = one[one[at]] >= 0 ? one[at] : two[at];
+          one[at] = -1;
+          at = to;
+        }
+        loops.push({ level: level, n: n, who: whose, pts: pts });
       });
     }
-    ctx.globalAlpha = 1;
+    Object.keys(TRAILS).forEach(function (id) {
+      var tr = TRAILS[id], a = PEAKS[tr.a], b = PEAKS[tr.b], c = tr.bend, line = [];
+      for (var i = 0; i <= 48; i++) {
+        var s = i / 48, r = 1 - s, u = r * r * a[0] + 2 * r * s * c[0] + s * s * b[0], v = r * r * a[1] + 2 * r * s * c[1] + s * s * b[1];
+        line.push([u, v, heightAt(u, v) + 0.03]);
+      }
+      paths3d[id] = line;
+    });
   }
-  function along(tr, s) {
-    var a = PEAKS[tr.a], b = PEAKS[tr.b], c = tr.bend, r = 1 - s;
-    return [(r * r * a[0] + 2 * r * s * c[0] + s * s * b[0]) * W, (r * r * a[1] + 2 * r * s * c[1] + s * s * b[1]) * H];
+  var view = {};
+  function look() {
+    view.s = Math.min(W / 2, H * 0.74);
+    view.tilt = Math.max(0.6, Math.min(0.9, (H / 2 - 25) / view.s));
+    view.cos = Math.cos(turnBy); view.sin = Math.sin(turnBy);
+  }
+  function screen(u, v, z) {
+    return [W / 2 + (u * view.cos - v * view.sin) * view.s, H * 0.56 + (u * view.sin + v * view.cos) * view.s * view.tilt - z * view.s * 0.36];
+  }
+  function along(id, s) {
+    var line = paths3d[id], i = Math.min(47, Math.floor(s * 48)), f = s * 48 - i, a = line[i], b = line[i + 1];
+    return screen(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f);
+  }
+  function hidden(at) { // is there higher ground between this point and the eye?
+    for (var far = 0.05; far < 0.7; far += 0.05) {
+      if (heightAt(at[0] + view.sin * far, at[1] + view.cos * far) > at[2] + 0.04 + far * view.tilt / 0.36) return true;
+    }
+    return false;
+  }
+  function layers() {
+    loops.forEach(function (l) {
+      ctx.beginPath();
+      for (var i = 0; i < l.pts.length; i += 2) {
+        var at = screen(l.pts[i], l.pts[i + 1], l.level);
+        if (i) ctx.lineTo(at[0], at[1]); else ctx.moveTo(at[0], at[1]);
+      }
+      ctx.closePath();
+      ctx.globalAlpha = 0.86; ctx.fillStyle = tint.bg; ctx.fill();
+      ctx.fillStyle = ctx.strokeStyle = tint[KEYS[l.who]];
+      ctx.globalAlpha = l.who === 3 ? 0.025 : 0.05; ctx.fill();
+      ctx.globalAlpha = l.who === 3 ? 0.42 : Math.min(0.95, 0.3 + l.n * 0.045);
+      ctx.lineWidth = l.n % 4 === 0 ? 1.8 : 1.1;
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
   }
   function trails() {
     Object.keys(TRAILS).forEach(function (id) {
-      var tr = TRAILS[id], on = picked === id, a = along(tr, 0), b = along(tr, 1);
+      var tr = TRAILS[id], on = picked === id, a = along(id, 0), b = along(id, 1), pen = false;
+      var behind = paths3d[id].map(hidden);
       ctx.beginPath();
-      ctx.moveTo(a[0], a[1]);
-      ctx.quadraticCurveTo(tr.bend[0] * W, tr.bend[1] * H, b[0], b[1]);
-      ctx.strokeStyle = tint.bg; ctx.lineWidth = 12; ctx.setLineDash([]); ctx.stroke();
+      for (var j = 0; j <= 48; j++) {
+        var q = along(id, j / 48);
+        if (pen && !behind[j]) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]);
+        pen = !behind[j];
+      }
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = tint.bg; ctx.lineWidth = 9; ctx.setLineDash([]); ctx.stroke();
       var paint = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
       paint.addColorStop(0, tint[tr.a]); paint.addColorStop(1, tint[tr.b]);
       ctx.strokeStyle = paint; ctx.lineWidth = on ? 4.5 : 2.5; ctx.setLineDash(tr.dash ? [7, 9] : []); ctx.stroke();
       ctx.setLineDash([]);
       if (tr.dash) return; // nobody walks where there is no trail
       for (var i = 0; i < 6; i++) { // walkers in both directions, in the color of who sent them
-        var back = i % 2, s = (clock * (on ? 0.22 : 0.1) + i / 6) % 1, p = along(tr, back ? 1 - s : s);
+        var back = i % 2, s = (clock * (on ? 0.22 : 0.1) + i / 6) % 1, p = along(id, back ? 1 - s : s);
+        if (behind[Math.round((back ? 1 - s : s) * 48)]) continue;
         ctx.beginPath(); ctx.arc(p[0], p[1], on ? 6 : 4, 0, 7);
         ctx.fillStyle = tint[back ? tr.b : tr.a]; ctx.fill();
         ctx.lineWidth = 2; ctx.strokeStyle = tint.bg; ctx.stroke();
@@ -158,32 +223,85 @@
   function drawLand(dt) {
     if (!W) return;
     clock += dt;
+    var moved = !settled;
     KEYS.forEach(function (k) {
-      height[k] = dt ? height[k] + (wanted(k) - height[k]) * Math.min(1, dt * 5) : calm.matches ? wanted(k) : height[k];
+      var gap = wanted(k) - height[k];
+      if (Math.abs(gap) < 0.002 || (!dt && !calm.matches)) return;
+      height[k] = calm.matches ? wanted(k) : height[k] + gap * Math.min(1, dt * 5);
+      moved = true;
     });
-    survey();
+    if (!grab) turnBy = calm.matches ? turnTo : turnBy + (turnTo - turnBy) * Math.min(1, dt * 4.5);
+    if (moved) { survey(); contours(); settled = true; }
+    look();
     ctx.clearRect(0, 0, W, H);
-    contours();
+    layers();
     trails();
+    placeButtons();
   }
-  function place(element, at) { element.style.left = at[0] * 100 + "%"; element.style.top = at[1] * 100 + "%"; }
+  function placeButtons() {
+    $$("button", ground).forEach(function (b) {
+      var id = b.dataset.id, at, half = b.offsetWidth / 2;
+      if (TRAILS[id]) { // on a side trail the label moves up to the far peak, clear of the near one
+        var a = along(id, 0)[1], z = along(id, 1)[1];
+        at = along(id, 0.5 + 0.17 * Math.max(-1, Math.min(1, (a - z) / (view.s * 0.3))));
+      }
+      else at = screen(PEAKS[id][0], PEAKS[id][1], heightAt(PEAKS[id][0], PEAKS[id][1]));
+      var x = Math.max(half, Math.min(W - half, at[0]));
+      b.style.transform = "translate(" + x.toFixed(1) + "px," + at[1].toFixed(1) + "px) translate(-50%,-50%)";
+      b.style.zIndex = Math.round(at[1]);
+    });
+  }
+  // The picked trail comes to the front; a picked peak comes to the front right, next to its text.
+  function face(id) {
+    if (id === "d") return;
+    var goal = TRAILS[id] ? Math.PI / 2 - Math.atan2(TRAILS[id].bend[1], TRAILS[id].bend[0]) : Math.PI / 6 - Math.atan2(PEAKS[id][1], PEAKS[id][0]);
+    turnTo = goal + Math.round((turnBy - goal) / (2 * Math.PI)) * 2 * Math.PI; // the short way round
+  }
+  ground.addEventListener("pointerdown", function (e) {
+    dragged = false;
+    if (e.button === 0) grab = { id: e.pointerId, x: e.clientX, from: turnBy, last: e.clientX, time: e.timeStamp, speed: 0 };
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!grab || e.pointerId !== grab.id) return;
+    if (!dragged && Math.abs(e.clientX - grab.x) < 7) return;
+    dragged = true;
+    ground.classList.add("held");
+    grab.speed = (e.clientX - grab.last) / Math.max(1, e.timeStamp - grab.time);
+    grab.last = e.clientX; grab.time = e.timeStamp;
+    turnBy = grab.from - (e.clientX - grab.x) / (view.s * 0.8);
+    if (calm.matches) drawLand(0);
+  });
+  function letGo(e) {
+    if (!grab || e.pointerId !== grab.id) return;
+    var throwBy = dragged ? -grab.speed * 160 / view.s : 0;
+    grab = null;
+    ground.classList.remove("held");
+    if (!dragged) return;
+    setTimeout(function () { dragged = false; }, 0); // after the click that ends the drag
+    var best = Object.keys(TRAILS).map(function (id) { // the trail nearest to the front is picked
+      var way = Math.atan2(TRAILS[id].bend[1], TRAILS[id].bend[0]) + turnBy + throwBy - Math.PI / 2;
+      return [Math.abs(Math.atan2(Math.sin(way), Math.cos(way))), id];
+    }).sort(function (a, b) { return a[0] - b[0]; })[0][1];
+    pick(best);
+  }
+  window.addEventListener("pointerup", letGo);
+  window.addEventListener("pointercancel", letGo);
+
   function renderLand() {
     $$("button", ground).forEach(function (b) { b.remove(); });
-    function add(id, cls, html, at) {
+    function add(id, cls, html) {
       var b = document.createElement("button");
       b.className = cls + (picked === id ? " on" : "");
       b.innerHTML = html;
       b.dataset.id = id;
       b.setAttribute("aria-pressed", String(picked === id));
-      place(b, at);
-      b.onclick = function () { pick(id); };
+      b.onclick = function () { if (!dragged) pick(id); dragged = false; };
       ground.appendChild(b);
     }
-    ["af", "mi", "p", "d"].forEach(function (k) {
-      add(k, "peak " + k, '<span class="disc">' + ic(k) + "</span><b>" + NAME[k] + "</b>", PEAKS[k]);
-    });
-    Object.keys(TRAILS).forEach(function (k) { add(k, "trail", t(TRAILS[k].text), TRAILS[k].chip); });
+    KEYS.forEach(function (k) { add(k, "peak " + k, '<span class="disc">' + ic(k) + "</span><b>" + NAME[k] + "</b>"); });
+    Object.keys(TRAILS).forEach(function (k) { add(k, "trail", t(TRAILS[k].text)); });
     renderAbout();
+    drawLand(0);
   }
   function renderAbout() {
     var a = ABOUT[picked];
@@ -193,6 +311,7 @@
   }
   function pick(id) {
     picked = id;
+    face(id);
     $$("button", ground).forEach(function (b) {
       var on = b.dataset.id === id;
       b.classList.toggle("on", on);
@@ -201,6 +320,8 @@
     renderAbout();
     if (calm.matches) drawLand(0);
   }
+  face(picked);
+  turnBy = turnTo - 0.9; // it turns into place when the page opens
   new ResizeObserver(function () {
     W = ground.clientWidth; H = ground.clientHeight;
     var r = Math.min(2, window.devicePixelRatio || 1);
@@ -236,20 +357,20 @@
   /* ---- 2. One chat, seen from the front and from behind ---- */
   var LANES = ["lan", "af", "p", "d", "mi"];
   var STEPS = [
-    ["lan", "d", "Before the chat|Trước khi chat", "Lan looks at backpacks|Lan xem balo", "The website sends each view to Data 360. Her record now says: likes backpacks.|Website gửi từng lượt xem về Data 360. Hồ sơ của Lan giờ ghi: thích balo."],
-    ["lan", "af", "In the chat|Trong lúc chat", "Lan asks for something else|Lan hỏi một món khác", "She opens the chat and asks for a tent, as a gift.|Lan mở khung chat, hỏi mua lều để tặng."],
-    ["af", "af", "In the chat|Trong lúc chat", "Agentforce picks out what matters|Agentforce lọc ra ý chính", "From her sentence it takes: tent, four people, a gift for someone else.|Từ câu của Lan, nó rút ra: lều, bốn người, mua tặng người khác."],
-    ["af", "p", "In the chat|Trong lúc chat", "It asks Personalization|Nó hỏi Personalization", "It passes on that intent and Lan’s customer code. It does not guess who she is.|Nó gửi kèm ý định đó và mã khách của Lan. Nó không đoán Lan là ai."],
-    ["p", "d", "In the chat|Trong lúc chat", "Personalization looks things up|Personalization tra dữ liệu", "It reads Lan’s record and the product list from Data 360.|Nó đọc hồ sơ của Lan và danh sách sản phẩm trong Data 360."],
-    ["p", "af", "In the chat|Trong lúc chat", "It sends back three tents|Nó trả về ba chiếc lều", "Lan likes backpacks, but this is a gift. What she says now counts more than her history.|Lan thích balo, nhưng lần này là mua tặng. Lời Lan nói lúc này được ưu tiên hơn lịch sử."],
-    ["af", "lan", "In the chat|Trong lúc chat", "Agentforce answers with product cards|Agentforce trả lời kèm thẻ sản phẩm", "Lan sees one short reply. She does not notice that two products worked on it.|Lan chỉ thấy một câu trả lời ngắn, không hề biết có hai sản phẩm cùng làm."],
-    ["lan", "d", "In the chat|Trong lúc chat", "Lan puts one in the cart|Lan bỏ một chiếc vào giỏ", "This goes back to Data 360, so the next choice starts from fresher data.|Việc này được ghi lại vào Data 360, nên lần chọn sau dựa trên dữ liệu mới hơn."],
-    ["d", "mi", "Later that week|Cuối tuần đó", "Intelligence joins orders and ad costs|Intelligence nối đơn hàng với chi phí quảng cáo", "Not only Lan’s order, but everyone’s. Ad B turns out to cost twice as much for each order.|Không chỉ đơn của Lan mà của mọi khách. Hóa ra quảng cáo B tốn gấp đôi cho mỗi đơn."],
-    ["mi", "af", "Later that week|Cuối tuần đó", "An agent proposes a change, a person decides|Agent đề xuất, con người quyết định", "Budget Reallocation (Beta) suggests moving money to ad A. Nothing moves until someone approves.|Budget Reallocation (Beta) gợi ý chuyển tiền sang quảng cáo A. Chưa ai duyệt thì chưa có gì thay đổi."],
+    ["lan", "d", "Before the chat|Trước khi chat", "Lan looks at backpacks|Lan xem balo", "The website sends each view to Data 360. Her record now says: likes backpacks.|Website gửi từng lượt xem về Data 360. Hồ sơ của Lan giờ ghi: thích balo.", "Seen: backpacks|Đã xem: balo"],
+    ["lan", "af", "In the chat|Trong lúc chat", "Lan asks for something else|Lan hỏi một món khác", "She opens the chat and asks for a tent, as a gift.|Lan mở khung chat, hỏi mua lều để tặng.", "“A tent for my brother”|“Lều cho em trai”"],
+    ["af", "af", "In the chat|Trong lúc chat", "Agentforce picks out what matters|Agentforce lọc ra ý chính", "From her sentence it takes: tent, four people, a gift for someone else.|Từ câu của Lan, nó rút ra: lều, bốn người, mua tặng người khác.", "Tent, 4 people, gift|Lều, 4 người, quà tặng"],
+    ["af", "p", "In the chat|Trong lúc chat", "It asks Personalization|Nó hỏi Personalization", "It passes on that intent and Lan’s customer code. It does not guess who she is.|Nó gửi kèm ý định đó và mã khách của Lan. Nó không đoán Lan là ai.", "Lan’s code + intent|Mã của Lan + ý định"],
+    ["p", "d", "In the chat|Trong lúc chat", "Personalization looks things up|Personalization tra dữ liệu", "It reads Lan’s record and the product list from Data 360.|Nó đọc hồ sơ của Lan và danh sách sản phẩm trong Data 360.", "Record + products|Hồ sơ + sản phẩm"],
+    ["p", "af", "In the chat|Trong lúc chat", "It sends back three tents|Nó trả về ba chiếc lều", "Lan likes backpacks, but this is a gift. What she says now counts more than her history.|Lan thích balo, nhưng lần này là mua tặng. Lời Lan nói lúc này được ưu tiên hơn lịch sử.", "3 tents|3 chiếc lều"],
+    ["af", "lan", "In the chat|Trong lúc chat", "Agentforce answers with product cards|Agentforce trả lời kèm thẻ sản phẩm", "Lan sees one short reply. She does not notice that two products worked on it.|Lan chỉ thấy một câu trả lời ngắn, không hề biết có hai sản phẩm cùng làm.", "Reply + 3 cards|Trả lời + 3 thẻ"],
+    ["lan", "d", "In the chat|Trong lúc chat", "Lan puts one in the cart|Lan bỏ một chiếc vào giỏ", "This goes back to Data 360, so the next choice starts from fresher data.|Việc này được ghi lại vào Data 360, nên lần chọn sau dựa trên dữ liệu mới hơn.", "In cart: 4-person tent|Vào giỏ: lều 4 người"],
+    ["d", "mi", "Later that week|Cuối tuần đó", "Intelligence joins orders and ad costs|Intelligence nối đơn hàng với chi phí quảng cáo", "Not only Lan’s order, but everyone’s. Ad B turns out to cost twice as much for each order.|Không chỉ đơn của Lan mà của mọi khách. Hóa ra quảng cáo B tốn gấp đôi cho mỗi đơn.", "Orders + ad costs|Đơn + tiền quảng cáo"],
+    ["mi", "af", "Later that week|Cuối tuần đó", "An agent proposes a change, a person decides|Agent đề xuất, con người quyết định", "Budget Reallocation (Beta) suggests moving money to ad A. Nothing moves until someone approves.|Budget Reallocation (Beta) gợi ý chuyển tiền sang quảng cáo A. Chưa ai duyệt thì chưa có gì thay đổi.", "Move money to A?|Chuyển tiền sang A?"],
   ];
-  var step = 0, timer = 0;
+  var step = 0, timer = 0; // the last text of a step is what travels along its arrow
   function drawStep() {
-    var s = STEPS[step], w = $(".lanes").clientWidth, h = w <= 528 ? 240 : 330, gap = (h - 24) / STEPS.length;
+    var s = STEPS[step], w = $(".lanes").clientWidth, h = w <= 528 ? 240 : 330, gap = (h - 50) / STEPS.length;
     var X = function (k) { return (LANES.indexOf(k) + 0.5) * w / 5; };
     $(".now").innerHTML = "<span>" + t(s[2]) + "</span><b>" + t(s[3]) + "</b><p>" + t(s[4]) + "</p>";
     var svg = LANES.map(function (k) { return '<line class="pole" x1="' + X(k) + '" x2="' + X(k) + '" y1="4" y2="' + h + '"/>'; }).join("");
@@ -262,7 +383,12 @@
     }
     $(".lanes").innerHTML = '<div class="heads">' + LANES.map(function (k) {
       return '<div class="' + k + (s[0] === k || s[1] === k ? " on" : "") + '">' + ic(k) + "<span>" + SHORT[k] + "</span></div>";
-    }).join("") + '</div><svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-hidden="true">' + svg + "</svg>";
+    }).join("") + '</div><svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-hidden="true">' + svg + "</svg>" +
+      '<span class="load ' + s[0] + '">' + t(s[5]) + "</span>";
+    var load = $(".load"), half = load.offsetWidth / 2, from = X(s[0]), rest = Math.max(half, Math.min(w - half, (from + X(s[1])) / 2));
+    load.style.left = rest + "px";
+    load.style.top = $(".heads").offsetHeight + 18 + step * gap + 9 + "px";
+    load.style.setProperty("--from", from - rest + "px");
     $("#seek").value = step;
     $("#prev").disabled = step === 0;
     $("#next").disabled = step === STEPS.length - 1;
@@ -304,7 +430,143 @@
     if (w !== lanesWidth) { lanesWidth = w; drawStep(); }
   }).observe($(".lanes"));
 
-  /* ---- 3. Two loops ---- */
+  /* ---- 3. The shelf: be Lan, or someone else, and see what Personalization would pick ---- */
+  // Points are made up: history (or best sellers for a new visitor) up to 40, words up to 60.
+  // Once the customer says something, history counts for less.
+  var ITEMS = [["tent4", "tent", "4-person tent|Lều 4 người"], ["tent1", "tent", "Solo tent|Lều 1 người"], ["packT", "pack", "Trail pack|Balo leo núi"],
+    ["packC", "pack", "City pack|Balo đi phố"], ["coat", "coat", "Rain jacket|Áo mưa"], ["lamp", "lamp", "Camping lamp|Đèn cắm trại"], ["stove", "stove", "Small stove|Bếp nhỏ"]];
+  var WHO = [
+    ["Lan", "looked at backpacks all week|cả tuần xem balo", { packT: 40, packC: 34, coat: 14, tent1: 10, lamp: 8, stove: 6, tent4: 4 }],
+    ["Minh", "camps with the family|hay cắm trại cùng gia đình", { tent4: 38, stove: 32, lamp: 30, coat: 14, packT: 10, packC: 4, tent1: 6 }],
+    ["A new visitor|Khách mới", "no history yet|chưa có lịch sử", { lamp: 24, packC: 20, tent1: 17, packT: 13, coat: 11, tent4: 9, stove: 7 }],
+  ];
+  var SAYS = [
+    ["Says nothing|Không nói gì", [], {}],
+    ["“A tent for my brother, a family of four”|“Lều cho em trai mình, nhà bốn người”", ["tent|lều", "4 people|4 người", "a gift|quà tặng"], { tent4: 60, tent1: 30, lamp: 18, stove: 20 }],
+    ["“I hike alone and it may rain”|“Mình leo núi một mình, có thể mưa”", ["hiking|leo núi", "alone|một mình", "rain|trời mưa"], { coat: 60, tent1: 46, packT: 44, lamp: 10, stove: 12 }],
+    ["“Something small for a friend”|“Món gì nho nhỏ tặng bạn”", ["small|nhỏ gọn", "a gift|quà tặng"], { lamp: 56, stove: 50, coat: 14, packC: 16 }],
+  ];
+  var who = 0, says = 0, gone = {};
+  function options(name, list, now) {
+    return list.map(function (x, i) {
+      return '<label><input type="radio" name="' + name + '" value="' + i + '"' + (i === now ? " checked" : "") + "><span>" + (name === "who" ? "<b>" + t(x[0]) + "</b> " + t(x[1]) : t(x[0])) + "</span></label>";
+    }).join("");
+  }
+  function renderShelf() {
+    $("#who").innerHTML = "<legend>" + t("Who is in the shop?|Ai đang ở trong shop?") + "</legend>" + options("who", WHO, who);
+    $("#says").innerHTML = "<legend>" + t("What do they say right now?|Lúc này khách nói gì?") + "</legend>" + options("says", SAYS, says);
+    $(".rank").innerHTML = ITEMS.map(function (x) {
+      return '<button data-k="' + x[0] + '">' + ic(x[1]) + "<b>" + t(x[2]) + '</b><span class="score"><i class="old"></i><i class="new"></i></span><em></em></button>';
+    }).join("");
+    rankShelf();
+  }
+  function rankShelf() {
+    var said = SAYS[says][2], talk = says > 0, old = {};
+    ITEMS.forEach(function (x) { old[x[0]] = WHO[who][2][x[0]] * (talk ? 0.4 : 1); });
+    var order = ITEMS.map(function (x) { return x[0]; }).sort(function (a, b) {
+      return (gone[a] ? 1 : 0) - (gone[b] ? 1 : 0) || (old[b] + (said[b] || 0)) - (old[a] + (said[a] || 0));
+    });
+    var shown = [];
+    order.forEach(function (k, i) {
+      var row = $('.rank [data-k="' + k + '"]'), top = i < 3 && !gone[k];
+      row.style.setProperty("--at", i);
+      row.classList.toggle("top", top);
+      row.classList.toggle("out", !!gone[k]);
+      row.setAttribute("aria-pressed", String(!!gone[k]));
+      $(".old", row).style.width = old[k] + "%";
+      $(".new", row).style.width = (said[k] || 0) + "%";
+      $("em", row).textContent = gone[k] ? t("Sold out|Hết hàng") : top ? t(talk ? "In the chat|Hiện trong chat" : "On the website|Hiện trên web") : "";
+      if (top) shown.push(t(ITEMS.filter(function (x) { return x[0] === k; })[0][2]).toLowerCase());
+    });
+    $(".heard").innerHTML = "<span>" + t(talk ? "Agentforce understood|Agentforce hiểu là" : "Agentforce has heard nothing|Agentforce chưa nghe thấy gì") + "</span>" +
+      SAYS[says][1].map(function (x) { return "<b>" + t(x) + "</b>"; }).join("");
+    var why = talk
+      ? "What the customer says now outweighs the past.|Lời khách nói lúc này nặng hơn quá khứ."
+      : who === 2 ? "With no history and no words, all it can show is what sells best." + "|Không lịch sử, không lời nói, nó chỉ có thể đưa ra hàng bán chạy."
+        : "With no words to go on, it follows the past.|Khách chưa nói gì thì nó dựa vào quá khứ.";
+    $("#why").textContent = (shown.length ? t("Shown: |Hiện ra: ") + shown.join(", ") + ". " : t("Everything is sold out. |Hết sạch hàng rồi. ")) + (shown.length ? t(why) : "");
+    $("#oldkey").textContent = t(who === 2 ? "Best sellers|Hàng bán chạy" : "History|Lịch sử");
+  }
+  $("#shelf").addEventListener("change", function (e) {
+    if (e.target.name === "who") who = Number(e.target.value);
+    if (e.target.name === "says") says = Number(e.target.value);
+    rankShelf();
+  });
+  $(".rank").onclick = function (e) {
+    var b = e.target.closest("button");
+    if (b) { gone[b.dataset.k] = !gone[b.dataset.k]; rankShelf(); }
+  };
+
+  /* ---- 4. The budget: $1,000 between two ads. Made up: orders grow with the square root of the money ---- */
+  var share = 50, seenFrom = 50, seenTo = 50, reply = "", glide = 0;
+  function orders(part) { return [83.33 * Math.sqrt(part / 50), 41.67 * Math.sqrt((100 - part) / 50)]; }
+  function total(part) { var o = orders(part); return Math.round(o[0]) + Math.round(o[1]); }
+  function setShare(n) {
+    share = Math.max(0, Math.min(100, Math.round(n)));
+    seenFrom = Math.min(seenFrom, share); seenTo = Math.max(seenTo, share);
+    drawBudget();
+  }
+  function renderBudget() {
+    $("#split").setAttribute("aria-label", t("Share of the budget for ad A|Phần ngân sách cho quảng cáo A"));
+    $(".fields").innerHTML = [0, 1].map(function (n) {
+      return '<div class="' + (n ? "b" : "a") + '"><p><b>' + t(n ? "Ad B|Quảng cáo B" : "Ad A|Quảng cáo A") + '</b><span></span></p><div class="dotsof">' + "<i></i>".repeat(n ? 59 : 118) + "</div></div>";
+    }).join("");
+    drawBudget();
+  }
+  function drawBudget() {
+    var o = orders(share), sum = total(share), diff = sum - total(50);
+    var X = function (part) { return part * 6; }, Y = function (part) { var q = orders(part); return 210 - (q[0] + q[1] - 55) * 2.45; };
+    var line = "";
+    for (var x = seenFrom; x <= seenTo; x += 0.25) line += (line ? "L" : "M") + X(x) + " " + Y(Math.min(x, seenTo)).toFixed(1);
+    $("#hill").innerHTML = '<path class="floor" d="M0 210H600"/><path class="start" d="M300 ' + Y(50) + 'V210"/><path class="walk" d="' + line + '"/>' +
+      '<path class="drop" d="M' + X(share) + " " + Y(share) + 'V210"/><circle cx="' + X(share) + '" cy="' + Y(share) + '" r="11"/>';
+    $("#split").value = share;
+    $("#split").setAttribute("aria-valuetext", "A $" + share * 10 + ", B $" + (100 - share) * 10 + ", " + sum + t(" orders| đơn"));
+    $("#sum").innerHTML = "<b>" + sum + "</b> " + t("orders for $1,000|đơn cho $1.000") + (diff ? ' <em class="' + (diff > 0 ? "yes" : "less") + '">' + (diff > 0 ? "+" : "−") + Math.abs(diff) + "</em>" : "");
+    $$(".fields > div").forEach(function (f, n) {
+      var money = (n ? 100 - share : share) * 10, count = Math.round(o[n]);
+      $("span", f).textContent = "$" + money.toLocaleString(lang === "vi" ? "vi-VN" : "en-US") + " → " + count + t(" orders| đơn") + (count ? ", $" + (money / o[n]).toFixed(2).replace(".", lang === "vi" ? "," : ".") + t(" each| mỗi đơn") : "");
+      $$("i", f).forEach(function (d, i) { d.classList.toggle("lit", i < count); });
+    });
+    var found = seenTo - seenFrom === 100;
+    var word = share === 50 ? "This is where you start: half each. Drag the point to try another split.|Đây là điểm xuất phát: mỗi bên một nửa. Kéo điểm tròn để thử cách chia khác."
+      : share < 50 ? "More money for the expensive ad, fewer orders than before.|Dồn tiền cho quảng cáo đắt hơn thì được ít đơn hơn lúc đầu."
+        : share <= 90 ? (diff >= 6 ? "Close to the best split. Ad B still earns its small share.|Gần mức tốt nhất rồi. Quảng cáo B vẫn đáng giữ một phần nhỏ." : "Better than half each. Can you find more?|Tốt hơn chia đôi. Bạn tìm được mức cao hơn không?")
+          : "Too much on one ad. It keeps reaching the same people, so each new order costs more.|Dồn quá nhiều vào một quảng cáo. Nó cứ gặp lại những người cũ, nên mỗi đơn mới lại đắt hơn.";
+    $("#lesson").textContent = t(word) + (found ? " " + t("You have now seen the whole curve.|Bạn đã xem hết đường cong.") : "");
+    var card = reply === "yes" ? ["Approved by you|Bạn đã duyệt", "The split is now 70/30. The agent only wrote the proposal. The decision was yours.|Giờ chia theo 70/30. Agent chỉ viết đề xuất. Người quyết định là bạn."]
+      : reply === "no" ? ["Turned down by you|Bạn đã từ chối", "Nothing moved. You can still try your own split.|Không có gì thay đổi. Bạn vẫn có thể tự thử cách chia của mình."]
+        : ["Suggestion: move $200 from B to A|Đề xuất: chuyển $200 từ B sang A", "Ad B costs twice as much for each order. Nothing moves until you answer.|Quảng cáo B tốn gấp đôi cho mỗi đơn. Bạn chưa trả lời thì chưa có gì thay đổi."];
+    var html = "<b>" + t(card[0]) + "</b>" + t(card[1]) + '<div class="answer">' + (reply ? '<button data-r="">' + t("Ask again|Hỏi lại") + "</button>"
+      : '<button class="main" data-r="yes">' + t("Approve|Duyệt") + '</button><button data-r="no">' + t("Turn down|Từ chối") + "</button>") + "</div>";
+    var box = $("#ask");
+    if (box.dataset.html !== html) { box.dataset.html = html; box.innerHTML = html; }
+  }
+  function glideTo(goal) {
+    cancelAnimationFrame(glide);
+    if (calm.matches) return setShare(goal);
+    var from = share, began = performance.now();
+    (function go(now) {
+      var s = Math.max(0, Math.min(1, (now - began) / 900)), e = 1 - Math.pow(1 - s, 3);
+      setShare(from + (goal - from) * e);
+      if (s < 1) glide = requestAnimationFrame(go);
+    })(began);
+  }
+  $("#ask").onclick = function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    reply = b.dataset.r;
+    drawBudget();
+    glideTo(reply === "yes" ? 70 : 50);
+    $("#ask button").focus({ preventScroll: true });
+  };
+  $("#split").oninput = function () { cancelAnimationFrame(glide); setShare(Number(this.value)); };
+  $("#hill").addEventListener("pointerdown", function (e) { this.setPointerCapture(e.pointerId); cancelAnimationFrame(glide); this.dataset.held = "1"; slide(e); });
+  $("#hill").addEventListener("pointermove", function (e) { if (this.dataset.held) slide(e); });
+  ["pointerup", "pointercancel"].forEach(function (n) { $("#hill").addEventListener(n, function () { delete this.dataset.held; }); });
+  function slide(e) { var r = $("#hill").getBoundingClientRect(); setShare(((e.clientX - r.left) / r.width * 640 - 20) / 6); }
+
+  /* ---- 5. Two loops ---- */
   var LOOPS = [
     { r: 88, speed: 0.3, title: "The fast loop: one customer|Vòng nhanh: một khách", stops: [["af", "The customer asks, Agentforce understands|Khách hỏi, Agentforce hiểu ý"], ["p", "Personalization chooses|Personalization chọn"], ["d", "Data 360 records the reaction|Data 360 ghi lại phản ứng"]] },
     { r: 164, speed: 0.035, title: "The slow loop: the whole business|Vòng chậm: cả doanh nghiệp", stops: [["d", "Data 360 collects orders and ad costs|Data 360 gom đơn hàng và chi phí quảng cáo"], ["mi", "Intelligence compares|Intelligence so sánh"], ["af", "An agent proposes a change|Agent đề xuất thay đổi"], ["ok", "A person approves|Con người duyệt"]] },
@@ -316,13 +578,13 @@
       return '<circle cx="200" cy="200" r="' + l.r + '" fill="none" stroke="var(--border-strong)" stroke-width="2"/>' +
         l.stops.map(function (s, i) {
           var at = polar(l.r, i / l.stops.length);
-          return '<g class="' + s[0] + '" style="color:var(--c,var(--good))"><circle class="stop" cx="' + at[0] + '" cy="' + at[1] + '" r="27"/>' +
+          return '<g data-l="' + n + '" data-s="' + i + '" class="' + s[0] + '" style="color:var(--c,var(--good))"><circle class="stop" cx="' + at[0] + '" cy="' + at[1] + '" r="27"/>' +
             '<svg class="ic" x="' + (at[0] - 13) + '" y="' + (at[1] - 13) + '" width="26" height="26" viewBox="0 0 24 24">' + ICON[s[0]] + "</svg></g>";
         }).join("") + '<circle id="run' + n + '" r="8" fill="var(--text)" stroke="var(--bg)" stroke-width="3"/>';
     }).join("");
-    $(".legend").innerHTML = LOOPS.map(function (l) {
-      return "<div><h3>" + t(l.title) + "</h3><ol>" + l.stops.map(function (s) {
-        return '<li><span class="' + s[0] + '" style="color:var(--c,var(--good))">' + ic(s[0]).replace('class="ic"', 'class="ic" style="color:inherit"') + "</span>" + t(s[1]) + "</li>";
+    $(".legend").innerHTML = LOOPS.map(function (l, n) {
+      return "<div><h3>" + t(l.title) + "</h3><ol>" + l.stops.map(function (s, i) {
+        return '<li><button data-l="' + n + '" data-s="' + i + '"><span class="' + s[0] + '" style="color:var(--c,var(--good))">' + ic(s[0]).replace('class="ic"', 'class="ic" style="color:inherit"') + "</span>" + t(s[1]) + "</button></li>";
       }).join("") + "</ol></div>";
     }).join("");
     lit = [-1, -1];
@@ -337,8 +599,16 @@
       if (now === lit[n]) return;
       lit[n] = now;
       $$("li", $$(".legend ol")[n]).forEach(function (li, i) { li.classList.toggle("on", i === now); });
+      $$('#rings g[data-l="' + n + '"]').forEach(function (g, i) { g.classList.toggle("on", i === now); });
     });
   }
+  $(".spin").onclick = function (e) { // sends the runner to that stop
+    var b = e.target.closest("[data-l]");
+    if (!b) return;
+    var n = Number(b.dataset.l);
+    turned[n] = Number(b.dataset.s) / LOOPS[n].stops.length;
+    turn(0);
+  };
   function renderDays() {
     var n = Number($("#day").value), weeks = Math.floor(n / 7);
     var num = function (x) { return x.toLocaleString(lang === "vi" ? "vi-VN" : "en-US"); };
@@ -351,7 +621,7 @@
   }
   $("#day").oninput = renderDays;
 
-  /* ---- 4. Switches ---- */
+  /* ---- 6. Switches ---- */
   var on = { af: true, p: true, mi: true };
   var VERDICT = { // af p mi
     "111": "All three on: Lan is understood and gets a tent that fits. The team knows which ad brought her, and what to do next.|Bật cả ba: Lan được hiểu đúng ý và nhận được chiếc lều hợp. Đội marketing biết quảng cáo nào đưa Lan tới và nên làm gì tiếp.",
@@ -393,7 +663,7 @@
     renderViews();
   };
 
-  /* ---- 5. What goes in, what comes out ---- */
+  /* ---- 7. What goes in, what comes out ---- */
   var BOX = {
     docs: ["Company documents|Tài liệu công ty", "Agentforce reads them to answer in the company’s own terms.|Agentforce đọc để trả lời đúng theo quy định của công ty."],
     said: ["Words in the chat|Lời khách trong chat", "Agentforce turns them into intent and passes that on to Personalization.|Agentforce biến lời nói thành ý định, rồi chuyển cho Personalization."],
@@ -438,7 +708,8 @@
     $("svg", river).innerHTML = STREAMS.map(function (s, i) {
       var x1 = box(s[0]).right - o.left, x2 = box(s[1]).left - o.left, y1 = slot(s[0], 0), y2 = slot(s[1], 1), m = (x1 + x2) / 2;
       var product = COLUMNS[1].indexOf(s[0]) >= 0 ? s[0] : s[1];
-      return '<path class="' + (hit[i] ? "on" : "") + '" stroke="var(--' + product + ')" stroke-width="' + thick + '" d="M' + x1 + " " + y1 + "C" + m + " " + y1 + " " + m + " " + y2 + " " + x2 + " " + y2 + '"/>';
+      var d = '" d="M' + x1 + " " + y1 + "C" + m + " " + y1 + " " + m + " " + y2 + " " + x2 + " " + y2 + '"/>', lit = hit[i] ? "on" : "";
+      return '<path class="' + lit + '" stroke="var(--' + product + ')" stroke-width="' + thick + d + '<path class="drops ' + lit + '" style="animation-delay:-' + i * 0.37 + 's' + d;
     }).join("");
     river.classList.toggle("pick", !!chosen);
     $$("button", river).forEach(function (b) {
@@ -454,7 +725,62 @@
   };
   new ResizeObserver(drawRiver).observe(river);
 
-  /* ---- 6. Evidence ---- */
+  /* ---- 8. Who does it? ---- */
+  var CREW = ["af", "p", "mi", "man"];
+  var CASES = [
+    [["af"], "“Where is my order?” Who looks it up and answers?|“Đơn của mình đâu rồi?” Ai tra cứu và trả lời?", "Agentforce understands the question, looks up the order and replies.|Agentforce hiểu câu hỏi, tra đơn hàng rồi trả lời."],
+    [["p"], "Two people open the same home page and see different banners. Who chose them?|Hai người mở cùng một trang chủ mà thấy hai banner khác nhau. Ai chọn?", "Personalization chooses for each person. No agent is needed for this.|Personalization chọn theo từng khách. Việc này không cần agent."],
+    [["mi"], "Which ad channel brings the cheapest orders? Who puts the numbers side by side?|Kênh quảng cáo nào mang về đơn rẻ nhất? Ai đặt các con số cạnh nhau?", "Marketing Intelligence joins the ad platforms and compares them.|Marketing Intelligence gom các nền tảng quảng cáo lại và so sánh."],
+    [["af", "p"], "In the chat, a customer gets three products that suit them. Who worked on it?|Trong chat, khách nhận được ba món hợp với mình. Ai đã làm?", "Agentforce understood and replied. Personalization chose the three products.|Agentforce hiểu ý và trả lời. Personalization chọn ba món."],
+    [["p"], "Which suggestion on the website led to a sale? Whose report shows it?|Gợi ý nào trên website dẫn tới đơn hàng? Báo cáo của ai cho thấy điều đó?", "A trap: this report is called Personalization Intelligence, and it belongs to Personalization.|Câu này có bẫy: báo cáo đó tên là Personalization Intelligence và thuộc về Personalization."],
+    [["af", "mi"], "A proposal appears: move money from ad B to ad A. Who wrote it, with whose numbers?|Có một đề xuất: chuyển tiền từ quảng cáo B sang A. Ai viết, dựa trên số liệu của ai?", "Intelligence has the numbers, and an agent turns them into a proposal. It is still Beta.|Intelligence có số liệu, agent biến thành đề xuất. Tính năng này còn Beta."],
+    [["man"], "The proposal is on the screen. Who lets the money move?|Đề xuất đã hiện trên màn hình. Ai cho phép chuyển tiền?", "A person approves. Until then, nothing changes.|Con người duyệt. Chưa duyệt thì chưa có gì thay đổi."],
+    [["man"], "The ad report shows that students buy most. Who turns that into a new offer in Personalization?|Báo cáo quảng cáo cho thấy sinh viên mua nhiều nhất. Ai biến điều đó thành ưu đãi mới trong Personalization?", "We found no documented direct link between these two products, so a person carries the lesson across.|Chúng tôi không tìm thấy tài liệu nào mô tả đường nối trực tiếp giữa hai sản phẩm này, nên con người phải mang bài học sang."],
+  ];
+  var turnNo = 0, guess = [], checked = false, marks = [];
+  function crewName(k) { return k === "man" ? t("A person|Con người") : NAME[k]; }
+  function renderQuiz() {
+    var c = CASES[turnNo], done = turnNo === CASES.length, score = marks.filter(Boolean).length;
+    var html = '<div class="marks" role="img" aria-label="' + t(score + " right so far|Đúng " + score + " câu") + '">' + CASES.map(function (x, i) {
+      return '<i class="' + (i < marks.length ? (marks[i] ? "hit" : "miss") : i === turnNo ? "here" : "") + '"></i>';
+    }).join("") + "</div>";
+    if (done) {
+      html += '<p class="ques">' + t(score + " of 8 right|Đúng " + score + "/8 câu") + '</p><p class="tell">' +
+        t(score === 8 ? "You can tell the three apart, and you know when a person has to step in.|Bạn đã phân biệt được ba sản phẩm, và biết lúc nào cần con người." : "Look again at these:|Bạn xem lại mấy câu này nhé:") + "</p>";
+      if (score < 8) html += '<ul class="again">' + CASES.filter(function (x, i) { return !marks[i]; }).map(function (x) { return "<li>" + t(x[1]) + "<span>" + t(x[2]) + "</span></li>"; }).join("") + "</ul>";
+      html += '<button class="main" data-go="again">' + t("Play again|Chơi lại") + "</button>";
+    } else {
+      html += '<p class="ques">' + t(c[1]) + '</p><div class="crew">' + CREW.map(function (k) {
+        var mine = guess.indexOf(k) >= 0, right = c[0].indexOf(k) >= 0;
+        return '<button data-k="' + k + '" class="' + k + (mine ? " mine" : "") + (checked ? (right ? " right" : mine ? " wrong" : " idle") : "") + '" aria-pressed="' + mine + '"' + (checked ? " disabled" : "") + ">" + ic(k === "man" ? "lan" : k) + "<span>" + crewName(k) + "</span></button>";
+      }).join("") + '</div><p class="tell" aria-live="polite">' + (checked ? "<b>" + t(marks[turnNo] ? "Right. |Đúng rồi. " : "Not quite. |Chưa đúng. ") + "</b>" + t(c[2])
+        : t(c[0].length > 1 ? "Pick two.|Chọn hai." : "Pick one.|Chọn một.")) + "</p>" +
+        '<button class="main" data-go="' + (checked ? "next" : "check") + '"' + (checked || guess.length === c[0].length ? "" : " disabled") + ">" +
+        t(!checked ? "Check|Kiểm tra" : turnNo === CASES.length - 1 ? "See the result|Xem kết quả" : "Next question|Câu tiếp") + "</button>";
+    }
+    $(".game").innerHTML = html;
+  }
+  $(".game").onclick = function (e) {
+    var b = e.target.closest("button"), back;
+    if (!b || b.disabled) return;
+    if (b.dataset.k) {
+      var k = b.dataset.k, at = guess.indexOf(k), most = CASES[turnNo][0].length;
+      if (at >= 0) guess.splice(at, 1); else { guess.push(k); if (guess.length > most) guess.shift(); }
+      back = '[data-k="' + k + '"]';
+    } else if (b.dataset.go === "check") {
+      checked = true;
+      marks[turnNo] = guess.every(function (k) { return CASES[turnNo][0].indexOf(k) >= 0; });
+      back = "[data-go]";
+    } else {
+      if (b.dataset.go === "again") { turnNo = 0; marks = []; } else turnNo++;
+      guess = []; checked = false;
+      back = turnNo === CASES.length ? "[data-go]" : ".crew button";
+    }
+    renderQuiz();
+    $(".game " + back).focus({ preventScroll: true });
+  };
+
+  /* ---- 9. Evidence ---- */
   var H = function (id) { return "https://help.salesforce.com/s/articleView?id=" + id + "&language=en_US&type=5"; };
   var SF = "https://www.salesforce.com/";
   var LINKS = [
@@ -492,7 +818,7 @@
     $("#prev").innerHTML = ic("prev"); $("#prev").setAttribute("aria-label", t("Previous step|Bước trước"));
     $("#next").innerHTML = ic("next"); $("#next").setAttribute("aria-label", t("Next step|Bước sau"));
     $("#seek").setAttribute("aria-label", t("Step|Bước"));
-    renderLand(); goStep(step); setPlaying(!!timer); renderLoops(); renderSwitches(); renderRiver(); renderProof();
+    renderLand(); goStep(step); setPlaying(!!timer); renderShelf(); renderBudget(); renderLoops(); renderSwitches(); renderRiver(); renderQuiz(); renderProof();
   }
   $("#lang").onclick = function () {
     lang = lang === "vi" ? "en" : "vi";

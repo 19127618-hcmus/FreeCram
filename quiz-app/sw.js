@@ -15,7 +15,8 @@ var FILES = [
   "./", "exam.html", "learn/personalization.html", "learn/intelligence.html", "learn/braze.html", "learn/together.html",
   "base.css", "style.css", "learn/learn.css",
   "theme.js", "config.js", "lessons.js", "cloud.js", "ui.js", "home.js", "boot.js", "app.js", "pwa.js",
-  "learn/learn.js", "learn/together.css", "learn/together.js",
+  "learn/learn.js", "learn/together.css", "learn/together.js", "learn/play.css", "learn/play.js",
+  "learn/intelligence-play.js", "learn/personalization-play.js",
   "data.js", // the bundled questions, which boot.js uses when the database can't be reached
   "manifest.webmanifest", "favicon.ico",
   "icons/icon.svg", "icons/favicon.svg", "icons/favicon-32.png", "icons/icon-192.png", "icons/apple-touch-icon.png",

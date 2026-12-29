@@ -4522,7 +4522,7 @@ const flowHTML = () => {
   const when = (t, who, items) => `<div><h3>${t}</h3><small>${who}</small><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
   const word = (name, like, is) => `<div><b>${name}</b><span>${like}</span><p>${is}</p></div>`;
   return `<div class="flow"><h2>${L('What is it?', 'Nó là gì?')}</h2>
-  <p>${L('Think of a shop assistant who remembers every customer. When you come back, they bring out what you like instead of showing everyone the same shelf. Personalization does that for your website, emails, chat and app.', 'Hãy nghĩ tới một nhân viên bán hàng nhớ từng khách. Khi bạn quay lại, họ lấy ra đúng thứ bạn thích, thay vì đưa ai cũng xem cùng một kệ hàng. Personalization làm việc đó cho website, email, chat và app của bạn.')}</p>${loopHTML()}
+  <p>${L('Think of a shop assistant who remembers every customer. When you come back, they bring out what you like instead of showing everyone the same shelf. Personalization does that for your website, emails, chat and app.', 'Hãy nghĩ tới một nhân viên bán hàng nhớ từng khách. Khi bạn quay lại, họ lấy ra đúng thứ bạn thích, thay vì đưa ai cũng xem cùng một kệ hàng. Personalization làm việc đó cho website, email, chat và app của bạn.')}</p>${loopHTML()}${play('visit')}
   <h2>${L('Example: two people open the same home page', 'Ví dụ: hai khách mở cùng một trang chủ')}</h2>
   <p>${L('An example outdoor shop. Read from top to bottom to see why each person gets different products.', 'Ví dụ một shop bán đồ dã ngoại. Đọc từ trên xuống để thấy vì sao mỗi người nhận được sản phẩm khác nhau.')}</p>
   <div class="step who"><span></span><div><b>${L('Customer A', 'Khách A')}</b>${L('has visited before', 'đã từng ghé shop')}</div><div><b>${L('Customer B', 'Khách B')}</b>${L('first visit', 'ghé lần đầu')}</div></div>` +
@@ -4574,6 +4574,7 @@ const flowHTML = () => {
   `</div></div>`; };
 /* ---- the 16 topics in plain words, in the order of the content above. The technical notes stay under each page, closed. ---- */
 const TILE = ['web','frame','key','merge','watch','plug','score','rank','desk','banner','mail','robot','chart','idea','warn','target','loop'];
+const play = name => `<map-play name="${name}"></map-play>`; // drawn by quiz-app/learn/personalization-play.js
 const PAGES = [
 /* 0 What Personalization can do */ () =>
   lead('Personalization recognizes each customer, picks what suits them, shows it in the right place and tells you whether it worked.|Personalization nhận ra từng khách, chọn thứ hợp với họ, hiện đúng chỗ, rồi cho bạn biết có hiệu quả không.') +
@@ -4607,6 +4608,7 @@ const PAGES = [
     ['score','Affinity|Affinity','How much the customer likes each type.|Khách thích mỗi loại hàng tới mức nào.','rank','Recommender|Recommender','Uses that to choose the products.|Dựa vào đó để chọn sản phẩm.']),
 /* 2 Setup and cost */ () =>
   lead('You set things up once, in order. After that you pay for how much the system is used.|Bạn cài đặt một lần, theo thứ tự. Sau đó trả tiền theo mức sử dụng.') +
+  play('setup') +
   h2('What to do first, what to do next|Làm gì trước, làm gì sau') +
   steps(['key','Give permissions|Cấp quyền','Decide who may change things and who may only look.|Ai được chỉnh sửa, ai chỉ được xem.'], ['plug','Connect the website|Kết nối website','So the system sees what customers do.|Để hệ thống thấy khách làm gì.'], ['shelf','Load the products|Đưa sản phẩm vào','Name, price, image, link.|Tên, giá, hình, đường dẫn.'], ['score','Score interests|Chấm điểm sở thích','Choose which behavior counts, and how many points.|Chọn hành vi nào được tính, bao nhiêu điểm.'], ['rules','Set the rules|Đặt quy tắc','Which customers see what.|Khách nào thấy thứ gì.'], ['web','Put it on the page|Đưa lên trang','Try it first, then switch it on.|Xem thử trước, rồi mới bật.']) +
   h2('Who gets which permission?|Ai được cấp quyền gì?') +
@@ -4617,6 +4619,7 @@ const PAGES = [
   cards(['popup','A popup nobody sees|Popup không hiện ra','The system still chooses its content, so it can still cost credits.|Hệ thống vẫn chọn nội dung cho nó, nên vẫn có thể tốn credit.'], ['newbie','Visitors without a name|Khách chưa biết tên','They also count toward the number of customer records you pay for.|Vẫn được tính vào số hồ sơ khách phải trả tiền.'], ['double','Joining records in several ways|Ghép hồ sơ theo nhiều bộ quy tắc','Each extra set of matching rules costs more.|Thêm mỗi bộ quy tắc ghép là tốn thêm.']),
 /* 3 Data Graphs and identity */ () =>
   lead('Customer data sits in many tables. A Data Graph is a summary sheet put together in advance, so the system can read it in an instant.|Dữ liệu khách nằm rải rác ở nhiều bảng. Data Graph là tờ tóm tắt được ghép sẵn, để hệ thống đọc trong tích tắc.') +
+  play('join') +
   h2('From many tables to one sheet|Từ nhiều bảng thành một tờ') +
   steps(['tables','Many separate tables|Nhiều bảng riêng lẻ','Customers, page views, carts, orders.|Khách hàng, lượt xem, giỏ hàng, đơn hàng.'], ['pull','Put together|Ghép lại','You pick the details that matter.|Bạn chọn những thông tin cần dùng.'], ['sheet','One summary sheet|Một tờ tóm tắt','Ready to read at any time.|Lúc nào cũng sẵn để đọc.']) +
   h2('You need two sheets|Bạn cần hai tờ') +
@@ -4629,6 +4632,7 @@ const PAGES = [
   cards(['warn','You cannot take things out|Không bỏ bớt được','Once saved, details can be added but not removed. Start small.|Đã lưu thì thêm được, nhưng không bỏ ra được. Hãy bắt đầu với ít thông tin.'], ['gauge','There is a limit|Có giới hạn','At most 25 tables and 200 details in one sheet.|Mỗi tờ tối đa 25 bảng và 200 thông tin.']),
 /* 4 Sitemap Builder */ () =>
   lead('Sitemap Builder is a Chrome tool. With it you teach Salesforce to read your website: this is a product page, this is the price, this is the buy button.|Sitemap Builder là công cụ chạy trên Chrome. Bạn dùng nó để dạy Salesforce đọc website: đây là trang sản phẩm, đây là giá, đây là nút mua.') +
+  play('teach') +
   h2('Five things you teach it|Năm điều bạn dạy cho nó') +
   steps(['web','Which page is this?|Đây là trang nào?','Home, category, product, cart, payment. Called Page Type.|Trang chủ, danh mục, sản phẩm, giỏ hàng, thanh toán. Gọi là Page Type.'], ['lens','What is on it?|Trên trang có gì?','Product name, price, code. Called Resolver.|Tên sản phẩm, giá, mã. Gọi là Resolver.'], ['person','Who is here?|Ai đang xem?','Email or customer number, once known. Called Profile Attribute.|Email hoặc mã khách, khi đã biết. Gọi là Profile Attribute.'], ['cart','What do they do?|Họ làm gì?','View, add to cart, buy. Called Event.|Xem, thêm vào giỏ, mua. Gọi là Event.'], ['clock','When to report it?|Khi nào thì báo?','When the page opens, or when a button is pressed.|Khi trang mở ra, hoặc khi khách bấm nút.']) +
   h2('Example: a customer adds a backpack to the cart|Ví dụ: khách thêm balo vào giỏ') +
@@ -4649,6 +4653,7 @@ const PAGES = [
   cards(['double','Code running twice|Code chạy hai lần','Installed on the site and also loaded by the Chrome tool. Keep one.|Vừa gắn vào web, vừa nạp từ công cụ Chrome. Chỉ giữ một.'], ['sort','Data in the wrong table|Dữ liệu vào nhầm bảng','Salesforce fills in suggestions by itself. Check them before saving.|Salesforce tự điền sẵn các gợi ý. Hãy kiểm tra trước khi lưu.'], ['newbie','A known customer looks new|Khách quen thành khách lạ','This happens when they clear cookies or change browser.|Xảy ra khi khách xóa cookie hoặc đổi trình duyệt.']),
 /* 6 Signals and affinity */ () =>
   lead('A Signal is a kind of behavior you decide to count. Affinity is the score that comes out: how much this customer likes each type of product.|Signal là loại hành vi bạn quyết định sẽ tính. Affinity là điểm số thu được: khách này thích mỗi loại hàng tới mức nào.') +
+  play('points') +
   h2('From behavior to interest|Từ hành vi thành sở thích') +
   steps(['watch','Many actions|Rất nhiều hành động','Views, clicks, purchases.|Xem, bấm, mua.'], ['funnel','Keep what matters|Giữ thứ quan trọng','You choose which ones count. This is the Signal.|Bạn chọn cái nào được tính. Đây là Signal.'], ['score','Add up the points|Cộng điểm','For each type of product. This is Affinity.|Theo từng loại hàng. Đây là Affinity.'], ['mine','Use the score|Dùng điểm số','Show more of what they like.|Hiện nhiều hơn thứ khách thích.']) +
   h2('How many points?|Mỗi việc bao nhiêu điểm?', 'The closer to buying, the higher the score. These are example values; you choose your own.|Càng gần với việc mua thì điểm càng cao. Đây là mức ví dụ, bạn tự chọn mức của mình.') +
@@ -4663,6 +4668,7 @@ const PAGES = [
   nums(['30','days of behavior are counted in the example|ngày hành vi được tính trong ví dụ'], ['10','kinds of behavior at most in one score|loại hành vi tối đa cho một bảng điểm'], ['5–10','minutes before a new score is ready|phút chờ để bảng điểm mới sẵn sàng']),
 /* 7 Recommenders */ () =>
   lead('A Recommender is like a shop assistant choosing goods: it removes what does not fit, then puts the best on top.|Recommender giống như nhân viên chọn hàng: bỏ những thứ không hợp, rồi xếp thứ tốt nhất lên đầu.') +
+  play('recommend') +
   h2('How it chooses|Nó chọn như thế nào') +
   steps(['shelf','All products|Toàn bộ sản phẩm','For example, 30 products.|Ví dụ 30 sản phẩm.'], ['funnel','Filter|Lọc','Keep only backpacks that are in stock.|Chỉ giữ balo còn hàng.'], ['rank','Rank|Xếp hạng','Most viewed on top.|Xem nhiều nhất đứng đầu.'], ['list','Take the top 4|Lấy 4 cái đầu','And hand them to the page.|Rồi đưa cho trang web.']) +
   h2('Who does the ranking?|Ai xếp hạng?') +
@@ -4677,6 +4683,7 @@ const PAGES = [
   cards(['lens','Simulate|Simulate','Pick a real customer and see which products they would get.|Chọn một khách có thật và xem họ sẽ nhận sản phẩm nào.']),
 /* 8 Points, Decisions and schemas */ () =>
   lead('The Point is the counter where the page asks its question. Decisions are the shop’s instructions: for this kind of customer, show this.|Point là quầy nơi trang web đặt câu hỏi. Decision là quy định của cửa hàng: khách như thế này thì hiện thứ này.') +
+  play('rules') +
   h2('Question and answer|Hỏi và trả lời') +
   steps(['desk','The page asks|Trang hỏi','“What should Lan see here?” The question goes to the Point.|“Lan nên thấy gì ở đây?” Câu hỏi được gửi tới Point.'], ['rules','The instructions are checked|Xem quy định','Decisions are read from the top until one fits.|Đọc các Decision từ trên xuống tới khi gặp cái phù hợp.'], ['form','The answer is written down|Ghi câu trả lời','On a form with fixed fields. The form is called Content Schema.|Vào một mẫu phiếu có sẵn các ô. Mẫu phiếu này gọi là Content Schema.'], ['web','The page shows it|Trang hiện ra','Name, price and image go into place.|Tên, giá, hình vào đúng chỗ.']) +
   h2('Example of a list of Decisions|Ví dụ một danh sách Decision', 'Read from top to bottom. The first one that fits is used, and the rest are skipped.|Đọc từ trên xuống. Cái đầu tiên phù hợp được dùng, các cái sau bỏ qua.') +
@@ -4690,6 +4697,7 @@ const PAGES = [
   cards(['off','Draft|Draft','Still being written. Customers do not see it.|Đang soạn. Khách chưa thấy.'], ['ok','Live|Live','In use.|Đang được dùng.']),
 /* 9 Website experiences */ () =>
   lead('This is the part customers see. WPM is the tool that lets you point at a place on your website and say: show it here.|Đây là phần khách nhìn thấy. WPM là công cụ cho phép bạn chỉ vào một chỗ trên website và nói: hiện ở đây.') +
+  play('popup') +
   h2('Four things you can put on a page|Bốn thứ có thể đặt lên trang') +
   cards(['banner','Banner|Banner','The large picture on top changes with the customer’s interest.|Hình lớn đầu trang thay đổi theo sở thích của khách.'], ['list','Suggested products|Sản phẩm gợi ý','A row of products picked for them.|Một hàng sản phẩm chọn riêng cho khách.'], ['popup','Popup|Popup','A small window over the page.|Cửa sổ nhỏ hiện đè lên trang.'], ['carousel','Carousel|Carousel','Products customers can slide through.|Dãy sản phẩm khách có thể trượt qua lại.']) +
   h2('Putting it on the page|Đưa lên trang') +
@@ -4702,6 +4710,7 @@ const PAGES = [
   cards(['place','WPM|WPM','You click and choose. Views and clicks are counted for you.|Bạn bấm và chọn. Lượt xem và lượt bấm được đếm sẵn.'], ['code','Your own code (API)|Tự viết code (API)','A developer has full control, but must count views and clicks themselves.|Lập trình viên toàn quyền điều khiển, nhưng phải tự đếm lượt xem và lượt bấm.']),
 /* 10 Email, landing pages and flows */ () =>
   lead('You write one email. Each reader gets their own version: their name, their banner, their products.|Bạn soạn một email. Mỗi người nhận có phiên bản riêng: tên của họ, banner của họ, sản phẩm của họ.') +
+  play('email') +
   h2('Three levels, from easy to advanced|Ba mức, từ dễ tới nâng cao') +
   steps(['hello','Fill in a detail|Điền thông tin','“Hi, Lan!” Called merge field.|“Chào Lan!” Gọi là merge field.'], ['image','Swap a whole block|Đổi cả một khối','A different banner for each group. Called Dynamic Content.|Mỗi nhóm một banner khác. Gọi là Dynamic Content.'], ['repeat','A list of products|Danh sách sản phẩm','Picked for each reader. Called Repeater with a Recommender.|Chọn riêng cho từng người. Gọi là Repeater dùng kèm Recommender.']) +
   h2('Example: one block, three versions|Ví dụ: một khối, ba phiên bản') +
@@ -4715,6 +4724,7 @@ const PAGES = [
   cards(['clock','The data may not be the latest|Dữ liệu có thể chưa mới nhất','With a scheduled Data Graph, the email uses its last update. Plan the update before sending.|Nếu Data Graph cập nhật theo lịch, email dùng lần cập nhật gần nhất. Hãy đặt lịch cập nhật trước giờ gửi.'], ['key','Not in every edition|Không phải gói nào cũng có','Product lists chosen by a Recommender in email need the Advanced edition.|Danh sách sản phẩm do Recommender chọn trong email cần gói Advanced.']),
 /* 11 Agentforce */ () =>
   lead('Agentforce is Salesforce’s AI assistant. Connected to Personalization, it can suggest products that suit the person it is talking to.|Agentforce là trợ lý AI của Salesforce. Khi nối với Personalization, nó gợi ý được sản phẩm hợp với người đang trò chuyện.') +
+  play('chat') +
   h2('What the customer sees|Khách nhìn thấy gì') +
   `<div class="talk"><p class="me">${t('What do you suggest for me?|Shop gợi ý cho mình món nào?')}</p><p>${t('You looked at backpacks recently. These are the popular ones:|Gần đây bạn hay xem balo. Đây là những mẫu được nhiều người xem:')}</p><div>${[1, 2, 3].map(i => `<span><svg class="pic" viewBox="36 14 48 50" aria-hidden="true">${pack(60, 41, 1.6, i === 2 ? 'o' : 'b')}</svg><b>${t(['', 'Trail backpack|Balo leo núi', 'City backpack|Balo đi phố', 'Travel backpack|Balo du lịch'][i])}</b></span>`).join('')}</div></div>` +
   h2('What happens behind it|Phía sau diễn ra thế nào') +
@@ -4729,9 +4739,11 @@ const PAGES = [
   cards(['ab','Which version is better?|Bản nào tốt hơn?','Experiment compares two versions.|Experiment so sánh hai phiên bản.'], ['bag','Did suggestions lead to sales?|Gợi ý có dẫn tới đơn hàng không?','Attribution follows customers from click to purchase.|Attribution theo dấu khách từ lúc bấm tới lúc mua.'], ['gauge','How much are we using?|Đang dùng bao nhiêu?','Pipeline Intelligence counts the requests.|Pipeline Intelligence đếm số lần hệ thống được gọi.']) +
   h2('Comparing two versions|So sánh hai phiên bản') +
   steps(['group','Take a group of customers|Chọn một nhóm khách','For example those with an interest score.|Ví dụ những người đã có điểm sở thích.'], ['split','Split them in two|Chia làm hai','Half see A, half see B. Each person always sees the same one.|Một nửa thấy A, một nửa thấy B. Mỗi người luôn thấy một bản.'], ['chart','Compare the numbers|So sánh con số','Clicks, add to cart, purchases.|Lượt bấm, thêm vào giỏ, mua hàng.'], ['ok','Keep the better one|Giữ bản tốt hơn','Once enough people have taken part.|Khi đã có đủ người tham gia.']) +
+  play('ab') +
   h2('Before you press Start|Trước khi bấm bắt đầu') +
   cards(['key','It cannot be changed|Không sửa được nữa','Once it is running, the settings are locked.|Đã chạy thì cài đặt bị khóa.'], ['off','Stop is not pause|Dừng là dừng hẳn','A stopped test cannot be started again.|Đã dừng thì không chạy lại được.'], ['target','Change one thing only|Chỉ thay đổi một thứ','Otherwise you will not know what made the difference.|Nếu không, bạn sẽ không biết điều gì tạo ra khác biệt.']) +
   h2('Who gets the credit for a sale?|Đơn hàng này nhờ đâu?', 'A customer clicks a suggestion, adds the product to the cart and buys it a few days later. You choose how many days still count, for example 7.|Khách bấm vào gợi ý, thêm vào giỏ, vài ngày sau thì mua. Bạn chọn trong bao nhiêu ngày thì vẫn tính, ví dụ 7 ngày.') +
+  play('credit') +
   steps(['watch','Clicks a suggestion|Bấm vào gợi ý','Day 1|Ngày 1'], ['cart','Adds to cart|Thêm vào giỏ','Day 2|Ngày 2'], ['bag','Buys|Mua hàng','Day 5: still counted|Ngày 5: vẫn được tính']) +
   cards(['person','First Touch|First Touch','The first thing they touched gets the credit.|Tính công cho lần tương tác đầu tiên.'], ['bag','Last Touch|Last Touch','The last thing before buying gets the credit.|Tính công cho lần tương tác cuối trước khi mua.']) +
   h2('Testing a whole journey|Thử cả một hành trình', 'In an automatic process you can also split customers onto different paths, for example email or text message, and let the system send everyone who is left along the better one. This is called Path Experiment and needs the Advanced edition.|Trong quy trình tự động, bạn cũng có thể chia khách đi các đường khác nhau, ví dụ nhận email hoặc nhận tin nhắn, rồi để hệ thống đưa những người còn lại sang đường tốt hơn. Cách này gọi là Path Experiment và cần gói Advanced.') +

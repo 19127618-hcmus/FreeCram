@@ -2,6 +2,108 @@
 # @n: topic, by its number in pages.js. ~ Title: the picture, in the order of that page.
 # + text, - point, * step, = A > B > C, % name:value, > example, ! warning. Each line is "English | Vietnamese".
 @0
+~ Shows what worked
++ After every campaign you want to know one thing: was it worth it? Reports put the answer in one place. | Sau mỗi chiến dịch, bạn muốn biết một điều: có đáng không? Báo cáo gom câu trả lời về một chỗ.
+- Your own channels: emails, messages, journeys and goals. | Các kênh của bạn: email, tin nhắn, journey và mục tiêu.
+- With Marketing Intelligence, also ads on Google, Meta and others. | Có Marketing Intelligence thì thêm quảng cáo trên Google, Meta và nơi khác.
+> Ad A costs $6 for each order, ad B costs $12. Without a shared report, nobody notices. (Made-up numbers.) | Quảng cáo A tốn $6 cho mỗi đơn, quảng cáo B tốn $12. Không có báo cáo chung thì không ai nhận ra. (Số minh họa.)
+! A report shows what happened, not always why. You still have to think about the reason. | Báo cáo cho biết chuyện gì đã xảy ra, chưa chắc cho biết vì sao. Bạn vẫn phải tự tìm lý do.
+~ Predicts what comes next
++ Einstein looks at what a person did before and estimates what they will do next. | Einstein xem một người từng làm gì, rồi ước tính họ sẽ làm gì tiếp theo.
+- When: the hour this person usually reads. | Khi nào: giờ người đó hay đọc.
+- How interested: likely to open, click or buy. | Quan tâm tới đâu: có dễ mở, bấm hoặc mua không.
+- How often: a number of emails that does not annoy. | Bao nhiêu lần: số email vừa đủ, không gây phiền.
+> Lan gets the tent email at 8 in the evening, Minh at 7 in the morning. You wrote and scheduled it once. | Lan nhận email về lều lúc 8 giờ tối, Minh lúc 7 giờ sáng. Bạn chỉ soạn và đặt lịch một lần.
+~ Helps the AI understand
++ An AI assistant does not know your brand or your customer by itself. Two tools give it that knowledge. | Trợ lý AI không tự biết thương hiệu hay khách của bạn. Có hai công cụ đưa cho nó những hiểu biết đó.
+- Intelligent Context: prepares documents so the right passage is found. | Intelligent Context: chuẩn bị tài liệu để tìm được đúng đoạn cần dùng.
+- Agent Memory of Data 360: keeps what was said in earlier conversations. | Agent Memory của Data 360: giữ lại điều đã nói trong các lần trò chuyện trước.
+> A customer asks about returns. The assistant finds the passage in your return policy instead of guessing. | Khách hỏi về đổi trả. Trợ lý tìm đúng đoạn trong chính sách đổi trả, thay vì đoán.
+~ Suggests a better budget
++ Marketing Intelligence can compare ads and suggest where the money should go. | Marketing Intelligence có thể so sánh các quảng cáo và đề xuất nên đặt tiền vào đâu.
+= Compare the ads > Suggest a change > You approve | So sánh quảng cáo > Đề xuất thay đổi > Bạn duyệt
+- Budget Reallocation suggests moving money within or between channels. | Budget Reallocation đề xuất chuyển tiền trong một kênh hoặc giữa các kênh.
+- Data Guardian finds campaigns with wrong names, so the comparison is fair. | Data Guardian tìm chiến dịch đặt tên sai, để việc so sánh được chính xác.
+! Both are Beta and belong to the separately bought Marketing Intelligence. | Cả hai còn là Beta và thuộc Marketing Intelligence, gói phải mua riêng.
+~ Dashboards
++ A dashboard is a page of numbers and charts that is already built. You open it and read. | Dashboard là trang số liệu và biểu đồ đã dựng sẵn. Bạn chỉ cần mở ra đọc.
+- In Marketing Cloud Next: campaigns, content, goals, journeys and return. | Trong Marketing Cloud Next: chiến dịch, nội dung, mục tiêu, journey và hiệu quả.
+- In Marketing Intelligence: the same idea for all channels, with ads. | Trong Marketing Intelligence: cũng như vậy, nhưng cho mọi kênh, có cả quảng cáo.
+! People who only read also need permissions. Without them the page is empty or shows an error. | Người chỉ xem cũng cần được cấp quyền. Thiếu quyền thì trang trống hoặc báo lỗi.
+~ Journeys
++ Predictions are most useful where messages are sent: inside the journey. | Dự đoán hữu ích nhất ở nơi tin nhắn được gửi đi: ngay trong journey.
+- The hour: each person gets the email at their own time. | Giờ gửi: mỗi người nhận email vào giờ của mình.
+- The branch: very interested people and quiet people get different messages. | Nhánh đi: người rất quan tâm và người ít quan tâm nhận nội dung khác nhau.
+> Very interested: show the new tents. Not interested lately: wait a few weeks. | Rất quan tâm: giới thiệu lều mới. Gần đây ít quan tâm: chờ vài tuần.
+~ Ad accounts
++ Marketing Intelligence reads the results of your ad accounts. For two platforms it can also suggest changes. | Marketing Intelligence đọc kết quả từ các tài khoản quảng cáo. Với hai nền tảng, nó còn đề xuất được thay đổi.
+- Reading: Google, Meta, TikTok and others, through connectors. | Đọc số liệu: Google, Meta, TikTok và nơi khác, qua connector.
+- Budget suggestions: Google Ads and Meta Ads only. | Đề xuất ngân sách: chỉ Google Ads và Meta Ads.
+! Do not promise budget suggestions for every platform. | Đừng hứa có đề xuất ngân sách cho mọi nền tảng.
+~ Answers of the AI
++ Here you do not see Intelligence itself. You notice it because the answer fits. | Ở đây bạn không nhìn thấy Intelligence. Bạn nhận ra nó vì câu trả lời đúng ý.
+- The answer comes from your own documents. | Câu trả lời lấy từ tài liệu của chính bạn.
+- The customer does not have to repeat everything. | Khách không phải nhắc lại từ đầu.
+> “Still looking for a tent for four?” instead of “How can I help you?” | “Anh chị vẫn đang tìm lều cho bốn người ạ?” thay vì “Em có thể giúp gì ạ?”
+~ By itself
++ Some features need no daily attention once an administrator has switched them on. | Một số tính năng không cần để ý hằng ngày, sau khi quản trị viên đã bật.
+- Choosing the best hour for each person. | Chọn giờ gửi tốt nhất cho từng người.
+- Leaving out opens and clicks made by machines. | Loại lượt mở, lượt bấm do máy tạo ra.
+! Switched on does not mean useful at once. Predictions need some history first. | Bật lên chưa chắc đã có ích ngay. Dự đoán cần có một ít dữ liệu cũ trước.
+~ Waiting for you
++ Other features stop at a number or a suggestion. Nothing changes until a person acts. | Các tính năng khác dừng ở con số hoặc đề xuất. Con người chưa làm gì thì chưa có gì thay đổi.
+- A dashboard waits to be read. | Dashboard chờ có người đọc.
+- A budget suggestion waits for approval. | Đề xuất ngân sách chờ có người duyệt.
+> Choose one person and one fixed hour each week to read the numbers. Otherwise the reports help nobody. | Hãy chọn một người và một giờ cố định mỗi tuần để đọc số liệu. Nếu không, báo cáo chẳng giúp được ai.
+~ Already included
++ Before buying anything, look at what came with your Marketing Cloud Next edition. | Trước khi mua thêm, hãy xem edition Marketing Cloud Next của bạn đã có gì.
+- Growth: reports on your own channels, best time to send, filtering of machine opens. | Growth: báo cáo các kênh của bạn, giờ gửi tốt nhất, lọc lượt mở do máy.
+- Advanced: also interest scores and the right number of emails. | Advanced: thêm điểm quan tâm và số email vừa phải.
+! Included does not mean without any cost: the reports still use Data 360 credits. | Có sẵn không có nghĩa là không tốn gì: báo cáo vẫn dùng Data 360 credits.
+~ Bought separately
++ Marketing Intelligence is a package of its own, at a list price of $10,000 a month. | Marketing Intelligence là một gói riêng, giá list $10.000 mỗi tháng.
+- Worth a look if you pay for ads on several platforms. | Đáng xem nếu bạn chạy quảng cáo trên nhiều nền tảng.
+- Datorama customers have Intelligence+, which covers both the old and the new product. | Khách dùng Datorama có gói Intelligence+, gồm cả sản phẩm cũ và mới.
+~ Paid by use
++ Some tools have no monthly price. You pay each time they work. | Một số công cụ không có giá theo tháng. Mỗi lần chạy là một lần trả tiền.
+- Reading documents: by size, in megabytes. | Đọc tài liệu: tính theo dung lượng, đơn vị MB.
+- Memory: each time an application asks for it. The price is not published yet. | Trí nhớ: tính mỗi lần ứng dụng hỏi tới. Giá chưa được công bố.
+! Try a small amount first and look at the credits used the next day. | Hãy thử một lượng nhỏ trước, hôm sau xem đã tốn bao nhiêu credit.
+@1
+~ Data
++ This part answers: what do we know? Everything after it depends on this. | Phần này trả lời câu: mình biết những gì? Mọi phần sau đều dựa vào đây.
+- About customers: who they are, what they opened, clicked and bought. | Về khách: họ là ai, đã mở gì, bấm gì, mua gì.
+- About campaigns and ads: name, cost, results. | Về chiến dịch và quảng cáo: tên, chi phí, kết quả.
+- About your company: brand guide, catalog, rules. | Về công ty: tài liệu thương hiệu, catalog, quy định.
+! Wrong data gives wrong reports and wrong predictions. Check here first. | Dữ liệu sai thì báo cáo và dự đoán đều sai. Hãy kiểm tra ở đây trước.
+~ Working it out
++ This part turns a lot of data into something short. There are three ways, one for each kind of intelligence. | Phần này biến rất nhiều dữ liệu thành thứ ngắn gọn. Có ba cách, ứng với ba loại Intelligence.
+- Counting: “40 orders came from this campaign.” | Đếm: “Chiến dịch này ra 40 đơn hàng.”
+- Predicting: “Lan reads at 8 in the evening.” | Dự đoán: “Lan hay đọc lúc 8 giờ tối.”
+- Finding: “The answer is on page 4 of the brand guide.” | Tìm kiếm: “Câu trả lời ở trang 4 của tài liệu thương hiệu.”
+! This part sends nothing and writes nothing to customers. | Phần này không gửi gì và không viết gì cho khách.
+~ Using it
++ A result is only worth something when somebody uses it. | Kết quả chỉ có giá trị khi có ai đó dùng tới.
+- A person reads the dashboard and changes the plan. | Con người đọc dashboard rồi đổi kế hoạch.
+- A journey uses the hour or the score by itself. | Journey tự dùng giờ gửi hoặc điểm số.
+- An agent uses the documents and memory to write or answer. | Agent dùng tài liệu và trí nhớ để viết hoặc trả lời.
+= Data: 40 orders, $480 > Working it out: $12 per order > Using it: move budget | Dữ liệu: 40 đơn, $480 > Tính toán: $12 mỗi đơn > Sử dụng: chuyển ngân sách
+~ Use the data again
++ You bring the data into Data 360 once. Several tools can then read it. | Bạn đưa dữ liệu vào Data 360 một lần. Sau đó nhiều công cụ cùng đọc được.
+= Customer data in Data 360 > Reports, memory, marketing agents | Dữ liệu khách trong Data 360 > Báo cáo, trí nhớ, agent marketing
+! Einstein in the older products works with the history kept there, not with this shared data. | Einstein trong các sản phẩm đời trước dùng lịch sử nằm ở đó, không dùng dữ liệu chung này.
+~ Start small
++ The parts are switched on separately, so you do not need everything on the first day. | Các phần được bật riêng, nên bạn không cần có đủ mọi thứ ngay ngày đầu.
+* Get the data right. | Làm cho dữ liệu đúng trước.
+* Read the included reports. | Đọc các báo cáo có sẵn.
+* Switch on the predictions of your edition. | Bật các dự đoán có trong edition của bạn.
+* Add an agent when the first three work. | Khi ba bước trên đã ổn thì mới thêm agent.
+~ Find mistakes faster
++ When a result looks strange, ask which part is wrong before changing anything. | Khi kết quả trông lạ, hãy hỏi sai ở phần nào trước khi sửa.
+- Data: is it there, is it recent, is it the right customer? | Dữ liệu: có chưa, có mới không, có đúng khách không?
+- Working it out: is the feature on, is there enough history? | Tính toán: đã bật tính năng chưa, đủ dữ liệu cũ chưa?
+- Using it: does the reader have permission, does the journey use the score? | Sử dụng: người xem có quyền chưa, journey có dùng điểm đó không?
+> The dashboard shows no orders. Look first whether orders arrive in Data 360, then at the dashboard. | Dashboard không có đơn hàng nào. Hãy xem đơn hàng đã vào Data 360 chưa, rồi mới xem dashboard.
 ~ Numbers
 + Reports tell you what already happened. They do not decide anything; they help you decide. | Báo cáo cho biết chuyện đã xảy ra. Nó không quyết định thay bạn, mà giúp bạn quyết định.
 - Your own channels: Marketing Performance Intelligence, included. | Các kênh của bạn: Marketing Performance Intelligence, có sẵn.
@@ -20,21 +122,6 @@
 - Past conversations: kept by Agent Memory of Data 360. | Các lần trò chuyện trước: do Agent Memory của Data 360 giữ.
 - Customer data: name, orders, interests, from Data 360. | Dữ liệu khách: tên, đơn hàng, sở thích, lấy từ Data 360.
 > Without context: “We have many tents.” With context: “For a family of four, look at this tent.” | Không có ngữ cảnh: “Shop có nhiều lều.” Có ngữ cảnh: “Nhà bốn người thì xem thử chiếc lều này.”
-~ Already included
-+ Before buying anything, look at what came with your Marketing Cloud Next edition. | Trước khi mua thêm, hãy xem edition Marketing Cloud Next của bạn đã có gì.
-- Growth: reports on your own channels, best time to send, filtering of machine opens. | Growth: báo cáo các kênh của bạn, giờ gửi tốt nhất, lọc lượt mở do máy.
-- Advanced: also interest scores and the right number of emails. | Advanced: thêm điểm quan tâm và số email vừa phải.
-! Included does not mean without any cost: the reports still use Data 360 credits. | Có sẵn không có nghĩa là không tốn gì: báo cáo vẫn dùng Data 360 credits.
-~ Bought separately
-+ Marketing Intelligence is a package of its own, at a list price of $10,000 a month. | Marketing Intelligence là một gói riêng, giá list $10.000 mỗi tháng.
-- Worth a look if you pay for ads on several platforms. | Đáng xem nếu bạn chạy quảng cáo trên nhiều nền tảng.
-- Datorama customers have Intelligence+, which covers both the old and the new product. | Khách dùng Datorama có gói Intelligence+, gồm cả sản phẩm cũ và mới.
-~ Paid by use
-+ Some tools have no monthly price. You pay each time they work. | Một số công cụ không có giá theo tháng. Mỗi lần chạy là một lần trả tiền.
-- Reading documents: by size, in megabytes. | Đọc tài liệu: tính theo dung lượng, đơn vị MB.
-- Memory: each time an application asks for it. The price is not published yet. | Trí nhớ: tính mỗi lần ứng dụng hỏi tới. Giá chưa được công bố.
-! Try a small amount first and look at the credits used the next day. | Hãy thử một lượng nhỏ trước, hôm sau xem đã tốn bao nhiêu credit.
-@1
 ~ Products get new names
 + Salesforce changes names often. The tool is the same, but searching for it gets harder. | Salesforce hay đổi tên. Công cụ vẫn vậy, nhưng tìm tài liệu khó hơn.
 - Datorama became Marketing Cloud Intelligence. | Datorama đổi thành Marketing Cloud Intelligence.

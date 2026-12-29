@@ -85,7 +85,7 @@ const flowHTML = () => {
   const when = (name, who, ...items) => `<div><h3>${t(name)}</h3><small>${t(who)}</small><ul>${items.map(x => `<li>${t(x)}</li>`).join('')}</ul></div>`;
   const word = (name, like, is) => `<div><b>${name}</b><span>${t(like)}</span><p>${t(is)}</p></div>`;
   return `<div class="flow">${h2('What is it?|Nó là gì?', 'Think of the team behind a shop. One person reads the sales figures, one guesses what customers will want, one keeps the notebooks. In Salesforce Marketing, “Intelligence” is these three jobs. The person who then goes and does the work is Agentforce.|Hãy nghĩ tới đội ngũ phía sau một cửa hàng. Một người đọc số liệu bán hàng, một người đoán khách sẽ muốn gì, một người giữ sổ ghi chép. Trong Salesforce Marketing, “Intelligence” là ba công việc này. Người bắt tay vào làm sau đó là Agentforce.')}${loopHTML()}` +
-  h2('Example: one campaign from start to finish|Ví dụ: một chiến dịch từ đầu tới cuối', 'An example outdoor shop wants to sell more tents. Read from top to bottom.|Một shop đồ dã ngoại muốn bán thêm lều. Đọc từ trên xuống.') +
+  h2('Example: one campaign from start to finish|Ví dụ: một chiến dịch từ đầu tới cuối', 'An example outdoor shop wants to sell more tents. Read from top to bottom.|Một shop đồ dã ngoại muốn bán thêm lều. Đọc từ trên xuống.') + play('campaign') +
   step(1, 'Look at the numbers|Xem số liệu', 'What worked last time?|Lần trước cái gì hiệu quả?', 'Marketing Performance Intelligence', 'Tent emails: many opens, few orders|Email về lều: nhiều người mở, ít đơn hàng') +
   step(2, 'Find the people|Tìm đúng người', 'Describe them in plain words.|Mô tả họ bằng lời.', 'Data 360 Marketing Agent', '“People who viewed a tent this month but did not buy”|“Khách đã xem lều trong tháng này nhưng chưa mua”') +
   step(3, 'Prepare the content|Soạn nội dung', 'The agent writes a first draft that follows your brand guide.|Agent viết bản nháp theo tài liệu thương hiệu của bạn.', 'Agentic Content, Intelligent Context', 'A draft email about tents|Một email nháp về lều') +
@@ -106,23 +106,51 @@ const flowHTML = () => {
   word('Agent Memory (Data 360)', 'The memory of past talks|Trí nhớ về các lần trò chuyện', 'Lets different AI assistants remember the same customer.|Giúp nhiều trợ lý AI cùng nhớ một khách.') +
   word('Agentforce', 'The worker|Người làm việc', 'Uses all of the above to draft, find, suggest and send.|Dùng tất cả những thứ trên để soạn, tìm, đề xuất và gửi.') + '</div></div>'; };
 //# pages
-const TILE = ['pull','double','robot','sheet','chart','target','clock','box','lens','note','robot','coins','group','calendar','warn','idea','loop'];
+const play = name => `<map-play name="${name}"></map-play>`; // drawn by quiz-app/learn/intelligence-play.js
+const TILE = ['rank','frame','robot','sheet','chart','target','clock','box','lens','note','robot','coins','group','calendar','warn','idea','loop'];
 const PAGES = [
-/* 0 Three kinds of intelligence */ () =>
-  lead('“Intelligence” is not one product. It is a word on three groups of tools: some count, some predict, some help the AI understand.|“Intelligence” không phải một sản phẩm. Đó là chữ gắn với ba nhóm công cụ: nhóm đếm, nhóm dự đoán và nhóm giúp AI hiểu.') +
-  h2('The three groups|Ba nhóm') +
+/* 0 What Intelligence can do */ () =>
+  lead('Intelligence tells you what worked, guesses what each customer will do next, and gives the AI what it needs to know. You and your agents then decide better.|Intelligence cho bạn biết cái gì hiệu quả, đoán mỗi khách sắp làm gì, và đưa cho AI những điều nó cần biết. Nhờ vậy bạn và các agent quyết định tốt hơn.') +
+  play('off') +
+  h2('Four things it does|Bốn việc nó làm được') +
+  cards(['chart','Shows what worked|Cho thấy cái gì hiệu quả','Reports on emails, journeys, ads and sales.|Báo cáo về email, journey, quảng cáo và doanh thu.'],
+    ['idea','Predicts what comes next|Đoán điều sắp xảy ra','The best hour to send, who is interested, how many emails are too many.|Giờ gửi tốt nhất, ai đang quan tâm, gửi bao nhiêu là quá nhiều.'],
+    ['lens','Helps the AI understand|Giúp AI hiểu đúng','Prepares your documents and remembers past conversations.|Chuẩn bị tài liệu của bạn và nhớ các lần trò chuyện trước.'],
+    ['coins','Suggests a better budget|Gợi ý chia ngân sách','Which ad deserves more money, which one less. Still Beta.|Quảng cáo nào nên thêm tiền, quảng cáo nào nên bớt. Còn là Beta.']) +
+  h2('Where you see it|Bạn thấy nó ở đâu') +
+  cards(['sheet','Dashboards|Dashboard','Ready-made pages with numbers and charts.|Các trang có sẵn số liệu và biểu đồ.'],
+    ['split','Journeys|Journey','Predictions choose the hour or the branch.|Dự đoán giúp chọn giờ gửi hoặc chọn nhánh.'],
+    ['target','Ad accounts|Tài khoản quảng cáo','Suggestions for Google Ads and Meta Ads.|Đề xuất cho Google Ads và Meta Ads.'],
+    ['chat','Answers of the AI|Câu trả lời của AI','It quotes your documents and remembers the customer.|AI dẫn đúng tài liệu và nhớ được khách.']) +
+  h2('Two ways of running|Hai cách chạy') +
+  cards(['flash','By itself|Tự chạy','Switch it on once, and it works in every campaign.|Bật một lần, sau đó chạy trong mọi chiến dịch.'],
+    ['person','Waiting for you|Chờ bạn quyết định','It shows or suggests; a person decides.|Nó đưa số liệu hoặc đề xuất, con người quyết định.']) +
+  h2('What do you need to buy?|Cần mua gì?', 'Some of it comes with Marketing Cloud Next. The rest is a separate package or is paid by use.|Một phần đi kèm Marketing Cloud Next. Phần còn lại là gói riêng hoặc trả theo mức dùng.') +
+  cards(['ok','Already included|Đã có sẵn','Basic reports and some predictions come with Marketing Cloud Next.|Báo cáo cơ bản và một số dự đoán đi kèm Marketing Cloud Next.'],
+    ['bag','Bought separately|Mua riêng','Reports that also cover ads.|Báo cáo có cả quảng cáo.'],
+    ['gauge','Paid by use|Trả theo mức dùng','Reading documents costs credits. Memory is charged for each request.|Đọc tài liệu thì tốn credit. Trí nhớ tính theo mỗi lần hỏi.']) +
+  h2('Limits worth remembering|Giới hạn nên nhớ') +
+  nums(['2','ad platforms for budget suggestions: Google Ads and Meta Ads|nền tảng quảng cáo có đề xuất ngân sách: Google Ads và Meta Ads'], ['1','report data model for each data space (Marketing Intelligence)|data model báo cáo cho mỗi data space (Marketing Intelligence)'], ['52','weeks of data at least for yearly budget planning (Meridian)|tuần dữ liệu tối thiểu để lập ngân sách năm (Meridian)'], ['30','sample files at most when you teach the AI to read|file mẫu tối đa khi dạy AI đọc tài liệu']),
+/* 1 Foundations and concepts */ () =>
+  lead('Everything has three parts: the data, the working out and the using. Remember these three and the many product names fall into place.|Mọi thứ chỉ gồm ba phần: dữ liệu, tính toán và sử dụng. Nhớ ba phần này thì các tên sản phẩm sẽ dễ hiểu hơn nhiều.') +
+  play('names') +
+  h2('The three parts|Ba phần') +
+  steps(['tables','Data|Dữ liệu','What do we know about customers, campaigns and ads?|Mình biết gì về khách, chiến dịch và quảng cáo?'],
+    ['idea','Working it out|Tính toán','What does the data tell us?|Dữ liệu đó nói lên điều gì?'],
+    ['person','Using it|Sử dụng','Who acts on it: a person, a journey or an agent?|Ai dùng kết quả: con người, journey hay agent?']) +
+  h2('What does each tool stand on?|Mỗi công cụ dựa trên nền nào?', 'Data 360 is where Salesforce keeps customer data. Tableau Next draws the charts.|Data 360 là nơi Salesforce lưu dữ liệu khách. Tableau Next là công cụ vẽ biểu đồ.') +
+  ifs(['Marketing Performance Intelligence','Data 360 + Tableau Next'], ['Marketing Intelligence','Data 360 + Tableau Next + Data Governance'], ['Intelligent Context','Data 360 + Agentforce'], ['Agent Memory (Data 360)','Data 360 + Identity Resolution'], ['Einstein in the older products|Einstein trong sản phẩm đời trước','The history inside those products|Lịch sử nằm trong chính các sản phẩm đó']) +
+  h2('Why three separate parts?|Vì sao tách làm ba?') +
+  cards(['many','Use the data again|Dùng lại dữ liệu','One set of customer data serves reports, predictions and agents.|Một bộ dữ liệu khách dùng cho cả báo cáo, dự đoán và agent.'],
+    ['ok','Start small|Bắt đầu nhỏ','Reports first, an agent later.|Có báo cáo trước, thêm agent sau.'],
+    ['warn','Find mistakes faster|Tìm lỗi nhanh hơn','Is it the data, the working out or the use? Check one part at a time.|Sai ở dữ liệu, ở tính toán hay ở cách dùng? Kiểm tra từng phần một.']) +
+  h2('Three kinds of intelligence|Ba loại Intelligence', '“Intelligence” is not one product. It is a word on three groups of tools.|“Intelligence” không phải một sản phẩm. Đó là chữ gắn với ba nhóm công cụ.') +
   cards(['chart','Numbers|Số liệu','What happened? Reports about emails, ads and sales. Official word: Analytics.|Chuyện gì đã xảy ra? Báo cáo về email, quảng cáo, doanh thu. Tên chính thức: Analytics.'],
     ['idea','Predictions|Dự đoán','What is likely to happen? The best hour, the most interested people. Called Einstein.|Điều gì dễ xảy ra? Giờ gửi tốt nhất, ai quan tâm nhất. Gọi là Einstein.'],
     ['lens','Context|Ngữ cảnh','What does the AI need to know? Your documents and past conversations.|AI cần biết những gì? Tài liệu của bạn và các lần trò chuyện trước.']) +
   h2('Which one answers your question?|Nhóm nào trả lời câu hỏi của bạn?') +
   ifs(['“Did the email campaign bring orders?”|“Chiến dịch email có ra đơn không?”','Marketing Performance Intelligence'], ['“Which ads are worth the money?”|“Quảng cáo nào đáng tiền?”','Marketing Intelligence'], ['“When should this email go out?”|“Nên gửi email này lúc nào?”','Einstein Send Time Optimization'], ['“What does our brand guide say?”|“Tài liệu thương hiệu của mình viết gì?”','Intelligent Context'], ['“What did this customer tell us last week?”|“Tuần trước khách này đã nói gì?”','Agent Memory (Data 360)']) +
-  h2('What do you have to pay for?|Phải trả tiền cho cái gì?') +
-  cards(['ok','Already included|Đã có sẵn','Basic reports and some predictions come with Marketing Cloud Next.|Báo cáo cơ bản và một số dự đoán đi kèm Marketing Cloud Next.'],
-    ['bag','Bought separately|Mua riêng','Reports that also cover ads.|Báo cáo có cả quảng cáo.'],
-    ['gauge','Paid by use|Trả theo mức dùng','Reading documents costs credits. Memory is charged for each request.|Đọc tài liệu thì tốn credit. Trí nhớ tính theo mỗi lần hỏi.']),
-/* 1 Names that are easy to mix up */ () =>
-  lead('Several names differ by only one word. Learn these pairs first and the rest of the map becomes much easier.|Nhiều tên chỉ khác nhau một chữ. Nắm các cặp này trước, phần còn lại của bản đồ sẽ dễ hơn nhiều.') +
-  h2('Four pairs to keep apart|Bốn cặp cần phân biệt') +
+  h2('Names that are easy to mix up|Những tên dễ nhầm') +
   pairs(['sheet','Marketing Performance Intelligence|Marketing Performance Intelligence','Your own channels only. Included.|Chỉ các kênh của bạn. Có sẵn.','chart','Marketing Intelligence|Marketing Intelligence','Also ads. $10,000 a month.|Có cả quảng cáo. $10.000 mỗi tháng.'],
     ['chart','Marketing Intelligence|Marketing Intelligence','The new product, on Data 360.|Sản phẩm mới, chạy trên Data 360.','box','Marketing Cloud Intelligence|Marketing Cloud Intelligence','The older platform, once called Datorama.|Nền tảng đời trước, từng tên là Datorama.'],
     ['lens','Intelligent Context|Intelligent Context','Reads your documents.|Đọc tài liệu của bạn.','calendar','Context Intelligence|Context Intelligence','A coming feature of Marketing Intelligence. Not about documents.|Tính năng sắp có của Marketing Intelligence. Không liên quan tới tài liệu.'],
@@ -161,6 +189,7 @@ const PAGES = [
   cards(['warn','Before Winter ’26|Trước Winter ’26','Remove it and install it again.|Gỡ ra rồi cài lại.']),
 /* 4 Marketing Intelligence */ () =>
   lead('Marketing Intelligence brings ads, emails and sales into one report, so you can see which money brings customers. The short name is MI.|Marketing Intelligence gom quảng cáo, email và doanh thu vào một báo cáo, để bạn thấy khoản tiền nào mang khách về. Tên tắt là MI.') +
+  play('tidy') +
   h2('From many reports to one|Từ nhiều báo cáo thành một') +
   steps(['plug','Collect|Thu thập','Connect Google, Meta, TikTok and others.|Kết nối Google, Meta, TikTok và nơi khác.'],
     ['sort','Tidy up|Dọn dẹp','The same campaign gets the same name everywhere.|Cùng một chiến dịch thì cùng một tên ở mọi nơi.'],
@@ -178,6 +207,7 @@ const PAGES = [
   nums(['1','data model for each data space|data model cho mỗi data space'], ['1,000|1.000','ad accounts in one pipeline|ad account trong một pipeline'], ['1 year|1 năm','how far back data can be loaded again|khoảng thời gian tối đa để nạp lại dữ liệu']),
 /* 5 Ads and budgets */ () =>
   lead('These helpers of Marketing Intelligence watch your ads and suggest where the money should go. Most are still in Beta, so a person must stay in charge.|Các trợ lý này của Marketing Intelligence theo dõi quảng cáo và gợi ý nên đặt tiền vào đâu. Phần lớn còn là Beta, nên con người vẫn phải nắm quyền quyết định.') +
+  play('budget') +
   h2('Three helpers|Ba trợ lý') +
   cards(['bin','Stops weak ads|Dừng quảng cáo kém','Pauses ads that fall below your limit. Called Paid Media Optimization.|Tạm dừng quảng cáo dưới mức bạn đặt. Gọi là Paid Media Optimization.'],
     ['coins','Moves the budget|Chuyển ngân sách','Suggests a new split every day. Called Budget Reallocation.|Đề xuất cách chia mới mỗi ngày. Gọi là Budget Reallocation.'],
@@ -191,6 +221,7 @@ const PAGES = [
   nums(['52','weeks of data at least; two years is better|tuần dữ liệu tối thiểu; có hai năm thì tốt hơn'], ['2 h|2 giờ','of training at most|thời gian huấn luyện tối đa'], ['2','platforms for budget suggestions: Google Ads and Meta Ads|nền tảng có đề xuất ngân sách: Google Ads và Meta Ads']),
 /* 6 Einstein in Marketing Cloud Next */ () =>
   lead('Einstein makes small predictions about each person: when they read, how interested they are, how many emails are too many. You use them inside a journey.|Einstein đưa ra các dự đoán nhỏ về từng người: đọc lúc nào, quan tâm tới đâu, gửi bao nhiêu là quá nhiều. Bạn dùng chúng ngay trong journey.') +
+  play('hour') +
   h2('Four predictions|Bốn tính năng') +
   cards(['clock','Best time to send|Giờ gửi tốt nhất','For each person. Called Send Time Optimization.|Cho từng người. Gọi là Send Time Optimization.'],
     ['shield','Real opens only|Chỉ tính lượt mở thật','Leaves out opens and clicks made by machines. Called Metrics Guard.|Loại lượt mở, lượt bấm do máy tạo ra. Gọi là Metrics Guard.'],
@@ -219,6 +250,7 @@ const PAGES = [
     ['rank','Which companies first?|Ưu tiên công ty nào?','Called Key Accounts Identification.|Gọi là Key Accounts Identification.']),
 /* 8 Intelligent Context */ () =>
   lead('An AI assistant is only as good as what it can read. Intelligent Context is a workshop where you test how your PDFs and documents are read, before the assistant uses them.|Trợ lý AI chỉ giỏi khi đọc được đúng thứ cần đọc. Intelligent Context là nơi bạn thử xem file PDF và tài liệu được đọc ra sao, trước khi giao cho trợ lý dùng.') +
+  play('cut') +
   h2('From a pile of files to good answers|Từ đống file tới câu trả lời đúng') +
   steps(['sheet','Add samples|Thêm file mẫu','A few typical documents.|Vài tài liệu tiêu biểu.'],
     ['form','Check the questions|Duyệt câu hỏi','What will people ask?|Mọi người sẽ hỏi gì?'],
@@ -235,6 +267,7 @@ const PAGES = [
   nums(['30','sample files at most, 20 MB each|file mẫu tối đa, mỗi file 20 MB'], ['100','test questions from one CSV file|câu hỏi thử từ một file CSV'], ['600','credits for each MB, before volume discounts|credit cho mỗi MB, trước khi giảm theo số lượng']),
 /* 9 Agent Memory of Data 360 */ () =>
   lead('Customers do not like repeating themselves. This feature lets AI assistants remember earlier conversations, and share that memory. It used to be called Agent Context Engine, or ACE.|Khách không thích phải nhắc lại từ đầu. Tính năng này giúp các trợ lý AI nhớ những lần trò chuyện trước và dùng chung trí nhớ đó. Tên cũ là Agent Context Engine, viết tắt ACE.') +
+  play('memory') +
   h2('How it remembers|Nó nhớ như thế nào') +
   steps(['chat','A conversation|Một cuộc trò chuyện','“I need a tent for four.”|“Mình cần lều cho bốn người.”'],
     ['funnel','Keep what matters|Giữ điều quan trọng','“Family of four, wants a tent.”|“Nhà bốn người, muốn mua lều.”'],
@@ -267,6 +300,7 @@ const PAGES = [
     ['chat','Talks to buyers|Trò chuyện với người mua','Called Buyer Engagement Agent.|Gọi là Buyer Engagement Agent.']),
 /* 11 Cost and licenses */ () =>
   lead('There are three bills: a fixed price for the package, credits for what agents do, and credits for the data they use. Prices are US list prices of December 2026.|Có ba khoản tiền: giá cố định của gói, credit cho việc agent làm, và credit cho dữ liệu được dùng. Đây là giá list tại Mỹ, tháng 12/2026.') +
+  play('bill') +
   h2('Three bills|Ba khoản tiền') +
   cards(['calendar','The package|Gói','A fixed price each month.|Giá cố định mỗi tháng.'],
     ['robot','Agent work|Việc của agent','Counted in Flex Credits.|Tính bằng Flex Credits.'],
@@ -322,7 +356,7 @@ const PAGES = [
 /* 15 Learning path and sources */ () =>
   lead('New to this? Follow these steps from left to right. Click a picture to open the lesson.|Bạn mới bắt đầu? Đi theo các bước này từ trái sang phải. Bấm vào hình để mở bài.') +
   h2('Understand the idea|Hiểu ý tưởng') +
-  road(['loop','how-it-works','How it works|Cách hoạt động','The whole picture.|Bức tranh tổng thể.'], ['pull','three-kinds-of-intelligence','Three kinds|Ba loại','Numbers, predictions, context.|Số liệu, dự đoán, ngữ cảnh.'], ['double','names-that-are-easy-to-mix-up','The names|Các tên gọi','Which is which.|Cái nào là cái nào.'], ['robot','intelligence-and-agentforce','And Agentforce?|Còn Agentforce?','Knowing and doing.|Hiểu biết và hành động.']) +
+  road(['loop','how-it-works','How it works|Cách hoạt động','The whole picture.|Bức tranh tổng thể.'], ['rank','what-intelligence-can-do','What it can do|Nó làm được gì','And its limits.|Và các giới hạn.'], ['frame','foundations-and-concepts','The foundations|Nền tảng','Three parts and the names.|Ba phần và các tên gọi.'], ['robot','intelligence-and-agentforce','And Agentforce?|Còn Agentforce?','Knowing and doing.|Hiểu biết và hành động.']) +
   h2('Measure|Đo lường') +
   road(['sheet','marketing-performance-intelligence','Your own channels|Các kênh của bạn','The included reports.|Báo cáo có sẵn.'], ['chart','marketing-intelligence','All channels|Mọi kênh','With ads.|Có cả quảng cáo.'], ['target','ads-and-budgets','Budgets|Ngân sách','Where the money goes.|Tiền đi đâu.']) +
   h2('Predict and remember|Dự đoán và ghi nhớ') +

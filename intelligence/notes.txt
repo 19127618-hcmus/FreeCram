@@ -3,7 +3,45 @@
 # {375 schema} = keys of S in pages.js; a line without any takes its parent's. {tl} = no source yet.
 # A line without "=>" is the same in both languages. Checked against the sources on 2026-12-23, not on an org.
 
-Three kinds of intelligence :: Numbers, predictions and context => Ba loại Intelligence :: Số liệu, dự đoán và ngữ cảnh
+What Intelligence can do :: What you get, where, and the limits => Intelligence làm được gì :: Bạn có được gì, dùng ở đâu, giới hạn ra sao
+  Measure what happened => Đo những gì đã xảy ra {mpiCompare mi}
+    MPI: dashboards for campaign, content, goals, journey and ROI => MPI: dashboard cho campaign, content, goals, journey và ROI
+    MI: adds ad platforms, attribution, Anchor Campaigns and Segment Intelligence => MI: thêm nền tảng quảng cáo, attribution, Anchor Campaigns và Segment Intelligence
+  Predict for each person => Dự đoán cho từng người {ai}
+    Send Time Optimization: the best hour => Send Time Optimization: giờ gửi tốt nhất
+    Metrics Guard: leaves out machine opens and clicks => Metrics Guard: loại lượt mở và lượt bấm do máy
+    Engagement Scoring and Engagement Frequency: Advanced only => Engagement Scoring và Engagement Frequency: chỉ có ở Advanced
+  Give the AI context => Đưa ngữ cảnh cho AI {ic aceHome}
+    Intelligent Context: documents, tested before use => Intelligent Context: tài liệu, được test trước khi dùng
+    Agent Memory of Data 360: past conversations, read through the GetContext API => Agent Memory của Data 360: các hội thoại trước, đọc qua GetContext API
+  Suggest changes => Đề xuất thay đổi {budget guardian meridian}
+    Budget Reallocation (Beta): Google Ads and Meta Ads => Budget Reallocation (Beta): Google Ads và Meta Ads
+    Data Guardian (Beta): campaign names => Data Guardian (Beta): tên campaign
+    Meridian: budget planning over a longer period => Meridian: lập ngân sách cho thời gian dài hơn
+  Where the results appear => Kết quả hiện ở đâu {mpiSetup ai icConfig}
+    MCN → Marketing Analytics: the MPI dashboards => MCN → Marketing Analytics: dashboard MPI
+    Flow: send time, scores and paths => Flow: giờ gửi, điểm và nhánh
+    Agents: through a data library or the GetContext API => Agent: qua data library hoặc GetContext API
+  Licenses => License {ai mpiSetup anPrice}
+    With MCN Growth and Advanced: MPI, Send Time Optimization, Metrics Guard => Đi kèm MCN Growth và Advanced: MPI, Send Time Optimization, Metrics Guard
+    Add-on: Marketing Intelligence, or Intelligence+ with MCI => Add-on: Marketing Intelligence, hoặc Intelligence+ kèm MCI
+    Data 360 credits are used even by the included dashboards => Dashboard có sẵn vẫn tốn Data 360 credits
+  Limits to know => Giới hạn cần biết {miLimits meridian icConfig}
+    MI: 1 semantic model per data space, 1,000 ad accounts per pipeline => MI: 1 semantic model mỗi data space, 1.000 ad account mỗi pipeline
+    Meridian: at least 52 weeks of data => Meridian: ít nhất 52 tuần dữ liệu
+    Intelligent Context: 30 sample files, 20 MB each => Intelligent Context: 30 file mẫu, mỗi file 20 MB
+
+Foundations and concepts :: Three parts, and names that are easy to mix up => Nền tảng và khái niệm :: Ba phần chính và những tên dễ nhầm
+  Three-layer architecture :: Data → Intelligence → Use => Kiến trúc ba lớp :: Dữ liệu → Intelligence → Sử dụng {mi ai ic}
+    1. Data: Data 360 holds profiles, engagement, orders, ad results and documents => 1. Dữ liệu: Data 360 giữ profile, engagement, đơn hàng, kết quả quảng cáo và tài liệu
+    2. Intelligence: semantic model, Einstein models, search index and memory => 2. Intelligence: semantic model, model Einstein, search index và memory
+    3. Use: dashboards, Flow and agents => 3. Sử dụng: dashboard, Flow và agent
+  What each tool runs on => Mỗi công cụ chạy trên gì
+    MPI: Marketing data kits in Data 360, dashboards in Tableau Next => MPI: các Marketing data kit trong Data 360, dashboard trên Tableau Next {mpiSetup}
+    MI: Data 360, Data Governance and Tableau Next => MI: Data 360, Data Governance và Tableau Next {miSetup}
+    Intelligent Context: Data 360, with Agentforce and Einstein Generative AI on => Intelligent Context: Data 360, có bật Agentforce và Einstein Generative AI {icConfig}
+    Agent Memory of Data 360: a Data Space with Identity Resolution => Agent Memory của Data 360: một Data Space đã có Identity Resolution {aceSetup}
+    Einstein in Marketing Cloud Engagement: the engagement history of that product => Einstein trong Marketing Cloud Engagement: lịch sử engagement của chính sản phẩm đó {mceOver}
   Analytics: what happened => Analytics: chuyện gì đã xảy ra {mi mpiSetup anPrice}
     Marketing Intelligence (MI): add-on on Data 360 and Tableau Next => Marketing Intelligence (MI): add-on trên Data 360 và Tableau Next
     Marketing Performance Intelligence (MPI): included in Marketing Cloud Next Growth and Advanced => Marketing Performance Intelligence (MPI): có sẵn trong Marketing Cloud Next Growth và Advanced
@@ -14,8 +52,6 @@ Three kinds of intelligence :: Numbers, predictions and context => Ba loại Int
   Predictions: what is likely => Predictive: điều gì dễ xảy ra {ai mceOver}
     Einstein models in Marketing Cloud Next, Marketing Cloud Engagement and Account Engagement => Các model Einstein trong Marketing Cloud Next, Marketing Cloud Engagement và Account Engagement
     Examples: send time, engagement score, sending frequency => Ví dụ: giờ gửi, điểm engagement, tần suất gửi
-
-Names that are easy to mix up :: Same words, different products => Những tên dễ nhầm :: Chữ giống nhau, sản phẩm khác nhau
   Four “context” and “memory” names => Bốn tên có chữ “context” và “memory” {ic rnPacks rnMemory rnMi27}
     Intelligent Context: a workspace in Data 360 for documents => Intelligent Context: workspace cho tài liệu trong Data 360
     Agent Memory of Data 360: the name of Agent Context Engine (ACE) since December 2026 => Agent Memory của Data 360: tên của Agent Context Engine (ACE) từ tháng 12/2026

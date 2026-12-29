@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../base.css?v=2">
-<link rel="stylesheet" href="together.css?v=1">
+<link rel="stylesheet" href="together.css?v=2">
 </head>
 <body>
 <header id="top">
@@ -40,7 +40,7 @@
   <section id="map">
     <div class="say">
       <h1 data-vi="Một bên nói, một bên chọn, một bên đếm">One talks, one chooses, one counts</h1>
-      <p data-vi="Agentforce, Personalization và Marketing Intelligence là ba sản phẩm riêng, cùng làm việc quanh dữ liệu khách trong Data 360. Bấm vào một đỉnh núi hoặc một con đường.">Agentforce, Personalization and Marketing Intelligence are separate products that work around the same customer data, in Data 360. Tap a peak or a trail.</p>
+      <p data-vi="Agentforce, Personalization và Marketing Intelligence là ba sản phẩm riêng, cùng làm việc quanh dữ liệu khách trong Data 360. Kéo để xoay đảo, bấm vào một đỉnh núi hoặc một con đường.">Agentforce, Personalization and Marketing Intelligence are separate products that work around the same customer data, in Data 360. Drag to turn the island, tap a peak or a trail.</p>
     </div>
     <div class="land">
       <div id="ground"><canvas aria-hidden="true"></canvas></div>
@@ -64,10 +64,43 @@
     </div>
   </section>
 
+  <section id="shelf">
+    <div class="say">
+      <h2 data-vi="Đổi khách, đổi câu nói, kệ hàng đổi theo">Change the customer, and the shelf changes</h2>
+      <p data-vi="Đây là lúc Personalization chọn. Thử từng khách với từng câu nói. Bấm vào một món để báo hết hàng. Điểm số chỉ để minh họa.">This is the moment Personalization chooses. Try each customer with each sentence. Tap a product to mark it as sold out. The scores are made up.</p>
+    </div>
+    <div class="pickers">
+      <div class="asks"><fieldset id="who"></fieldset><fieldset id="says"></fieldset></div>
+      <div>
+        <div class="heard"></div>
+        <div class="rank"></div>
+        <p class="key"><span><i class="k-old"></i><span id="oldkey"></span></span><span><i class="k-new"></i><span data-vi="Lời nói lúc này">Words said now</span></span></p>
+        <p id="why" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="budget">
+    <div class="say">
+      <h2 data-vi="Bạn là người duyệt ngân sách">You are the one who approves the budget</h2>
+      <p data-vi="Có $1.000 cho hai quảng cáo. Agent đã gửi một đề xuất. Bạn có thể duyệt, hoặc tự kéo để tìm cách chia tốt hơn. Con số chỉ để minh họa.">There is $1,000 for two ads. The agent has sent a proposal. Approve it, or drag to look for a better split yourself. The numbers are made up.</p>
+    </div>
+    <div class="desk2">
+      <div>
+        <p id="sum"></p>
+        <svg id="hill" viewBox="-20 0 640 220" aria-hidden="true"></svg>
+        <input id="split" type="range" min="0" max="100" value="50">
+        <p class="ends"><span data-vi="Dồn hết cho B">All on ad B</span><span data-vi="Dồn hết cho A">All on ad A</span></p>
+        <p id="lesson"></p>
+      </div>
+      <div class="side"><div id="ask" class="offer"></div><div class="fields"></div></div>
+    </div>
+  </section>
+
   <section id="loops">
     <div class="say">
       <h2 data-vi="Hai vòng lặp, hai tốc độ">Two loops, two speeds</h2>
-      <p data-vi="Vòng trong chạy trong từng cuộc trò chuyện. Vòng ngoài chạy theo tuần, và luôn có người duyệt. Cả hai cùng lấy và trả dữ liệu ở Data 360.">The inner loop runs within each conversation. The outer one takes weeks, and a person always approves. Both take from Data 360 and give back to it.</p>
+      <p data-vi="Vòng trong chạy trong từng cuộc trò chuyện. Vòng ngoài chạy theo tuần, và luôn có người duyệt. Cả hai cùng lấy và trả dữ liệu ở Data 360. Bấm vào một điểm để tới đó.">The inner loop runs within each conversation. The outer one takes weeks, and a person always approves. Both take from Data 360 and give back to it. Tap a stop to go there.</p>
     </div>
     <div class="spin">
       <svg id="rings" viewBox="0 0 400 400" aria-hidden="true"></svg>
@@ -97,6 +130,14 @@
     <p id="path" aria-live="polite"></p>
   </section>
 
+  <section id="game">
+    <div class="say">
+      <h2 data-vi="Việc này của ai?">Whose job is it?</h2>
+      <p data-vi="Tám tình huống. Có câu cần hai bên, có câu cần con người.">Eight situations. Some need two of them, some need a person.</p>
+    </div>
+    <div class="game"></div>
+  </section>
+
   <section id="proof">
     <div class="say">
       <h2 data-vi="Đường nào có thật, đường nào không">Which links are real</h2>
@@ -112,7 +153,7 @@
   </section>
 </main>
 <script src="../ui.js?v=3"></script>
-<script src="together.js?v=1"></script>
+<script src="together.js?v=2"></script>
 <script src="../pwa.js"></script>
 </body>
 </html>

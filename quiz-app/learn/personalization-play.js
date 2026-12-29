@@ -48,6 +48,14 @@
     title: "Be the customer|Thử làm khách",
     hint: "You are new in this shop. Do something, then watch what the shop thinks you like and what your home page shows. A simplified example.|Bạn là khách mới của shop. Làm gì đó rồi xem shop đoán bạn thích gì và trang chủ của bạn đổi ra sao. Ví dụ đã được đơn giản hóa.",
     state: { pack: 0, tent: 0, shoe: 0, did: 0 },
+    sum: {
+      say: "The shop never asks what you like. It reads what you do, and actions close to buying count most.|Shop không hỏi bạn thích gì. Nó nhìn vào việc bạn làm, việc nào càng gần lúc mua thì càng nặng điểm.",
+      cases: [
+        ["No action yet|Chưa làm gì", "You see what is popular with everyone.|Bạn thấy món đang được nhiều người xem.", { pack: 0, tent: 0, shoe: 0, did: 0 }],
+        ["One backpack viewed|Xem một balo", "One view is enough for a page of backpacks.|Chỉ một lượt xem, trang đã đổi sang balo.", { pack: 1, tent: 0, shoe: 0, did: 1 }],
+        ["Four backpacks viewed, one tent bought|Xem bốn balo, mua một lều", "Tents win 5 to 4. One purchase weighs more than four views.|Lều thắng 5–4. Một lần mua nặng hơn bốn lượt xem.", { pack: 4, tent: 5, shoe: 0, did: 5 }],
+      ],
+    },
     html: function () {
       return '<div class="pl-row flush">' + MOVES.map(function (m, i) { return act("move", m[2], false, i); }).join("") + '</div><div class="pl-two wide spaced"><div><h3>' + t("What the shop noted|Shop đã ghi nhận") + "</h3>" + scores() + '</div><div><h3>' + t("Your home page|Trang chủ của bạn") + '</h3><div class="pl-shop"></div></div></div>' + SAY + '<div class="pl-row">' + act("reset", "Start as a new customer|Làm lại từ khách mới") + "</div>";
     },
@@ -79,6 +87,15 @@
     title: "Put the steps in order|Xếp đúng thứ tự",
     hint: "Tap what you would do first, then next. The order is the one of this lesson.|Bấm việc bạn sẽ làm trước, rồi tới việc tiếp theo. Thứ tự theo bài học này.",
     state: { done: 0, wrong: -1 },
+    sum: {
+      when: function (s) { return s.done === 6; },
+      say: "Each step needs the one before it. If the page shows the wrong thing, go back through the steps in this order.|Bước sau cần bước trước. Trang hiện sai thì cứ lần ngược lại theo thứ tự này.",
+      cases: [
+        ["Steps 1–2|Bước 1–2", "Collect: permissions, then behavior from the website|Thu thập: cấp quyền, rồi lấy hành vi từ website"],
+        ["Steps 3–4|Bước 3–4", "Understand: products, then interests|Hiểu khách: sản phẩm, rồi tới sở thích"],
+        ["Steps 5–6|Bước 5–6", "Show: the rules, then the page|Hiển thị: quy tắc, rồi đưa lên trang"],
+      ],
+    },
     html: function () {
       return '<div class="pl-names">' + MIXED.map(function (i) { return '<button data-do="tap" data-arg="' + i + '"><em></em>' + t(SETUP[i][0]) + "</button>"; }).join("") + "</div>" + SAY + '<div class="pl-row">' + act("reset", "Start again|Làm lại") + "</div>";
     },
@@ -104,6 +121,14 @@
     title: "How many people is this?|Đây là mấy người?",
     hint: "The system holds three records. All three are Lan, but it cannot know that until Lan enters customer number 1025.|Hệ thống đang giữ ba hồ sơ. Cả ba đều là Lan, nhưng nó không thể biết cho tới khi Lan nhập mã khách hàng 1025.",
     state: { laptop: false, phone: false },
+    sum: {
+      say: "Without a shared key, one customer counts as several strangers. A login or a customer number joins them.|Không có mã chung thì một khách bị tính thành nhiều người lạ. Đăng nhập hoặc nhập mã khách hàng sẽ nối họ lại.",
+      cases: [
+        ["No number entered|Chưa nhập mã", "3 “people”. Emails to Lan can only talk about shoes.|3 “người”. Email gửi Lan chỉ nói được về giày.", { laptop: false, phone: false }],
+        ["On one device|Nhập trên một máy", "2 “people”. Part of Lan’s behavior is still missing.|2 “người”. Vẫn thiếu một phần hành vi của Lan.", { laptop: true, phone: false }, function (s) { return s.laptop !== s.phone; }],
+        ["On both devices|Nhập trên cả hai máy", "1 person. Shoes, backpacks and the tent all belong to Lan.|1 người. Giày, balo và lều đều thuộc về Lan.", { laptop: true, phone: true }],
+      ],
+    },
     html: function () {
       return '<div class="pl-pairs">' + flip("laptop", "Lan enters 1025 on the laptop|Lan nhập mã 1025 trên laptop") + flip("phone", "Lan enters 1025 on the phone|Lan nhập mã 1025 trên điện thoại") + '</div><div class="pl-people"></div>' + SAY;
     },
@@ -134,6 +159,15 @@
     title: "Teach it to read this page|Dạy nó đọc trang này",
     hint: "To the tool, a page is only text and boxes. Tap the right part of the page to answer.|Với công cụ, trang web chỉ là chữ và ô. Bấm vào đúng chỗ trên trang để trả lời.",
     state: { at: 0, miss: false },
+    sum: {
+      when: function (s) { return s.at === LESSON.length; },
+      say: "The Sitemap tells the tool where to look. Four answers are enough to understand a click.|Sitemap chỉ cho công cụ biết phải nhìn vào đâu. Bốn câu trả lời là đủ để hiểu một lần bấm.",
+      cases: [
+        ["Who|Ai", "The email address, not just “a visitor”|Địa chỉ email, không chỉ là “một người xem”"],
+        ["What|Món gì", "The product name and the price that is really paid, not the old one|Tên sản phẩm và giá phải trả thật, không phải giá cũ"],
+        ["Which action|Hành động nào", "“Add to cart” says more than “Read reviews”|“Thêm vào giỏ” nói lên nhiều hơn “Xem đánh giá”"],
+      ],
+    },
     html: function () {
       var part = function (k, text) { return '<button class="' + k + '" data-do="tap" data-arg="' + SPOTS.indexOf(k) + '">' + text + "</button>"; };
       return '<p class="pl-ask short" aria-live="polite"></p><div class="pl-two wide"><div class="pl-site">' + part("who", "lan@example.com") + '<div class="photo">' + ic("pack") + "</div>" + part("name", t("Trail backpack|Balo leo núi")) + "<div>" + part("old", "$110") + part("price", "$90") + "</div><div>" + part("add", t("Add to cart|Thêm vào giỏ")) + part("review", t("Read reviews|Xem đánh giá")) + '</div></div><dl class="pl-lines"></dl></div>' + SAY + '<div class="pl-row">' + act("reset", "Start again|Làm lại") + "</div>";
@@ -158,6 +192,14 @@
     title: "Decide what counts|Bạn quyết định cái gì đáng điểm",
     hint: "Lan viewed and bought 1 tent, viewed 2 backpacks and put 1 in the cart, and viewed 1 pair of shoes. Change the points and see what Lan “likes”.|Lan xem rồi mua 1 lều, xem 2 balo và thêm 1 chiếc vào giỏ, xem 1 đôi giày. Đổi số điểm và xem Lan “thích” gì.",
     state: { view: 1, cart: 3, buy: 5 },
+    sum: {
+      say: "The points are your opinion about what matters. The same customer looks different when you change them.|Điểm số là quan điểm của bạn về điều gì quan trọng. Đổi điểm thì cùng một khách sẽ trông khác đi.",
+      cases: [
+        ["Buying counts most|Mua được điểm cao nhất", "View 1, cart 3, buy 5: tents lead, 6 to 5.|Xem 1, giỏ 3, mua 5: lều dẫn đầu, 6–5.", { view: 1, cart: 3, buy: 5 }],
+        ["Everything counts the same|Việc nào cũng như nhau", "1 point each: backpacks lead, 3 to 2, just because there were more actions.|Mỗi việc 1 điểm: balo dẫn đầu, 3–2, chỉ vì Lan bấm nhiều hơn.", { view: 1, cart: 1, buy: 1 }],
+        ["A purchase counts nothing|Mua không được tính", "Backpacks lead clearly. Useful when nobody needs the same thing twice.|Balo dẫn đầu rõ rệt. Hợp với món chẳng ai cần mua lần hai.", { view: 1, cart: 3, buy: 0 }],
+      ],
+    },
     html: function () {
       return '<div class="pl-two wide"><div class="pl-stack">' + slide("view", "View|Xem", 0, 10) + slide("cart", "Add to cart|Thêm vào giỏ", 0, 10) + slide("buy", "Buy|Mua", 0, 10) + "</div><div>" + scores() + "</div></div>" + SAY;
     },
@@ -181,6 +223,15 @@
     title: "Build a Recommender|Tự lắp một Recommender",
     hint: "Lan likes backpacks and already owns the city backpack. The page has room for four products. The shop is made up.|Lan thích balo và đã có chiếc balo đi phố. Trang có chỗ cho bốn sản phẩm. Shop chỉ để minh họa.",
     state: { type: false, stock: false, owned: false, fill: false, by: 0 },
+    sum: {
+      say: "Filter first, then sort, then fill the gaps. Every filter makes the row better and also shorter.|Lọc trước, xếp sau, rồi lấp chỗ trống. Mỗi bộ lọc làm hàng hợp hơn, nhưng cũng ngắn đi.",
+      cases: [
+        ["No filters|Không lọc gì", "Most viewed in the shop, including the backpack Lan already has.|Món xem nhiều nhất shop, có cả chiếc balo Lan đã mua.", { type: false, stock: false, owned: false, fill: false, by: 0 }],
+        ["Only backpacks|Chỉ lấy balo", "The right kind, but one is sold out and one is already Lan’s.|Đúng loại, nhưng một món đã hết và một món Lan đã có.", { type: true, stock: false, owned: false, fill: false, by: 0 }],
+        ["All three filters|Bật cả ba bộ lọc", "Two good products and two empty places.|Hai món hợp và hai chỗ trống.", { type: true, stock: true, owned: true, fill: false, by: 0 }],
+        ["Three filters and Fallback|Ba bộ lọc và Fallback", "Four products, all of which Lan can buy.|Đủ bốn món, món nào Lan cũng mua được.", { type: true, stock: true, owned: true, fill: true, by: 0 }],
+      ],
+    },
     html: function () {
       return '<div class="pl-pairs">' + flip("type", "Only backpacks|Chỉ lấy balo") + flip("stock", "Only what is in stock|Chỉ lấy hàng còn") + flip("owned", "Leave out what Lan bought|Bỏ món Lan đã mua") + flip("fill", "Fill empty places|Lấp chỗ trống", "Fallback") + "</div>" + pick("by", "Order|Xếp theo", ["Most viewed|Xem nhiều nhất", "Lowest price|Giá thấp nhất"]) + '<div class="pl-shop spaced"></div>' + SAY;
     },
@@ -206,6 +257,14 @@
     title: "Move the rules around|Đổi thứ tự các quy định",
     hint: "The system reads from the top and stops at the first rule that fits.|Hệ thống đọc từ trên xuống và dừng ở quy định đầu tiên phù hợp.",
     state: { who: 1, order: [0, 1, 2], rest: true },
+    sum: {
+      say: "Put the most specific rule first and “everyone else” last. Never leave out the last one.|Quy định cụ thể đặt trên, “tất cả khách còn lại” đặt cuối. Đừng bao giờ bỏ quy định cuối đó.",
+      cases: [
+        ["Specific first|Cụ thể đặt trên", "The tent fan sees tents.|Người thích lều thấy lều.", { who: 1, order: [0, 1, 2], rest: true }],
+        ["“Everyone else” on top|“Tất cả khách còn lại” ở trên cùng", "The tent fan gets the general row. The better rule is never reached.|Người thích lều chỉ thấy hàng chung. Quy định hợp hơn không bao giờ được đọc tới.", { who: 1, order: [2, 0, 1], rest: true }],
+        ["No “everyone else”|Bỏ “tất cả khách còn lại”", "A new customer sees an empty space.|Khách mới thấy một khoảng trống.", { who: 2, order: [0, 1, 2], rest: false }],
+      ],
+    },
     html: function () {
       return pick("who", "Who opens the page?|Ai mở trang?", ["Likes backpacks|Người thích balo", "Likes tents|Người thích lều", "New customer|Khách mới"]) + '<div class="pl-rules">' + RULES.map(function (x, i) {
         return "<div><span></span><div><b>" + t(x[0]) + "</b><small>" + t(x[1]) + '</small></div><button data-do="up" data-arg="' + i + '" aria-label="' + t("Move up: |Đưa lên: ") + t(x[0]) + '">↑</button></div>';
@@ -235,6 +294,14 @@
     title: "When does the popup appear?|Khi nào popup hiện ra?",
     hint: "Scroll the customer down the page. The conditions are those of the example further down.|Cuộn trang giúp khách. Điều kiện giống ví dụ ở phía dưới.",
     state: { down: 10, ago: 30, likes: 0 },
+    sum: {
+      say: "Conditions decide whether it appears. What the customer likes decides what is inside.|Điều kiện quyết định popup có hiện hay không. Sở thích của khách quyết định bên trong có gì.",
+      cases: [
+        ["Just arrived|Mới vào trang", "Nothing appears. The customer has not read anything yet.|Không hiện gì. Khách còn chưa đọc được gì.", { down: 10, ago: 30 }, function (s) { return s.down < 50 && s.ago >= 24; }],
+        ["Saw it 5 hours ago|Vừa thấy 5 giờ trước", "It stays away, however far the customer scrolls.|Popup không hiện, dù khách cuộn tới đâu.", { down: 80, ago: 5 }, function (s) { return s.ago < 24; }],
+        ["Half the page, a day later|Đọc nửa trang, đã qua một ngày", "Now it appears, with something this customer likes.|Lúc này popup mới hiện, với thứ khách thích.", { down: 60, ago: 30 }, function (s) { return s.down >= 50 && s.ago >= 24; }],
+      ],
+    },
     html: function () {
       return '<div class="pl-two"><div class="pl-window"><div class="page">' + "<i></i><b></b><b></b><b></b><i></i><b></b><b></b><b></b><i></i>" + '</div><div class="pop"></div></div><div class="pl-stack">' + slide("down", "Scrolled down|Đã cuộn", 0, 100, 5) + slide("ago", "Last shown|Lần hiện trước", 0, 48) + pick("likes", "The customer likes|Khách thích", ["Tents|Lều", "Backpacks|Balo"]) + '<ul class="pl-checks"><li></li><li></li></ul></div></div>' + SAY;
     },
@@ -258,6 +325,15 @@
     title: "One email, three readers|Một email, ba người đọc",
     hint: "Lan likes backpacks, Minh likes tents, Hoa is new. Switch the three levels on one by one, then change the reader.|Lan thích balo, Minh thích lều, Hoa là khách mới. Bật từng mức một, rồi đổi người đọc.",
     state: { who: 0, name: false, banner: false, list: false },
+    sum: {
+      say: "The three levels do different jobs, and all of them need a regular version for people you do not know yet.|Ba mức làm ba việc khác nhau, và mức nào cũng cần bản thông thường cho người bạn chưa biết gì.",
+      cases: [
+        ["All levels off|Tắt cả ba mức", "The same email for everyone.|Ai cũng nhận cùng một email.", { name: false, banner: false, list: false }],
+        ["All levels on, for Lan|Bật cả ba, gửi Lan", "Lan’s name, a backpack banner, backpacks.|Tên Lan, banner balo, sản phẩm balo.", { who: 0, name: true, banner: true, list: true }],
+        ["All levels on, for Minh|Bật cả ba, gửi Minh", "The same email you wrote, now with tents.|Vẫn email bạn đã soạn, giờ là lều.", { who: 1, name: true, banner: true, list: true }],
+        ["All levels on, for Hoa|Bật cả ba, gửi Hoa", "Hoa is new and gets the regular banner and popular products.|Hoa là khách mới nên nhận banner thông thường và món phổ biến.", { who: 2, name: true, banner: true, list: true }],
+      ],
+    },
     html: function () {
       return '<div class="pl-two wide"><div class="pl-stack">' + pick("who", "Reader|Người đọc", READER.map(function (x) { return x[0]; })) + flip("name", "Fill in the name|Điền tên", "Merge field") + flip("banner", "Swap the banner|Đổi banner", "Dynamic Content") + flip("list", "Pick the products|Chọn sản phẩm", "Repeater + Recommender") + '</div><div class="pl-letter"></div></div>' + SAY;
     },
@@ -276,6 +352,14 @@
     title: "Ask the assistant|Hỏi trợ lý",
     hint: "Lan has looked at backpacks all week. A simplified example.|Cả tuần nay Lan xem balo. Ví dụ đã được đơn giản hóa.",
     state: { says: 0, code: true },
+    sum: {
+      say: "The assistant needs two things: the code that says who is asking, and the words that say what they want.|Trợ lý cần hai thứ: mã cho biết ai đang hỏi, và lời nói cho biết họ muốn gì.",
+      cases: [
+        ["Code, but no wish|Có mã, chưa nói muốn gì", "The history decides: backpacks.|Lịch sử quyết định: balo.", { says: 0, code: true }],
+        ["Code and a wish|Có mã, có nói muốn gì", "The words win over the history: tents.|Lời nói thắng lịch sử: lều.", { says: 1, code: true }],
+        ["No code|Không có mã", "A polite question, but no products.|Chỉ có câu hỏi lịch sự, không có sản phẩm.", { code: false }],
+      ],
+    },
     html: function () {
       return '<div class="pl-two wide"><div class="pl-stack">' + pick("says", "Lan asks|Lan hỏi", ["What do you suggest?|Shop gợi ý món nào?", "A tent for my brother|Lều tặng em trai"]) + flip("code", "The website passes on the browser code|Website gửi kèm mã trình duyệt") + '</div><div class="pl-screen tall"></div></div>' + SAY;
     },
@@ -298,6 +382,14 @@
     title: "When can you stop the test?|Khi nào thì dừng được?",
     hint: "Half the customers see version A, half see version B. Let more people take part and watch the leader. The numbers are made up.|Một nửa khách thấy bản A, một nửa thấy bản B. Cho thêm người tham gia và xem bản nào dẫn trước. Con số chỉ để minh họa.",
     state: { n: 1 },
+    sum: {
+      say: "The leader at the start can lose at the end. Decide the number of people first, then look at the winner.|Bản dẫn trước lúc đầu có thể thua lúc cuối. Hãy chốt số người trước, rồi mới xem bản nào thắng.",
+      cases: [
+        ["600 people each|Mỗi bản 600 người", "A leads. If you stop here, you pick the wrong version.|A dẫn trước. Dừng ở đây là chọn nhầm bản.", { n: 6 }, function (s) { return s.n < 7; }],
+        ["1,500 people each|Mỗi bản 1.500 người", "B leads now, but it may still be luck.|B đã vượt lên, nhưng vẫn có thể do may rủi.", { n: 15 }, function (s) { return s.n > 6 && s.n < 27; }],
+        ["3,000 people each|Mỗi bản 3.000 người", "B leads, and the gap is too large to be likely by chance.|B dẫn trước, và khoảng cách đủ lớn để khó là do may rủi.", { n: 30 }, function (s) { return s.n > 26; }],
+      ],
+    },
     html: function () {
       return slide("n", "People for each version|Số người mỗi bản", 1, 40) + '<div class="pl-scores ab"><div><span>A</span><u><i></i></u><b></b></div><div><span>B</span><u><i></i></u><b></b></div></div>' + SAY;
     },
@@ -321,6 +413,14 @@
     title: "Who gets the credit?|Tính công cho ai?",
     hint: "Lan clicks a suggestion on the website on day 1 and one in an email on day 4. Then Lan buys.|Ngày 1 Lan bấm một gợi ý trên website, ngày 4 bấm một gợi ý trong email. Sau đó Lan mua hàng.",
     state: { buy: 6, days: 1, model: 0 },
+    sum: {
+      say: "The sale stays the same, the report changes. Compare two reports only if they count in the same way.|Đơn hàng vẫn vậy, chỉ báo cáo thay đổi. Chỉ so hai báo cáo khi chúng dùng cùng một cách tính.",
+      cases: [
+        ["First Touch, 7 days|First Touch, 7 ngày", "Lan buys on day 6: the website gets the credit.|Lan mua ngày 6: website được tính công.", { buy: 6, days: 1, model: 0 }],
+        ["Last Touch, 7 days|Last Touch, 7 ngày", "The same purchase: now it is the email.|Vẫn đơn đó: giờ tới lượt email.", { buy: 6, days: 1, model: 1 }],
+        ["Only 3 days, bought late|Chỉ 3 ngày, mua muộn", "Lan buys on day 12: nobody gets the credit.|Lan mua ngày 12: không ai được tính công.", { buy: 12, days: 0 }, function (s) { return s.buy - WINDOWS[s.days] > 4; }],
+      ],
+    },
     html: function () {
       return '<div class="pl-ctl">' + slide("buy", "Lan buys on|Lan mua vào", 4, 14) + pick("days", "Days that still count|Số ngày vẫn được tính", WINDOWS.map(String)) + pick("model", "Credit goes to|Tính công cho", ["First Touch", "Last Touch"]) + '</div><div class="pl-line"><u></u>' + TOUCH.map(function (x) { return '<span style="left:' + (x[0] - 1) / 13 * 100 + '%"><i></i><b>' + t(x[1]) + "</b></span>"; }).join("") + '<span class="buy"><i></i><b>' + t("Buys|Mua") + "</b></span></div>" + SAY;
     },

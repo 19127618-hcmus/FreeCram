@@ -318,6 +318,7 @@
       b.setAttribute("aria-pressed", String(on));
     });
     renderAbout();
+    markSums();
     if (calm.matches) drawLand(0);
   }
   face(picked);
@@ -406,7 +407,7 @@
     var screen = $("#chat .screen");
     if (screen.dataset.html !== html) { screen.dataset.html = html; screen.innerHTML = html; }
   }
-  function goStep(n) { step = Math.max(0, Math.min(STEPS.length - 1, n)); drawStep(); drawPhone(); }
+  function goStep(n) { step = Math.max(0, Math.min(STEPS.length - 1, n)); drawStep(); drawPhone(); markSums(); }
   function setPlaying(on) {
     clearInterval(timer);
     timer = on ? setInterval(function () {
@@ -485,6 +486,7 @@
       : who === 2 ? "With no history and no words, all it can show is what sells best." + "|Không lịch sử, không lời nói, nó chỉ có thể đưa ra hàng bán chạy."
         : "With no words to go on, it follows the past.|Khách chưa nói gì thì nó dựa vào quá khứ.";
     $("#why").textContent = (shown.length ? t("Shown: |Hiện ra: ") + shown.join(", ") + ". " : t("Everything is sold out. |Hết sạch hàng rồi. ")) + (shown.length ? t(why) : "");
+    markSums();
     $("#oldkey").textContent = t(who === 2 ? "Best sellers|Hàng bán chạy" : "History|Lịch sử");
   }
   $("#shelf").addEventListener("change", function (e) {
@@ -539,6 +541,7 @@
         : ["Suggestion: move $200 from B to A|Đề xuất: chuyển $200 từ B sang A", "Ad B costs twice as much for each order. Nothing moves until you answer.|Quảng cáo B tốn gấp đôi cho mỗi đơn. Bạn chưa trả lời thì chưa có gì thay đổi."];
     var html = "<b>" + t(card[0]) + "</b>" + t(card[1]) + '<div class="answer">' + (reply ? '<button data-r="">' + t("Ask again|Hỏi lại") + "</button>"
       : '<button class="main" data-r="yes">' + t("Approve|Duyệt") + '</button><button data-r="no">' + t("Turn down|Từ chối") + "</button>") + "</div>";
+    markSums();
     var box = $("#ask");
     if (box.dataset.html !== html) { box.dataset.html = html; box.innerHTML = html; }
   }
@@ -653,6 +656,7 @@
     if (on.p) team += "<div><h4>" + t("Which suggestions led to a sale|Gợi ý nào dẫn tới đơn hàng") + '</h4><p class="note">' + t("This report comes with Personalization itself. It is there even without Marketing Intelligence.|Báo cáo này có sẵn trong Personalization, không cần Marketing Intelligence vẫn có.") + "</p></div>";
     $("#off .desk figcaption").textContent = t("What the marketing team sees|Đội marketing thấy gì");
     $("#off .desk .screen").innerHTML = team;
+    markSums();
     $("#verdict").textContent = t(VERDICT["" + +on.af + +on.p + +on.mi]);
   }
   $(".switches").onclick = function (e) {
@@ -711,6 +715,7 @@
       var d = '" d="M' + x1 + " " + y1 + "C" + m + " " + y1 + " " + m + " " + y2 + " " + x2 + " " + y2 + '"/>', lit = hit[i] ? "on" : "";
       return '<path class="' + lit + '" stroke="var(--' + product + ')" stroke-width="' + thick + d + '<path class="drops ' + lit + '" style="animation-delay:-' + i * 0.37 + 's' + d;
     }).join("");
+    markSums();
     river.classList.toggle("pick", !!chosen);
     $$("button", river).forEach(function (b) {
       b.classList.toggle("on", !!hit[b.dataset.k]);
@@ -780,6 +785,93 @@
     $(".game " + back).focus({ preventScroll: true });
   };
 
+  /* ---- The conclusion under each part: one sentence for the whole part, then its cases. ----
+     A case is [name, result, show it, is it shown now]. Tapping one shows it in the part above. */
+  function flipTo(af, p, mi) { on = { af: af, p: p, mi: mi }; renderSwitches(); }
+  function shelfTo(a, b) { who = a; says = b; gone = {}; renderShelf(); }
+  function budgetTo(n) { reply = ""; drawBudget(); glideTo(n); }
+  function stepTo(n) { setPlaying(false); goStep(n); }
+  function choose(k) { chosen = k; drawRiver(); }
+  var SUMS = {
+    map: ["Agentforce works directly with each of the other two. Personalization and Intelligence only meet through the data and through you.|Agentforce làm việc trực tiếp với từng bên còn lại. Personalization và Intelligence chỉ gặp nhau qua dữ liệu và qua bạn.", [
+      ["Agentforce ↔ Personalization", "During the chat: one asks, the other chooses.|Ngay trong lúc chat: một bên hỏi, một bên chọn.", function () { pick("af-p"); }, function () { return picked === "af-p"; }],
+      ["Intelligence ↔ Agentforce", "For your team: one finds the problem, the other proposes a fix. Still Beta.|Cho đội của bạn: một bên phát hiện, một bên đề xuất cách sửa. Còn Beta.", function () { pick("mi-af"); }, function () { return picked === "mi-af"; }],
+      ["Intelligence ↔ Personalization", "No direct link that we could find. A person carries the lesson across.|Chưa tìm thấy đường nối trực tiếp. Con người mang bài học từ bên này sang bên kia.", function () { pick("mi-p"); }, function () { return picked === "mi-p"; }],
+    ]],
+    chat: ["Lan sees one short reply. Behind it, each product did only its own part, and Data 360 kept the notes.|Lan chỉ thấy một câu trả lời ngắn. Phía sau, mỗi sản phẩm làm đúng phần của mình, còn Data 360 ghi lại tất cả.", [
+      ["Before the chat|Trước khi chat", "Data 360 learns what Lan looks at.|Data 360 ghi lại Lan xem gì.", function () { stepTo(0); }, function () { return step === 0; }],
+      ["In the chat|Trong lúc chat", "Agentforce understands, Personalization chooses, Agentforce answers.|Agentforce hiểu ý, Personalization chọn, Agentforce trả lời.", function () { stepTo(5); }, function () { return step > 0 && step < 8; }],
+      ["Later that week|Cuối tuần đó", "Intelligence compares, an agent proposes, a person decides.|Intelligence so sánh, agent đề xuất, con người quyết định.", function () { stepTo(9); }, function () { return step > 7; }],
+    ]],
+    shelf: ["What the customer says now beats the past. The past beats knowing nothing.|Lời khách nói lúc này thắng quá khứ. Có quá khứ thì vẫn hơn là không biết gì.", [
+      ["History only|Chỉ có lịch sử", "Lan sees backpacks, like all week.|Lan thấy balo, như cả tuần nay.", function () { shelfTo(0, 0); }, function () { return who < 2 && says === 0; }],
+      ["History and words|Có lịch sử, có lời nói", "Lan asks for a family tent, and the 4-person tent jumps to the top.|Lan hỏi lều cho cả nhà, lều 4 người nhảy lên đầu.", function () { shelfTo(0, 1); }, function () { return says > 0; }],
+      ["Neither|Không có cả hai", "A new visitor sees best sellers.|Khách mới thấy hàng bán chạy.", function () { shelfTo(2, 0); }, function () { return who === 2 && says === 0; }],
+    ]],
+    budget: ["More for the better ad, but not everything. The agent proposes, and you answer for the decision.|Dồn thêm cho quảng cáo tốt hơn, nhưng đừng dồn hết. Agent đề xuất, còn bạn chịu trách nhiệm về quyết định.", [
+      ["Half each|Chia đôi", total(50) + " orders|" + total(50) + " đơn", function () { budgetTo(50); }, function () { return share === 50; }],
+      ["$700 for A, $300 for B|$700 cho A, $300 cho B", total(70) + " orders for the same money|" + total(70) + " đơn, vẫn số tiền đó", function () { budgetTo(70); }, function () { return share === 70; }],
+      ["Everything on A|Dồn hết cho A", total(100) + " orders, fewer than half each|" + total(100) + " đơn, ít hơn cả chia đôi", function () { budgetTo(100); }, function () { return share === 100; }],
+    ]],
+    loops: ["The fast loop makes each conversation better. The slow loop makes the business better, and it waits for a person.|Vòng nhanh làm từng cuộc trò chuyện tốt hơn. Vòng chậm làm cả doanh nghiệp tốt hơn, và phải chờ con người.", [
+      ["Fast: every chat|Nhanh: mỗi cuộc chat", "Agentforce → Personalization → Data 360. No approval needed.|Agentforce → Personalization → Data 360. Không cần ai duyệt."],
+      ["Slow: about every week|Chậm: khoảng mỗi tuần", "Data 360 → Intelligence → agent → a person approves.|Data 360 → Intelligence → agent → con người duyệt."],
+    ]],
+    off: ["Lan feels it when Agentforce or Personalization is missing. Your team feels it when Intelligence is missing.|Thiếu Agentforce hoặc Personalization thì Lan nhận ra ngay. Thiếu Intelligence thì đội marketing mới là người thấy khó.", [
+      ["All three on|Bật cả ba", "Lan gets the right tent, and the team knows what to do next.|Lan nhận đúng chiếc lều, đội marketing biết nên làm gì tiếp.", function () { flipTo(true, true, true); }, function () { return on.af && on.p && on.mi; }],
+      ["Without Agentforce|Thiếu Agentforce", "Nobody hears that it is a gift.|Không ai nghe được là Lan mua quà.", function () { flipTo(false, true, true); }, function () { return !on.af && on.p && on.mi; }],
+      ["Without Personalization|Thiếu Personalization", "A friendly reply, but nobody picks products for Lan.|Trả lời lịch sự, nhưng không ai chọn món cho Lan.", function () { flipTo(true, false, true); }, function () { return on.af && !on.p && on.mi; }],
+      ["Without Intelligence|Thiếu Intelligence", "Lan notices nothing. The team cannot tell which ad is worth its money.|Lan không thấy khác gì. Đội marketing không biết quảng cáo nào đáng tiền.", function () { flipTo(true, true, false); }, function () { return on.af && on.p && !on.mi; }],
+    ]],
+    flow: ["Most results need only one product. Two of them need teamwork, and Agentforce is part of both.|Phần lớn kết quả chỉ cần một sản phẩm. Có hai kết quả cần phối hợp, và cả hai đều có Agentforce.", [
+      ["The right products in chat|Đúng món ngay trong chat", "Agentforce and Personalization|Agentforce và Personalization", function () { choose("cards"); }, function () { return chosen === "cards"; }],
+      ["Budget suggestions|Đề xuất ngân sách", "Agentforce and Intelligence|Agentforce và Intelligence", function () { choose("budget"); }, function () { return chosen === "budget"; }],
+      ["Orders|Đơn hàng", "The one input that feeds both Personalization and Intelligence|Đầu vào duy nhất nuôi cả Personalization lẫn Intelligence", function () { choose("sales"); }, function () { return chosen === "sales"; }],
+    ]],
+  };
+  function renderSums() {
+    Object.keys(SUMS).forEach(function (k) {
+      var box = $("#" + k + " .sum");
+      if (!box) { box = document.createElement("div"); box.className = "sum"; $("#" + k).appendChild(box); }
+      var live = !!SUMS[k][1][0][2];
+      box.innerHTML = "<h3>" + t("What to remember|Kết luận") + '</h3><p class="take">' + t(SUMS[k][0]) + "</p>" + (live ? "<small>" + t("Tap a line to see it above.|Bấm một dòng để xem lại ở phần trên.") + "</small>" : "") +
+        '<div class="cases">' + SUMS[k][1].map(function (c, i) {
+          var text = "<b>" + t(c[0]) + "</b><span>" + t(c[1]) + "</span>";
+          return live ? '<button data-case="' + i + '">' + text + "</button>" : "<div>" + text + "</div>";
+        }).join("") + "</div>";
+      box.onclick = function (e) {
+        var b = e.target.closest("[data-case]");
+        if (!b) return;
+        SUMS[k][1][b.dataset.case][2]();
+        markSums();
+        var stage = $("#" + k + " .say").nextElementSibling; // on a phone it is often above the screen by now
+        if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" });
+      };
+    });
+    markSums();
+  }
+  function markSums() {
+    if (!$(".sum")) return; // the parts are drawn once before their conclusions
+    Object.keys(SUMS).forEach(function (k) {
+      $$("#" + k + " [data-case]").forEach(function (b, i) {
+        var now = String(!!SUMS[k][1][i][3]());
+        if (b.getAttribute("aria-pressed") !== now) b.setAttribute("aria-pressed", now);
+      });
+    });
+  }
+
+  /* ---- The whole page in five lines ---- */
+  var RECAP = [
+    ["af", "Agentforce", "Talks and acts. Without it, nobody hears what the customer wants today.|Nói chuyện và làm việc. Thiếu nó, không ai nghe được hôm nay khách muốn gì."],
+    ["p", "Personalization", "Chooses for one person. Without it, everyone gets the same shelf.|Chọn cho từng người. Thiếu nó, ai cũng thấy cùng một kệ hàng."],
+    ["mi", "Marketing Intelligence", "Counts and compares. Without it, nobody knows which ad is worth its money.|Đếm và so sánh. Thiếu nó, không ai biết quảng cáo nào đáng tiền."],
+    ["d", "Data 360", "Holds the customer data they share. If a customer is split into three records here, all three get that customer wrong.|Giữ dữ liệu khách dùng chung. Một khách bị tách thành ba hồ sơ ở đây thì cả ba đều hiểu sai khách đó."],
+    ["man", "You|Bạn", "Approve the budget, and carry lessons from Intelligence over to Personalization.|Duyệt ngân sách, và mang bài học từ Intelligence sang Personalization."],
+  ];
+  function renderRecap() {
+    $(".recap").innerHTML = RECAP.map(function (x) { return '<li class="' + x[0] + '">' + ic(x[0] === "man" ? "lan" : x[0]) + "<b>" + t(x[1]) + "</b><p>" + t(x[2]) + "</p></li>"; }).join("");
+  }
+
   /* ---- 9. Evidence ---- */
   var H = function (id) { return "https://help.salesforce.com/s/articleView?id=" + id + "&language=en_US&type=5"; };
   var SF = "https://www.salesforce.com/";
@@ -818,7 +910,7 @@
     $("#prev").innerHTML = ic("prev"); $("#prev").setAttribute("aria-label", t("Previous step|Bước trước"));
     $("#next").innerHTML = ic("next"); $("#next").setAttribute("aria-label", t("Next step|Bước sau"));
     $("#seek").setAttribute("aria-label", t("Step|Bước"));
-    renderLand(); goStep(step); setPlaying(!!timer); renderShelf(); renderBudget(); renderLoops(); renderSwitches(); renderRiver(); renderQuiz(); renderProof();
+    renderLand(); goStep(step); setPlaying(!!timer); renderShelf(); renderBudget(); renderLoops(); renderSwitches(); renderRiver(); renderQuiz(); renderProof(); renderSums(); renderRecap();
   }
   $("#lang").onclick = function () {
     lang = lang === "vi" ? "en" : "vi";

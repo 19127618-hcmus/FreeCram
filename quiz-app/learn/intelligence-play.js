@@ -35,6 +35,14 @@
     title: "Walk through it yourself|Tự đi qua từng bước",
     hint: "The arrows show who passes what to whom. The shop and its numbers are made up.|Mũi tên cho thấy ai chuyển gì cho ai. Shop và con số chỉ để minh họa.",
     state: { step: 0 },
+    sum: {
+      say: "The tools pass the work along, but a person decides twice: at the start and before anything is sent.|Các công cụ chuyền việc cho nhau, nhưng con người quyết định ở hai chỗ: lúc bắt đầu và trước khi gửi đi.",
+      cases: [
+        ["You set the goal|Bạn đặt mục tiêu", "Without it, the agent does not know what to work towards.|Không có mục tiêu thì agent không biết phải làm vì điều gì.", { step: 1 }],
+        ["You approve the draft|Bạn duyệt bản nháp", "Until then nothing reaches a customer.|Chưa duyệt thì chưa khách nào nhận được gì.", { step: 4 }],
+        ["The results come back|Kết quả quay về", "They are the starting point of the next campaign, so it is a circle, not a line.|Chiến dịch sau bắt đầu từ đây, nên đây là một vòng lặp chứ không phải đường thẳng.", { step: 6 }],
+      ],
+    },
     html: function () {
       return '<div class="pl-now" aria-live="polite"></div><div class="pl-two"><div class="pl-screen"></div><div class="pl-lanes"><div class="pl-heads">' +
         LANES.map(function (l) { return "<span>" + t(l) + "</span>"; }).join("") + '</div><div class="pl-arrows">' + STEPS.map(function (s, i) {
@@ -72,6 +80,15 @@
     title: "Switch a part off|Thử tắt bớt một phần",
     hint: "Four questions from a normal working day. See which ones stay without an answer.|Bốn câu hỏi trong một ngày làm việc bình thường. Xem câu nào không còn lời đáp.",
     state: { reports: true, guess: true, context: true, money: true },
+    sum: {
+      say: "The four parts do not replace each other. Start with the one whose question you cannot answer today.|Bốn phần không thay thế nhau. Hãy bắt đầu từ phần trả lời được câu hỏi mà hôm nay bạn còn bí.",
+      cases: [
+        ["All four on|Bật cả bốn", "You see what happened, choose the hour, keep your voice and move the budget.|Bạn biết chuyện đã xảy ra, chọn được giờ gửi, giữ đúng giọng và chia lại ngân sách.", { reports: true, guess: true, context: true, money: true }],
+        ["Only reports|Chỉ có báo cáo", "You know what worked, but every next step is up to you.|Bạn biết cái gì hiệu quả, nhưng bước tiếp theo phải tự nghĩ.", { reports: true, guess: false, context: false, money: false }],
+        ["Everything but reports|Có đủ, trừ báo cáo", "Emails go out at a good hour and in your voice, but nobody can say whether they brought orders.|Email đi đúng giờ, đúng giọng, nhưng không ai biết có ra đơn hay không.", { reports: false, guess: true, context: true, money: true }],
+        ["All four off|Tắt cả bốn", "Campaigns still go out. Every decision is a guess.|Chiến dịch vẫn gửi được, nhưng quyết định nào cũng là đoán.", { reports: false, guess: false, context: false, money: false }],
+      ],
+    },
     html: function () {
       return '<div class="pl-jobs">' + JOBS.map(function (j) { return "<div>" + flip(j[0], j[1]) + "<div><b>" + t(j[2]) + "</b><p></p></div></div>"; }).join("") + "</div>" + SAY;
     },
@@ -83,9 +100,10 @@
         e.classList.toggle("off", !on);
         e.querySelector("p").textContent = t(JOBS[i][on ? 3 : 4]);
       });
-      put(r, ".pl-say", t(left === 4 ? "All four on: you know what happened, what is likely next, and what to change.|Bật cả bốn: bạn biết chuyện gì đã xảy ra, điều gì dễ xảy ra tiếp, và nên thay đổi gì."
-        : left === 0 ? "All off: campaigns still go out, but every decision is a guess.|Tắt hết: chiến dịch vẫn gửi đi được, nhưng quyết định nào cũng là đoán mò."
-          : "Each part answers its own kind of question. One does not replace another.|Mỗi phần trả lời một loại câu hỏi. Phần này không thay được phần kia."));
+      var gone = JOBS.filter(function (j) { return !s[j[0]]; });
+      put(r, ".pl-say", left === 4 ? t("Nothing is missing: all four questions have an answer.|Không thiếu gì: cả bốn câu hỏi đều có lời đáp.")
+        : "<b>" + t("Missing: |Đang thiếu: ") + gone.map(function (j) { return t(j[1]).toLowerCase().replace(/\bai\b/, "AI"); }).join(", ") + ".</b> " +
+          t(left ? "The parts still on cannot step in: each answers its own question.|Những phần còn bật không làm thay được: mỗi phần chỉ trả lời câu hỏi của nó." : "No question has an answer now.|Giờ không câu nào có lời đáp."));
     },
   };
 
@@ -102,7 +120,20 @@
   PARTS.names = {
     title: "Which name is it?|Đó là tên nào?",
     hint: "Six situations, six names that sound alike.|Sáu tình huống, sáu cái tên nghe na ná nhau.",
-    state: { at: 0, mine: -1, hits: 0 },
+    state: { at: 0, mine: -1, hits: 0, missed: [] },
+    sum: {
+      when: function (s) { return s.at === ASKED.length; },
+      say: "Look at the job, not at the word “Intelligence”.|Hãy nhìn vào việc nó làm, đừng nhìn vào chữ “Intelligence”.",
+      cases: [
+        [NAMES[0], "Reports on your own channels, already included|Báo cáo cho kênh của riêng bạn, có sẵn"],
+        [NAMES[1], "Reports that also cover ads, bought separately|Báo cáo có cả quảng cáo, mua riêng"],
+        [NAMES[2], "The older platform, once called Datorama|Nền tảng đời trước, từng tên là Datorama"],
+        [NAMES[3], "Predictions about one person|Dự đoán về từng người"],
+        [NAMES[4], "Reads your documents|Đọc tài liệu của bạn"],
+        [NAMES[5], "Remembers conversations|Nhớ các cuộc hội thoại"],
+      ],
+      again: function (s, i) { return s.missed.indexOf(i) >= 0; },
+    },
     html: function () {
       return '<div class="pl-marks">' + ASKED.map(function () { return "<i></i>"; }).join("") + '</div><p class="pl-ask" aria-live="polite"></p><div class="pl-names">' + NAMES.map(function (n, i) {
         return '<button data-key="mine" data-to="' + i + '">' + n + "</button>";
@@ -117,14 +148,14 @@
         e.disabled = told;
         e.className = !told ? "" : i === q[1] ? "right" : i === s.mine ? "wrong" : "idle";
       });
-      put(r, ".pl-say", end ? t(s.hits === ASKED.length ? "The names will not trip you up any more.|Mấy cái tên này không làm khó bạn được nữa." : "The pairs further down this page show the differences side by side.|Các cặp tên ở phía dưới trang này đặt điểm khác nhau cạnh nhau.")
+      put(r, ".pl-say", end ? t(s.hits === ASKED.length ? "The names will not trip you up any more.|Mấy cái tên này không làm khó bạn được nữa." : "The names you missed are marked below.|Những tên bạn chọn nhầm được đánh dấu bên dưới.")
         : told ? "<b>" + (s.mine === q[1] ? t("Right.|Đúng rồi.") : t("It is |Đáp án là ") + NAMES[q[1]] + ".") + "</b> " + t(q[2]) : "");
       var next = r.querySelector('[data-do="next"]');
       next.disabled = !end && !told;
       next.textContent = t(end ? "Play again|Chơi lại" : "Next|Tiếp");
     },
-    changed: function (s, key) { if (key === "mine" && s.mine === ASKED[s.at][1]) s.hits++; },
-    acts: { next: function (s) { if (s.at === ASKED.length) { s.at = 0; s.hits = 0; } else s.at++; s.mine = -1; } },
+    changed: function (s, key) { if (key === "mine") { if (s.mine === ASKED[s.at][1]) s.hits++; else s.missed.push(ASKED[s.at][1]); } },
+    acts: { next: function (s) { if (s.at === ASKED.length) { s.at = 0; s.hits = 0; s.missed = []; } else s.at++; s.mine = -1; } },
   };
 
   /* ---- Marketing Intelligence: from four reports to one ---- */
@@ -133,6 +164,14 @@
     title: "Turn three reports into one|Biến ba báo cáo thành một",
     hint: "One tent campaign ran on three platforms. Which one brings the cheapest orders? The numbers are made up.|Một chiến dịch lều chạy trên ba nền tảng. Nơi nào cho đơn hàng rẻ nhất? Con số chỉ để minh họa.",
     state: { stage: 0 },
+    sum: {
+      say: "A cheap bill is not a cheap order. You only see the difference once the reports are joined.|Hóa đơn rẻ chưa chắc đơn hàng rẻ. Chỉ khi nối các báo cáo lại bạn mới thấy điều đó.",
+      cases: [
+        ["Separate reports|Báo cáo để riêng", "You see three bills. TikTok looks cheapest, with $200.|Bạn chỉ thấy ba hóa đơn. TikTok trông rẻ nhất, chỉ $200.", { stage: 0 }],
+        ["One shared name|Đặt chung một tên", "The money can be added up, but you still do not know what it brought.|Cộng được tổng tiền, nhưng chưa biết tiền đó mang về gì.", { stage: 2 }],
+        ["Joined with orders|Nối với đơn hàng", "Meta wins with $6 an order. TikTok is last with $20.|Meta tốt nhất, $6 mỗi đơn. TikTok đứng cuối, $20 mỗi đơn.", { stage: 4 }],
+      ],
+    },
     html: function () {
       return pick("stage", "Step|Bước", ["Before|Lúc đầu", "Collect|Thu thập", "Tidy up|Dọn dẹp", "Join|Nối lại", "Read|Đọc"]) + '<div class="pl-ads"><div class="head"><span>' + t("Platform|Nền tảng") + "</span><span>" + t("Campaign name|Tên chiến dịch") + "</span><span>" + t("Spent|Đã chi") + "</span><span>" + t("Orders|Đơn hàng") + "</span><span>" + t("Per order|Mỗi đơn") + "</span></div>" +
         ADS.map(function (a) { return "<div><b>" + a[0] + '</b><span class="name"></span><span>$' + a[2] + '</span><span class="ord"></span><span class="cost"><i></i><em></em></span></div>'; }).join("") + "</div>" + SAY;
@@ -164,6 +203,14 @@
     title: "You approve the budget|Bạn là người duyệt ngân sách",
     hint: "$1,000 for two ads. Answer the suggestion, or drag to find a better split. The numbers are made up.|Có $1.000 cho hai quảng cáo. Trả lời đề xuất, hoặc kéo để tìm cách chia tốt hơn. Con số chỉ để minh họa.",
     state: { share: 50, reply: "" },
+    sum: {
+      say: "Give the better ad more, but not everything. The agent can suggest a split; you answer for it.|Dồn thêm cho quảng cáo tốt hơn, nhưng đừng dồn hết. Agent có thể đề xuất, còn bạn là người chịu trách nhiệm.",
+      cases: [
+        ["Half each|Chia đôi", total(50) + " orders. Easy, but money is left on the weaker ad.|" + total(50) + " đơn. Dễ làm, nhưng quảng cáo yếu hơn đang giữ nhiều tiền quá.", { share: 50, reply: "" }, function (s) { return s.share === 50; }],
+        ["$700 for A, $300 for B|$700 cho A, $300 cho B", total(70) + " orders, for the same $1,000.|" + total(70) + " đơn, vẫn với $1.000 đó.", { share: 70, reply: "" }, function (s) { return s.share === 70; }],
+        ["Everything on A|Dồn hết cho A", total(100) + " orders, fewer than half each.|" + total(100) + " đơn, còn ít hơn cả chia đôi.", { share: 100, reply: "" }, function (s) { return s.share === 100; }],
+      ],
+    },
     html: function () {
       var line = "";
       for (var x = 0; x <= 100; x++) { var o = orders(x); line += (x ? "L" : "M") + x * 6 + " " + (190 - (o[0] + o[1] - 55) * 2.2).toFixed(1); }
@@ -204,6 +251,14 @@
     title: "Find the best hour|Tìm giờ gửi tốt nhất",
     hint: "The colored part is when each person usually reads. Drag to choose one hour for all five. The people are made up.|Phần tô màu là lúc mỗi người hay đọc email. Kéo để chọn một giờ chung cho cả năm người. Ví dụ minh họa.",
     state: { at: 10, einstein: false },
+    sum: {
+      say: "People read at different times, so one shared hour always misses someone. An hour for each person solves that.|Mỗi người đọc một giờ khác nhau, nên giờ chung nào cũng lỡ mất vài người. Chọn giờ riêng cho từng người thì không.",
+      cases: [
+        ["8 in the morning for all|8 giờ sáng cho tất cả", "2 of 5 read it: the early ones.|2/5 người đọc: những người hay đọc buổi sáng.", { at: 8, einstein: false }],
+        ["9 in the evening for all|9 giờ tối cho tất cả", "2 of 5 again, only different people.|Vẫn 2/5, chỉ là hai người khác.", { at: 21, einstein: false }],
+        ["Einstein chooses for each|Einstein chọn cho từng người", "5 of 5 here. It needs past opens, so it knows little about new customers.|5/5 trong ví dụ này. Einstein cần các lần mở trước, nên với khách mới nó biết rất ít.", { einstein: true }],
+      ],
+    },
     html: function () {
       return slide("at", "Send to everyone at|Gửi cho mọi người lúc", 0, 23) + '<div class="pl-day">' + READERS.map(function (p) {
         return "<div><b>" + p[0] + '</b><span><i style="left:' + (p[1] - 1) / 24 * 100 + '%"></i><u></u></span><em></em></div>';
@@ -239,6 +294,15 @@
     title: "Cut the page, then ask|Chia đoạn rồi hỏi thử",
     hint: "The assistant does not get the whole document, only the passage that fits the question best. A simplified example.|Trợ lý không nhận cả tài liệu, chỉ nhận đoạn hợp với câu hỏi nhất. Ví dụ đã được đơn giản hóa.",
     state: { size: 0, q: 0 },
+    sum: {
+      say: "Keep a rule and its exception in the same passage. Not too short, not the whole document.|Giữ quy tắc và ngoại lệ trong cùng một đoạn. Đừng cắt quá ngắn, cũng đừng để nguyên cả tài liệu.",
+      cases: [
+        ["1 line|1 dòng", "Both answers are wrong: the exceptions are cut off.|Sai cả hai câu: ngoại lệ bị cắt rời.", { size: 0 }],
+        ["2 lines|2 dòng", "Both are right, and the passages stay short.|Đúng cả hai câu, đoạn vẫn ngắn.", { size: 1 }],
+        ["3 lines|3 dòng", "Right for the complaint, wrong for the used tent. The cut falls in a bad place.|Đúng câu khiếu nại, sai câu lều đã dùng, vì cắt trúng chỗ xấu.", { size: 2, q: 1 }, function (s) { return s.size === 2; }],
+        ["The whole page|Cả trang", "Both are right, but everything has to be read each time.|Đúng cả hai câu, nhưng lần nào cũng phải đọc hết.", { size: 3 }],
+      ],
+    },
     html: function () {
       return '<div class="pl-ctl">' + pick("size", "Lines in one passage|Số dòng mỗi đoạn", SIZES.map(String)) + pick("q", "Question|Câu hỏi", DOCQ.map(function (q) { return q[0]; })) + '</div><div class="pl-two wide"><div class="pl-page">' + PAGE.map(function (l) { return "<p>" + t(l) + "</p>"; }).join("") + '</div><div class="pl-answer"></div></div>' + SAY;
     },
@@ -262,6 +326,14 @@
     title: "Lan comes back|Lan quay lại",
     hint: "Last time Lan asked for a light tent for a family of four. Decide what is remembered, and how long Lan was away. The speed of forgetting is made up.|Lần trước Lan hỏi một chiếc lều nhẹ cho nhà bốn người. Bạn chọn điều được nhớ và Lan đã vắng bao lâu. Tốc độ quên chỉ để minh họa.",
     state: { sum: true, fact: true, pref: true, weeks: 1 },
+    sum: {
+      say: "Memory saves the customer from repeating themselves. What nobody confirms is allowed to fade.|Trí nhớ giúp khách khỏi phải kể lại. Điều gì không được nhắc lại thì được phép phai dần.",
+      cases: [
+        ["Back after 1 week|Quay lại sau 1 tuần", "It knows the topic, the family of four and the taste for light things.|Nhớ chủ đề, nhớ nhà bốn người, nhớ cả gu thích đồ nhẹ.", { sum: true, fact: true, pref: true, weeks: 1 }, function (s) { return s.sum && s.fact && s.pref && s.weeks < 8; }],
+        ["Back after 12 weeks|Quay lại sau 12 tuần", "Topic and family are still there. The preference has faded.|Vẫn nhớ chủ đề và gia đình. Sở thích thì đã phai.", { sum: true, fact: true, pref: true, weeks: 12 }, function (s) { return s.sum && s.fact && s.pref && s.weeks > 7; }],
+        ["Nothing remembered|Không nhớ gì", "Lan has to start again and gets annoyed.|Lan phải kể lại từ đầu và thấy phiền.", { sum: false, fact: false, pref: false }],
+      ],
+    },
     html: function () {
       return '<div class="pl-two"><div class="pl-screen tall"></div><div class="pl-stack">' + flip("sum", "Summary|Tóm tắt", "“Asked about tents”|“Đã hỏi về lều”") + flip("fact", "Fact|Sự thật", "“Family of four”|“Nhà bốn người”") + flip("pref", "Preference|Sở thích", "“Likes light equipment”|“Thích đồ nhẹ”") +
         '<div class="pl-fade"><i></i></div>' + slide("weeks", "Time away|Thời gian vắng", 1, 12) + "</div></div>" + SAY;
@@ -287,6 +359,14 @@
     title: "Put your own bill together|Tự ghép hóa đơn của bạn",
     hint: "US list prices of December 2026 for one Salesforce org, before any discount.|Giá list tại Mỹ, tháng 12/2026, cho một org Salesforce, chưa tính giảm giá.",
     state: { edition: 0, mi: false, acts: 5000, mb: 50 },
+    sum: {
+      say: "Two things decide the bill: whether you buy Marketing Intelligence, and how much the agents do.|Hai thứ quyết định hóa đơn: có mua Marketing Intelligence không, và agent làm nhiều hay ít.",
+      cases: [
+        ["A small start|Bắt đầu nhỏ", "Growth and 5,000 actions: $2,000 a month.|Growth và 5.000 hành động: $2.000 mỗi tháng.", { edition: 0, mi: false, acts: 5000 }],
+        ["Busy agents|Agent làm nhiều", "Growth and 50,000 actions: $6,500. Most of it is use.|Growth và 50.000 hành động: $6.500. Phần lớn là tiền sử dụng.", { edition: 0, mi: false, acts: 50000 }],
+        ["With ad reports|Thêm báo cáo quảng cáo", "Growth, 5,000 actions and Marketing Intelligence: $12,000.|Growth, 5.000 hành động và Marketing Intelligence: $12.000.", { edition: 0, mi: true, acts: 5000 }],
+      ],
+    },
     html: function () {
       return '<div class="pl-two wide"><div class="pl-stack">' + pick("edition", "Marketing Cloud Next", ["Growth", "Advanced"]) + flip("mi", "Marketing Intelligence", "Reports that also cover ads|Báo cáo có cả quảng cáo") +
         slide("acts", "Agent actions a month|Số hành động của agent mỗi tháng", 0, 50000, 1000) + slide("mb", "Documents read|Tài liệu cần đọc", 0, 500, 10) + '</div><div><p class="pl-big"></p><div class="pl-stackbar"><i></i><i></i><i></i></div><dl class="pl-lines"></dl></div></div>' + SAY;

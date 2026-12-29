@@ -5,7 +5,7 @@ map-play { display: block; container-type: inline-size; margin: 28px 0 40px; }
 .flow .pl h2 { margin: 0; font-size: 24px; }
 .pl p { margin: 0; }
 .pl-hint { margin: 6px 0 20px !important; max-width: 70ch; color: var(--text-dim); }
-.pl-say { margin-top: 18px !important; min-height: 3em; max-width: 70ch; font-size: 17px; }
+.pl-say { margin-top: 18px !important; min-height: 3em; max-width: 70ch; font-size: 17px; text-wrap: pretty; }
 .pl button:disabled { cursor: default; }
 
 /* Controls */
@@ -200,6 +200,21 @@ map-play { display: block; container-type: inline-size; margin: 28px 0 40px; }
 .pl-line b { font-weight: 500; } .pl-line .win i { background: var(--t); } .pl-line .win b { font-weight: 700; color: var(--t); } .pl-line .late { opacity: .45; }
 .pl-line .buy { top: 9px; transition: left .3s; } .pl-line .buy i { border-radius: 5px; background: var(--text); } .pl-line .buy b { margin-top: 18px; font-weight: 700; }
 
+/* The conclusion */
+.pl-sum { margin-top: 26px; padding: 20px; border-radius: 16px; background: color-mix(in srgb, var(--c) 13%, var(--panel)); }
+.pl-sum[hidden] { display: none; }
+.pl .pl-sum h3 { margin: 0 0 6px; font-size: 15px; color: var(--t); }
+.pl-take { max-width: 58ch; font-size: 20px; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+.pl-sum small { display: block; margin-top: 10px; font-size: 14px; color: var(--text-dim); }
+.pl-cases { margin-top: 12px; }
+.pl-cases > * { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2px 24px; width: 100%; min-height: 48px; padding: 11px 14px; align-items: center; border-top: 1px solid color-mix(in srgb, var(--c) 26%, var(--border)); text-align: left; line-height: 1.4; }
+.pl-cases b { font-weight: 600; } .pl-cases span { color: var(--text-dim); }
+.pl-cases button:hover { background: color-mix(in srgb, var(--c) 16%, var(--panel)); }
+.pl-cases [aria-pressed="true"], .pl-cases [aria-pressed="true"]:hover { border-color: transparent; border-radius: 12px; background: color-mix(in srgb, var(--c) 34%, var(--panel)); }
+.pl-cases [aria-pressed="true"] span { color: var(--text); }
+.pl-cases [aria-pressed="true"] + button { border-color: transparent; }
+.pl-cases .again b::after { content: "↺"; margin-left: 8px; color: var(--bad); }
+
 @keyframes pl-in { from { opacity: 0; transform: translateY(8px); } }
 @keyframes pl-in-mid { from { opacity: 0; transform: translate(-50%, 6px); } }
 @keyframes pl-grow { from { transform: scaleX(0); } }
@@ -224,6 +239,10 @@ map-play { display: block; container-type: inline-size; margin: 28px 0 40px; }
   .pl-shop { padding: 10px; }
   .pl-scores > div { grid-template-columns: 64px minmax(0, 1fr) 30px; } .pl-scores.ab > div { grid-template-columns: 16px minmax(0, 1fr) 50px; }
   .pl-say { font-size: 16px; min-height: 4.6em; }
+  .pl-sum { margin: 22px -4px 0; padding: 16px 10px; }
+  .pl-sum > h3, .pl-sum > p, .pl-sum > small { padding: 0 6px; }
+  .pl-take { font-size: 18px; }
+  .pl-cases > * { grid-template-columns: minmax(0, 1fr); padding: 10px 8px; }
   .pl-ask { font-size: 18px; min-height: 4em; }
   .pl-names button { padding: 8px; font-size: 14px; }
   .pl-ads > div { grid-template-columns: 50px minmax(0, 1fr) 42px 40px 62px; gap: 6px; padding: 0 8px; font-size: 13px; }
@@ -235,6 +254,7 @@ map-play { display: block; container-type: inline-size; margin: 28px 0 40px; }
   .pl-day u { top: 7px; width: 12px; height: 12px; margin-left: -6px; box-shadow: none; }
   .pl-day > p { margin: 0 72px 0 50px; font-size: 12px; }
 }
+.pl:has(> .pl-ask):has(.pl-take):not(:has(.pl-sum[hidden])) :is(.pl-ask, .pl-say) { min-height: 0; } /* a finished quiz needs no room for the next question */
 @media (prefers-reduced-motion: reduce) {
   .pl * { animation: none !important; }
 }

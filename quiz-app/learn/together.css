@@ -161,6 +161,25 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
 .dotsof i { aspect-ratio: 1; border-radius: 50%; background: var(--panel-3); transition: background-color .25s; }
 .dotsof .lit { background: var(--mi); }
 
+/* The conclusion of a part, and of the page */
+.sum { margin-top: 36px; padding: 24px; border-radius: 18px; background: color-mix(in srgb, var(--accent) 11%, var(--panel)); }
+.sum h3 { margin-bottom: 6px; font-size: 15px; letter-spacing: 0; color: var(--accent); }
+.take { max-width: 58ch; font-size: 21px; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+.sum small { display: block; margin-top: 10px; font-size: 14px; color: var(--text-dim); }
+.cases { margin-top: 12px; }
+.cases > * { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2px 28px; align-items: center; width: 100%; min-height: 48px; padding: 12px 14px; border-top: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border)); text-align: left; line-height: 1.4; }
+.cases b { font-weight: 600; } .cases span { color: var(--text-dim); }
+.cases button:hover { background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
+.cases [aria-pressed="true"], .cases [aria-pressed="true"]:hover { border-color: transparent; border-radius: 12px; background: color-mix(in srgb, var(--accent) 26%, var(--panel)); }
+.cases [aria-pressed="true"] span { color: var(--text); }
+.cases [aria-pressed="true"] + button { border-color: transparent; }
+.recap { margin: 0; padding: 0; list-style: none; max-width: 980px; }
+.recap li { display: grid; grid-template-columns: 32px 230px minmax(0, 1fr); gap: 4px 18px; align-items: center; padding: 18px 0; border-top: 1px solid var(--border); }
+.recap .man { --c: var(--good); }
+.recap .ic { width: 32px; height: 32px; color: var(--c); }
+.recap b { font-size: 19px; color: var(--c); }
+.recap p { font-size: 17px; }
+
 /* Whose job */
 .game { max-width: 860px; }
 .marks { display: flex; gap: 6px; margin-bottom: 24px; }
@@ -279,6 +298,11 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
   .links > div { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
+  .sum { margin-top: 28px; padding: 18px 10px; }
+  .sum > h3, .sum > p, .sum > small { padding: 0 8px; }
+  .take { font-size: 18px; }
+  .cases > * { grid-template-columns: minmax(0, 1fr); padding: 11px 8px; }
+  .recap li { grid-template-columns: 32px minmax(0, 1fr); } .recap p { grid-column: 2; font-size: 16px; }
   .say p { font-size: 16px; }
   .peak { width: 112px; font-size: 14px; }
   .peak .disc { width: 56px; height: 56px; }

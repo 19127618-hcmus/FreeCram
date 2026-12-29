@@ -1,6 +1,9 @@
 // The frame of the parts people can play with in the study maps: <map-play name="hour"></map-play>.
 // The parts themselves are in intelligence-play.js and personalization-play.js, which call Play.start(parts).
-// A part: title, hint, state, html() draws it once, paint(root, state) shows the state, acts for its buttons.
+// A part: title, hint, state, html() draws it once, paint(root, state) shows the state, acts for its buttons,
+// and sum, the conclusion under it: say (one sentence for the whole part) and cases, each [name, result, state, fits].
+// A case with a state can be tapped to see it in the part; fits(state) tells if the part shows it, where comparing is not enough.
+// when(state): a quiz keeps its conclusion until it is done. again(state, i): marks a case to look at again.
 (function () {
   "use strict";
 
@@ -32,6 +35,20 @@
   function act(name, label, main, arg) { return '<button class="pl-btn' + (main ? " main" : "") + '" data-do="' + name + '"' + (arg === undefined ? "" : ' data-arg="' + arg + '"') + ">" + t(label) + "</button>"; }
   var SAY = '<p class="pl-say" aria-live="polite"></p>';
 
+  /* ---- The conclusion ---- */
+  function sumHTML(sum) {
+    var live = sum.cases[0][2];
+    return '<div class="pl-sum"><h3>' + t("What to remember|Kết luận") + '</h3><p class="pl-take">' + t(sum.say) + "</p>" +
+      (live ? "<small>" + t("Tap a line to see it above.|Bấm một dòng để xem lại ở phần trên.") + "</small>" : "") + '<div class="pl-cases">' + sum.cases.map(function (c, i) {
+        var text = "<b>" + t(c[0]) + "</b><span>" + t(c[1]) + "</span>";
+        return live ? '<button data-case="' + i + '">' + text + "</button>" : "<div>" + text + "</div>";
+      }).join("") + "</div></div>";
+  }
+  function copy(x) { return JSON.parse(JSON.stringify(x)); }
+  function fits(c, s) {
+    return c[3] ? c[3](s) : Object.keys(c[2]).every(function (k) { return JSON.stringify(c[2][k]) === JSON.stringify(s[k]); });
+  }
+
   var PARTS = {};
 
   /* ---- The element itself ---- */
@@ -40,7 +57,7 @@
       // A turning page is made of many copies of the page (see turn() in the engine): those stay pictures.
       if (this.closest("#book") || !PARTS[this.getAttribute("name")]) return;
       var part = this.part_ = PARTS[this.getAttribute("name")];
-      this.innerHTML = '<section class="pl"><h2>' + t(part.title) + '</h2><p class="pl-hint">' + t(part.hint) + "</p>" + part.html() + "</section>";
+      this.innerHTML = '<section class="pl"><h2>' + t(part.title) + '</h2><p class="pl-hint">' + t(part.hint) + "</p>" + part.html() + sumHTML(part.sum) + "</section>";
       this.paint();
       if (this.heard) return;
       this.heard = true;
@@ -54,6 +71,13 @@
       if (!b) return;
       if (b.dataset.key) this.set(b.dataset.key, Number(b.dataset.to));
       else if (b.dataset.flip) this.set(b.dataset.flip, !this.part_.state[b.dataset.flip]);
+      else if (b.dataset.case) {
+        Object.assign(this.part_.state, copy(this.part_.sum.cases[b.dataset.case][2]));
+        this.paint();
+        // On a phone the part is often above the screen by now: bring it back, so that the change is seen.
+        var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (this.getBoundingClientRect().top < 40) this.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+      }
       else if (b.dataset.do) {
         this.part_.acts[b.dataset.do](this.part_.state, Number(b.dataset.arg));
         this.paint();
@@ -73,6 +97,10 @@
       each(this, "[data-flip]", function (b) { b.setAttribute("aria-checked", String(s[b.dataset.flip])); });
       each(this, "input[data-key]", function (i) { i.value = s[i.dataset.key]; });
       this.part_.paint(this, s);
+      var sum = this.part_.sum;
+      this.querySelector(".pl-sum").hidden = !!sum.when && !sum.when(s);
+      each(this, "[data-case]", function (b, i) { b.setAttribute("aria-pressed", String(fits(sum.cases[i], s))); });
+      if (sum.again) each(this, ".pl-cases > div", function (e, i) { e.classList.toggle("again", sum.again(s, i)); });
     }
   }
   window.Play = {

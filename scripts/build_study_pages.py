@@ -22,14 +22,14 @@ PAGES = [  # og: the link preview (picture from build_thumbnails.sh); a page wit
         "page": "learn/personalization.html",
         "og": ("Salesforce Personalization", "A study map of seventeen topics, from how it works to measuring results.",
                "og-personalization.png?v=1", "Salesforce Personalization study map: remember, choose, show, learn"),
-        "play": "personalization-play.js?v=1",
+        "play": "personalization-play.js?v=2",
     },
     {
         "page": "learn/intelligence.html",
         "og": ("Salesforce Marketing Intelligence tools", "A study map of seventeen topics: reports, predictions, AI context and agents.",
                "og-intelligence.png?v=1", "Salesforce Marketing Intelligence tools study map: measure, predict, act, improve"),
         "content": "intelligence",
-        "play": "intelligence-play.js?v=1",
+        "play": "intelligence-play.js?v=2",
         "name": ("Intelligence zoom map", "Bản đồ Intelligence"),
         "heading": "Salesforce Marketing Intelligence tools",
         "intro": ("Reports, predictions and context for the AI in Salesforce Marketing. Click any tile to zoom in.",
@@ -149,8 +149,8 @@ def main():
         page = fill_engine(engine, spec) if "content" in spec else engine
         extra_head = extra_foot = ""
         if "play" in spec:
-            extra_head = '<link rel="stylesheet" href="play.css?v=1">\n'
-            extra_foot = f'<script src="play.js?v=1"></script>\n<script src="{spec["play"]}"></script>\n'
+            extra_head = '<link rel="stylesheet" href="play.css?v=2">\n'
+            extra_foot = f'<script src="play.js?v=2"></script>\n<script src="{spec["play"]}"></script>\n'
         head = HEAD
         for name, value in zip(("title", "description", "image", "alt"), spec["og"]):
             head = head.replace("{" + name + "}", value)

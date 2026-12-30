@@ -41,7 +41,7 @@ window.LESSONS = [
   "kind": "study",
   "title": "Personalization: build a recommender in your org",
   "label": "Lab",
-  "description": "Fourteen exercises in your own Salesforce org, with sample files, expected results and a check for each.",
+  "description": "Sixteen exercises in your own Salesforce org, with sample files, a shop to connect, and a check for each.",
   "pageUrl": "learn/personalization-story.html"
  },
  {

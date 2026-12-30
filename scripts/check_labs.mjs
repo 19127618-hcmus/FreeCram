@@ -126,5 +126,16 @@ for (const file of ["personalization-story.js", "intelligence-story.js"]) {
     }
   }
 }
+// The sample shop sells what lab_products.csv lists, at the same prices, and has a picture for each.
+{
+  const shop = Object.fromEntries([...read("../shop/shop.js").matchAll(/\["(LAB-[A-Z]+)", "([^|"]+)\|[^"]+", (\d+)\]/g)].map((m) => [m[1], [m[2], m[3]]]));
+  const rows = read("labs/lab_products.csv").trim().split("\n").slice(1).map((l) => l.split(","));
+  expect(rows.length === Object.keys(shop).length, "shop: same number of products as the file");
+  for (const [id, name, , price] of rows) {
+    expect(shop[id] && shop[id][0] === name && shop[id][1] === price, "shop: " + id + " has the name and price of the file");
+    expect(read("../shop/img/" + id + ".svg").startsWith("<svg"), "shop: picture of " + id);
+  }
+}
+
 console.log(`${passed} checks passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -1,4 +1,4 @@
-// The Personalization lab: fourteen exercises in the reader's own org. Drawn and judged by lab.js.
+// The Personalization lab: sixteen exercises in the reader's own org. Drawn and judged by lab.js.
 // Steps come from the pages named under each lab (read on 30 December 2026) and were not run in an org.
 // Expected numbers come from learn/labs/*.csv: scripts/check_labs.mjs runs the SQL on those files and compares.
 (function () {
@@ -43,7 +43,7 @@
   window.Lab.start({
     key: "personalization",
     title: "Personalization lab: recommend camping gear in your own org|Lab Personalization: tự làm gợi ý sản phẩm trên org của bạn",
-    intro: "Fourteen exercises in a real Salesforce org. You load ten products and their sales, build a “best sellers” recommender, then call the API and see it answer. Each lab gives you the input, the output to expect, and a check.|Mười bốn bài làm trên org Salesforce thật. Bạn nạp mười sản phẩm và lượt bán, dựng bộ gợi ý “bán chạy nhất”, rồi gọi API và xem nó trả lời. Mỗi bài có input, output cần thấy và ô kiểm tra.",
+    intro: "Sixteen exercises in a real Salesforce org. You load ten products and their sales, build a “best sellers” recommender, then call the API and see it answer. Each lab gives you the input, the output to expect, and a check.|Mười sáu bài làm trên org Salesforce thật. Bạn nạp mười sản phẩm và lượt bán, dựng bộ gợi ý “bán chạy nhất”, rồi gọi API và xem nó trả lời. Mỗi bài có input, output cần thấy và ô kiểm tra.",
     notes: [
       "This page cannot see your org. It only compares what you type or paste with the expected output.|Trang này không nhìn thấy org của bạn. Nó chỉ so thứ bạn nhập hoặc dán vào với output cần có.",
       "The steps come from Salesforce documentation read on 30 December 2026. Nobody has run them in an org for this page yet, so a button may have another name. If so, copy your result for Claude and ask.|Các bước lấy từ tài liệu Salesforce, đọc ngày 30/12/2026. Chưa ai chạy thử trên org cho trang này, nên có thể có nút khác tên. Gặp vậy thì copy kết quả gửi Claude để hỏi.",
@@ -102,7 +102,7 @@
           "Refresh, open the <b>Deployment History</b> tab, and wait until every line says Successful.|Tải lại trang, mở tab <b>Deployment History</b>, chờ tới khi mọi dòng đều ghi Successful.",
         ],
         input: [["Connection name|Tên connection", "Training"], ["Path to add after .com|Đường dẫn thêm sau .com", "/packagingSetupUI/ipLanding.app?apvId=04ta500000E4MUv"]],
-        out: "Every line in Deployment History says Successful. In the Personalization app, the Data Graphs tab lists RT Profile and Training Products.|Mọi dòng trong Deployment History ghi Successful. Trong app Personalization, tab Data Graphs có RT Profile và Training Products.",
+        out: "Every line in Deployment History says Successful. In the Personalization app, the Data Graphs tab lists RT Profile and Training Products. You can already connect the sample shop: lab 15.|Mọi dòng trong Deployment History ghi Successful. Trong app Personalization, tab Data Graphs có RT Profile và Training Products. Lúc này đã nối được shop mẫu: xem bài 15.",
         checks: [
           { kind: "tick", q: "Tick what you see in the org|Đánh dấu những gì bạn thấy trong org", items: ["Every line in Deployment History is Successful|Mọi dòng trong Deployment History là Successful", "Data Graphs lists RT Profile|Data Graphs có RT Profile", "Data Graphs lists Training Products|Data Graphs có Training Products"] },
           { kind: "text", q: "The name of the graph that holds visitors|Tên graph chứa hồ sơ khách", want: /^rt[ _]profile1?$/i, traps: [[/training/i, "That one holds products. The visitors are in the other graph.|Cái đó chứa sản phẩm. Khách nằm ở graph còn lại."]] },
@@ -392,9 +392,60 @@
         fixes: [["Trailhead does not accept a step|Trailhead không chấp nhận", "It compares names exactly. Check for extra spaces and the data graph Training Products.|Trailhead so tên chính xác từng chữ. Kiểm tra dấu cách thừa và data graph Training Products."]],
         src: [BUILD, USE],
       },
+      {
+        id: "shop", where: "app", name: "Send real visits from a website|Gửi lượt xem thật từ một website",
+        goal: "Connect our sample shop to your org, then watch your own clicks arrive as data.|Nối shop mẫu của trang này với org của bạn, rồi xem chính cú bấm của bạn biến thành dữ liệu.",
+        need: "Lab 2 passed. You can do this lab right after it.|Bài 2 đạt. Làm bài này ngay sau bài 2 cũng được.",
+        steps: [
+          "Data Cloud Setup → <b>Websites &amp; Mobile Apps</b> → <b>Training</b>. Look at the Schema panel. If it already lists events such as catalog and cart, leave it. If it is empty, save <a href=\"https://partnerworkshops.salesforce.com/data/web-connector-schema.json\" target=\"_blank\" rel=\"noopener\">Salesforce’s schema file</a> to your computer and upload it there.|Data Cloud Setup → <b>Websites &amp; Mobile Apps</b> → <b>Training</b>. Xem khung Schema. Nếu đã có các event như catalog, cart thì để nguyên. Nếu trống thì lưu <a href=\"https://partnerworkshops.salesforce.com/data/web-connector-schema.json\" target=\"_blank\" rel=\"noopener\">file schema của Salesforce</a> về máy rồi upload vào đó.",
+          "Do not upload a sitemap: the shop already has its own.|Đừng upload sitemap: shop đã có sẵn sitemap riêng.",
+          "At the bottom of that page, copy the script address (it may be called Script URL or CDN URL).|Ở cuối trang đó, copy link script (có thể ghi là Script URL hoặc CDN URL).",
+          "Open <a href=\"../shop/\" target=\"_blank\">the sample shop</a>. In Settings, paste the address and click <b>Save and connect</b>. Accept the consent question.|Mở <a href=\"../shop/\" target=\"_blank\">shop mẫu</a>. Trong phần Cài đặt, dán link vào và bấm <b>Lưu và kết nối</b>. Bấm Đồng ý khi được hỏi.",
+          "Open the tent, add it to the cart, open the cart and buy. Then use <b>Join</b> with the made-up person.|Mở cái lều, thêm vào giỏ, mở giỏ và bấm mua. Rồi vào <b>Đăng ký</b> với người tự đặt ra.",
+          "Copy the Device ID in the shop. In your org: App Launcher → <b>Data Cloud</b> → <b>Data Streams</b>, and note the object behind the Training behavioral events stream. Then <b>Data Explorer</b> → Data Lake Object → that object, and look for your Device ID. New events need some minutes.|Copy Device ID trong shop. Trong org: App Launcher → <b>Data Cloud</b> → <b>Data Streams</b>, xem stream behavioral events của Training ghi vào object nào. Rồi <b>Data Explorer</b> → Data Lake Object → chọn object đó và tìm Device ID của bạn. Sự kiện mới cần vài phút mới tới.",
+        ],
+        out: "In the shop: SDK is Running, Calls is above 0, and the events View Catalog Object, Add To Cart and Purchase say To SDK. In the org: rows with your Device ID, one of them for LAB-TENT.|Trong shop: SDK ghi Đang chạy, Lượt gọi lớn hơn 0, các sự kiện View Catalog Object, Add To Cart, Purchase ghi Vào SDK. Trong org: có các dòng mang Device ID của bạn, trong đó có dòng của LAB-TENT.",
+        checks: [
+          { kind: "tick", q: "Tick what you see in the shop|Đánh dấu những gì bạn thấy trong shop", items: ["SDK is Running|SDK ghi Đang chạy", "Calls is above 0|Lượt gọi lớn hơn 0", "Purchase says To SDK|Purchase ghi Vào SDK"] },
+          { kind: "text", q: "From the org: paste the row, or the product ID, of the tent you viewed|Từ org: dán dòng dữ liệu, hoặc mã sản phẩm, của cái lều bạn đã xem", want: /LAB-TENT/, traps: [[/LAB-/, "That is another product. Look for the row of the tent.|Đó là sản phẩm khác. Tìm dòng của cái lều."]] },
+          { kind: "pick", q: "A visitor declines the consent question. What reaches your org?|Một khách bấm Từ chối. Org của bạn nhận được gì?", opts: [
+            ["Everything, but without a name|Mọi thứ, chỉ thiếu tên", false, "No: without consent the SDK does not send what they do.|Không: chưa đồng ý thì SDK không gửi hành vi của họ."],
+            ["None of their clicks|Không cú bấm nào của họ", true, "Right: the SDK waits for an opt-in before it collects.|Đúng: SDK chờ khách đồng ý rồi mới thu thập."]] },
+        ],
+        fixes: [
+          ["SDK did not load|SDK không tải được", "Copy the address again. An ad blocker often stops this script: turn it off for this page.|Copy lại link. Trình chặn quảng cáo hay chặn script này: tắt nó cho trang shop."],
+          ["Events say To SDK, but nothing arrives|Sự kiện ghi Vào SDK nhưng org không có gì", "Usually the schema is missing, so the SDK drops the event. Press F12, open Console, and read the lines of the SDK. Also check that the data stream is Active.|Hay gặp nhất là thiếu schema nên SDK bỏ sự kiện. Bấm F12, mở Console và đọc các dòng của SDK. Kiểm tra thêm data stream có Active không."],
+          ["You find no Device ID column|Không thấy cột Device ID", "Add it with the column settings of Data Explorer. Or sort by the newest date.|Thêm cột đó trong phần chọn cột của Data Explorer. Hoặc sắp xếp theo ngày mới nhất."],
+        ],
+        src: [["Developer guide: Integrate the Interactions SDK", "https://developer.salesforce.com/docs/marketing/einstein-personalization/guide/integrate-salesforce-interactions-sdk.html"], ["Partner workshop: Web Schemas", WS + "web-schemas.html"], ["Developer guide: Consent", "https://developer.salesforce.com/docs/data/salesforce-interactions-sdk/guide/c360a-api-consent.html"]],
+      },
+      {
+        id: "onsite", where: "app", name: "Show your recommender on the shop|Cho recommender hiện trên shop",
+        goal: "Let the home page of the shop ask your org what to show.|Để trang chủ của shop hỏi org của bạn nên hiện gì.",
+        need: "Labs 11 and 15 passed. Lab 12 adds the greeting.|Bài 11 và bài 15 đạt. Có thêm bài 12 thì hiện cả lời chào.",
+        steps: [
+          "Open <a href=\"../shop/\" target=\"_blank\">the shop</a>. In Settings, check the two point names. They must match the API names in your org.|Mở <a href=\"../shop/\" target=\"_blank\">shop</a>. Trong phần Cài đặt, xem hai tên point. Chúng phải trùng API name trong org.",
+          "Go to the home page. The label above the first products must change to <b>Chosen by Salesforce</b>.|Về trang chủ. Nhãn phía trên hàng sản phẩm đầu tiên phải đổi thành <b>Do Salesforce chọn</b>.",
+          "Open one of these products from that first row. Its View Catalog Object event now carries a personalization id: this is how Salesforce knows the suggestion worked.|Mở một sản phẩm từ hàng đầu tiên đó. Sự kiện View Catalog Object giờ có thêm mã personalization: nhờ vậy Salesforce biết gợi ý có hiệu quả.",
+          "Try the point of lab 13, <code>Lab_Recs_Test</code>. Click <b>Become a new visitor</b> a few times and watch the header change.|Thử point của bài 13, <code>Lab_Recs_Test</code>. Bấm <b>Thành khách mới</b> vài lần và xem tiêu đề đổi.",
+        ],
+        input: [["Point for products|Point trả về sản phẩm", "Lab_Homepage_Recs"], ["Point for the greeting|Point trả về lời chào", "Lab_Welcome"]],
+        out: "The first row has the header “Bestsellers right now” and products in the order of lab 8: tent, lamp, backpack…|Hàng đầu tiên có tiêu đề “Bestsellers right now” và sản phẩm theo thứ tự bài 8: lều, đèn, ba lô…",
+        checks: [
+          Object.assign({ kind: "order", q: "Type the codes of the first row, in order (LAB-…)|Gõ các mã ở hàng đầu tiên, theo thứ tự (LAB-…)" }, ORDER),
+          { kind: "pick", q: "Your org does not answer. What should a visitor see?|Org của bạn không trả lời. Khách nên thấy gì?", opts: [
+            ["An empty space|Một khoảng trống", false, "Then every fault at Salesforce breaks your page.|Vậy thì Salesforce trục trặc là trang của bạn hỏng theo."],
+            ["The shop’s default products|Sản phẩm mặc định của shop", true, "Right: disconnect the shop and you will see exactly this.|Đúng: ngắt kết nối shop là bạn thấy ngay điều này."]] },
+        ],
+        fixes: [
+          ["Still “Default content of the shop”|Vẫn ghi “Nội dung mặc định của shop”", "Read the line Suggestions in the panel. If it says no decision, run lab 11 again: when the API answers there, the point name in the shop is the difference.|Đọc dòng Gợi ý trong bảng kết nối. Nếu ghi chưa có decision thì chạy lại bài 11: ở đó API có trả lời thì chỗ sai là tên point trong shop."],
+          ["This script has no Personalization module|Script này không có module Personalization", "The org has no Personalization, or the connection was made before it was turned on. Copy the script address again.|Org chưa có Personalization, hoặc connection tạo trước khi bật nó. Copy lại link script."],
+        ],
+        src: [["Developer guide: Request Personalization Through the Sitemap", "https://developer.salesforce.com/docs/marketing/einstein-personalization/guide/request-personalization-through-sitemap.html"], ["Developer guide: Track Engagement", "https://developer.salesforce.com/docs/marketing/einstein-personalization/guide/track-personalization-engagement.html"]],
+      },
     ],
     out: [
-      ["Website tracking and page changes|Theo dõi website và thay nội dung trang", "They need your own website with the Salesforce Interactions SDK. The API call in lab 11 replaces them here. The partner workshop has a sample shop if you want to go on.|Cần website của riêng bạn có gắn Salesforce Interactions SDK. Ở đây bài 11 gọi API để thay thế. Muốn đi tiếp thì partner workshop có sẵn shop mẫu."],
+      ["Editing a page with Web Personalization Manager|Sửa trang bằng Web Personalization Manager", "Here the shop itself places the answer. The partner workshop shows how a marketer does it by clicking.|Ở đây shop tự đặt kết quả vào trang. Partner workshop có hướng dẫn cách marketer làm bằng thao tác bấm."],
       ["Mobile app|App di động", "Needs an app with the SDK.|Cần một app có gắn SDK."],
       ["Email with recommendations|Email có gợi ý", "Works in Marketing Cloud Next Advanced, after a sending address is set up. Not covered here.|Có trong Marketing Cloud Next Advanced, sau khi đã cài địa chỉ gửi. Chưa có trong lab này."],
       ["Results and revenue reports|Báo cáo kết quả và doanh thu", "They stay empty without real visitors.|Không có khách thật thì báo cáo trống."],

@@ -13,6 +13,8 @@ var STAMP = "saved-at"; // not a real file: when FILES were last saved
 // Everything needed offline. Add new pages and scripts here.
 var FILES = [
   "./", "exam.html", "learn/personalization.html", "learn/intelligence.html", "learn/braze.html", "learn/together.html",
+  "learn/personalization-story.html", "learn/intelligence-story.html", "learn/story.css", "learn/story.js",
+  "learn/personalization-story.js", "learn/intelligence-story.js",
   "base.css", "style.css", "learn/learn.css",
   "theme.js", "config.js", "lessons.js", "cloud.js", "ui.js", "home.js", "boot.js", "app.js", "pwa.js",
   "learn/learn.js", "learn/together.css", "learn/together.js", "learn/play.css", "learn/play.js",

@@ -20,7 +20,7 @@
       ]),
       el("strong", {}, [l.title.replace(" (" + l.label + ")", "")]),
       el("span", { class: "lesson-text" }, [l.description]),
-      el("span", { class: "lesson-go" }, [l.kind === "study" ? "Open the map" : "Start practicing", icon("right")]),
+      el("span", { class: "lesson-go" }, [l.kind !== "study" ? "Start practicing" : l.label === "Scenario" ? "Read the story" : "Open the map", icon("right")]),
     ]);
   }
 

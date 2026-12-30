@@ -36,6 +36,22 @@
   "pageUrl": "learn/together.html"
  },
  {
+  "key": "personalization-story",
+  "kind": "study",
+  "title": "Personalization: eight weeks at a camping shop",
+  "label": "Scenario",
+  "description": "One story in twelve chapters that uses every main function of Personalization once.",
+  "pageUrl": "learn/personalization-story.html"
+ },
+ {
+  "key": "intelligence-story",
+  "kind": "study",
+  "title": "Intelligence: one quarter to find the lost money",
+  "label": "Scenario",
+  "description": "One story in twelve chapters that uses every main Intelligence function once.",
+  "pageUrl": "learn/intelligence-story.html"
+ },
+ {
   "key": "personalization",
   "kind": "study",
   "title": "Salesforce Personalization",

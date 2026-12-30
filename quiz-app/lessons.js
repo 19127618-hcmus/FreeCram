@@ -39,17 +39,17 @@ window.LESSONS = [
  {
   "key": "personalization-story",
   "kind": "study",
-  "title": "Personalization: eight weeks at a camping shop",
-  "label": "Scenario",
-  "description": "One story in twelve chapters that uses every main function of Personalization once.",
+  "title": "Personalization: build a recommender in your org",
+  "label": "Lab",
+  "description": "Fourteen exercises in your own Salesforce org, with sample files, expected results and a check for each.",
   "pageUrl": "learn/personalization-story.html"
  },
  {
   "key": "intelligence-story",
   "kind": "study",
-  "title": "Intelligence: one quarter to find the lost money",
-  "label": "Scenario",
-  "description": "One story in twelve chapters that uses every main Intelligence function once.",
+  "title": "Intelligence: find out which ads bring money",
+  "label": "Lab",
+  "description": "Fourteen exercises in your own Salesforce org, from raw ad results to a budget decision, each with a check.",
   "pageUrl": "learn/intelligence-story.html"
  },
  {

@@ -1,0 +1,11 @@
+product_id,product_name,category,price,image_url,product_url
+LAB-TENT,Two-person tent,Tents,189,https://sfexamtest.vercel.app/icons/icon-192.png,https://sfexamtest.vercel.app/
+LAB-SOCK,Wool socks,Clothing,8,https://sfexamtest.vercel.app/icons/icon-192.png,https://sfexamtest.vercel.app/
+LAB-MUG,Steel mug,Kitchen,10,https://sfexamtest.vercel.app/icons/icon-192.png,https://sfexamtest.vercel.app/
+LAB-LAMP,Camping lamp,Lights,24,https://sfexamtest.vercel.app/icons/icon-192.png,https://sfexamtest.vercel.app/
+LAB-PACK,40 L backpack,Bags,95,https://sfexamtest.vercel.app/icons/icon-192.png,https://sfexamtest.vercel.app/
+LAB-STOVE,Gas stove,Kitchen,45,https://sfexamtest.vercel.app/icons/icon-192.png,https://sfexamtest.vercel.app/
+LAB-MAT,Sleeping mat,Sleep,38,https://sfexamtest.vercel.app/icons/icon-192.png,https://sfexamtest.vercel.app/
+LAB-CHAIR,Folding chair,Furniture,52,https://sfexamtest.vercel.app/icons/icon-192.png,https://sfexamtest.vercel.app/
+LAB-HAMMOCK,Light hammock,Sleep,40,https://sfexamtest.vercel.app/icons/icon-192.png,https://sfexamtest.vercel.app/
+LAB-KAYAK,Inflatable kayak,Water,620,https://sfexamtest.vercel.app/icons/icon-192.png,https://sfexamtest.vercel.app/

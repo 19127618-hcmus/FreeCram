@@ -1,247 +1,319 @@
-// The Intelligence scenario: one shop, one quarter, every function once. Drawn by story.js.
-// Facts come from the Intelligence study map (intelligence/notes.txt and cards.txt), which names the sources.
-window.Story.start({
-  title: "One quarter to find the lost money|Một quý đi tìm số tiền bị mất",
-  intro: "You join Mai, who has just become marketing lead at a camping shop. The shop spends $200,000 a month on ads and nobody can say what comes back. Mai has one quarter to find out. Follow the twelve chapters and you will have met each main Intelligence function in Salesforce Marketing once.|Bạn vào nhóm cùng Mai, vừa lên làm trưởng nhóm marketing ở một shop đồ cắm trại. Shop chi $200.000 mỗi tháng cho quảng cáo mà không ai nói được thu về bao nhiêu. Mai có một quý để tìm ra. Đi hết mười hai chương là bạn đã gặp từng chức năng Intelligence chính trong Salesforce Marketing một lần.",
-  note: "The shop, the people and their results are made up. Functions, prices and Beta labels follow the study map, checked on 23 December 2026 and not tested in an org.|Shop, nhân vật và kết quả là minh họa. Chức năng, giá và nhãn Beta lấy theo bản đồ Intelligence, kiểm tra ngày 23/12/2026, chưa chạy thử trên org.",
-  map: "intelligence.html",
-  more: [["Practice exam: 60 questions|Luyện đề: 60 câu", "../exam.html?exam=intelligence-exam"], ["Intelligence study map|Bản đồ Intelligence", "intelligence.html"], ["Personalization scenario|Kịch bản Personalization", "personalization-story.html"]],
-  chapters: [
-    {
-      name: "“We have Intelligence”|“Bên mình có Intelligence rồi”", when: "Week 1, Monday|Tuần 1, thứ Hai", topic: "foundations-and-concepts",
-      say: "On her first day Mai hears it from three people, and each means something else. Before she promises the boss anything, she wants the exact names.|Ngày đầu tiên, Mai nghe câu này từ ba người, và mỗi người nói về một thứ khác nhau. Trước khi hứa gì với sếp, Mai muốn biết tên chính xác.",
-      steps: [
-        "Ask where people open it: inside Marketing Cloud Next, or on a separate website?|Hỏi mọi người mở nó ở đâu: trong Marketing Cloud Next hay trên một trang riêng?",
-        "Ask whether it shows ads from Google and Meta.|Hỏi nó có hiện quảng cáo Google và Meta không.",
-        "Read the product name and edition in the contract.|Xem tên sản phẩm và edition trong hợp đồng.",
-        "Sort what you find into three kinds: counting, predicting, giving the AI context.|Xếp những gì tìm được vào ba loại: đếm, dự đoán, cho AI ngữ cảnh.",
-      ],
-      fns: [
-        ["Marketing Performance Intelligence (MPI)|Marketing Performance Intelligence (MPI)", "Dashboards for your own channels. Included in Marketing Cloud Next Growth and Advanced.|Dashboard cho các kênh của chính bạn. Có sẵn trong Marketing Cloud Next Growth và Advanced."],
-        ["Marketing Intelligence (MI)|Marketing Intelligence (MI)", "Adds ad platforms. Bought separately, list price $10,000 a month.|Thêm các nền tảng quảng cáo. Mua riêng, giá list $10.000 mỗi tháng."],
-        ["Marketing Cloud Intelligence (MCI)|Marketing Cloud Intelligence (MCI)", "The former Datorama, a separate platform that is still supported.|Datorama trước đây, một nền tảng riêng, vẫn được hỗ trợ."],
-        ["Intelligence+|Intelligence+", "One license for MI and MCI together.|Một license dùng được cả MI lẫn MCI."],
-      ],
-      before: "“We have Intelligence.”|“Bên mình có Intelligence.”",
-      after: "“We have MPI. It is included, it is not switched on, and it does not show ads.”|“Bên mình có MPI. Có sẵn, chưa bật, và không hiện quảng cáo.”",
-      ask: { q: "A colleague says: “MI replaces Datorama, so Datorama will end soon.” What do you answer?|Đồng nghiệp nói: “MI thay Datorama, nên Datorama sắp dừng.” Bạn trả lời sao?", right: 1,
-        opts: [["True, we have to move|Đúng, phải chuyển thôi", "That would be a move nobody asked for.|Như vậy là chuyển đi khi không ai yêu cầu."], ["No, Salesforce states no plan to end it|Không, Salesforce ghi là không có kế hoạch dừng", "Companies can stay on MCI, or use both with Intelligence+.|Công ty có thể ở lại với MCI, hoặc dùng cả hai bằng Intelligence+."]] },
+// The Intelligence lab: fourteen exercises in the reader's own org. Drawn and judged by lab.js.
+// Labs 2 to 11 do by hand, in Data 360, what Marketing Intelligence does. Labs 12 to 14 need the product itself.
+// Steps come from the pages named under each lab (read on 30 December 2026) and were not run in an org.
+// Expected numbers come from learn/labs/*.csv: scripts/check_labs.mjs runs the SQL on those files and compares.
+(function () {
+  "use strict";
+
+  var HELP = "https://help.salesforce.com/s/articleView?type=5&id=";
+  var MI = "https://trailhead.salesforce.com/content/learn/modules/ai-powered-analytics-with-marketing-intelligence/";
+  var UPLOAD = ["Help: Ingest Data by Uploading a File", HELP + "data.c360_a_upload_a_csv_file.htm"];
+  var QUERY = ["Trailhead: Data 360 SQL", "https://trailhead.salesforce.com/content/learn/modules/data-exploration-with-data-360-sql-queries/write-simple-data-360-sql-queries"];
+  var SQL = ["Data 360 SQL reference", "https://developer.salesforce.com/docs/data/data-cloud-query-guide/references/dc-sql-reference/select.html"];
+  var PERMS = ["Help: MI roles and permissions", HELP + "mktg.mc_mi_permissions.htm"];
+  var ENRICH = ["Trailhead: Enrich Your Marketing Data", MI + "enrich-your-marketing-data"];
+  var MODELS = ["Help: Attribution models", HELP + "mktg.mc_mi_mta_models.htm"];
+
+  var TOUCH = "WITH touches AS (\n  SELECT t.order_id__c, t.channel__c, o.revenue__c,\n    ROW_NUMBER() OVER (PARTITION BY t.order_id__c ORDER BY t.touch_time__c ASC) AS from_start,\n    ROW_NUMBER() OVER (PARTITION BY t.order_id__c ORDER BY t.touch_time__c DESC) AS from_end,\n    COUNT(*) OVER (PARTITION BY t.order_id__c) AS touch_count\n  FROM lab_touches__dll t\n  JOIN lab_orders__dll o ON o.order_id__c = t.order_id__c\n)\n";
+  var FIRST = { Facebook: [3400], Google: [2400], TikTok: [2200] };
+  var LAST = { Email: [4700], Google: [3300] };
+  var LINEAR = { Google: [3200], Email: [1800], Facebook: [1700], TikTok: [1300] };
+
+  window.Lab.start({
+    key: "intelligence",
+    title: "Intelligence lab: find out which ads bring money|Lab Intelligence: tìm xem quảng cáo nào ra tiền",
+    intro: "Fourteen exercises in a real Salesforce org. You load ad results, clean the channel names, work out who deserves credit for each sale, and decide where the budget goes. Each lab gives you the input, the output to expect, and a check.|Mười bốn bài làm trên org Salesforce thật. Bạn nạp kết quả quảng cáo, làm sạch tên kênh, tính xem kênh nào có công với từng đơn hàng, rồi quyết định dồn ngân sách vào đâu. Mỗi bài có input, output cần thấy và ô kiểm tra.",
+    notes: [
+      "<b>Marketing Intelligence is a paid add-on.</b> We found no source that says a free org includes it. So labs 2 to 11 do the same work by hand in Data 360, which a free Developer Edition has. Labs 12 to 14 are only for orgs with the add-on.|<b>Marketing Intelligence là gói trả phí.</b> Chúng tôi chưa thấy nguồn nào ghi org miễn phí có sẵn. Vì vậy bài 2 đến 11 làm đúng việc đó bằng tay trong Data 360, thứ mà Developer Edition miễn phí có. Bài 12 đến 14 chỉ dành cho org có gói này.",
+      "This page cannot see your org. It only compares what you type or paste with the expected output.|Trang này không nhìn thấy org của bạn. Nó chỉ so thứ bạn nhập hoặc dán vào với output cần có.",
+      "The steps come from Salesforce documentation read on 30 December 2026. Nobody has run them in an org for this page yet, so a button may have another name. The expected numbers were calculated from the sample files.|Các bước lấy từ tài liệu Salesforce, đọc ngày 30/12/2026. Chưa ai chạy thử trên org cho trang này, nên có thể có nút khác tên. Các con số cần có được tính từ chính file mẫu.",
+      "Work on a computer. Answers and progress stay in this browser only.|Nên làm trên máy tính. Câu trả lời và tiến độ chỉ lưu trong trình duyệt này.",
+    ],
+    map: "intelligence.html",
+    where: {
+      any: "Setup check|Kiểm tra org",
+      data: "Works in any org with Data 360|Làm được trên mọi org có Data 360",
+      mi: "Only with the Marketing Intelligence add-on|Chỉ khi org có gói Marketing Intelligence",
     },
-    {
-      name: "Open the reports you already own|Mở báo cáo mình đã có sẵn", when: "Week 1, Thursday|Tuần 1, thứ Năm", topic: "marketing-performance-intelligence",
-      say: "MPI is paid for and has never been installed. Mai and Binh, the admin, start there: no new contract, and it can be ready this week.|MPI đã trả tiền mà chưa ai cài. Mai cùng Bình, admin, bắt đầu từ đây: không cần hợp đồng mới và xong trong tuần này.",
-      steps: [
-        "Install the Marketing data kits, then the Sales Data Kit.|Cài các Marketing data kit, rồi tới Sales Data Kit.",
-        "Press Install as Data Cloud Architect and Marketing Cloud Admin.|Bấm Install với quyền Data Cloud Architect và Marketing Cloud Admin.",
-        "Give readers two permissions: Tableau Next Included App Business User and Marketing Cloud Manager.|Cấp cho người xem hai quyền: Tableau Next Included App Business User và Marketing Cloud Manager.",
-        "Open Marketing Analytics and read one journey from start to end.|Mở Marketing Analytics và đọc một journey từ đầu tới cuối.",
-      ],
-      fns: [
-        ["Data kits|Data kit", "Tell Data 360 how to store marketing data.|Cho Data 360 biết cách lưu dữ liệu marketing."],
-        ["Campaign and content dashboards|Dashboard chiến dịch và nội dung", "Which campaign and which picture people respond to.|Khách phản hồi với chiến dịch nào, hình nào."],
-        ["Journey dashboard|Dashboard journey", "At which step people stop.|Khách dừng lại ở bước nào."],
-        ["Goals and ROI dashboards|Dashboard mục tiêu và ROI", "How far you are, and what came back for the money.|Đã đi tới đâu, và tiền bỏ ra thu về được gì."],
-      ],
-      before: "The report is a slide someone makes by hand each month.|Báo cáo là một slide có người làm tay mỗi tháng.",
-      after: "Most people leave the welcome journey after email 2. Now there is something to fix.|Đa số khách rời journey chào mừng sau email 2. Giờ đã biết cần sửa gì.",
-      ask: { q: "The boss opens the dashboard and gets an error. Mai sees it fine. What first?|Sếp mở dashboard thì báo lỗi. Mai mở thì bình thường. Xem gì trước?", right: 0,
-        opts: [["The boss’s two permissions|Hai quyền của sếp", "It works for someone else, so the dashboard is fine and the access is not.|Người khác mở được, nghĩa là dashboard ổn, còn quyền thì chưa."], ["Install everything again|Cài lại từ đầu", "That is for installations from before Winter ’26.|Việc đó dành cho bản cài từ trước Winter ’26."], ["Buy MI|Mua MI", "MI does not repair access to MPI.|MI không sửa được quyền xem MPI."]] },
-    },
-    {
-      name: "Honest opens, better hours|Lượt mở thật, giờ gửi đúng", when: "Week 2|Tuần 2", topic: "einstein-in-marketing-cloud-next",
-      say: "The open rate is 45 percent. Too good to be true: some mail apps open every email by themselves. And everyone gets the newsletter at 9 in the morning, read or not.|Tỷ lệ mở 45%. Đẹp quá mức bình thường: một số ứng dụng mail tự mở mọi email. Và ai cũng nhận bản tin lúc 9 giờ sáng, có đọc hay không.",
-      steps: [
-        "Switch on Metrics Guard in Setup.|Bật Metrics Guard trong Setup.",
-        "Tell the boss beforehand that the open rate will fall.|Báo trước cho sếp là tỷ lệ mở sẽ giảm.",
-        "Switch on Send Time Optimization and use it in the next journey.|Bật Send Time Optimization rồi dùng trong journey tiếp theo.",
-        "Keep urgent news on a fixed time.|Tin gấp thì vẫn gửi giờ cố định.",
-      ],
-      fns: [
-        ["Metrics Guard|Metrics Guard", "Leaves machine opens and clicks out of the report.|Loại lượt mở và lượt bấm do máy khỏi báo cáo."],
-        ["Send Time Optimization|Send Time Optimization", "Sends to each person at the hour they usually read. From the Growth edition.|Gửi cho từng người vào giờ họ hay đọc. Có từ edition Growth."],
-      ],
-      before: "45% opens, sent at 9:00 to all.|45% mở, gửi 9:00 cho tất cả.",
-      after: "28% real opens. Minh gets it at 7:00, Lan at 20:00.|28% mở thật. Minh nhận lúc 7:00, Lan lúc 20:00.",
-      ask: { q: "A flash sale ends today at noon. Use Send Time Optimization?|Flash sale kết thúc trưa nay. Có dùng Send Time Optimization không?", right: 1,
-        opts: [["Yes, always|Có, luôn luôn", "Lan would get it at 20:00, eight hours too late.|Lan sẽ nhận lúc 20:00, trễ mất tám tiếng."], ["No, send it to all at once|Không, gửi cho tất cả cùng lúc", "The best hour is worth nothing when the offer is over.|Giờ đẹp cũng vô nghĩa khi ưu đãi đã hết."]] },
-    },
-    {
-      name: "Who wants to hear from us?|Ai còn muốn nghe mình?", when: "Week 3|Tuần 3", topic: "einstein-in-marketing-cloud-next",
-      say: "Unsubscribes are rising. Some customers love four emails a week, others give up after two. Mai’s org has the Advanced edition, so Einstein can tell them apart.|Số người hủy đăng ký đang tăng. Có khách thích bốn email mỗi tuần, có khách chỉ hai là bỏ. Org của Mai có edition Advanced, nên Einstein phân biệt được.",
-      steps: [
-        "Switch on Engagement Scoring and Engagement Frequency.|Bật Engagement Scoring và Engagement Frequency.",
-        "Split the journey: very interested, a little, not lately.|Chia nhánh journey: rất quan tâm, hơi quan tâm, gần đây không quan tâm.",
-        "Write rules with points for the actions your shop cares about.|Viết quy tắc tính điểm cho những hành động shop coi trọng.",
-        "For one journey, let Personalized Paths pick the branch, and compare.|Với một journey, để Personalized Paths tự chọn nhánh rồi so sánh.",
-      ],
-      fns: [
-        ["Engagement Scoring|Engagement Scoring", "How likely each person is to open, click, stay or buy. Advanced only.|Mỗi người dễ mở, bấm, ở lại hoặc mua tới đâu. Chỉ có ở Advanced."],
-        ["Engagement Frequency|Engagement Frequency", "How many emails are right for each person. Advanced only.|Bao nhiêu email là vừa cho từng người. Chỉ có ở Advanced."],
-        ["Rule-based scores: Engagement and Fit|Điểm theo quy tắc: Engagement và Fit", "Points you set yourself, for what people do and who they are. Not AI.|Điểm do bạn tự đặt, theo việc khách làm và khách là ai. Không phải AI."],
-        ["Personalized Paths|Personalized Paths", "AI picks the branch of the Flow for each person. Since October 2026.|AI chọn nhánh Flow cho từng người. Có từ tháng 10/2026."],
-      ],
-      before: "Everyone gets four emails a week.|Ai cũng nhận bốn email mỗi tuần.",
-      after: "Lan gets four, Minh two, and the quiet ones rest for some weeks.|Lan nhận bốn, Minh nhận hai, người im lặng thì được nghỉ vài tuần.",
-      ask: { q: "Sales wants “20 points if the customer runs a camping club”. Which function?|Đội bán hàng muốn “cộng 20 điểm nếu khách có câu lạc bộ cắm trại”. Dùng chức năng nào?", right: 2,
-        opts: [["Engagement Scoring by Einstein|Engagement Scoring của Einstein", "Einstein works out its own prediction; you do not give it points.|Einstein tự tính dự đoán, bạn không đặt điểm cho nó được."], ["Engagement Frequency|Engagement Frequency", "That is about the number of emails.|Cái đó nói về số lượng email."], ["A Fit score with your own rules|Điểm Fit theo quy tắc của bạn", "It says who someone is, with points you decide.|Nó cho biết khách là ai, với mức điểm bạn quyết định."]] },
-    },
-    {
-      name: "Bring the ads into one place|Gom quảng cáo về một chỗ", when: "Weeks 4 and 5|Tuần 4 và 5", topic: "marketing-intelligence",
-      say: "Email is in order. But the $200,000 goes to Google, Meta and TikTok, and each says it did best. The shop buys Marketing Intelligence so that all three count the same way.|Email đã ổn. Nhưng $200.000 lại nằm ở Google, Meta và TikTok, và nền tảng nào cũng tự nhận mình tốt nhất. Shop mua Marketing Intelligence để cả ba được đếm theo cùng một cách.",
-      steps: [
-        "In Setup, check the prerequisites: Data 360, Data Governance and Tableau Next.|Trong Setup, kiểm tra Prerequisites: Data 360, Data Governance và Tableau Next.",
-        "Several currencies? Switch on Multiple Currencies and enter the rates first.|Dùng nhiều tiền tệ? Bật Multiple Currencies và nhập tỷ giá trước.",
-        "Deploy the semantic data model and switch MI on.|Deploy semantic data model rồi bật MI.",
-        "Create a connection and a pipeline for each ad platform.|Tạo connection và pipeline cho từng nền tảng quảng cáo.",
-        "Make the campaign names match.|Làm cho tên các chiến dịch khớp nhau.",
-      ],
-      fns: [
-        ["Connectors and data pipelines|Connector và data pipeline", "Bring the numbers in. Up to 1,000 ad accounts in one pipeline.|Đưa số liệu về. Một pipeline nhận tối đa 1.000 ad account."],
-        ["Data enrichment and Patterns (Beta)|Data enrichment và Patterns (Beta)", "Read a country or product out of a campaign name.|Đọc ra quốc gia hoặc sản phẩm từ tên chiến dịch."],
-        ["Semantic data model|Semantic data model", "“Cost” means the same on every channel. One model per data space.|“Chi phí” có cùng nghĩa ở mọi kênh. Mỗi data space một model."],
-        ["Permission set groups|Permission set group", "MI Admin, MI Data Specialist and MI Marketing Manager.|MI Admin, MI Data Specialist và MI Marketing Manager."],
-      ],
-      before: "Three websites, three definitions of “result”.|Ba trang web, ba cách hiểu “kết quả”.",
-      after: "One table: cost and orders for each channel.|Một bảng: chi phí và đơn hàng của từng kênh.",
-      ask: { q: "The dashboard shows errors as soon as the Japanese account is added. What do you check first?|Vừa thêm tài khoản ở Nhật thì dashboard báo lỗi. Xem gì trước?", right: 0,
-        opts: [["The exchange rates|Tỷ giá", "A second currency without a rate leads to errors.|Có thêm tiền tệ mà chưa có tỷ giá thì sẽ báo lỗi."], ["The number of accounts|Số lượng tài khoản", "The limit is 1,000 per pipeline, far away.|Giới hạn là 1.000 mỗi pipeline, còn xa."], ["Metrics Guard|Metrics Guard", "That is for email opens and clicks.|Cái đó dành cho lượt mở và lượt bấm email."]] },
-    },
-    {
-      name: "Which channel deserves the credit?|Kênh nào thật sự có công?", when: "Week 6|Tuần 6", topic: "marketing-intelligence",
-      say: "The summer sale ran on email, Google and Meta. Lan saw an ad on Meta, opened an email two days later and bought. Meta and email both claim the order.|Đợt sale hè chạy trên email, Google và Meta. Lan thấy quảng cáo trên Meta, hai ngày sau mở email rồi mua. Cả Meta lẫn email đều nhận đơn đó về mình.",
-      steps: [
-        "Join the three campaigns into one Anchor Campaign.|Gộp ba chiến dịch thành một Anchor Campaign.",
-        "Choose one way to share the credit, and stay with it.|Chọn một cách chia công, và giữ nguyên cách đó.",
-        "Look at new and regular customers separately.|Xem riêng khách mới và khách quen.",
-        "Switch on the summaries, and check the figures before sending them to the boss.|Bật phần tóm tắt, và đối chiếu số liệu trước khi gửi sếp.",
-      ],
-      fns: [
-        ["Anchor Campaign|Anchor Campaign", "One campaign on many channels, shown as one. Up to 15 when you group by hand.|Một chiến dịch trên nhiều kênh, xem như một. Tự gộp bằng tay thì tối đa 15."],
-        ["Attribution|Attribution", "Shares the credit between the moments before a purchase.|Chia công cho các lần khách gặp bạn trước khi mua."],
-        ["Segment Intelligence|Segment Intelligence", "The result for each customer group. Needs the CRM connector.|Kết quả theo từng nhóm khách. Cần connector tới CRM."],
-        ["Campaign Summaries|Campaign Summaries", "AI writes a short text about the campaign.|AI viết đoạn ngắn về kết quả chiến dịch."],
-      ],
-      before: "Meta says 300 orders, email says 280. The shop had 400.|Meta nói 300 đơn, email nói 280. Shop chỉ có 400.",
-      after: "400 orders, each counted once and shared between the channels.|400 đơn, mỗi đơn đếm một lần và chia công cho các kênh.",
-      ask: { q: "You give all credit to the last step. Which channel will look worse than it is?|Bạn dồn hết công cho bước cuối. Kênh nào sẽ trông kém hơn thực tế?", right: 0,
-        opts: [["Meta, where Lan first saw the tent|Meta, nơi Lan thấy chiếc lều lần đầu", "It started the story but gets nothing.|Nó mở đầu câu chuyện mà không được tính gì."], ["Email|Email", "Email came last, so it gets everything.|Email ở bước cuối nên được tính hết."]] },
-    },
-    {
-      name: "Move the money|Chuyển tiền sang chỗ tốt hơn", when: "Week 7|Tuần 7", topic: "ads-and-budgets",
-      say: "Now it is visible: one order costs $6 on ad A and $12 on ad B. The agents have suggestions. All of them are Beta or pilot, so Mai starts with a small budget and approves every step herself.|Giờ đã thấy rõ: một đơn tốn $6 ở quảng cáo A và $12 ở quảng cáo B. Các agent có đề xuất. Tất cả còn là Beta hoặc pilot, nên Mai bắt đầu với ngân sách nhỏ và tự duyệt từng bước.",
-      steps: [
-        "Agree on a pattern for names, such as VN_tent_07.|Thống nhất mẫu đặt tên, ví dụ VN_tent_07.",
-        "Let Data Guardian find the names that do not follow it.|Để Data Guardian tìm những tên không theo mẫu.",
-        "Read the budget suggestion and think of what the agent cannot know: stock, holidays, launches.|Đọc đề xuất ngân sách và nghĩ tới điều agent không biết: tồn kho, ngày lễ, ra mắt sản phẩm.",
-        "Approve, and look again after a few days.|Duyệt, rồi vài ngày sau xem lại.",
-      ],
-      fns: [
-        ["Data Guardian (Beta)|Data Guardian (Beta)", "Finds wrong names. After your yes it renames campaigns, in Google Ads and Meta Ads only.|Tìm tên đặt sai. Bạn đồng ý thì nó đổi tên, chỉ với Google Ads và Meta Ads."],
-        ["Budget Reallocation (Beta)|Budget Reallocation (Beta)", "Suggests every day how to split the same money better. Google Ads and Meta Ads.|Mỗi ngày đề xuất cách chia cùng số tiền cho tốt hơn. Google Ads và Meta Ads."],
-        ["Paid Media Optimization (Beta or pilot)|Paid Media Optimization (Beta hoặc pilot)", "Pauses ads that fall below your limit.|Tạm dừng quảng cáo rơi xuống dưới mức bạn đặt."],
-      ],
-      before: "The same split as last year.|Chia ngân sách y như năm ngoái.",
-      after: "$2,000 moved from B to A, approved by Mai, to be checked on Friday.|Chuyển $2.000 từ B sang A, Mai duyệt, thứ Sáu xem lại.",
-      ask: { q: "Can the agent also suggest moving money to TikTok?|Agent có đề xuất chuyển tiền sang TikTok được không?", right: 1,
-        opts: [["Yes, TikTok is connected|Được, TikTok đã kết nối rồi", "Connected means that MI can read the results.|Kết nối nghĩa là MI đọc được kết quả."], ["No, only Google Ads and Meta Ads for now|Không, hiện chỉ có Google Ads và Meta Ads", "Reading works for many platforms, suggestions for two.|Đọc số liệu thì nhiều nền tảng, còn đề xuất chỉ có hai."]] },
-    },
-    {
-      name: "Plan next year|Lên kế hoạch năm sau", when: "Week 8|Tuần 8", topic: "ads-and-budgets",
-      say: "The boss asks a bigger question: “How much for each channel next year?” Clicks cannot answer that. Many people see a video, click nothing, and buy a month later.|Sếp hỏi câu lớn hơn: “Năm sau mỗi kênh bao nhiêu tiền?” Lượt bấm không trả lời được. Nhiều người xem video, không bấm gì, một tháng sau mới mua.",
-      steps: [
-        "Collect weekly activity, spend and revenue: at least 52 weeks, better two years.|Gom hoạt động, chi tiêu và doanh thu theo tuần: ít nhất 52 tuần, tốt hơn là hai năm.",
-        "Train the model in Einstein Studio. It takes up to 2 hours.|Huấn luyện mô hình trong Einstein Studio. Mất tới 2 tiếng.",
-        "Make two plans: one for a fixed budget, one for a target return.|Lập hai kế hoạch: một theo ngân sách cố định, một theo mức hiệu quả muốn đạt.",
-      ],
-      fns: [
-        ["Meridian|Meridian", "Google’s open-source marketing mix model. Compares weeks of spending with weeks of sales.|Mô hình marketing mix mã nguồn mở của Google. So chi tiêu từng tuần với doanh thu từng tuần."],
-        ["Budget plans|Kế hoạch ngân sách", "By fixed budget, target ROI or marginal ROI.|Theo ngân sách cố định, ROI mục tiêu hoặc ROI biên."],
-      ],
-      before: "“Last year plus ten percent.”|“Như năm ngoái cộng mười phần trăm.”",
-      after: "An estimate of what each channel added, and two plans to discuss.|Có ước tính mỗi kênh đóng góp bao nhiêu, và hai kế hoạch để bàn.",
-      ask: { q: "TikTok ads started 20 weeks ago. Is that enough history?|Quảng cáo TikTok mới chạy 20 tuần. Đủ dữ liệu chưa?", right: 1,
-        opts: [["Yes|Đủ", "The model would not even have seen one full year.|Mô hình còn chưa thấy trọn một năm."], ["No, at least 52 weeks are needed|Chưa, cần ít nhất 52 tuần", "Until then, use the daily reports or a small test.|Trong lúc chờ, hãy dùng báo cáo hằng ngày hoặc một thử nghiệm nhỏ."]] },
-    },
-    {
-      name: "Let the AI read your documents|Cho AI đọc tài liệu của mình", when: "Week 9|Tuần 9", topic: "intelligent-context",
-      say: "The AI’s drafts sound like any shop, and the chat assistant invents return rules. It has never read the brand guide or the return policy. Those are PDFs with tables and two columns.|Bản nháp của AI nghe như của shop nào cũng được, còn trợ lý chat thì tự bịa quy định đổi trả. Nó chưa từng đọc tài liệu thương hiệu hay chính sách đổi trả. Đó là các file PDF có bảng và chia hai cột.",
-      steps: [
-        "Add typical samples, the difficult ones too: up to 30 files of 20 MB.|Thêm mẫu tiêu biểu, cả file khó: tối đa 30 file, mỗi file 20 MB.",
-        "Write test questions the way customers ask.|Viết câu hỏi thử đúng cách khách hay hỏi.",
-        "Adjust how the text is cut, test again, and read some answers yourself.|Chỉnh cách chia đoạn, thử lại, và tự đọc vài câu trả lời.",
-        "Activate once you are satisfied, then connect it through a data library.|Ưng rồi mới kích hoạt, sau đó nối qua data library.",
-      ],
-      fns: [
-        ["Intelligent Context|Intelligent Context", "A workspace to test how documents are read before the AI uses them.|Nơi thử cách đọc tài liệu trước khi cho AI dùng."],
-        ["Test questions and quality score|Câu hỏi thử và điểm chất lượng", "Show whether the right passage is found. Up to 100 questions from a CSV.|Cho biết có tìm đúng đoạn không. Nạp tối đa 100 câu từ CSV."],
-        ["Search index and data library|Search index và data library", "The index finds passages quickly; the library connects it to the agent.|Index tìm đoạn văn thật nhanh, library nối nó với agent."],
-      ],
-      before: "“Returns are usually possible.”|“Thường thì đổi trả được ạ.”",
-      after: "“30 days, unused, with receipt.” Straight from the policy.|“Trong 30 ngày, chưa dùng, có hóa đơn.” Lấy đúng từ chính sách.",
-      ask: { q: "The configuration is active and you find a mistake. What now?|Cấu hình đã bật rồi bạn mới thấy một lỗi. Làm gì?", right: 1,
-        opts: [["Edit it|Sửa trực tiếp", "An active configuration is locked.|Cấu hình đã bật thì bị khóa."], ["Copy it, fix and test the copy, activate the copy|Tạo bản sao, sửa và thử bản sao, rồi bật bản sao", "Each activation costs credits, so finish testing first.|Mỗi lần bật là một lần tốn credit, nên hãy thử xong hẳn đã."]] },
-    },
-    {
-      name: "Remember the last conversation|Nhớ lần trò chuyện trước", when: "Week 10|Tuần 10", topic: "agent-memory-of-data-360",
-      say: "On Monday Lan told the web chat: four people, two kids, the tent was too expensive. On Thursday she writes on WhatsApp and has to explain everything again.|Thứ Hai, Lan kể với chat trên web: nhà bốn người, hai bé, chiếc lều hơi đắt. Thứ Năm, Lan nhắn qua WhatsApp và phải kể lại từ đầu.",
-      steps: [
-        "Decide what may never be stored, and who checks.|Quyết định điều gì không bao giờ được lưu, và ai kiểm tra.",
-        "Register the agent in Data 360. Its API name and data space are final.|Đăng ký agent trong Data 360. API name và data space không đổi lại được.",
-        "Let the developer send the conversations and call the GetContext API.|Nhờ developer gửi hội thoại sang và gọi GetContext API.",
-        "Test with a few customers first.|Thử với vài khách trước.",
-      ],
-      fns: [
-        ["Agent Memory of Data 360|Agent Memory của Data 360", "Keeps summaries, facts and preferences. Called Agent Context Engine until December 2026.|Giữ bản tóm tắt, thông tin và sở thích. Trước tháng 12/2026 tên là Agent Context Engine."],
-        ["GetContext API|GetContext API", "Returns memory and customer data together, according to the access rights.|Trả về cả trí nhớ lẫn dữ liệu khách, theo đúng quyền xem."],
-        ["Agent Memory of Agentforce|Agent Memory của Agentforce", "A different feature with nearly the same name, switched on per agent.|Tính năng khác, tên gần giống, bật riêng cho từng agent."],
-      ],
-      before: "“Hello, how can I help you?”|“Chào chị, em có thể giúp gì ạ?”",
-      after: "“Still looking for a tent for four? One is on sale this week.”|“Chị vẫn đang tìm lều cho bốn người ạ? Tuần này có một chiếc đang giảm giá.”",
-      ask: { q: "The agent is registered and Active, but remembers nothing. What is the likely reason?|Agent đã đăng ký, trạng thái Active, mà không nhớ gì. Khả năng cao là vì sao?", right: 0,
-        opts: [["The application does not send the conversations|Ứng dụng chưa gửi hội thoại sang", "Registering does not fill the memory. Also check that memory extraction is on.|Đăng ký xong thì trí nhớ vẫn trống. Xem thêm đã bật trích memory chưa."], ["Lan has no Einstein score|Lan chưa có điểm Einstein", "Scores have nothing to do with this memory.|Điểm số không liên quan tới trí nhớ này."]] },
-    },
-    {
-      name: "Hand over the preparation|Giao phần chuẩn bị cho agent", when: "Week 11|Tuần 11", topic: "marketing-agents",
-      say: "Three people, twelve campaigns. The numbers are honest now and the AI knows the brand, so Mai lets the agents prepare. She keeps the approval.|Ba người, mười hai chiến dịch. Số liệu đã thật, AI đã hiểu thương hiệu, nên Mai để agent chuẩn bị. Quyền duyệt thì Mai giữ.",
-      steps: [
-        "Write a goal that can be counted: 50 tent orders by the end of the month.|Viết mục tiêu đếm được: 50 đơn lều trước cuối tháng.",
-        "Describe the audience in one sentence, then check the number and the conditions.|Mô tả nhóm khách trong một câu, rồi kiểm tra số lượng và điều kiện.",
-        "Read the drafts as if a new colleague had written them.|Đọc bản nháp như thể một đồng nghiệp mới viết.",
-        "Approve, let it run, and read the summary on Friday.|Duyệt, cho chạy, và thứ Sáu đọc bản tóm tắt.",
-      ],
-      fns: [
-        ["Agentic Content|Agentic Content", "Turns a few lines into a brief and drafts. From Growth.|Biến vài dòng thành brief và bản nháp. Có từ Growth."],
-        ["Agentic Campaigns|Agentic Campaigns", "From goal to running campaign. Check the required packages first.|Từ mục tiêu tới chiến dịch đang chạy. Nhớ xem trước các gói bắt buộc."],
-        ["Data 360 Marketing Agent|Data 360 Marketing Agent", "Builds a segment from plain words.|Tạo segment từ lời mô tả."],
-        ["Generate Campaign Insights|Generate Campaign Insights", "Explains opens, clicks and unsubscribes, but only for the first flow of a campaign.|Giải thích lượt mở, bấm, hủy đăng ký, nhưng chỉ cho flow đầu tiên của chiến dịch."],
-        ["Conversation Insights|Conversation Insights", "Measures campaigns in which customers write back.|Đo các chiến dịch mà khách có nhắn lại."],
-      ],
-      before: "Two days of preparation for each campaign.|Mỗi chiến dịch mất hai ngày chuẩn bị.",
-      after: "Drafts in the morning, corrections before lunch, approval by Mai.|Sáng có bản nháp, trưa sửa xong, Mai duyệt.",
-      ask: { q: "The campaign has three flows. Is the insight summary enough?|Chiến dịch có ba flow. Đọc bản tóm tắt insight là đủ chưa?", right: 1,
-        opts: [["Yes|Đủ", "Two of the three flows would be missing.|Như vậy thiếu mất hai trong ba flow."], ["No, look at the other two yourself|Chưa, phải tự xem hai flow còn lại", "The function looks only at the first flow.|Chức năng này chỉ xét flow đầu tiên."]] },
-    },
-    {
-      name: "The partner on the older products|Đối tác dùng sản phẩm đời trước", when: "Week 12|Tuần 12", topic: "einstein-in-the-older-products",
-      say: "A partner company sells tents to schools and hotels. It works with Marketing Cloud Engagement and Account Engagement. Mai shows them that Einstein is there as well, with its own data. Then she writes her own final report.|Một công ty đối tác bán lều cho trường học và khách sạn, dùng Marketing Cloud Engagement và Account Engagement. Mai chỉ cho họ thấy ở đó cũng có Einstein, với dữ liệu riêng. Xong Mai viết báo cáo cuối quý của mình.",
-      steps: [
-        "Marketing Cloud Engagement: check for at least 7 days of history, better 28.|Marketing Cloud Engagement: xem đã có ít nhất 7 ngày dữ liệu chưa, tốt hơn là 28.",
-        "Account Engagement: agree with sales on the score at which a lead is handed over.|Account Engagement: thống nhất với đội bán hàng mức điểm để chuyển lead.",
-        "Own shop: compare the credits in Digital Wallet with week 1.|Shop mình: so credit trong Digital Wallet với tuần 1.",
-        "Fix one hour a week in which one named person reads the numbers.|Chốt mỗi tuần một giờ, có một người cụ thể đọc số liệu.",
-      ],
-      fns: [
-        ["Copy Insights and Subject Line Tester|Copy Insights và Subject Line Tester", "Which words work, and a test before sending. Engagement.|Từ ngữ nào hiệu quả, và thử tiêu đề trước khi gửi. Thuộc Engagement."],
-        ["Content Selection and Content Tagging|Content Selection và Content Tagging", "Picks the picture when the email is opened; labels images by itself. Engagement.|Chọn hình lúc khách mở email, và tự gắn nhãn hình. Thuộc Engagement."],
-        ["Behavior Scoring and Lead Scoring|Behavior Scoring và Lead Scoring", "Who is getting warmer, and who resembles earlier customers. Account Engagement.|Ai đang quan tâm hơn, và ai giống khách trước đây. Thuộc Account Engagement."],
-        ["Campaign Insights and Key Accounts|Campaign Insights và Key Accounts", "Which group responded, and which companies come first. Account Engagement.|Nhóm nào phản hồi, và công ty nào cần ưu tiên. Thuộc Account Engagement."],
-        ["Account Discovery and Buyer Engagement|Account Discovery và Buyer Engagement", "Newer agents for selling to companies: one finds them, one keeps in touch.|Agent mới cho việc bán cho doanh nghiệp: một bên tìm, một bên giữ liên lạc."],
-        ["Digital Wallet|Digital Wallet", "Where you follow the credits that all of this uses.|Nơi theo dõi credit mà mọi thứ trên tiêu tốn."],
-      ],
-      before: "“$200,000 a month, and nobody knows.”|“$200.000 mỗi tháng, và không ai biết.”",
-      after: "“This is what each channel costs per order, this is what we moved, and this is who looks at it every Monday.”|“Đây là chi phí mỗi đơn của từng kênh, đây là phần đã chuyển, và đây là người xem lại mỗi thứ Hai.”",
-      ask: { q: "The partner moves to Marketing Cloud Next. Does Einstein’s history move along?|Đối tác chuyển sang Marketing Cloud Next. Dữ liệu cũ của Einstein có đi theo không?", right: 1,
-        opts: [["Yes, the names are the same|Có, tên giống nhau mà", "Same names, different systems.|Tên giống nhau nhưng là hai hệ thống khác."], ["Do not count on it, plan for it|Đừng trông vào điều đó, hãy lên kế hoạch", "Each system predicts from its own history.|Mỗi hệ thống dự đoán từ dữ liệu của riêng nó."]] },
-    },
-  ],
-});
+    labs: [
+      {
+        id: "ready", where: "any", name: "Is your org ready?|Org của bạn sẵn sàng chưa?",
+        goal: "Find out which labs your org can run.|Xem org của bạn làm được những bài nào.",
+        need: "A Salesforce org where you are System Administrator. Not your company’s live org.|Một org Salesforce mà bạn là System Administrator. Không dùng org đang chạy thật của công ty.",
+        steps: [
+          "Click the gear → <b>Data Cloud Setup</b>. If you see <b>Get Started</b>, click it and wait: it can take up to an hour.|Bấm bánh răng → <b>Data Cloud Setup</b>. Nếu thấy nút <b>Get Started</b> thì bấm rồi chờ: có thể mất tới một giờ.",
+          "Gear → <b>Setup</b> → Quick Find: <b>Users</b> → your name → <b>Permission Set Assignments</b>. Add <b>Data Cloud Architect</b> if it is missing.|Bánh răng → <b>Setup</b> → Quick Find: <b>Users</b> → tên bạn → <b>Permission Set Assignments</b>. Thiếu <b>Data Cloud Architect</b> thì thêm vào.",
+          "Still in Setup, type <code>Marketing Intelligence</code> in Quick Find. Note whether a page with that name appears.|Vẫn trong Setup, gõ <code>Marketing Intelligence</code> vào Quick Find. Ghi lại có trang tên đó không.",
+          "Open the App Launcher → <b>Data Cloud</b> and look for <b>Data Streams</b> and <b>Query Editor</b>.|Mở App Launcher → <b>Data Cloud</b>, tìm <b>Data Streams</b> và <b>Query Editor</b>.",
+        ],
+        out: "You can open Data Streams and Query Editor in the Data Cloud app. That is enough for labs 2 to 11.|Mở được Data Streams và Query Editor trong app Data Cloud. Vậy là đủ cho bài 2 đến 11.",
+        checks: [
+          { kind: "pick", q: "Which org is this?|Đây là org nào?", opts: [["Developer Edition or Trailhead playground|Developer Edition hoặc playground Trailhead", true], ["Sandbox or partner demo org|Sandbox hoặc org demo của partner", true], ["My company’s live org|Org đang chạy thật của công ty", false]] },
+          { kind: "pick", q: "Do Data Streams and Query Editor open?|Mở được Data Streams và Query Editor không?", opts: [["Yes, both|Có, cả hai", true], ["No|Không", false]] },
+          { kind: "pick", q: "Does Setup have a Marketing Intelligence page?|Trong Setup có trang Marketing Intelligence không?", opts: [["Yes|Có", true], ["No|Không", true]] },
+        ],
+        route: function (v) {
+          if (v[0] === 2) return { ok: false, text: "Stop here. These labs create data and objects. Use a Developer Edition or a playground instead.|Dừng ở đây. Các bài này tạo dữ liệu và object. Hãy dùng Developer Edition hoặc playground." };
+          if (v[1] !== 0) return { ok: false, text: "Data 360 is not usable yet. Click Get Started in Data Cloud Setup and check the permission set. If there is no Data Cloud Setup at all, the org is too old: Salesforce does not add licences to existing developer orgs. Sign up for a new one at developer.salesforce.com/signup.|Data 360 chưa dùng được. Bấm Get Started trong Data Cloud Setup và kiểm tra permission set. Nếu không có cả mục Data Cloud Setup thì org đã quá cũ: Salesforce không thêm license vào org dev cũ. Đăng ký org mới tại developer.salesforce.com/signup." };
+          if (v[2] !== 0) return { ok: true, text: "Do labs 2 to 11 in this order. Skip 12 to 14: this org has no Marketing Intelligence, and it cannot be switched on without the licence.|Làm bài 2 đến 11 theo thứ tự. Bỏ qua bài 12 đến 14: org này không có Marketing Intelligence, và không có license thì không bật được." };
+          return { ok: true, text: "Every lab may work here. Do 2 to 11 first: the last three use the same files and numbers, so you will know what the product should show.|Org này có thể làm được mọi bài. Làm 2 đến 11 trước: ba bài cuối dùng lại đúng file và con số đó, nên bạn sẽ biết sản phẩm phải hiện ra gì." };
+        },
+        fixes: [["You have an agent, but no Data Cloud Setup|Đã có agent nhưng không thấy Data Cloud Setup", "Check that you are System Administrator. If you are, make a new org.|Kiểm tra bạn có phải System Administrator. Nếu đúng rồi thì tạo org mới."]],
+        src: [PERMS, ["Help: New features in developer orgs", "https://help.salesforce.com/s/articleView?id=000382500&type=1"], ["Help: Developer Edition limits", HELP + "data.c360_a_limits_and_guidelines_dev_ed.htm"]],
+      },
+      {
+        id: "ads", where: "data", name: "Load the ad results|Nạp kết quả quảng cáo",
+        goal: "Bring three weeks of results from four channels into one place.|Đưa kết quả ba tuần của bốn kênh về một chỗ.",
+        need: "Lab 1 passed.|Bài 1 đạt.",
+        files: ["lab_ads.csv"],
+        steps: [
+          "Download the file below.|Tải file bên dưới.",
+          "Data Cloud → <b>Data Streams</b> (it may sit under Connect &amp; Unify) → <b>New</b> → <b>File Upload</b> → <b>Next</b>. Choose the file.|Data Cloud → <b>Data Streams</b> (có thể nằm trong Connect &amp; Unify) → <b>New</b> → <b>File Upload</b> → <b>Next</b>. Chọn file.",
+          "Object name and API name: <code>lab_ads</code>. Category: <b>Other</b>. Primary key: <code>row_id</code>.|Tên object và API name: <code>lab_ads</code>. Category: <b>Other</b>. Primary key: <code>row_id</code>.",
+          "Open <b>Supported Fields</b>: impressions, clicks and cost must be Number. Then <b>Next</b> → <b>Deploy</b>.|Mở <b>Supported Fields</b>: impressions, clicks, cost phải là Number. Rồi <b>Next</b> → <b>Deploy</b>.",
+          "Open <b>Query Editor</b> (under Explore &amp; Optimize, or More) → <b>New</b>. Name the workspace <code>Lab</code>, data space Default, save. Paste the SQL and click <b>Run Query</b>.|Mở <b>Query Editor</b> (trong Explore &amp; Optimize, hoặc More) → <b>New</b>. Đặt tên workspace <code>Lab</code>, data space Default, lưu. Dán SQL rồi bấm <b>Run Query</b>.",
+        ],
+        input: [["SQL|SQL", "SELECT COUNT(*) AS row_count, SUM(clicks__c) AS clicks, SUM(cost__c) AS cost\nFROM lab_ads__dll", "If the query says the object does not exist, pick it in the list on the left and use the name shown there.|Nếu báo không có object, chọn nó trong danh sách bên trái và dùng đúng tên hiện ở đó."]],
+        out: "One row with three numbers.|Một dòng gồm ba con số.",
+        outTable: [["row_count", "clicks", "cost"], [24, 6600, 3200]],
+        checks: [
+          { kind: "num", q: "row_count|row_count", want: 24, traps: [[0, "The file has not arrived yet. Wait until the data stream shows 24 records, then run again.|Dữ liệu chưa vào. Chờ data stream hiện 24 record rồi chạy lại."], [8, "Only 8 rows: the primary key is probably campaign_id. It must be row_id, or later rows replace earlier ones.|Chỉ còn 8 dòng: có lẽ primary key đang là campaign_id. Phải là row_id, nếu không dòng sau đè dòng trước."]] },
+          { kind: "num", q: "clicks|clicks", want: 6600 },
+          { kind: "num", q: "cost|cost", want: 3200, traps: [[6400, "Doubled: the file was loaded twice.|Gấp đôi: file bị nạp hai lần."]] },
+        ],
+        fixes: [["SUM gives a type error|SUM báo lỗi kiểu dữ liệu", "A number column came in as Text. Create the stream again and set the type under Supported Fields.|Có cột số đang là Text. Tạo lại stream và đặt kiểu trong Supported Fields."]],
+        src: [UPLOAD, QUERY],
+      },
+      {
+        id: "mess", where: "data", name: "See the mess|Nhìn ra chỗ lộn xộn",
+        goal: "Every platform writes channel names its own way. Look at what that does to a report.|Mỗi nền tảng ghi tên kênh một kiểu. Xem điều đó làm hỏng báo cáo thế nào.",
+        need: "Lab 2 passed.|Bài 2 đạt.",
+        steps: ["Run the SQL.|Chạy SQL.", "Count the rows. Then find every spelling of Facebook and look at its cost.|Đếm số dòng. Rồi tìm mọi cách viết của Facebook và xem chi phí."],
+        input: [["SQL|SQL", "SELECT channel__c, SUM(cost__c) AS cost\nFROM lab_ads__dll\nGROUP BY channel__c\nORDER BY cost DESC"]],
+        out: "Four channels appear as eight rows. No row shows what Facebook really cost.|Bốn kênh hiện thành tám dòng. Không dòng nào cho biết Facebook thật sự tốn bao nhiêu.",
+        checks: [
+          { kind: "num", q: "How many rows?|Có bao nhiêu dòng?", want: 8, traps: [[4, "That is the number of real channels. Count the rows of the result.|Đó là số kênh thật. Hãy đếm số dòng của kết quả."], [24, "GROUP BY is missing.|Thiếu GROUP BY."]] },
+          { kind: "num", q: "How many of them mean Facebook?|Trong đó mấy dòng là Facebook?", want: 3, traps: [[2, "One more: FB.|Còn một dòng nữa: FB."]] },
+          { kind: "num", q: "Add them up: what did Facebook cost?|Cộng lại: Facebook tốn bao nhiêu?", want: 1000, traps: [[420, "That is one spelling only. Add all three.|Đó mới là một cách viết. Cộng cả ba."], [680, "FB is missing.|Thiếu dòng FB."]] },
+        ],
+        fixes: [["You see 4 rows|Bạn thấy 4 dòng", "Check that you group by channel__c of lab_ads, not by another field.|Kiểm tra đang GROUP BY channel__c của lab_ads, không phải field khác."]],
+        src: [QUERY, ENRICH],
+      },
+      {
+        id: "clean", where: "data", name: "Clean the channel names|Làm sạch tên kênh",
+        goal: "Use a small table that says which spelling means which channel. Marketing Intelligence calls this data enrichment.|Dùng một bảng nhỏ ghi cách viết nào là kênh nào. Marketing Intelligence gọi việc này là data enrichment.",
+        need: "Lab 3 passed.|Bài 3 đạt.",
+        files: ["lab_channel_map.csv"],
+        steps: [
+          "Create a data stream with <b>File Upload</b> as in lab 2. API name: <code>lab_channel_map</code>. Category: <b>Other</b>. Primary key: <code>raw_channel</code>.|Tạo data stream bằng <b>File Upload</b> như bài 2. API name: <code>lab_channel_map</code>. Category: <b>Other</b>. Primary key: <code>raw_channel</code>.",
+          "Run the SQL and paste the whole result into the check.|Chạy SQL rồi dán cả kết quả vào ô kiểm tra.",
+        ],
+        input: [["SQL|SQL", "SELECT m.clean_channel__c AS channel, SUM(a.impressions__c) AS impressions,\n  SUM(a.clicks__c) AS clicks, SUM(a.cost__c) AS cost\nFROM lab_ads__dll a\nJOIN lab_channel_map__dll m ON m.raw_channel__c = a.channel__c\nGROUP BY m.clean_channel__c\nORDER BY cost DESC"]],
+        out: "Four rows. The costs add up to 3,200, the same as in lab 2, so nothing was lost.|Bốn dòng. Cộng chi phí ra 3.200, đúng bằng bài 2, nghĩa là không mất dòng nào.",
+        outTable: [["channel", "impressions", "clicks", "cost"], ["TikTok", 260000, 2600, 1300], ["Facebook", 100000, 2000, 1000], ["Google", 20000, 1000, 800], ["Email", 5000, 1000, 100]],
+        checks: [
+          { kind: "table", q: "Paste the four rows|Dán bốn dòng kết quả", want: { TikTok: [260000, 2600, 1300], Facebook: [100000, 2000, 1000], Google: [20000, 1000, 800], Email: [5000, 1000, 100] } },
+          { kind: "pick", q: "Tomorrow a file arrives with the channel “Face book”. What does this query do?|Ngày mai có file ghi kênh là “Face book”. Câu SQL này sẽ làm gì?", opts: [
+            ["Count it as Facebook|Tính vào Facebook", false, "The names must be equal. Nothing guesses here.|Tên phải giống hệt. Ở đây không có gì tự đoán."],
+            ["Drop those rows without a word|Lặng lẽ bỏ các dòng đó", true, "Right. That is why you compare the total cost each time.|Đúng. Vì vậy lần nào cũng phải so lại tổng chi phí."],
+            ["Show an error|Báo lỗi", false, "A join does not complain about rows without a partner.|JOIN không báo gì khi có dòng không khớp."]] },
+        ],
+        fixes: [["A channel is too low|Có kênh bị thấp", "The map has fewer than 8 rows. Check that raw_channel is the primary key, not clean_channel.|Bảng map có ít hơn 8 dòng. Kiểm tra primary key là raw_channel, không phải clean_channel."]],
+        src: [ENRICH, UPLOAD, SQL],
+      },
+      {
+        id: "kpi", where: "data", name: "Click rate and cost per click|Tỷ lệ bấm và giá mỗi lượt bấm",
+        goal: "CTR is clicks divided by impressions. CPC is cost divided by clicks. Calculate them from the sums, not as an average of daily rates.|CTR là lượt bấm chia lượt hiển thị. CPC là chi phí chia lượt bấm. Tính từ tổng, không lấy trung bình các tỷ lệ theo ngày.",
+        need: "Lab 4 passed.|Bài 4 đạt.",
+        steps: ["Run the SQL and paste the result.|Chạy SQL rồi dán kết quả."],
+        input: [["SQL|SQL", "SELECT m.clean_channel__c AS channel,\n  ROUND(100.0 * SUM(a.clicks__c) / SUM(a.impressions__c), 2) AS ctr_percent,\n  ROUND(1.0 * SUM(a.cost__c) / SUM(a.clicks__c), 2) AS cpc\nFROM lab_ads__dll a\nJOIN lab_channel_map__dll m ON m.raw_channel__c = a.channel__c\nGROUP BY m.clean_channel__c\nORDER BY cpc"]],
+        out: "Four rows with two rates.|Bốn dòng, mỗi dòng hai tỷ lệ.",
+        outTable: [["channel", "ctr_percent", "cpc"], ["Email", 20, "0.10"], ["Facebook", 2, "0.50"], ["TikTok", 1, "0.50"], ["Google", 5, "0.80"]],
+        checks: [
+          { kind: "table", q: "Paste the four rows|Dán bốn dòng kết quả", want: { Email: [20, 0.1], Facebook: [2, 0.5], TikTok: [1, 0.5], Google: [5, 0.8] }, traps: [[{ Email: [0.2], Google: [0.05] }, "CTR is a fraction here. Multiply by 100.0 to get percent.|CTR đang là số thập phân. Nhân 100.0 để ra phần trăm."], [{ Email: [20, 0], Google: [5, 0] }, "CPC was cut to a whole number. Keep the 1.0 in the formula.|CPC bị cắt thành số nguyên. Giữ lại 1.0 trong công thức."]] },
+          { kind: "pick", q: "Google has the most expensive click. Is it the worst channel?|Google có giá mỗi lượt bấm cao nhất. Vậy đó là kênh tệ nhất?", opts: [
+            ["Yes|Đúng", false, "A click is not a sale. Labs 8 to 10 show what each channel sells.|Bấm chưa phải là mua. Bài 8 đến 10 cho thấy mỗi kênh bán được gì."],
+            ["Not known yet|Chưa biết được", true, "Right. You still need the revenue.|Đúng. Bạn còn cần doanh thu."]] },
+        ],
+        fixes: [["Numbers have many decimals|Số có quá nhiều chữ số lẻ", "Keep ROUND in the query. The check compares two decimals.|Giữ ROUND trong câu lệnh. Ô kiểm tra so hai chữ số lẻ."]],
+        src: [SQL],
+      },
+      {
+        id: "names", where: "data", name: "Catch bad campaign names|Bắt tên campaign sai quy ước",
+        goal: "The team agreed that every campaign name starts with VN. Find the ones that do not. Data Guardian (Beta) does this in Marketing Intelligence.|Cả nhóm thống nhất tên campaign nào cũng bắt đầu bằng VN. Tìm những tên không theo. Trong Marketing Intelligence, việc này do Data Guardian (Beta) làm.",
+        need: "Lab 2 passed.|Bài 2 đạt.",
+        steps: ["Run the SQL.|Chạy SQL.", "Paste the names and enter how much money sits under them.|Dán các tên đó và nhập số tiền đang nằm dưới các tên này."],
+        input: [["SQL|SQL", "SELECT campaign_name__c, SUM(cost__c) AS cost\nFROM lab_ads__dll\nWHERE campaign_name__c NOT LIKE 'VN%'\nGROUP BY campaign_name__c\nORDER BY cost DESC"]],
+        out: "Three campaigns break the rule. Someone who filters a report by VN misses their cost.|Ba campaign sai quy ước. Ai lọc báo cáo theo VN sẽ bỏ sót chi phí của chúng.",
+        outTable: [["campaign_name", "cost"], ["Tet_TikTok_2701", 500], ["fb sale december", 400], ["newsletter 12", 40]],
+        checks: [
+          { kind: "table", q: "Paste the three rows|Dán ba dòng kết quả", want: { "Tet_TikTok_2701": [500], "fb sale december": [400], "newsletter 12": [40] }, extra: [[/VN_/, "Your list has names that start with VN. The rule needs NOT LIKE.|Danh sách có cả tên bắt đầu bằng VN. Điều kiện phải là NOT LIKE."]] },
+          { kind: "num", q: "Total cost under wrong names|Tổng chi phí dưới các tên sai", want: 940, traps: [[2260, "That is the cost of the correct names.|Đó là chi phí của các tên đúng."]] },
+        ],
+        fixes: [["Zero rows|Không có dòng nào", "Check the capitals in VN and the percent sign after it.|Kiểm tra chữ hoa VN và dấu phần trăm phía sau."]],
+        src: [SQL, ["Help: Data Guardian", HELP + "mktg.mc_mi_data_guardian.htm"]],
+      },
+      {
+        id: "orders", where: "data", name: "Load sales and touches|Nạp đơn hàng và điểm chạm",
+        goal: "A touch is one contact with an ad or email before buying. Load 12 orders and their 30 touches.|Điểm chạm là một lần khách gặp quảng cáo hoặc email trước khi mua. Nạp 12 đơn hàng và 30 điểm chạm của chúng.",
+        need: "Lab 2 passed.|Bài 2 đạt.",
+        files: ["lab_orders.csv", "lab_touches.csv"],
+        steps: [
+          "Create two data streams as in lab 2, category <b>Other</b> for both. API names: <code>lab_orders</code> (primary key order_id) and <code>lab_touches</code> (primary key touch_id).|Tạo hai data stream như bài 2, cả hai chọn category <b>Other</b>. API name: <code>lab_orders</code> (primary key order_id) và <code>lab_touches</code> (primary key touch_id).",
+          "revenue must be Number. Leave touch_time as DateTime.|revenue phải là Number. touch_time để là DateTime.",
+          "Run the SQL.|Chạy SQL.",
+        ],
+        input: [["SQL|SQL", "SELECT\n  (SELECT COUNT(*) FROM lab_orders__dll) AS orders,\n  (SELECT SUM(revenue__c) FROM lab_orders__dll) AS revenue,\n  (SELECT COUNT(*) FROM lab_touches__dll) AS touches"]],
+        out: "One row with three numbers.|Một dòng gồm ba con số.",
+        outTable: [["orders", "revenue", "touches"], [12, 8000, 30]],
+        checks: [
+          { kind: "num", q: "orders|orders", want: 12 },
+          { kind: "num", q: "revenue|revenue", want: 8000, traps: [[16000, "Doubled: the file was loaded twice.|Gấp đôi: file bị nạp hai lần."]] },
+          { kind: "num", q: "touches|touches", want: 30, traps: [[12, "The primary key is order_id. It must be touch_id, or only one touch per order survives.|Primary key đang là order_id. Phải là touch_id, nếu không mỗi đơn chỉ còn một điểm chạm."], [4, "The primary key is channel. It must be touch_id.|Primary key đang là channel. Phải là touch_id."]] },
+        ],
+        fixes: [["The query does not accept three SELECTs|Câu lệnh không nhận ba SELECT", "Run each inner SELECT alone and enter the three numbers.|Chạy riêng từng SELECT bên trong rồi nhập ba con số."]],
+        src: [UPLOAD, SQL],
+      },
+      {
+        id: "touch", where: "data", name: "First touch or last touch?|Tính cho lần chạm đầu hay cuối?",
+        goal: "Give all credit for an order to the first touch, then to the last one. See how the winner changes.|Tính hết công cho lần chạm đầu, rồi tính hết cho lần chạm cuối. Xem kênh thắng đổi ra sao.",
+        need: "Lab 7 passed.|Bài 7 đạt.",
+        steps: ["Run the first SQL and paste the result.|Chạy SQL thứ nhất rồi dán kết quả.", "Run the second one. Only its last lines differ.|Chạy SQL thứ hai. Chỉ khác mấy dòng cuối."],
+        input: [["SQL: first touch|SQL: lần chạm đầu", TOUCH + "SELECT channel__c, SUM(revenue__c) AS revenue\nFROM touches\nWHERE from_start = 1\nGROUP BY channel__c\nORDER BY revenue DESC"],
+          ["SQL: last touch|SQL: lần chạm cuối", TOUCH + "SELECT channel__c, SUM(revenue__c) AS revenue\nFROM touches\nWHERE from_end = 1\nGROUP BY channel__c\nORDER BY revenue DESC"]],
+        out: "Both results add up to 8,000. Channels without credit have no row at all.|Cả hai kết quả đều cộng ra 8.000. Kênh không có công thì không có dòng nào.",
+        outTable: [["channel", "First touch|Chạm đầu", "Last touch|Chạm cuối"], ["Facebook", 3400, "-"], ["Google", 2400, 3300], ["TikTok", 2200, "-"], ["Email", "-", 4700]],
+        checks: [
+          { kind: "table", q: "Paste the first-touch result|Dán kết quả chạm đầu", want: FIRST, traps: [[LAST, "This is the last-touch result. It belongs in the next box.|Đây là kết quả chạm cuối. Dán nó vào ô dưới."]] },
+          { kind: "table", q: "Paste the last-touch result|Dán kết quả chạm cuối", want: LAST, traps: [[FIRST, "This is the first-touch result. It belongs in the box above.|Đây là kết quả chạm đầu. Dán nó vào ô trên."]] },
+          { kind: "pick", q: "The boss sees only last touch and wants to stop Facebook. What do you say?|Sếp chỉ xem chạm cuối và muốn tắt Facebook. Bạn nói gì?", opts: [
+            ["Agree, it sells nothing|Đồng ý, nó không bán được gì", false, "It starts 3,400 of the 8,000. Last touch hides that.|Nó mở đầu cho 3.400 trong 8.000. Cách tính chạm cuối giấu mất điều đó."],
+            ["Facebook finds the customers, Email closes the sale|Facebook tìm ra khách, Email chốt đơn", true, "Right. Stopping it would dry up later sales.|Đúng. Tắt nó đi thì về sau sẽ hụt khách."]] },
+        ],
+        fixes: [["Totals are not 8,000|Tổng không ra 8.000", "Check lab 7: 30 touches and 12 orders. Then check that touch_time is DateTime, so that it sorts by time.|Kiểm tra bài 7: 30 điểm chạm và 12 đơn. Rồi kiểm tra touch_time là DateTime để sắp đúng theo thời gian."]],
+        src: [MODELS, ["Data 360 SQL: Window Functions", "https://developer.salesforce.com/docs/data/data-cloud-query-guide/references/dc-sql-reference/window.html"]],
+      },
+      {
+        id: "linear", where: "data", name: "Share the credit|Chia công cho mọi lần chạm",
+        goal: "The linear model splits each order evenly over its touches.|Mô hình linear chia đều mỗi đơn hàng cho các lần chạm của nó.",
+        need: "Lab 8 passed.|Bài 8 đạt.",
+        steps: ["Run the SQL and paste the result.|Chạy SQL rồi dán kết quả.", "Then calculate one order by hand for the U-shape model: 40% to the first touch, 40% to the last, and the rest shared by those between.|Rồi tự tính một đơn theo mô hình U-shape: 40% cho lần đầu, 40% cho lần cuối, phần còn lại chia đều cho các lần ở giữa."],
+        input: [["SQL|SQL", TOUCH + "SELECT channel__c, ROUND(SUM(1.0 * revenue__c / touch_count), 2) AS revenue\nFROM touches\nGROUP BY channel__c\nORDER BY revenue DESC"], ["Order SO-10 for the U-shape question|Đơn SO-10 cho câu hỏi U-shape", "Facebook -> TikTok -> Google -> Email -> buys for 1200"]],
+        out: "All four channels now have a share, and the sum is still 8,000.|Giờ cả bốn kênh đều có phần, và tổng vẫn là 8.000.",
+        outTable: [["channel", "revenue"], ["Google", 3200], ["Email", 1800], ["Facebook", 1700], ["TikTok", 1300]],
+        checks: [
+          { kind: "table", q: "Paste the four rows|Dán bốn dòng kết quả", want: LINEAR, traps: [[{ Google: [7500], Email: [6000] }, "The revenue is counted in full for every touch. Divide it by touch_count.|Doanh thu đang tính trọn cho từng lần chạm. Phải chia cho touch_count."]] },
+          { kind: "num", q: "U-shape: how much of SO-10 goes to TikTok?|U-shape: TikTok được bao nhiêu trong đơn SO-10?", want: 120, traps: [[240, "That is the whole middle part (20%). TikTok and Google share it.|Đó là cả phần giữa (20%). TikTok và Google chia đôi."], [300, "That is the linear share.|Đó là phần chia theo linear."], [480, "That is for the first or the last touch.|Đó là phần của lần chạm đầu hoặc cuối."]] },
+        ],
+        fixes: [["The sum is far above 8,000|Tổng vượt xa 8.000", "The division by touch_count is missing.|Thiếu phép chia cho touch_count."]],
+        src: [MODELS],
+      },
+      {
+        id: "budget", where: "data", name: "Move the budget|Chuyển ngân sách",
+        goal: "ROAS is revenue divided by ad cost. Use it to decide where the next money goes.|ROAS là doanh thu chia chi phí quảng cáo. Dùng nó để quyết định rót tiền tiếp vào đâu.",
+        need: "Labs 4 and 9 passed.|Bài 4 và bài 9 đạt.",
+        steps: ["Run the SQL and paste the result.|Chạy SQL rồi dán kết quả.", "Move 20% of the TikTok cost to Google. If both ROAS stay the same, how much more revenue do you get? Take the amount moved, times the difference between the two ROAS.|Chuyển 20% chi phí TikTok sang Google. Nếu ROAS hai bên giữ nguyên thì thêm được bao nhiêu doanh thu? Lấy số tiền chuyển nhân với chênh lệch hai ROAS."],
+        input: [["SQL|SQL", TOUCH.replace(/\n\)\n$/, "\n),\n") + "credit AS (\n  SELECT channel__c, SUM(1.0 * revenue__c / touch_count) AS revenue\n  FROM touches GROUP BY channel__c\n),\nspend AS (\n  SELECT m.clean_channel__c, SUM(a.cost__c) AS cost\n  FROM lab_ads__dll a\n  JOIN lab_channel_map__dll m ON m.raw_channel__c = a.channel__c\n  GROUP BY m.clean_channel__c\n)\nSELECT s.clean_channel__c AS channel, s.cost, ROUND(c.revenue / s.cost, 2) AS roas\nFROM spend s\nJOIN credit c ON c.channel__c = s.clean_channel__c\nORDER BY roas DESC"]],
+        out: "TikTok gets back exactly what it costs. Google earns four times its cost.|TikTok chỉ thu về đúng số đã chi. Google thu về gấp bốn.",
+        outTable: [["channel", "cost", "roas"], ["Email", 100, 18], ["Google", 800, 4], ["Facebook", 1000, 1.7], ["TikTok", 1300, 1]],
+        checks: [
+          { kind: "table", q: "Paste the four rows|Dán bốn dòng kết quả", want: { Email: [100, 18], Google: [800, 4], Facebook: [1000, 1.7], TikTok: [1300, 1] } },
+          { kind: "num", q: "Extra revenue after the move|Doanh thu tăng thêm sau khi chuyển", want: 780, traps: [[1040, "That is what Google adds. Take away the 260 that TikTok no longer brings.|Đó là phần Google thêm vào. Trừ đi 260 mà TikTok không còn mang về."], [260, "That is the amount moved. Multiply it by the difference, 4 − 1.|Đó là số tiền chuyển. Nhân với chênh lệch 4 − 1."]] },
+          { kind: "pick", q: "Email has a ROAS of 18. Why not give it all the money?|Email có ROAS 18. Sao không dồn hết tiền cho email?", opts: [
+            ["You can only email people you already have|Chỉ gửi được cho người đã có trong danh sách", true, "Right. ROAS describes the money already spent, not the next million. Raise a budget in small steps.|Đúng. ROAS nói về số tiền đã chi, không nói về khoản sắp chi. Tăng ngân sách từng bước nhỏ."],
+            ["Email is not a real channel|Email không phải kênh thật", false, "It is, and it closes many sales. The limit is the size of your list.|Có chứ, và nó chốt nhiều đơn. Giới hạn nằm ở số người trong danh sách."]] },
+        ],
+        fixes: [["A channel is missing|Thiếu một kênh", "Its name differs between the two files. Check labs 4 and 9.|Tên kênh giữa hai file không khớp. Kiểm tra bài 4 và bài 9."]],
+        src: [SQL, ["Help: Budget Reallocation (Beta)", HELP + "mktg.mc_mi_budget_reallocation.htm"]],
+      },
+      {
+        id: "report", where: "data", name: "Save it as an insight and a report|Lưu thành insight và báo cáo",
+        goal: "A query is gone when you close the tab. A calculated insight stays, and a normal Salesforce report can read it.|Đóng tab là câu truy vấn mất. Calculated insight thì còn, và báo cáo Salesforce thường đọc được nó.",
+        need: "Lab 2 passed.|Bài 2 đạt.",
+        steps: [
+          "Insights read model objects, not raw files. Open the data stream lab_ads → Data Mapping → <b>Start</b> → <b>Select Objects</b> → Custom Data Model → <b>New Custom Object</b>. API name: <code>lab_ads_model</code>, primary key row_id. Save. Check that every column is connected, then save the mapping.|Insight đọc data model object, không đọc file thô. Mở data stream lab_ads → Data Mapping → <b>Start</b> → <b>Select Objects</b> → Custom Data Model → <b>New Custom Object</b>. API name: <code>lab_ads_model</code>, primary key row_id. Lưu. Kiểm tra mọi cột đã nối rồi lưu mapping.",
+          "<b>Calculated Insights</b> → <b>New</b> → <b>Create with SQL Expression</b>. Enter the name and the SQL. <b>Check Syntax</b> → <b>Activate</b> → <b>Enable</b>.|<b>Calculated Insights</b> → <b>New</b> → <b>Create with SQL Expression</b>. Nhập tên và SQL. <b>Check Syntax</b> → <b>Activate</b> → <b>Enable</b>.",
+          "In the insight’s menu, click <b>Publish Now</b>. A Developer Edition ignores schedules. Wait for Last Run Status: Success.|Ở menu của insight, bấm <b>Publish Now</b>. Developer Edition không chạy theo lịch. Chờ Last Run Status là Success.",
+          "In the same menu, click <b>Create Report</b>. Group by campaign, show total cost, then <b>Save &amp; Run</b>.|Cũng ở menu đó, bấm <b>Create Report</b>. Nhóm theo campaign, hiện tổng chi phí, rồi <b>Save &amp; Run</b>.",
+        ],
+        input: [["Insight name|Tên insight", "Lab Spend by Campaign"], ["SQL|SQL", "SELECT lab_ads_model__dlm.campaign_name__c AS campaign__c,\n  SUM(lab_ads_model__dlm.cost__c) AS total_cost__c\nFROM lab_ads_model__dlm\nGROUP BY lab_ads_model__dlm.campaign_name__c", "Pick the object and fields in the Fields tab if a name is not found. Every output name must end in __c, and ORDER BY is not allowed.|Nếu báo không thấy tên, chọn object và field trong tab Fields. Mọi tên đầu ra phải kết thúc bằng __c, và không dùng được ORDER BY."]],
+        out: "A report with eight campaigns and a grand total of 3,200.|Báo cáo có tám campaign, tổng cộng 3.200.",
+        outTable: [["campaign", "total_cost"], ["VN_TT_Video_2612", 800], ["VN_FB_Sale_2612", 600], ["VN_GG_Brand_2612", 500], ["Tet_TikTok_2701", 500], ["fb sale december", 400], ["VN_GG_Tents_2612", 300], ["VN_EM_Weekly_2612", 60], ["newsletter 12", 40]],
+        checks: [
+          { kind: "table", q: "Paste the rows of the report|Dán các dòng của báo cáo", want: { "VN_TT_Video_2612": [800], "VN_FB_Sale_2612": [600], "VN_GG_Brand_2612": [500], "Tet_TikTok_2701": [500], "fb sale december": [400], "VN_GG_Tents_2612": [300], "VN_EM_Weekly_2612": [60], "newsletter 12": [40] } },
+          { kind: "num", q: "Grand total|Tổng cộng", want: 3200, traps: [[2260, "The three campaigns with wrong names are missing.|Thiếu ba campaign có tên sai quy ước."]] },
+        ],
+        fixes: [["The report is empty|Báo cáo trống", "The insight has not run yet. Click Publish Now and wait for Success.|Insight chưa chạy. Bấm Publish Now và chờ Success."]],
+        src: [["Trailhead: create a calculated insight", "https://trailhead.salesforce.com/content/learn/modules/data-cloud-enrichments/configure-data-cloud-to-calculate-an-accounts-cases"], ["Help: Map Data Model Objects", HELP + "data.c360_a_map_custom_data_model_objects.htm"], ["SQL rules for insights (blog)", "https://www.simplysfdc.com/2026/10/data-360-calculated-insight-using-sql.html"]],
+      },
+      {
+        id: "install", where: "mi", name: "Turn on Marketing Intelligence|Bật Marketing Intelligence",
+        goal: "Install the app and its shared data model.|Cài app và mô hình dữ liệu dùng chung của nó.",
+        need: "Lab 1 found a Marketing Intelligence page in Setup.|Bài 1 tìm thấy trang Marketing Intelligence trong Setup.",
+        steps: [
+          "Assign yourself the permission set group <b>MI Admin</b>.|Gán cho mình permission set group <b>MI Admin</b>.",
+          "Setup → <b>Marketing Intelligence</b> → <b>Prerequisites</b>. Turn on Data 360, confirm Data Governance, turn on Tableau Next.|Setup → <b>Marketing Intelligence</b> → <b>Prerequisites</b>. Bật Data 360, xác nhận Data Governance, bật Tableau Next.",
+          "<b>Installation Requirements</b>: choose the default data space for the Semantic Data Model and deploy it. Then turn on Marketing Intelligence. It installs in the background.|<b>Installation Requirements</b>: chọn data space default cho Semantic Data Model rồi deploy. Sau đó bật Marketing Intelligence. App tự cài ở phía sau.",
+          "App Launcher → <b>Marketing Intelligence</b>.|App Launcher → <b>Marketing Intelligence</b>.",
+        ],
+        out: "The app opens and has a Data Management tab.|App mở được và có tab Data Management.",
+        checks: [
+          { kind: "tick", q: "Tick what you see|Đánh dấu những gì bạn thấy", items: ["Data 360, Data Governance and Tableau Next are done under Prerequisites|Data 360, Data Governance và Tableau Next đã xong ở Prerequisites", "The semantic model is deployed for the default data space|Semantic model đã deploy cho data space default", "The app opens and has a Data Management tab|App mở được và có tab Data Management"] },
+          { kind: "num", q: "How many semantic models can one data space have?|Mỗi data space có tối đa mấy semantic model?", want: 1 },
+        ],
+        fixes: [["Tableau Next cannot be turned on|Không bật được Tableau Next", "It needs a licence too. Without it these last labs are not possible in this org.|Tableau Next cũng cần license. Không có thì org này không làm được ba bài cuối."]],
+        src: [["Help: Set Up Marketing Intelligence", HELP + "mktg.mc_mi_setup.htm"], PERMS],
+      },
+      {
+        id: "pipeline", where: "mi", name: "Load the same file with TotalConnect|Nạp lại file đó bằng TotalConnect",
+        goal: "Let the product read lab_ads.csv and suggest the mapping. You already know the right totals.|Để sản phẩm tự đọc lab_ads.csv và gợi ý cách map. Bạn đã biết sẵn tổng đúng là bao nhiêu.",
+        need: "Lab 12 passed.|Bài 12 đạt.",
+        files: ["lab_ads.csv"],
+        steps: [
+          "Marketing Intelligence → <b>Data Management</b> → Data Pipelines → <b>Create New</b> → <b>TotalConnect</b> → <b>Next</b>. Data space: default. Upload the file.|Marketing Intelligence → <b>Data Management</b> → Data Pipelines → <b>Create New</b> → <b>TotalConnect</b> → <b>Next</b>. Data space: default. Upload file.",
+          "Check the types: ad_date is Date; impressions, clicks and cost are Number. Click <b>Map Data</b>.|Kiểm tra kiểu: ad_date là Date; impressions, clicks, cost là Number. Bấm <b>Map Data</b>.",
+          "The template must be Delivery. Check that cost goes to Media Spend, and that media_buy_id and campaign_id are mapped. Leave row_id out.|Template phải là Delivery. Kiểm tra cost nối vào Media Spend, media_buy_id và campaign_id đã được nối. Bỏ qua row_id.",
+          "<b>Validate</b>, fix what it reports, then <b>Save and Deploy</b>.|<b>Validate</b>, sửa những gì nó báo, rồi <b>Save and Deploy</b>.",
+          "When it is ready, open the pipeline’s menu → <b>Pivot Table</b>. Show impressions, clicks and media spend, then <b>Run</b>.|Khi xong, mở menu của pipeline → <b>Pivot Table</b>. Hiện impressions, clicks, media spend rồi <b>Run</b>.",
+        ],
+        out: "The grand totals match lab 2.|Dòng tổng cộng khớp với bài 2.",
+        outTable: [["impressions", "clicks", "media spend"], [385000, 6600, 3200]],
+        checks: [
+          { kind: "num", q: "Total impressions|Tổng impressions", want: 385000 },
+          { kind: "num", q: "Total clicks|Tổng clicks", want: 6600 },
+          { kind: "num", q: "Total media spend|Tổng media spend", want: 3200, traps: [[0, "cost is not mapped to Media Spend.|cost chưa nối vào Media Spend."]] },
+        ],
+        fixes: [
+          ["Missing MediaBuyId|Báo Missing MediaBuyId", "Connect media_buy_id by hand.|Tự nối media_buy_id."],
+          ["Missing Date Field|Báo Missing Date Field", "Set ad_date to Date in the preview, then map it.|Đổi ad_date thành Date ở bước xem trước, rồi nối."],
+        ],
+        src: [["Help: TotalConnect", HELP + "mktg.mc_mi_totalconnect.htm"], ["Trailhead: Connect Your Data", MI + "connect-your-data-to-marketing-intelligence"], ["Help: Pivot Table", HELP + "mktg.mc_mi_pivot_tables_create.htm"]],
+      },
+      {
+        id: "enrich", where: "mi", name: "Clean the names with an enrichment|Làm sạch tên bằng enrichment",
+        goal: "Repeat lab 4 with the product’s own tool.|Làm lại bài 4 bằng công cụ có sẵn của sản phẩm.",
+        need: "Lab 13 passed.|Bài 13 đạt.",
+        files: ["lab_channel_map.csv"],
+        steps: [
+          "<b>Data Management</b> → <b>Data Enrichment</b> → <b>New Enrichment</b> → <b>Enrichment Source</b>. Data space: default. Name: <code>Lab Channels</code>. Dimension: the one that channel was mapped to in lab 13. <b>Next</b>.|<b>Data Management</b> → <b>Data Enrichment</b> → <b>New Enrichment</b> → <b>Enrichment Source</b>. Data space: default. Tên: <code>Lab Channels</code>. Dimension: chọn đúng field mà channel đã nối vào ở bài 13. <b>Next</b>.",
+          "<b>Upload File</b> tab → choose the file → <b>Next</b>. Set <code>raw_channel</code> as the key.|Tab <b>Upload File</b> → chọn file → <b>Next</b>. Đặt <code>raw_channel</code> làm key.",
+          "Preview, then <b>Create</b>.|Xem trước rồi bấm <b>Create</b>.",
+          "Open the pivot table from lab 13 and group by <code>clean_channel</code>.|Mở lại pivot table của bài 13, nhóm theo <code>clean_channel</code>.",
+        ],
+        out: "The same four rows as in lab 4.|Đúng bốn dòng của bài 4.",
+        outTable: [["clean_channel", "media spend"], ["TikTok", 1300], ["Facebook", 1000], ["Google", 800], ["Email", 100]],
+        checks: [{ kind: "table", q: "Paste the four rows|Dán bốn dòng kết quả", want: { TikTok: [1300], Facebook: [1000], Google: [800], Email: [100] }, extra: [[/FaceBook|google_ads|(^|\W)FB(\W|$)/, "These are still the raw names. Group by clean_channel.|Vẫn là tên gốc. Hãy nhóm theo clean_channel."]] }],
+        fixes: [["Some rows stay without a channel|Có dòng không có kênh", "The key is wrong, or a spelling is missing in the file.|Sai key, hoặc file thiếu một cách viết."]],
+        src: [["Help: Enrichment with a File", HELP + "mktg.mc_mi_enrich_file.htm"], ENRICH],
+      },
+    ],
+    out: [
+      ["Ad platform connectors|Connector tới nền tảng quảng cáo", "They need Marketing Intelligence and a real Google Ads or Meta Ads account.|Cần Marketing Intelligence và tài khoản Google Ads hoặc Meta Ads thật."],
+      ["Budget Reallocation and Data Guardian (Beta)|Budget Reallocation và Data Guardian (Beta)", "They need Marketing Intelligence. Labs 6 and 10 let you do the same thinking by hand.|Cần Marketing Intelligence. Bài 6 và bài 10 cho bạn tự làm bằng tay đúng việc đó."],
+      ["Meridian|Meridian", "Needs at least 52 weeks of real data.|Cần ít nhất 52 tuần dữ liệu thật."],
+      ["Send Time Optimization, Metrics Guard, Engagement Scoring|Send Time Optimization, Metrics Guard, Engagement Scoring", "They belong to Marketing Cloud Next and learn from real opens and clicks.|Thuộc Marketing Cloud Next và học từ lượt mở, lượt bấm thật."],
+      ["Intelligent Context and Agent Memory|Intelligent Context và Agent Memory", "These are about documents and conversations for agents, not about ad results. The study map covers them.|Hai phần này nói về tài liệu và hội thoại cho agent, không phải kết quả quảng cáo. Xem trong bản đồ học."],
+    ],
+    more: [["Read the topics in the study map|Đọc lý thuyết trong bản đồ", "intelligence.html"], ["Practice exam: 60 questions|Luyện đề: 60 câu", "../exam.html?exam=intelligence-exam"], ["Personalization lab|Lab Personalization", "personalization-story.html"]],
+  });
+})();

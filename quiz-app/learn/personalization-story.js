@@ -23,6 +23,7 @@
     traps: [
       [["LAB-SOCK", "Wool socks"], "LAB-SOCK costs 8, so the price filter is not working. Open the recommender and check: Price, Is Greater Than, 10.|LAB-SOCK giá 8 mà vẫn có mặt, nghĩa là bộ lọc giá chưa chạy. Mở recommender và kiểm tra: Price, Is Greater Than, 10."],
       [["LAB-MUG", "Steel mug"], "LAB-MUG costs exactly 10. The operator must be Is Greater Than, not Is Greater Than Or Equal To.|LAB-MUG giá đúng 10. Toán tử phải là Is Greater Than, không phải Is Greater Than Or Equal To."],
+      [["LAB-FAMILY", "Family tent for 4"], "Your org already has the data of the full-flow lab, which adds this tent to the best sellers. That is not a mistake: this lab’s list only fits before the full-flow lab.|Org của bạn đã có dữ liệu của lab full flow, nên lều này lọt vào hàng bán chạy. Đây không phải lỗi: danh sách của bài này chỉ đúng khi chưa làm lab full flow."],
     ],
   };
   var SOLD = { "LAB-SOCK": [30], "LAB-TENT": [21], "LAB-MUG": [19], "LAB-LAMP": [17], "LAB-PACK": [14], "LAB-STOVE": [11], "LAB-MAT": [8], "LAB-CHAIR": [5], "LAB-HAMMOCK": [3] };
@@ -292,7 +293,7 @@
         need: "Labs 8 and 9 done.|Bài 8 và bài 9 xong.",
         steps: [
           "In the Personalization app, open <b>Personalization Points</b> and click <b>New</b>. Choose <b>Manual Setup</b>.|Trong app Personalization, mở <b>Personalization Points</b> và bấm <b>New</b>. Chọn <b>Manual Setup</b>.",
-          "Fill in the point. Data Space: default. Profile Data Graph: Real-Time → <b>RT Profile</b>. Name: <code>Lab Homepage Recs</code>. Type: <b>Recommendations</b>. Content Schema: <b>Lab Recs</b>. Save.|Điền thông tin của point. Data Space: default. Profile Data Graph: Real-Time → <b>RT Profile</b>. Tên: <code>Lab Homepage Recs</code>. Type: <b>Recommendations</b>. Content Schema: <b>Lab Recs</b>. Lưu.",
+          "Fill in the point. Data Space: default. Profile Data Graph: Real-Time → <b>RT Profile</b>. Name: <code>Lab Homepage Recs</code>. Type: <b>Recommendations</b>. Content Schema: <b>Lab Recs</b>. Leave <b>Authentication Required</b> unticked, or lab 11 cannot ask it. Save.|Điền thông tin của point. Data Space: default. Profile Data Graph: Real-Time → <b>RT Profile</b>. Tên: <code>Lab Homepage Recs</code>. Type: <b>Recommendations</b>. Content Schema: <b>Lab Recs</b>. Không đánh dấu <b>Authentication Required</b>, nếu không bài 11 sẽ không hỏi được. Lưu.",
           "The place exists now, but it is empty. Open the point, go to the <b>Related</b> tab, find Personalization Decisions, and click <b>New</b>.|Giờ đã có vị trí nhưng còn trống. Mở point, vào tab <b>Related</b>, tìm mục Personalization Decisions rồi bấm <b>New</b>.",
           "Name the decision <code>Lab Best Sellers for Everyone</code>. If you see Decision State, set it to <b>Live</b>: drafts are never shown.|Đặt tên decision là <code>Lab Best Sellers for Everyone</code>. Nếu có mục Decision State thì chọn <b>Live</b>, vì bản nháp không bao giờ được hiện.",
           "Recommender: <b>Lab Best Sellers</b>. Recs Header: <code>Bestsellers right now</code>. Targeting: <b>Always (No Conditions)</b>, so every visitor sees it. Save.|Recommender: <b>Lab Best Sellers</b>. Recs Header: <code>Bestsellers right now</code>. Targeting: <b>Always (No Conditions)</b>, để khách nào cũng thấy. Lưu.",
@@ -345,8 +346,8 @@
         need: "Lab 11 passed.|Bài 11 đạt.",
         steps: [
           "Create a content schema as in lab 9, but choose the type <b>Dynamic Content</b>. Name it <code>Lab Banner</code> and add one attribute: <code>Header</code>.|Tạo content schema như bài 9, nhưng chọn type <b>Dynamic Content</b>. Đặt tên <code>Lab Banner</code> và thêm một attribute: <code>Header</code>.",
-          "Create a point as in lab 10. Name: <code>Lab Welcome</code>. Profile Data Graph: <b>RT Profile</b>. Type: <b>Dynamic Content</b>. Content Schema: <b>Lab Banner</b>.|Tạo point như bài 10. Tên: <code>Lab Welcome</code>. Profile Data Graph: <b>RT Profile</b>. Type: <b>Dynamic Content</b>. Content Schema: <b>Lab Banner</b>.",
-          "In this point, create a decision named <code>Lab Hello</code> and set it to <b>Live</b>. In the Header field, paste the Header text from Input.|Trong point này, tạo decision tên <code>Lab Hello</code> và đặt trạng thái <b>Live</b>. Ở ô Header, dán câu Header có ở mục Input.",
+          "Create a point as in steps 1 and 2 of lab 10, without the decision of that lab. Name: <code>Lab Welcome</code>. Profile Data Graph: <b>RT Profile</b>. Type: <b>Dynamic Content</b>. Content Schema: <b>Lab Banner</b>.|Tạo point như bước 1 và 2 của bài 10, không thêm decision của bài đó. Tên: <code>Lab Welcome</code>. Profile Data Graph: <b>RT Profile</b>. Type: <b>Dynamic Content</b>. Content Schema: <b>Lab Banner</b>.",
+          "In this point, create one decision, named <code>Lab Hello</code>, and set it to <b>Live</b>. In the Header field, paste the Header text from Input.|Trong point này, tạo đúng một decision, tên <code>Lab Hello</code>, và đặt trạng thái <b>Live</b>. Ở ô Header, dán câu Header có ở mục Input.",
           "<code>[first name]</code> is only a placeholder. Select it with the mouse, brackets included, and click <b>Add Merge Field</b>. For Attribute, choose Direct Attributes → First Name. For Default Text, enter <code>camper</code>: strangers see this word.|<code>[first name]</code> chỉ là chữ giữ chỗ. Bôi đen nó, gồm cả hai dấu ngoặc, rồi bấm <b>Add Merge Field</b>. Attribute chọn Direct Attributes → First Name. Default Text nhập <code>camper</code>: khách lạ sẽ thấy từ này.",
           "Set Targeting to <b>Always (No Conditions)</b> and save.|Đặt Targeting là <b>Always (No Conditions)</b> rồi lưu.",
           "Run the command under Input as in lab 11, with your own Tenant Endpoint. Paste the answer into the check.|Chạy lệnh ở mục Input như bài 11, nhớ thay Tenant Endpoint của bạn. Dán câu trả lời vào ô kiểm tra.",
@@ -373,7 +374,7 @@
         goal: "Which title works better? Show some visitors title A and others title B, above the same products. Salesforce splits the visitors for you.|Tiêu đề nào hay hơn? Cho một phần khách xem tiêu đề A, phần còn lại xem tiêu đề B, sản phẩm thì giống nhau. Salesforce tự chia khách cho bạn.",
         need: "Lab 11 passed.|Bài 11 đạt.",
         steps: [
-          "Create a point as in lab 10. Name: <code>Lab Recs Test</code>. Type: <b>Recommendations</b>. Content Schema: <b>Lab Recs</b>. This time do not add a decision, because the experiment takes its place.|Tạo point như bài 10. Tên: <code>Lab Recs Test</code>. Type: <b>Recommendations</b>. Content Schema: <b>Lab Recs</b>. Lần này không thêm decision, vì experiment sẽ thay chỗ nó.",
+          "Create a point as in steps 1 and 2 of lab 10. Name: <code>Lab Recs Test</code>. Type: <b>Recommendations</b>. Content Schema: <b>Lab Recs</b>. This time do not add a decision, because the experiment takes its place.|Tạo point như bước 1 và 2 của bài 10. Tên: <code>Lab Recs Test</code>. Type: <b>Recommendations</b>. Content Schema: <b>Lab Recs</b>. Lần này không thêm decision, vì experiment sẽ thay chỗ nó.",
           "Open the point, go to <b>Related</b>, find Experiment, and click <b>New</b>. Name it <code>Lab Header Test</code>. For the primary metric, the number that picks the winner, choose the purchase revenue metric of the kit.|Mở point, vào <b>Related</b>, tìm mục Experiment rồi bấm <b>New</b>. Đặt tên <code>Lab Header Test</code>. Primary metric là con số dùng để chọn bên thắng: chọn chỉ số doanh thu mua hàng có trong kit.",
           "Click <b>Next</b> and leave targeting as it is, until you reach the cohorts. A cohort is a group of visitors.|Bấm <b>Next</b>, giữ nguyên phần targeting, tới khi thấy phần cohort. Cohort là một nhóm khách.",
           "Cohort 1 (Control): recommender <b>Lab Best Sellers</b>, header <code>Bestsellers right now</code>. Cohort 2: the same recommender, header <code>Popular with campers</code>, percentage <code>50</code>. Save.|Cohort 1 (Control): recommender <b>Lab Best Sellers</b>, tiêu đề <code>Bestsellers right now</code>. Cohort 2: cùng recommender đó, tiêu đề <code>Popular with campers</code>, tỷ lệ <code>50</code>. Lưu.",
@@ -476,7 +477,7 @@
       ["Email with recommendations|Email có gợi ý", "Works in Marketing Cloud Next Advanced, after a sending address is set up. Not covered here.|Có trong Marketing Cloud Next Advanced, sau khi đã cài địa chỉ gửi. Chưa có trong lab này."],
       ["Results and revenue reports|Báo cáo kết quả và doanh thu", "They stay empty without real visitors.|Không có khách thật thì báo cáo trống."],
     ],
-    more: [["Read the topics in the study map|Đọc lý thuyết trong bản đồ", "personalization.html"], ["Practice exam: 60 questions|Luyện đề: 60 câu", "../exam.html?exam=personalization-exam"], ["Intelligence lab|Lab Intelligence", "intelligence-story.html"]],
+    more: [["Read the topics in the study map|Đọc lý thuyết trong bản đồ", "personalization.html"], ["Practice exam: 60 questions|Luyện đề: 60 câu", "../exam.html?exam=personalization-exam"], ["Full-flow lab|Lab full flow", "full-flow.html"]],
   });
 
   function headerCheck(q, header, name) {

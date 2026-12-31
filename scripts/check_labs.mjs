@@ -113,8 +113,11 @@ for (const file of ["personalization-story.js", "full-flow.js"]) {
       if (lab.id === "asked") {
         const say = (ids, point = "Lab_Chat_Recs") => judge(c, JSON.stringify({ personalizations: [{ personalizationPointName: point, data: ids.map((x) => ({ personalizationContentId: "LAB-" + x })) }] }));
         expect(say(["TENT", "FAMILY", "DOME", "TUNNEL"]).ok, name + ": four tents pass");
+        expect(say(["TENT", "FAMILY", "DOME"]).ok, name + ": three tents pass, for a point that returns three");
         for (const [ids, point] of [[["TENT", "FAMILY", "LAMP", "PACK"]], [["FAMILY", "TENT", "DOME", "TUNNEL"]], [["TENT", "FAMILY"]], [[]], [["TENT", "FAMILY", "DOME", "TUNNEL"], "Other"]]) { const r = say(ids, point); expect(!r.ok && r.text, `${name}: ${ids} fails with a reason`); }
         expect(!judge(c, '{"personalizations":[]}').ok && !judge(c, '{"error":"x"}').ok, name + ": no decision fails");
+        const home = judge(c, JSON.stringify({ personalizations: [{ personalizationPointName: "Lab_Chat_Recs", attributes: { Recs_Header: "Bestsellers right now" }, data: [{ ssot__Id__c: "LAB-TENT" }, { ssot__Id__c: "LAB-FAMILY" }, { ssot__Id__c: "LAB-LAMP" }] }] }));
+        expect(!home.ok && /only one decision/.test(home.text), name + ": the home page's decision names its cause");
         return;
       }
       const point = { api: "Lab_Homepage_Recs", greeting: "Lab_Welcome", experiment: "Lab_Recs_Test" }[lab.id];

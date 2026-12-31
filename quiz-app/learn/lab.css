@@ -1,4 +1,4 @@
-/* Look of the lab pages (personalization-story.html, intelligence-story.html). Colors and the theme menu come from base.css. */
+/* Look of the lab pages (personalization-story.html, full-flow.html). Colors and the theme menu come from base.css. */
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 76px; scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Be Vietnam Pro", system-ui, sans-serif; }
@@ -45,6 +45,8 @@ nav [aria-current] { background: var(--panel-3); color: var(--text); font-weight
 .when::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; background: var(--good); }
 .when[data-where="app"]::before { background: var(--accent); }
 .when[data-where="mi"]::before { background: var(--warn); }
+.when[data-where="agent"]::before { background: var(--bad); }
+.when[data-where="man"]::before { background: var(--text); }
 .small { margin-top: 10px; color: var(--text-dim); font-size: 15px; }
 code, pre, textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 p code, li code, dd code { padding: 2px 6px; border-radius: 6px; background: var(--panel-3); font-size: .88em; overflow-wrap: anywhere; }

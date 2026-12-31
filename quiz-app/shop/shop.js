@@ -14,6 +14,11 @@
     ["LAB-HAMMOCK", "Light hammock|Võng nhẹ", 40], ["LAB-SOCK", "Wool socks|Tất len", 8],
     ["LAB-MUG", "Steel mug|Cốc thép", 10], ["LAB-KAYAK", "Inflatable kayak|Kayak bơm hơi", 620],
   ];
+  // Sold only in the full-flow lab (learn/labs/lab_flow_products.csv). ?flow puts them on the home page.
+  var EXTRA = [
+    ["LAB-FAMILY", "Family tent for 4|Lều gia đình 4 người", 349], ["LAB-DOME", "Pop-up tent for 4|Lều tự bung 4 người", 259],
+    ["LAB-TUNNEL", "Tunnel tent for 6|Lều ống 6 người", 429],
+  ];
   var LANG_KEY = "mcquiz_study_lang_v1"; // shared with the study pages
   var KEY = "passforce_shop_v1";
   var CURRENCY = "USD";
@@ -30,10 +35,11 @@
   function t(s) { var p = s.split("|"); return lang === "vi" && p.length > 1 ? p[1] : p[0]; }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function $(s) { return document.querySelector(s); }
-  function find(id) { return PRODUCTS.filter(function (p) { return p[0] === id; })[0]; }
+  function find(id) { return PRODUCTS.concat(EXTRA).filter(function (p) { return p[0] === id; })[0]; }
   function money(n) { return "$" + n; }
 
   var query = new URLSearchParams(location.search);
+  if (query.has("flow") && !conf.flow) { conf.flow = true; save(); }
   var product = find(query.get("p"));
   var page = product ? "product" : query.has("cart") ? "cart" : query.has("join") ? "join" : "home";
   var said = "";       // confirmation shown on the page
@@ -168,7 +174,7 @@
       var top = recs ? recs.items.map(function (x, i) { return card(find(x.product), i); }) : PRODUCTS.slice(-3).map(function (p) { return card(p); });
       return '<section class="hero"><h1>' + (hello ? esc(hello) : t("Ready to camp?|Sẵn sàng đi cắm trại?")) + "</h1><p>" + t("A practice shop: nothing is sold here. What you do is sent to your own Salesforce org.|Shop để thực hành, không bán gì thật. Mọi thứ bạn làm ở đây được gửi về org Salesforce của bạn.") + "</p></section>" +
         '<div class="head"><h2>' + (recs && recs.header ? esc(recs.header) : t("Picked for you|Gợi ý cho bạn")) + '</h2><span class="from' + (recs ? " live" : "") + '">' + (recs ? t("Chosen by Salesforce|Do Salesforce chọn") : t("Default content of the shop|Nội dung mặc định của shop")) + '</span></div><div class="grid">' + top.join("") + "</div>" +
-        '<div class="head"><h2>' + t("All products|Tất cả sản phẩm") + '</h2></div><div class="grid">' + PRODUCTS.map(function (p) { return card(p); }).join("") + "</div>";
+        '<div class="head"><h2>' + t("All products|Tất cả sản phẩm") + '</h2></div><div class="grid">' + (conf.flow ? EXTRA.concat(PRODUCTS) : PRODUCTS).map(function (p) { return card(p); }).join("") + "</div>";
     },
     product: function () {
       return '<div class="product"><img src="img/' + product[0] + '.svg" alt="" width="480" height="480"><div><p class="sku">' + product[0] + "</p><h1>" + t(product[1]) + '</h1><p class="price">' + money(product[2]) + '</p><button class="main" type="button" data-do="add">' + t("Add to cart|Thêm vào giỏ") + '</button><p class="said" role="status">' + t(said) + "</p></div></div>";
@@ -205,7 +211,7 @@
         var key = x.at + x.name + (log.length - i);
         return '<li><details data-key="' + esc(key) + '"' + (opened[key] ? " open" : "") + '><summary><b>' + esc(x.name) + '</b><span class="' + (x.sent ? "ok" : "wait") + '">' + t(x.sent ? "To SDK|Vào SDK" : "Not sent|Chưa gửi") + "</span><time>" + esc(x.at) + '</time></summary><pre tabindex="0">' + esc(x.data) + "</pre></details></li>";
       }).join("") + "</ol>" : '<p class="note">' + t("Open a product to see the first event.|Mở một sản phẩm để thấy sự kiện đầu tiên.") + "</p>") +
-      '<p class="note" style="margin-top:16px">' + t("“To SDK” means the SDK took the event. Whether it arrived is only visible in your org.|“Vào SDK” nghĩa là SDK đã nhận sự kiện. Đã tới nơi hay chưa thì phải xem trong org.") + ' <a href="../learn/personalization-story.html#shop">' + t("Back to lab 15|Về bài lab 15") + "</a></p>";
+      '<p class="note" style="margin-top:16px">' + t("“To SDK” means the SDK took the event. Whether it arrived is only visible in your org.|“Vào SDK” nghĩa là SDK đã nhận sự kiện. Đã tới nơi hay chưa thì phải xem trong org.") + (conf.flow ? ' <a href="../learn/full-flow.html#web">' + t("Back to the full-flow lab|Về lab full flow") : ' <a href="../learn/personalization-story.html#shop">' + t("Back to lab 15|Về bài lab 15")) + "</a></p>";
   }
   function drawConsent() {
     var box = $("#consent");

@@ -22,8 +22,7 @@ function table(name, csv, rename = (h) => h + "__c") {
 }
 for (const f of readdirSync(new URL("labs/", dir))) table(f.replace(".csv", "__dll"), f);
 // The same data after mapping, with the names the labs give.
-table("lab_ads_model__dlm", "lab_ads.csv");
-table("ssot__GoodsProduct__dlm", "lab_products.csv", (h) => ({ product_id: "ssot__Id__c", price: "Price__c" })[h] || h);
+table("ssot__GoodsProduct__dlm", "lab_products.csv", (h) => ({ product_id: "ssot__Id__c", price: "Price__c", category: "Category__c" })[h] || h);
 table("ssot__SalesOrderProductEngagement__dlm", "lab_sales.csv", (h) => ({ product_id: "ssot__ProductId__c", quantity: "ssot__OrderedQuantity__c" })[h] || h);
 
 function open(file) {
@@ -43,7 +42,12 @@ function texts(x, path, out = []) {
 }
 const SAME = /^(\.course)?\.(key|map)$|\.(id|where|kind|files\.\d+|src\.\d+\.\d|input\.\d+\.1|outTable\..*|more\.\d+\.1|want\..*|skip\..*|traps\.\d+\.0.*)$/;
 
-for (const file of ["personalization-story.js", "intelligence-story.js"]) {
+for (const file of ["personalization-story.js", "full-flow.js"]) {
+  if (file === "full-flow.js") {
+    // This lab loads more products and sales into the same objects, then runs the insight again.
+    db.exec(`INSERT INTO ssot__GoodsProduct__dlm SELECT * FROM lab_flow_products__dll;
+      INSERT INTO ssot__SalesOrderProductEngagement__dlm SELECT event_id__c, event_time__c, device_id__c, order_id__c, product_id__c, quantity__c, unit_price__c, line_total__c FROM lab_flow_orders__dll`);
+  }
   const { course, judge } = open(file);
   for (const [path, s] of texts(course, "")) {
     if (!SAME.test(path)) expect(s.split("|").length === 2 && s.split("|").every((x) => x.trim()), `${file}${path}: needs two languages: ${s.slice(0, 60)}`);
@@ -69,8 +73,8 @@ for (const file of ["personalization-story.js", "intelligence-story.js"]) {
       }
       if (c.kind === "order") {
         const right = c.want.map((x) => x[0]);
-        expect(judge(c, right.join("\n")).ok && judge(c, c.want.map((x) => x[1]).join("\n")).ok && judge(c, right.slice(0, 3).join(", ")).ok, name + ": right order passes");
-        expect(judge(c, right.concat("LAB-KAYAK").join("\n")).ok, name + ": the kayak does not matter");
+        expect(judge(c, right.join("\n")).ok && judge(c, c.want.map((x) => x[1]).join("\n")).ok && judge(c, right.slice(0, c.min).join(", ")).ok, name + ": right order passes");
+        if (c.skip.length) expect(judge(c, right.concat("LAB-KAYAK").join("\n")).ok, name + ": the kayak does not matter");
         expect(!judge(c, right.slice().reverse().join("\n")).ok && !judge(c, right.slice(0, 2).join("\n")).ok && !judge(c, "hello").ok, name + ": wrong order fails");
         for (const [x, why] of c.traps) { const r = judge(c, [x[0]].concat(right).join("\n")); expect(!r.ok && why.startsWith(r.text), name + ": " + x[0] + " names its cause"); }
       }
@@ -91,11 +95,14 @@ for (const file of ["personalization-story.js", "intelligence-story.js"]) {
       expect(r.ok && rows.length === Object.keys(tables[k].want).length, `${name}: SQL result passes its check: ${r.text} ${JSON.stringify(rows)}`);
     });
     else if (results.length === 1 && results[0].length === 1) results[0][0].forEach((n, k) => expect(judge(lab.checks[k], String(n)).ok, `${name}: ${lab.checks[k].q} is ${n}`));
-    if (lab.id === "mess") {
-      const rows = results[0], fb = rows.filter((r) => /^f/i.test(r[0]));
-      [rows.length, fb.length, fb.reduce((a, r) => a + r[1], 0)].forEach((n, k) => expect(judge(lab.checks[k], String(n)).ok, `${name}: ${n}`));
+    // The ranking the full-flow lab promises must be the one its data gives.
+    const best = lab.checks.find((c) => c.kind === "order");
+    if (course.key === "full-flow" && best && lab.outTable) {
+      const rule = { web: "Price__c > 10", loop: "Price__c > 200 AND Category__c = 'Tents'" }[lab.id];
+      const rows = db.prepare(`SELECT ssot__Id__c, SUM(ssot__OrderedQuantity__c) AS units FROM ssot__GoodsProduct__dlm JOIN ssot__SalesOrderProductEngagement__dlm ON ssot__ProductId__c = ssot__Id__c WHERE ${rule} GROUP BY 1 ORDER BY 2 DESC`).all().map((r) => Object.values(r));
+      expect(judge(best, rows.map((r) => r[0]).join("\n")).ok, name + ": the data gives this order");
+      lab.outTable.slice(1).forEach((r, k) => expect(r[1] === rows[k][0] && r[2] === rows[k][1], `${name}: shown units of ${r[1]}`));
     }
-    if (lab.id === "names") expect(judge(lab.checks[1], String(results[0].reduce((a, r) => a + r[1], 0))).ok, name + ": total");
 
     // The table shown as expected output must say the same as the check.
     if (lab.outTable && tables.length === 1) { const r = judge(tables[0], lab.outTable.slice(1).map((x) => x.join("\t")).join("\n")); expect(r.ok, `${name}: shown output passes: ${r.text}`); }
@@ -103,6 +110,13 @@ for (const file of ["personalization-story.js", "intelligence-story.js"]) {
 
     // API answers
     lab.checks.filter((c) => c.kind === "json").forEach((c, i) => {
+      if (lab.id === "asked") {
+        const say = (ids, point = "Lab_Chat_Recs") => judge(c, JSON.stringify({ personalizations: [{ personalizationPointName: point, data: ids.map((x) => ({ personalizationContentId: "LAB-" + x })) }] }));
+        expect(say(["TENT", "FAMILY", "DOME", "TUNNEL"]).ok, name + ": four tents pass");
+        for (const [ids, point] of [[["TENT", "FAMILY", "LAMP", "PACK"]], [["FAMILY", "TENT", "DOME", "TUNNEL"]], [["TENT", "FAMILY"]], [[]], [["TENT", "FAMILY", "DOME", "TUNNEL"], "Other"]]) { const r = say(ids, point); expect(!r.ok && r.text, `${name}: ${ids} fails with a reason`); }
+        expect(!judge(c, '{"personalizations":[]}').ok && !judge(c, '{"error":"x"}').ok, name + ": no decision fails");
+        return;
+      }
       const point = { api: "Lab_Homepage_Recs", greeting: "Lab_Welcome", experiment: "Lab_Recs_Test" }[lab.id];
       const list = ["TENT", "LAMP", "PACK", "STOVE"].map((x) => ({ personalizationContentId: "LAB-" + x }));
       const header = lab.id === "greeting" ? "Hi camper, ready to camp?" : i ? "Popular with campers" : "Bestsellers right now";
@@ -118,19 +132,26 @@ for (const file of ["personalization-story.js", "intelligence-story.js"]) {
     });
 
     if (lab.route) {
-      const base = course.key === "personalization" ? [1, 0, 0, "00D000000000001AAA"] : [0, 0, 0];
+      const flow = course.key === "full-flow", base = flow ? [0, 0, 0] : [1, 0, 0, "00D000000000001AAA"];
       const go = (k, v) => lab.route(base.map((x, i) => (i === k ? v : x))).ok;
-      expect(go(-1) && !go(1, 1) && !go(0, course.key === "personalization" ? 3 : 2), name + ": route");
-      if (course.key === "personalization") expect(!go(2, 1) && !go(3, "-") && !go(3, "00D123"), name + ": route without the app or the id");
-      else expect(go(2, 1), name + ": route without MI");
+      if (flow) expect(go(-1) && !go(0, 1) && !go(1, 1) && go(2, 1), name + ": route");
+      else {
+        expect(go(-1) && !go(1, 1) && !go(0, 3), name + ": route");
+        expect(!go(2, 1) && !go(3, "-") && !go(3, "00D123"), name + ": route without the app or the id");
+      }
     }
+    const said = {
+      agent: [["The Family tent for 4 ($349) fits them.", "Take the Camping lamp.", "The Two-person tent", "A nice tent"], ["Tents", "tent"]],
+      buy: [["Order LAB-1767170000000 placed.", "LAB-FAMILY"]],
+    }[lab.id];
+    if (course.key === "full-flow" && said) lab.checks.filter((c) => c.kind === "text").forEach((c, i) => said[i].forEach((x, k) => expect(judge(c, x).ok === !k, `${name}: ${x}`)));
   }
 }
-// The sample shop sells what lab_products.csv lists, at the same prices, and has a picture for each.
+// The sample shop sells what the two product files list, at the same prices, and has a picture for each.
 {
   const shop = Object.fromEntries([...read("../shop/shop.js").matchAll(/\["(LAB-[A-Z]+)", "([^|"]+)\|[^"]+", (\d+)\]/g)].map((m) => [m[1], [m[2], m[3]]]));
-  const rows = read("labs/lab_products.csv").trim().split("\n").slice(1).map((l) => l.split(","));
-  expect(rows.length === Object.keys(shop).length, "shop: same number of products as the file");
+  const rows = ["lab_products.csv", "lab_flow_products.csv"].flatMap((f) => read("labs/" + f).trim().split("\n").slice(1)).map((l) => l.split(","));
+  expect(rows.length === Object.keys(shop).length, "shop: same number of products as the files");
   for (const [id, name, , price] of rows) {
     expect(shop[id] && shop[id][0] === name && shop[id][1] === price, "shop: " + id + " has the name and price of the file");
     expect(read("../shop/img/" + id + ".svg").startsWith("<svg"), "shop: picture of " + id);

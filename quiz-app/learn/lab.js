@@ -1,5 +1,5 @@
 // Draws a lab page: exercises the reader does in their own Salesforce org, each with input, expected output and a check.
-// The labs are in personalization-story.js and intelligence-story.js, which call Lab.start(course).
+// The labs are in personalization-story.js and full-flow.js, which call Lab.start(course).
 // course: key, title, intro, notes, map (study map to link to), where (labels of the places a lab can be done), labs, out, more.
 // lab: id, name, where (key of course.where), goal, need, steps, input ([title, text to copy, optional explanation]),
 //   files (names in labs/), out (text), outTable (rows), checks, fixes ([problem, what to do]), src ([name, address]),

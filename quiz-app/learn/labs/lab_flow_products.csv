@@ -1,0 +1,4 @@
+product_id,product_name,category,price,image_url,product_url
+LAB-FAMILY,Family tent for 4,Tents,349,https://sfexamtest.vercel.app/shop/img/LAB-FAMILY.svg,https://sfexamtest.vercel.app/shop/?p=LAB-FAMILY
+LAB-DOME,Pop-up tent for 4,Tents,259,https://sfexamtest.vercel.app/shop/img/LAB-DOME.svg,https://sfexamtest.vercel.app/shop/?p=LAB-DOME
+LAB-TUNNEL,Tunnel tent for 6,Tents,429,https://sfexamtest.vercel.app/shop/img/LAB-TUNNEL.svg,https://sfexamtest.vercel.app/shop/?p=LAB-TUNNEL

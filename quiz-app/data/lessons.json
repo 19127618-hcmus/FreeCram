@@ -44,12 +44,12 @@
   "pageUrl": "learn/personalization-story.html"
  },
  {
-  "key": "intelligence-story",
+  "key": "full-flow",
   "kind": "study",
-  "title": "Intelligence: find out which ads bring money",
+  "title": "Full flow: web recommender, agent and Intelligence in one story",
   "label": "Lab",
-  "description": "Fourteen exercises in your own Salesforce org, from raw ad results to a budget decision, each with a check.",
-  "pageUrl": "learn/intelligence-story.html"
+  "description": "Fourteen exercises that continue the Personalization lab: Lan asks an agent for a tent, buys it, and the ad report changes the shop.",
+  "pageUrl": "learn/full-flow.html"
  },
  {
   "key": "personalization",
